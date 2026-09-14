@@ -5,8 +5,9 @@
       <stop offset="0%" stop-color="#070b14" stop-opacity="0.7" />
       <stop offset="12%" stop-color="#070b14" stop-opacity="0.15" />
       <stop offset="50%" stop-color="#070b14" stop-opacity="0.25" />
-      <stop offset="85%" stop-color="#070b14" stop-opacity="0.38" />
-      <stop offset="100%" stop-color="#070b14" stop-opacity="0.85" />
+      <stop offset="70%" stop-color="#070b14" stop-opacity="0.3" />
+      <stop offset="88%" stop-color="#070b14" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#070b14" stop-opacity="1" />
     </linearGradient>
 
     <!-- Gentle center vignette for text readability while leaving students and building clear -->

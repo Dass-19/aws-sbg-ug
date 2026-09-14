@@ -1,6 +1,6 @@
 import React from 'react';
 import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
-import { VERIFICATION_STEPS } from '../data/stepsData';
+import { VERIFICATION_STEPS } from '@/data/stepsData';
 
 export default function VerificationSteps() {
   return (

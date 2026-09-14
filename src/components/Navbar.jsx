@@ -1,18 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, Menu, X, Sparkles, ShieldCheck } from 'lucide-react';
-import { NAV_LINKS } from '../data/navigationData';
+import React, { useState } from 'react';
+import { ExternalLink, Menu, X, ShieldCheck } from 'lucide-react';
+import { NAV_LINKS } from '@/data/navigationData';
+import { useScrollThreshold } from '@/hooks/useScrollThreshold';
+import { AwsChipIcon } from '@/components/icons';
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const isScrolled = useScrollThreshold(20);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <header
@@ -26,10 +20,8 @@ export default function Navbar() {
         {/* Logo and Brand */}
         <a href="#" className="flex items-center gap-2.5 group">
           <div className="relative">
-            <img
-              src="/images/aws_ug_chip.svg"
-              alt="AWS UG Logo"
-              className="w-8 h-8 rounded-lg object-contain bg-slate-900/80 p-1 border border-cyan-500/40 shadow-sm shadow-cyan-500/20 group-hover:scale-105 transition-transform"
+            <AwsChipIcon
+              className="w-8 h-8 rounded-lg bg-slate-900/80 p-1 border border-cyan-500/40 shadow-sm shadow-cyan-500/20 group-hover:scale-105 transition-transform"
             />
             <div className="absolute -inset-1 bg-cyan-500/20 rounded-lg blur-sm -z-10 group-hover:bg-cyan-500/40 transition-all" />
           </div>

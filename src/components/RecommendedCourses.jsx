@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { COURSE_CATEGORIES, RECOMMENDED_COURSES } from '../data/coursesData';
-import CourseCard from './CourseCard';
+import { COURSE_CATEGORIES, RECOMMENDED_COURSES } from '@/data/coursesData';
+import CourseCard from '@/components/CourseCard';
 
 export default function RecommendedCourses() {
   const [filter, setFilter] = useState('all');

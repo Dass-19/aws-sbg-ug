@@ -1,12 +1,15 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Benefits from './components/Benefits';
-import VerificationSteps from './components/VerificationSteps';
-import InteractiveChecklist from './components/InteractiveChecklist';
-import RecommendedCourses from './components/RecommendedCourses';
-import FaqSection from './components/FaqSection';
-import CommunityFooter from './components/CommunityFooter';
+import {
+  SkipLink,
+  Navbar,
+  Hero,
+  Benefits,
+  VerificationSteps,
+  InteractiveChecklist,
+  RecommendedCourses,
+  FaqSection,
+  CommunityFooter,
+} from '@/components';
 
 export default function App() {
   return (
@@ -14,11 +17,14 @@ export default function App() {
       {/* Background grid mesh */}
       <div className="fixed inset-0 bg-grid-pattern opacity-40 pointer-events-none -z-10" />
 
+      {/* Accessible Skip to content link */}
+      <SkipLink />
+
       {/* Fixed top Navbar */}
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="flex-grow">
+      <main id="main-content" tabIndex="-1" className="flex-grow focus:outline-none">
         <Hero />
         <Benefits />
         <VerificationSteps />
