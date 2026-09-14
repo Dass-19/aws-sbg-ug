@@ -62,7 +62,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Quick Perks Highlights Bar with Badge on top */}
+      {/* Quick Highlights Bar with 'Toma en Cuenta' Badge on top */}
       <div id="beneficios" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 text-center scroll-mt-20">
         {/* Status Badge positioned directly above the cards */}
         <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-slate-900/90 border border-cyan-500/40 text-cyan-400 text-xs sm:text-sm font-medium shadow-lg shadow-cyan-950/50 mb-4">
