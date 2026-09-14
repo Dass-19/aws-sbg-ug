@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Heart, Shield, Terminal, ArrowUp } from 'lucide-react';
+import { NAV_LINKS } from '../data/navigationData';
 
 export default function CommunityFooter() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -166,31 +167,13 @@ export default function CommunityFooter() {
               Explora la Guía
             </h5>
             <ul className="space-y-1.5">
-              <li>
-                <a href="#beneficios" className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
-                  Beneficios y Premios
-                </a>
-              </li>
-              <li>
-                <a href="#paso-a-paso" className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
-                  Paso a Paso de Verificación
-                </a>
-              </li>
-              <li>
-                <a href="#tracker" className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
-                  Tu Checklist de Avance
-                </a>
-              </li>
-              <li>
-                <a href="#recomendaciones" className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
-                  Cursos que te Recomendamos
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
-                  FAQ
-                </a>
-              </li>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="hover:text-cyan-400 transition-colors py-0.5 inline-block">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

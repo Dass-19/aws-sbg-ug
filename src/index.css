@@ -10,6 +10,64 @@
   }
 }
 
+@layer components {
+  /* Hero ambient halo */
+  .hero-halo {
+    @apply absolute -inset-6 blur-xl rounded-full -z-10 pointer-events-none;
+    background-color: rgba(7, 11, 20, 0.25);
+  }
+
+  /* Hero typography */
+  .hero-title {
+    @apply text-2xl font-extrabold tracking-tight text-white leading-tight;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+  }
+  @media (min-width: 640px) {
+    .hero-title {
+      font-size: 1.875rem; /* 30px */
+    }
+  }
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 2.25rem; /* 36px */
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 44px;
+      line-height: 1.15;
+    }
+  }
+
+  .hero-subtitle {
+    @apply mt-5 max-w-2xl mx-auto font-normal text-slate-200 leading-relaxed;
+    font-size: 13px;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.4));
+  }
+  @media (min-width: 640px) {
+    .hero-subtitle {
+      margin-top: 1.5rem; /* mt-6 */
+      font-size: 14px;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero-subtitle {
+      margin-top: 1.75rem; /* mt-7 */
+    }
+  }
+
+  /* High-impact primary action CTA */
+  .btn-gradient-cyan {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-cyan-300 to-sky-400 hover:from-cyan-300 hover:to-sky-300 shadow-xl shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs;
+  }
+  @media (min-width: 640px) {
+    .btn-gradient-cyan {
+      padding: 0.875rem 2rem; /* py-3.5 px-8 */
+      font-size: 0.875rem; /* text-sm */
+    }
+  }
+}
+
 /* Custom background mesh */
 .bg-grid-pattern {
   background-size: 40px 40px;
