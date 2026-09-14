@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Award, ChevronRight, GraduationCap, CreditCard, Zap } from 'lucide-react';
+import { Award, GraduationCap, CreditCard, Zap, ArrowDown } from 'lucide-react';
 
 export default function Hero() {
   return (
@@ -10,56 +10,48 @@ export default function Hero() {
       <div className="absolute top-2/3 left-10 w-[350px] h-[300px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       {/* Full-Width Horizontal Banner Section with High-Res Community SVG */}
-      <div className="relative w-full py-8 px-4 sm:py-10 md:py-12 sm:px-6 lg:px-8 overflow-hidden group">
+      <div className="relative w-full min-h-[500px] sm:min-h-[540px] md:min-h-[580px] flex flex-col justify-between pt-12 pb-8 px-4 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12 sm:px-6 lg:px-8 overflow-hidden group">
         
         {/* Background Community SVG Banner */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img
             src="/images/community_banner.svg"
             alt="Comunidad AWS Student Builder Group en Universidad de Guayaquil - AWS Community Day Ecuador"
-            className="w-full h-full object-cover object-[center_35%] opacity-90 sm:opacity-95 filter saturate-[1.18] contrast-[1.06]"
+            className="w-full h-full object-cover object-top opacity-90 sm:opacity-95 filter saturate-[1.18] contrast-[1.06]"
           />
           
           {/* Subtle edge fades to integrate smoothly with page background */}
           <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-[#070b14] to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#070b14] to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#070b14] via-[#070b14]/80 to-transparent" />
           <div className="absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#070b14] to-transparent" />
           <div className="absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-[#070b14] to-transparent" />
         </div>
 
         {/* Main Content */}
-        <div className="relative z-10 text-center max-w-3xl mx-auto px-4 py-2 sm:py-3 space-y-3.5 sm:space-y-4.5">
-          {/* Soft ambient blur behind text only for perfect contrast */}
-          <div className="absolute -inset-6 bg-[#070b14]/50 blur-2xl rounded-full -z-10 pointer-events-none" />
-          
-          {/* Main Headline */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
-            Te ayudamos a desbloquear cursos <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400">Premium</span>, créditos y <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-500">Vouchers</span> de AWS
-          </h1>
+        <div className="relative z-10 text-center max-w-3xl mx-auto px-4 w-full flex flex-col justify-between flex-grow">
+          {/* Header block with ambient blur */}
+          <div className="relative max-w-3xl mx-auto">
+            <div className="absolute -inset-6 bg-[#070b14]/25 blur-xl rounded-full -z-10 pointer-events-none" />
+            
+            {/* Main Headline */}
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+              Te ayudamos a desbloquear cursos <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400">Premium</span>, créditos y <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-500">Vouchers</span> de AWS
+            </h1>
 
-          {/* Subheading */}
-          <p className="text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            Como comunidad de la <strong className="text-white font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en <strong className="text-cyan-400 font-semibold">AWS Builder Center</strong> y aproveches estos beneficios oficiales: domina Cloud Computing, Inteligencia Artificial y certifícate gratis con nosotros.
-          </p>
+            {/* Subheading positioned further down */}
+            <p className="mt-5 sm:mt-6 md:mt-7 text-[13px] sm:text-sm md:text-[14px] text-slate-200 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+              Como comunidad de la <strong className="text-white font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en <strong className="text-cyan-400 font-semibold">AWS Builder Center</strong> y aproveches de los mejores beneficios disponibles para estudiantes.
+            </p>
+          </div>
 
-          {/* CTA Group */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          {/* CTA Group: Single button to explore benefits */}
+          <div className="flex items-center justify-center mt-8 sm:mt-12 md:mt-14">
             <a
-              href="https://builder.aws.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-cyan-300 to-sky-400 hover:from-cyan-300 hover:to-sky-300 shadow-xl shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs sm:text-sm"
+              href="#beneficios"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3 sm:px-8 sm:py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-cyan-300 to-sky-400 hover:from-cyan-300 hover:to-sky-300 shadow-xl shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs sm:text-sm"
             >
-              <span>Verificarme en Builder Center</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#recomendaciones"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-slate-200 bg-slate-950/90 hover:bg-slate-900 border border-slate-700/90 hover:border-cyan-500/50 shadow-lg transition-all text-xs sm:text-sm backdrop-blur-sm"
-            >
-              <span>Cursos que te Recomendamos</span>
-              <ChevronRight className="w-4 h-4 text-cyan-400" />
+              <span>Explorar Beneficios</span>
+              <ArrowDown className="w-4 h-4" />
             </a>
           </div>
 
@@ -67,7 +59,7 @@ export default function Hero() {
       </div>
 
       {/* Quick Perks Highlights Bar with Badge on top */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 text-center">
+      <div id="beneficios" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 text-center scroll-mt-20">
         {/* Status Badge positioned directly above the cards */}
         <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-slate-900/90 border border-cyan-500/40 text-cyan-400 text-xs sm:text-sm font-medium shadow-lg shadow-cyan-950/50 mb-4">
           <span>Student Rewards en AWS Builder Center</span>
