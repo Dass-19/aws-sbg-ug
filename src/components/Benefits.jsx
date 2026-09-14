@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, ArrowDown } from 'lucide-react';
-import { BENEFITS_DATA } from '../data/benefitsData';
+import { BENEFITS_DATA } from '@/data/benefitsData';
 
 export default function Benefits() {
   return (

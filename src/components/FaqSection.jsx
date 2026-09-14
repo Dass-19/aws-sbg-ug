@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FAQS } from '../data/faqData';
+import { FAQS } from '@/data/faqData';
 
 export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(null);
@@ -30,14 +30,20 @@ export default function FaqSection() {
         <div className="space-y-2.5">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
+            const questionId = `faq-q-${idx}`;
+            const answerId = `faq-a-${idx}`;
+
             return (
               <div
                 key={idx}
                 className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all duration-200"
               >
                 <button
+                  id={questionId}
                   onClick={() => toggleFaq(idx)}
-                  className="w-full text-left p-4 sm:p-4.5 flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  className="w-full text-left p-4 sm:p-4.5 flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <span className="font-semibold text-white text-xs sm:text-sm">
                     {faq.q}
@@ -49,7 +55,12 @@ export default function FaqSection() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-2.5">
+                  <div
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    className="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-2.5 animate-fadeIn"
+                  >
                     {faq.a}
                   </div>
                 )}

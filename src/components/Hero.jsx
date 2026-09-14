@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDown } from 'lucide-react';
-import { HERO_CONTENT, HERO_PERKS } from '../data/heroData';
-import PerkHighlightCard from './PerkHighlightCard';
+import { HERO_CONTENT, HERO_PERKS } from '@/data/heroData';
+import PerkHighlightCard from '@/components/PerkHighlightCard';
 
 export default function Hero() {
   return (
@@ -19,14 +19,19 @@ export default function Hero() {
           <img
             src="/images/community_banner.svg"
             alt="Comunidad AWS Student Builder Group en Universidad de Guayaquil - AWS Community Day Ecuador"
+            width="1600"
+            height="800"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-top opacity-90 sm:opacity-95 filter saturate-[1.18] contrast-[1.06]"
           />
           
           {/* Edge fades integrating seamlessly with page background */}
-          <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-brand-page to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-brand-page via-brand-page/80 to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-brand-page to-transparent" />
-          <div className="absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-brand-page to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-b from-[#070b14] to-transparent pointer-events-none z-10" />
+          <div className="absolute bottom-0 left-0 right-0 h-36 sm:h-48 md:h-56 banner-fade-bottom pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#070b14] to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#070b14] to-transparent pointer-events-none z-10" />
         </div>
 
         {/* Main Content */}
@@ -42,7 +47,7 @@ export default function Hero() {
 
             {/* Subheading positioned further down */}
             <p className="hero-subtitle">
-              Como comunidad de la <strong className="text-white font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en <strong className="text-cyan-400 font-semibold">AWS Builder Center</strong> y aproveches estos beneficios oficiales: domina Cloud Computing, Inteligencia Artificial y certifícate gratis con nosotros.
+              Como comunidad de la <strong className="text-white font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en <strong className="text-cyan-400 font-semibold">AWS Builder Center</strong> y aproveches de los mejores beneficios como estudiante.
             </p>
           </div>
 

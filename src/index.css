@@ -66,6 +66,11 @@
       font-size: 0.875rem; /* text-sm */
     }
   }
+
+  /* Seamless bottom gradient fade into #070b14 */
+  .banner-fade-bottom {
+    background: linear-gradient(to top, #070b14 0%, rgba(7, 11, 20, 0.95) 25%, rgba(7, 11, 20, 0.75) 55%, rgba(7, 11, 20, 0.3) 80%, transparent 100%);
+  }
 }
 
 /* Custom background mesh */
