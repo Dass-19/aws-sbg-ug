@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Menu, X, Sparkles, ShieldCheck } from 'lucide-react';
+import { NAV_LINKS } from '../data/navigationData';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,14 +13,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navLinks = [
-    { label: 'Beneficios', href: '#beneficios' },
-    { label: 'Paso a Paso', href: '#paso-a-paso' },
-    { label: 'Tu Checklist', href: '#tracker' },
-    { label: 'Cursos Recomendados', href: '#recomendaciones' },
-    { label: 'FAQ', href: '#faq' },
-  ];
 
   return (
     <header
@@ -52,7 +45,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-5 lg:gap-6">
-          {navLinks.map((link) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -90,7 +83,7 @@ export default function Navbar() {
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#0a0f1f]/95 backdrop-blur-xl border-b border-slate-800 px-5 py-4 space-y-3">
-          {navLinks.map((link) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
