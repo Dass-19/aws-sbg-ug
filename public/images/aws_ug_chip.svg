@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <style>
+      .chip-bg { fill: #161d26; }
+      .chip-pin { fill: #42b4ff; }
+    </style>
+  </defs>
+  <!-- Background rounded box -->
+  <rect width="400" height="400" rx="32" class="chip-bg" />
+  
+  <!-- 
+    Exact 9x9 geometric matrix chip icon
+    Grid origin: (56, 56), unit size: 32px
+    Matrix size: 9 * 32 = 288px
+  -->
+  <g transform="translate(56, 56)">
+    <!-- Top Teeth (Row 0: Cols 2, 4, 6) -->
+    <rect x="64" y="0" width="32" height="32" class="chip-pin" />
+    <rect x="128" y="0" width="32" height="32" class="chip-pin" />
+    <rect x="192" y="0" width="32" height="32" class="chip-pin" />
+
+    <!-- Top Horizontal Bar (Row 1: Cols 2-6) -->
+    <rect x="64" y="32" width="160" height="32" class="chip-pin" />
+
+    <!-- Left Vertical Bar (Rows 2-6: Col 1) -->
+    <rect x="32" y="64" width="32" height="160" class="chip-pin" />
+
+    <!-- Left Teeth (Col 0: Rows 2, 4, 6) -->
+    <rect x="0" y="64" width="32" height="32" class="chip-pin" />
+    <rect x="0" y="128" width="32" height="32" class="chip-pin" />
+    <rect x="0" y="192" width="32" height="32" class="chip-pin" />
+
+    <!-- Right Vertical Bar (Rows 2-6: Col 7) -->
+    <rect x="224" y="64" width="32" height="160" class="chip-pin" />
+
+    <!-- Right Teeth (Col 8: Rows 2, 4, 6) -->
+    <rect x="256" y="64" width="32" height="32" class="chip-pin" />
+    <rect x="256" y="128" width="32" height="32" class="chip-pin" />
+    <rect x="256" y="192" width="32" height="32" class="chip-pin" />
+
+    <!-- Bottom Horizontal Bar (Row 7: Cols 2-6) -->
+    <rect x="64" y="224" width="160" height="32" class="chip-pin" />
+
+    <!-- Bottom Teeth (Row 8: Cols 2, 4, 6) -->
+    <rect x="64" y="256" width="32" height="32" class="chip-pin" />
+    <rect x="128" y="256" width="32" height="32" class="chip-pin" />
+    <rect x="192" y="256" width="32" height="32" class="chip-pin" />
+  </g>
+</svg>
