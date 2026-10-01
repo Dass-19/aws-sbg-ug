@@ -26,8 +26,8 @@ export default function Benefits() {
 
         {/* Benefits Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {BENEFITS_DATA.map((perk) => (
-            <BenefitCard key={perk.id} perk={perk} />
+          {BENEFITS_DATA.map((perk, index) => (
+            <BenefitCard key={perk.id} perk={perk} index={index} />
           ))}
         </div>
 
