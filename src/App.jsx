@@ -5,6 +5,8 @@ import {
   Hero,
   Benefits,
   VerificationSteps,
+  RedemptionGuide,
+  PostVerificationSteps,
   InteractiveChecklist,
   RecommendedCourses,
   FaqSection,
@@ -13,9 +15,10 @@ import {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
-      {/* Background grid mesh */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-40 pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#0b0f15] text-slate-100 flex flex-col font-sans selection:bg-[#42b4ff] selection:text-[#0b0f15]">
+      {/* Background cyber grid mesh */}
+      <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
+      <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
 
       {/* Accessible Skip to content link */}
       <SkipLink />
@@ -28,6 +31,8 @@ export default function App() {
         <Hero />
         <Benefits />
         <VerificationSteps />
+        <RedemptionGuide />
+        <PostVerificationSteps />
         <InteractiveChecklist />
         <RecommendedCourses />
         <FaqSection />
