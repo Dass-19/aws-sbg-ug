@@ -3,7 +3,7 @@ import { SOCIAL_LINKS } from '@/data/socialData';
 
 export default function SocialLinksGrid() {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-3 gap-2">
       {SOCIAL_LINKS.map((social) => (
         <a
           key={social.name}

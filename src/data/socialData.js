@@ -1,4 +1,4 @@
-import { MeetupIcon, LinkedInIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '@/components/icons';
+import { MeetupIcon, LinkedInIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '@/components/icons';
 
 export const SOCIAL_LINKS = [
   {
@@ -40,6 +40,14 @@ export const SOCIAL_LINKS = [
     hoverBorder: 'hover:border-red-500/40',
     hoverText: 'group-hover:text-red-400',
     icon: MeetupIcon,
+  },
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/channel/UCz-N7kMrHQcx3Wp7l5YMX2Q',
+    iconColor: 'text-[#ff0000] bg-red-500/10',
+    hoverBorder: 'hover:border-red-500/40',
+    hoverText: 'group-hover:text-red-400',
+    icon: YouTubeIcon,
   },
 ];
 
