@@ -1,11 +1,12 @@
 import React from 'react';
-import { Mail, Gift, PlusCircle, CreditCard, Tag, MousePointerClick, PartyPopper, ChevronRight } from 'lucide-react';
+import { Mail, Gift, PlusCircle, CreditCard, Tag, MousePointerClick, PartyPopper, ChevronRight, ArrowRight } from 'lucide-react';
 import RedemptionImagePreview from './RedemptionImagePreview';
 
 const STEP_ICONS = [Mail, Gift, PlusCircle, CreditCard, Tag, MousePointerClick, PartyPopper];
 
 export default function RedemptionStepCard({ stepData, index, totalSteps, onOpenLightbox }) {
-  const Icon = STEP_ICONS[index] || Mail;
+  const Icon = stepData.icon || STEP_ICONS[index] || Mail;
+  const hasImages = stepData.images?.length > 0;
   const isLastStep = index === totalSteps - 1;
   const accentColor = isLastStep ? 'text-emerald-400' : 'text-[#42b4ff]';
   const accentBg = isLastStep ? 'bg-emerald-500/10' : 'bg-[#42b4ff]/10';
@@ -21,7 +22,7 @@ export default function RedemptionStepCard({ stepData, index, totalSteps, onOpen
       </div>
 
       {/* Content (Title & Bullet Points) */}
-      <div className="md:w-1/3 pt-1">
+      <div className={`${hasImages ? 'md:w-1/3' : 'md:flex-1 max-w-2xl'} pt-1`}>
         <div className={`text-xs sm:text-sm font-bold font-mono tracking-widest ${accentColor} mb-1.5`}>
           PASO {stepData.step}
         </div>
@@ -43,26 +44,46 @@ export default function RedemptionStepCard({ stepData, index, totalSteps, onOpen
             {stepData.description}
           </p>
         )}
+
+        {stepData.tip && (
+          <div className="mt-4 p-3 rounded-xl bg-[#0f151e] border border-[#253241] text-xs sm:text-sm text-[#60c3ff] leading-relaxed">
+            {stepData.tip}
+          </div>
+        )}
+
+        {stepData.actionText && (
+          <a
+            href={stepData.actionUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#42b4ff] hover:text-[#60c3ff] transition-colors"
+          >
+            <span>{stepData.actionText}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        )}
       </div>
 
       {/* Images gallery */}
-      <div className="w-full md:w-auto md:flex-1 overflow-hidden">
-        <div
-          className={`flex ${
-            stepData.images.length > 1
-              ? 'overflow-x-auto pb-4 snap-x snap-mandatory gap-4 scrollbar-thin scrollbar-thumb-[#253241] scrollbar-track-transparent'
-              : 'gap-4'
-          }`}
-        >
-          {stepData.images.map((img, imgIdx) => (
-            <RedemptionImagePreview
-              key={imgIdx}
-              image={img}
-              onOpenLightbox={onOpenLightbox}
-            />
-          ))}
+      {hasImages && (
+        <div className="w-full md:w-auto md:flex-1 overflow-hidden">
+          <div
+            className={`flex ${
+              stepData.images.length > 1
+                ? 'overflow-x-auto pb-4 snap-x snap-mandatory gap-4 scrollbar-thin scrollbar-thumb-[#253241] scrollbar-track-transparent'
+                : 'gap-4'
+            }`}
+          >
+            {stepData.images.map((img, imgIdx) => (
+              <RedemptionImagePreview
+                key={imgIdx}
+                image={img}
+                onOpenLightbox={onOpenLightbox}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
