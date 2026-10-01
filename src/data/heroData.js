@@ -1,7 +1,7 @@
 import { ShieldCheck, Users, Zap, Clock } from 'lucide-react';
 
 export const HERO_CONTENT = {
-  statusBadge: 'Ojo',
+  statusBadge: 'Toma en cuenta',
   ctaText: 'Explorar Beneficios',
   ctaHref: '#beneficios',
 };

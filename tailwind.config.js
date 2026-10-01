@@ -7,18 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
+        sbg: {
+          bg: '#0b0f15',
+          dark: '#0f141c',
+          gray: '#161d26',
+          surface: '#1c2430',
+          card: '#161d26',
+          border: '#253241',
+          borderLight: '#324255',
+          blue: '#42b4ff',
+          blueHover: '#60c3ff',
+          blueDark: '#0e3357',
+          accent: '#38bdf8',
+          textMuted: '#94a3b8',
+          textLight: '#cbd5e1',
+        },
         brand: {
-          page: '#070b14',
-          dark: '#080d1a',
-          card: '#0f172a',
-          cardBlue: '#10192d',
-          surface: '#172033',
-          border: '#1e293b',
-          cyan: '#38bdf8',
-          blue: '#0284c7',
+          page: '#0b0f15',
+          dark: '#0f141c',
+          card: '#161d26',
+          cardBlue: '#161d26',
+          surface: '#1c2430',
+          border: '#253241',
+          cyan: '#42b4ff',
+          blue: '#2563eb',
           awsOrange: '#ff9900',
           awsOrangeHover: '#ec7211',
-          accent: '#22d3ee',
+          accent: '#42b4ff',
         }
       },
       fontSize: {
@@ -28,13 +43,16 @@ export default {
       dropShadow: {
         'hero-title': '0 2px 8px rgba(0,0,0,0.5)',
         'hero-sub': '0 1px 4px rgba(0,0,0,0.4)',
+        'sbg-blue': '0 0 15px rgba(66, 180, 255, 0.4)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        'glow-cyan': '0 0 25px -5px rgba(56, 189, 248, 0.3)',
-        'glow-orange': '0 0 25px -5px rgba(255, 153, 0, 0.35)',
+        'glow-cyan': '0 0 25px -5px rgba(66, 180, 255, 0.35)',
+        'glow-sbg': '0 0 20px -2px rgba(66, 180, 255, 0.25)',
+        'pixel-box': '0 0 0 1px #253241, 0 4px 12px rgba(0,0,0,0.4)',
       }
     },
   },
