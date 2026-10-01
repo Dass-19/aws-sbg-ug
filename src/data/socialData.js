@@ -1,21 +1,13 @@
-import { MeetupIcon, LinkedInIcon, InstagramIcon, TikTokIcon } from '@/components/icons';
+import { MeetupIcon, LinkedInIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '@/components/icons';
 
 export const SOCIAL_LINKS = [
   {
-    name: 'Meetup',
-    url: 'https://www.meetup.com/es-es/aws-cloud-club-at-universidad-de-guayaquil/',
-    iconColor: 'text-[#f64060] bg-red-500/10',
-    hoverBorder: 'hover:border-red-500/40',
-    hoverText: 'group-hover:text-red-400',
-    icon: MeetupIcon,
-  },
-  {
-    name: 'LinkedIn',
-    url: 'https://www.linkedin.com/company/aws-sbg-at-universidad-de-guayaquil',
-    iconColor: 'text-[#0a66c2] bg-blue-500/10',
-    hoverBorder: 'hover:border-blue-500/40',
-    hoverText: 'group-hover:text-blue-400',
-    icon: LinkedInIcon,
+    name: 'WhatsApp',
+    url: 'https://chat.whatsapp.com/JcP04n8PYVkJtsconrsy0e?mode=gi_t',
+    iconColor: 'text-emerald-400 bg-emerald-500/10',
+    hoverBorder: 'hover:border-emerald-500/40',
+    hoverText: 'group-hover:text-emerald-400',
+    icon: WhatsAppIcon,
   },
   {
     name: 'Instagram',
@@ -26,12 +18,28 @@ export const SOCIAL_LINKS = [
     icon: InstagramIcon,
   },
   {
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/company/aws-sbg-at-universidad-de-guayaquil',
+    iconColor: 'text-[#0a66c2] bg-blue-500/10',
+    hoverBorder: 'hover:border-blue-500/40',
+    hoverText: 'group-hover:text-blue-400',
+    icon: LinkedInIcon,
+  },
+  {
     name: 'TikTok',
     url: 'https://www.tiktok.com/@aws_sbg_ug',
-    iconColor: 'text-cyan-400 bg-cyan-500/10',
-    hoverBorder: 'hover:border-cyan-400/40',
-    hoverText: 'group-hover:text-cyan-400',
+    iconColor: 'text-[#42b4ff] bg-[#42b4ff]/10',
+    hoverBorder: 'hover:border-[#42b4ff]/40',
+    hoverText: 'group-hover:text-[#42b4ff]',
     icon: TikTokIcon,
+  },
+  {
+    name: 'Meetup',
+    url: 'https://www.meetup.com/es-es/aws-cloud-club-at-universidad-de-guayaquil/',
+    iconColor: 'text-[#f64060] bg-red-500/10',
+    hoverBorder: 'hover:border-red-500/40',
+    hoverText: 'group-hover:text-red-400',
+    icon: MeetupIcon,
   },
 ];
 

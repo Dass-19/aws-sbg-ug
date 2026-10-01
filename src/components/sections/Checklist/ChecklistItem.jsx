@@ -1,10 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Circle, Lock, Sparkles, Check, Zap, Eye } from 'lucide-react';
 
-/**
- * Accessible, keyboard-interactive task item for the verification checklist.
- * Supports Space and Enter keys, ARIA checkbox attributes, and gamified animations.
- */
 export default function ChecklistItem({
   task,
   index,
@@ -31,24 +27,24 @@ export default function ChecklistItem({
       tabIndex={isUnlocked ? 0 : -1}
       onKeyDown={handleKeyDown}
       onClick={() => onToggle(index)}
-      className={`py-2.5 px-3.5 rounded-xl border transition-all duration-300 select-none flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+      className={`py-2.5 px-3.5 rounded-xl border transition-all duration-300 select-none flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#42b4ff] ${
         isShaking
           ? 'animate-shake border-red-500/60 bg-red-950/20'
           : isJustUnlocked
-          ? 'animate-unlock bg-cyan-950/40 border-cyan-400 text-white ring-2 ring-cyan-400 shadow-lg shadow-cyan-500/30'
+          ? 'animate-unlock bg-[#42b4ff]/20 border-[#42b4ff] text-white ring-2 ring-[#42b4ff] shadow-lg shadow-[#42b4ff]/30'
           : task.done
-          ? 'bg-cyan-950/20 border-cyan-500/40 text-slate-200 cursor-pointer hover:bg-cyan-950/30'
+          ? 'bg-[#161d26]/80 border-[#42b4ff]/40 text-slate-200 cursor-pointer hover:bg-[#1a232f]'
           : isCurrentActive
-          ? 'bg-slate-900/90 border-cyan-500/60 text-white shadow-md shadow-cyan-950/50 ring-1 ring-cyan-400/40 hover:border-cyan-400 cursor-pointer'
-          : 'bg-slate-950/30 border-slate-900/90 text-slate-500 opacity-60 cursor-not-allowed'
+          ? 'bg-[#1c2430] border-[#42b4ff]/70 text-white shadow-md shadow-[#42b4ff]/20 ring-1 ring-[#42b4ff]/40 hover:border-[#42b4ff] cursor-pointer'
+          : 'bg-[#0f141c]/60 border-[#253241]/80 text-slate-500 opacity-60 cursor-not-allowed'
       }`}
       title={!isUnlocked ? 'Te recomendamos completar el paso anterior para desbloquear este' : ''}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
         {task.done ? (
-          <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#42b4ff] shrink-0" />
         ) : isCurrentActive ? (
-          <Circle className="w-4 h-4 text-cyan-400 shrink-0 animate-pulse" />
+          <Circle className="w-4 h-4 text-[#42b4ff] shrink-0 animate-pulse" />
         ) : (
           <Lock className="w-4 h-4 text-slate-600 shrink-0" />
         )}
@@ -65,7 +61,7 @@ export default function ChecklistItem({
           {task.text}
         </span>
 
-        {/* Eye Button for unlock-premium - Locked until marked */}
+        {/* Eye Button for unlock-premium */}
         {task.id === 'unlock-premium' && (
           task.done ? (
             <button
@@ -88,7 +84,7 @@ export default function ChecklistItem({
                 e.stopPropagation();
                 onTriggerShake(task.id);
               }}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-slate-500 text-[10px] shrink-0 ml-1 cursor-not-allowed opacity-75 hover:opacity-100"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0f151e] border border-[#253241] text-slate-500 text-[10px] shrink-0 ml-1 cursor-not-allowed opacity-75 hover:opacity-100"
               title="Se desbloquea al marcar este paso como completado"
             >
               <Lock className="w-2.5 h-2.5" />
@@ -102,8 +98,8 @@ export default function ChecklistItem({
       {/* Gamification Status Badge */}
       <div className="shrink-0">
         {task.done ? (
-          <span className="text-[10px] font-semibold text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-            <Check className="w-3 h-3 text-cyan-400 shrink-0" />
+          <span className="text-[10px] font-semibold text-[#42b4ff] bg-[#42b4ff]/10 border border-[#42b4ff]/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+            <Check className="w-3 h-3 text-[#42b4ff] shrink-0" />
             Completado
           </span>
         ) : isJustUnlocked ? (
@@ -112,12 +108,12 @@ export default function ChecklistItem({
             ¡Desbloqueado!
           </span>
         ) : isCurrentActive ? (
-          <span className="text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-            <Zap className="w-2.5 h-2.5 text-cyan-400 shrink-0" />
+          <span className="text-[10px] font-semibold text-[#60c3ff] bg-[#42b4ff]/15 border border-[#42b4ff]/40 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+            <Zap className="w-2.5 h-2.5 text-[#42b4ff] shrink-0" />
             Tu siguiente paso
           </span>
         ) : (
-          <span className="text-[10px] text-slate-500 bg-slate-900/60 border border-slate-800 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+          <span className="text-[10px] text-slate-500 bg-[#0f151e] border border-[#253241] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
             <Lock className="w-2.5 h-2.5 shrink-0" />
             Bloqueado
           </span>
