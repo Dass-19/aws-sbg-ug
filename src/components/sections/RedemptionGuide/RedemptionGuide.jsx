@@ -1,16 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { REDEMPTION_STEPS } from '@/data/redemptionData';
 import RedemptionHeader from './RedemptionHeader';
-import RedemptionStepCard from './RedemptionStepCard';
+import StepTimeline from './StepTimeline';
 import RedemptionHelpCard from './RedemptionHelpCard';
-import LightboxModal from './LightboxModal';
 
 export default function RedemptionGuide() {
-  const [lightboxImage, setLightboxImage] = useState(null);
-
-  const openLightbox = (img) => setLightboxImage(img);
-  const closeLightbox = () => setLightboxImage(null);
-
   return (
     <section
       id="canje-codigo"
@@ -33,33 +27,12 @@ export default function RedemptionGuide() {
         {/* Abstracted Header */}
         <RedemptionHeader />
 
-        {/* Stepper with connecting line */}
-        <div className="relative">
-          {/* Vertical microchip trace line syncing with color journey */}
-          <div className="hidden md:block absolute left-8 top-8 bottom-8 w-0.5 bg-gradient-to-b from-cyan-400 via-amber-400 to-emerald-400 rounded-full shadow-sm shadow-cyan-400/30" />
-
-          <div className="space-y-14 md:space-y-20">
-            {REDEMPTION_STEPS.map((stepData, index) => (
-              <RedemptionStepCard
-                key={stepData.step}
-                stepData={stepData}
-                index={index}
-                totalSteps={REDEMPTION_STEPS.length}
-                onOpenLightbox={openLightbox}
-              />
-            ))}
-          </div>
-        </div>
+        <StepTimeline steps={REDEMPTION_STEPS} />
 
         {/* Support Help Card */}
         <RedemptionHelpCard />
       </div>
 
-      {/* Lightbox Modal */}
-      <LightboxModal
-        image={lightboxImage}
-        onClose={closeLightbox}
-      />
     </section>
   );
 }

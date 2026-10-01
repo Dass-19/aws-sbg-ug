@@ -36,6 +36,19 @@ export default function FaqSection() {
             />
           ))}
         </div>
+
+        <p className="mt-6 text-center text-xs text-slate-400">
+          Basado en la{' '}
+          <a
+            href="https://builder.aws.com/faq#student-rewards"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#42b4ff] hover:text-[#60c3ff] underline underline-offset-2"
+          >
+            FAQ oficial de AWS Builder Center
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

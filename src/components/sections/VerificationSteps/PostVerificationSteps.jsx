@@ -1,7 +1,7 @@
 import React from 'react';
 import { SectionHeader } from '@/components/ui';
 import { POST_VERIFICATION_STEPS } from '@/data/stepsData';
-import StepCard from './StepCard';
+import { StepTimeline } from '@/components/sections/RedemptionGuide';
 import VerificationCtaCard from './VerificationCtaCard';
 
 export default function PostVerificationSteps() {
@@ -11,21 +11,18 @@ export default function PostVerificationSteps() {
       <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-amber-500/14 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 -right-20 w-[450px] h-[350px] bg-purple-600/14 blur-[130px] rounded-full pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <SectionHeader
-          badge="Fase 2: Comunidad, Badges y Premios"
+          badge="Fase 3: Comunidad, Badges y Premios"
           title="Continúa tu ruta: Suma Badges y Reclama Premios"
           subtitle="Una vez canjeado tu código de Skill Builder, sigue acumulando logros en AWS Builder Center junto a la comunidad UG para ganar créditos y vouchers oficiales."
         />
 
-        {/* Steps Grid: Pasos 04, 05 y Card de Acción */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 relative">
-          {POST_VERIFICATION_STEPS.map((item, idx) => (
-            <StepCard key={idx} item={item} />
-          ))}
+        <StepTimeline steps={POST_VERIFICATION_STEPS} />
 
-          {/* Quick Info / CTA Card */}
+        {/* Quick Info / CTA Card */}
+        <div className="mt-16 sm:mt-20 max-w-sm mx-auto">
           <VerificationCtaCard />
         </div>
       </div>
