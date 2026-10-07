@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "codebase-memory": {
+      "command": "codebase-memory-mcp",
+      "args": [],
+      "env": {
+        "CODEBASE_MEMORY_DB": "C:\\Users\\usuario\\Desktop\\yo\\builderCenterAWS\\.aos\\memory\\builderCenterAWS.db"
+      }
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}
