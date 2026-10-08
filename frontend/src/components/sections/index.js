@@ -2,10 +2,8 @@ export { CommunityHero } from './CommunityHero';
 export { AboutSection } from './About';
 export { CloudClubsLegacy } from './CloudClubsLegacy';
 export { EventsSection } from './Events';
-export { GallerySection } from './Gallery';
 export { BadgesSection } from './Badges';
-export { RewardsModuleView } from './RewardsModule';
-export { Hero } from './Hero';
+
 export { Benefits } from './Benefits';
 export { VerificationSteps, PostVerificationSteps } from './VerificationSteps';
 export { RedemptionGuide } from './RedemptionGuide';

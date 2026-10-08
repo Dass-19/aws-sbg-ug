@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import { Sidebar, MobileHeader } from './Sidebar';
 import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
-import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@data';
+import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@/data/navigationData';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 export default function AppLayout({ children }) {
+  useDocumentTitle();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   const handleCloseDrawer = () => {
@@ -12,13 +15,14 @@ export default function AppLayout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f15] text-slate-100 flex flex-col font-sans selection:bg-[#42b4ff] selection:text-[#0b0f15]">
+    <div className="isolate min-h-screen bg-[#0b0f15] text-slate-100 flex flex-col font-sans selection:bg-[#42b4ff] selection:text-[#0b0f15]">
       {/* Scroll restoration helper */}
       <ScrollToTop />
 
       {/* Background cyber mesh patterns */}
       <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
       <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
+      <FloatingAwsIcons />
 
       {/* SkipLink for keyboard accessibility */}
       <SkipLink />

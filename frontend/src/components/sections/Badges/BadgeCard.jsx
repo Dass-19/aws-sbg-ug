@@ -17,7 +17,7 @@ export default function BadgeCard({ badge }) {
     : badge.id?.includes('spark') 
     ? '#38bdf8' 
     : badge.id?.includes('leader') 
-    ? '#6366f1' 
+    ? '#ad5cff' 
     : '#42b4ff';
 
   const renderIcon = () => {
@@ -25,7 +25,7 @@ export default function BadgeCard({ badge }) {
       case 'Terminal':
         return <Terminal className="w-6 h-6 text-[#42b4ff]" />;
       case 'Sparkles':
-        return <Sparkles className="w-6 h-6 text-[#818cf8]" />;
+        return <Sparkles className="w-6 h-6 text-[#ad5cff]" />;
       default:
         return <Award className="w-6 h-6 text-[#ff9900]" />;
     }
@@ -36,14 +36,10 @@ export default function BadgeCard({ badge }) {
       style={{ '--accent': accent }}
       className="relative p-6 rounded-2xl bg-[#141b24] border border-[#253241] shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
     >
-      {/* Accent top strip & radial hover glow */}
+      {/* Solid accent top strip */}
       <div 
         className="absolute inset-x-0 top-0 h-1" 
-        style={{ background: `linear-gradient(90deg, ${accent}, ${tint(accent, 15)})` }} 
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-36 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at top left, ${tint(accent, 15)}, transparent 70%)` }}
+        style={{ background: accent }} 
       />
       <div
         className="absolute inset-0 rounded-2xl border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
@@ -88,7 +84,7 @@ export default function BadgeCard({ badge }) {
             <h4 className="text-base font-bold text-white group-hover:text-white transition-colors leading-snug">
               {badge.title}
             </h4>
-            <span className="text-xs font-mono text-[#818cf8] block mt-0.5">
+            <span className="text-xs font-mono text-[#ad5cff] block mt-0.5">
               {badge.issuer}
             </span>
             {badge.earner && (

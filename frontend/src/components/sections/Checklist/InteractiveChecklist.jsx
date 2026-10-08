@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
 import { INITIAL_TASKS } from '@/data/checklistData';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import ChecklistHeader from './ChecklistHeader';
 import ChecklistProgress from './ChecklistProgress';
 import ChecklistItem from './ChecklistItem';
 import ChecklistModal from './ChecklistModal';
+
+const fireConfetti = async (options) => {
+  const confetti = (await import('canvas-confetti')).default;
+  confetti(options);
+};
 
 export default function InteractiveChecklist() {
   const [tasks, setTasks] = useLocalStorage('aws_ug_verification_checklist', INITIAL_TASKS);
@@ -44,7 +48,7 @@ export default function InteractiveChecklist() {
 
     setTasks(updated);
 
-    confetti({
+    fireConfetti({
       particleCount: 45,
       spread: 65,
       origin: { y: 0.75 },
@@ -56,7 +60,7 @@ export default function InteractiveChecklist() {
       setJustUnlockedId(nextTask.id);
 
       setTimeout(() => {
-        confetti({
+        fireConfetti({
           particleCount: 30,
           spread: 50,
           origin: { y: 0.7 },
@@ -72,11 +76,11 @@ export default function InteractiveChecklist() {
     const allDone = updated.every((t) => t.done);
     if (allDone) {
       setTimeout(() => {
-        confetti({
+        fireConfetti({
           particleCount: 160,
           spread: 110,
           origin: { y: 0.6 },
-          colors: ['#42b4ff', '#008be3', '#ff9900', '#22c55e', '#a855f7'],
+          colors: ['#42b4ff', '#008be3', '#ff9900', '#22c55e', '#ad5cff'],
         });
       }, 350);
     }
@@ -89,53 +93,47 @@ export default function InteractiveChecklist() {
   };
 
   const completedCount = tasks.filter((t) => t.done).length;
-  const progressPercent = Math.round((completedCount / tasks.length) * 100);
+  const progressPercent = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+  const firstIncompleteIndex = tasks.findIndex((t) => !t.done);
 
   return (
-    <section id="tracker" className="py-4 sm:py-8 bg-gradient-to-b from-[#0b1018] via-[#131c2a] to-[#0c111a] relative overflow-hidden">
-      {/* Ambient glows */}
-      <div className="absolute top-1/3 -left-20 w-[500px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-10 -right-20 w-[450px] h-[350px] bg-cyan-500/15 blur-[120px] rounded-full pointer-events-none -z-10" />
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <ChecklistHeader onReset={resetChecklist} />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="pixel-corners bg-[#161d26] border border-[#253241] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
-          <div className="absolute -right-20 -top-20 w-60 h-60 bg-[#42b4ff]/10 blur-3xl rounded-full pointer-events-none" />
+      <div className="mt-8 space-y-6">
+        <ChecklistProgress
+          completedCount={completedCount}
+          totalCount={tasks.length}
+          progressPercent={progressPercent}
+        />
 
-          {/* Section Header */}
-          <ChecklistHeader onReset={resetChecklist} />
+        <div className="space-y-3">
+          {tasks.map((task, index) => {
+            const isUnlocked = index === 0 || tasks[index - 1].done;
+            const isCurrentActive = index === firstIncompleteIndex;
 
-          {/* Progress bar */}
-          <ChecklistProgress
-            completedCount={completedCount}
-            totalCount={tasks.length}
-            progressPercent={progressPercent}
-          />
-
-          {/* Tasks List */}
-          <div className="space-y-2.5">
-            {tasks.map((task, index) => (
+            return (
               <ChecklistItem
                 key={task.id}
                 task={task}
                 index={index}
-                isUnlocked={index === 0 || tasks[index - 1].done}
+                isUnlocked={isUnlocked}
+                isCurrentActive={isCurrentActive}
                 isJustUnlocked={justUnlockedId === task.id}
                 isShaking={shakeId === task.id}
-                isCurrentActive={!task.done && (index === 0 || tasks[index - 1].done)}
-                onToggle={toggleTask}
+                onToggle={() => toggleTask(index)}
                 onOpenModal={() => setPlusModalOpen(true)}
                 onTriggerShake={triggerShake}
               />
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Accessible Modal */}
       <ChecklistModal
         isOpen={plusModalOpen}
         onClose={() => setPlusModalOpen(false)}
       />
-    </section>
+    </div>
   );
 }

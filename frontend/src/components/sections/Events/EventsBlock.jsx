@@ -10,7 +10,7 @@ export default function EventsBlock({
   events,
   isSupported = false,
 }) {
-  const badgeBorder = badgeVariant === 'indigo' ? 'border-[#6366f1]/40 text-[#818cf8]' : 'border-[#42b4ff]/40 text-[#42b4ff]';
+  const badgeBorder = badgeVariant === 'purple' ? 'border-[#ad5cff]/40 text-[#ad5cff]' : 'border-[#42b4ff]/40 text-[#42b4ff]';
 
   return (
     <div className="p-6 sm:p-8 rounded-3xl bg-[#111722]/60 border border-[#253241] shadow-lg mb-12">

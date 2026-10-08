@@ -27,7 +27,7 @@ export default function SidebarNavItems({
               className={({ isActive }) =>
                 `w-full group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors duration-150 cursor-pointer text-left ${
                   isActive
-                    ? 'bg-[#42b4ff]/15 text-white border border-[#42b4ff]/40 shadow-[0_0_15px_rgba(66,180,255,0.2)] font-semibold'
+                    ? 'bg-[#42b4ff]/15 text-white border border-[#42b4ff]/40 font-semibold'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                 }`
               }
@@ -59,14 +59,14 @@ export default function SidebarNavItems({
               onClick={() => onToggleModule(mod.id)}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors duration-150 cursor-pointer group text-left ${
                 hasActiveChild
-                  ? 'bg-[#6366f1]/15 text-white border border-[#6366f1]/30'
+                  ? 'bg-[#42b4ff]/10 text-white border border-[#42b4ff]/30'
                   : 'text-slate-300 hover:bg-white/[0.04]'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <ModIcon
                   className={`w-5 h-5 shrink-0 transition-colors ${
-                    hasActiveChild ? 'text-[#818cf8]' : 'text-slate-400 group-hover:text-white'
+                    hasActiveChild ? 'text-[#42b4ff]' : 'text-slate-400 group-hover:text-white'
                   }`}
                 />
                 <span className="truncate">{mod.title}</span>
@@ -99,7 +99,7 @@ export default function SidebarNavItems({
                         className={({ isActive }) =>
                           `w-full group flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-colors duration-150 cursor-pointer text-left ${
                             isActive
-                              ? 'bg-[#42b4ff]/20 text-white font-semibold border border-[#42b4ff]/30 shadow-[0_0_10px_rgba(66,180,255,0.15)]'
+                              ? 'bg-[#42b4ff]/20 text-white font-semibold border border-[#42b4ff]/30'
                               : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                           }`
                         }
@@ -128,12 +128,12 @@ export default function SidebarNavItems({
               <NavLink
                 key={item.id}
                 to={item.path}
-                end={item.path === '/contacto'}
+                end={item.path === '/contact'}
                 onClick={onItemClick}
                 className={({ isActive }) =>
                   `w-full group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors duration-150 cursor-pointer text-left ${
                     isActive
-                      ? 'bg-[#42b4ff]/15 text-white border border-[#42b4ff]/40 shadow-[0_0_15px_rgba(66,180,255,0.2)] font-semibold'
+                      ? 'bg-[#42b4ff]/15 text-white border border-[#42b4ff]/40 font-semibold'
                       : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                   }`
                 }

@@ -1,8 +1,10 @@
+import CloudHomeIcon from '@/components/icons/CloudHomeIcon';
+import BuildingCommunityIcon from '@/components/icons/BuildingCommunityIcon';
+import GraduationCapIcon from '@/components/icons/GraduationCapIcon';
 import {
   Compass,
   Users,
   Calendar,
-  Image,
   Award,
   Flame,
   Gift,
@@ -15,26 +17,26 @@ import {
 } from 'lucide-react';
 
 export const NAV_LINKS = [
-  { label: 'Inicio', path: '/' },
-  { label: 'Quiénes Somos', path: '/nosotros' },
-  { label: 'Core Team', path: '/equipo' },
-  { label: 'Origen Cloud Clubs', path: '/legado' },
-  { label: 'Eventos & Workshops', path: '/eventos' },
-  { label: 'Galería de Fotos', path: '/galeria' },
-  { label: 'Badges & Insignias', path: '/badges' },
-  { label: 'Beneficios Estudiantiles', path: '/rewards' },
-  { label: 'Verificación SheerID', path: '/rewards/verificacion' },
-  { label: 'Guía de Canje', path: '/rewards/canje' },
-  { label: 'Checklist de Metas', path: '/rewards/checklist' },
-  { label: 'Contacto & Canales', path: '/contacto' },
+  { label: 'Home', path: '/' },
+  { label: 'Nosotros', path: '/about' },
+  { label: 'SBG Core Team', path: '/team' },
+  { label: 'Legado', path: '/legacy' },
+  { label: 'Eventos', path: '/events' },
+  { label: 'Badges', path: '/badges' },
+  { label: 'Beneficios', path: '/rewards' },
+  { label: 'Guía Paso a Paso', path: '/rewards/guide' },
+  { label: 'Tú avance', path: '/rewards/checklist' },
+  { label: 'Cursos Recomendados', path: '/rewards/courses' },
+  { label: 'FAQ', path: '/rewards/faq' },
+  { label: 'Contacto', path: '/contact' },
 ];
 
 export const STANDALONE_NAV_ITEMS = [
   {
     id: 'community-home',
-    label: 'Inicio',
+    label: 'Home',
     path: '/',
-    icon: Compass,
+    icon: CloudHomeIcon,
   },
 ];
 
@@ -42,31 +44,31 @@ export const NAV_MODULES = [
   {
     id: 'modulo-comunidad',
     title: 'Comunidad AWS SBG',
-    icon: Users,
+    icon: BuildingCommunityIcon,
     defaultExpanded: true,
     items: [
       {
         id: 'nav-about',
         label: 'Nosotros',
-        path: '/nosotros',
+        path: '/about',
         icon: Users,
       },
       {
         id: 'nav-team',
         label: 'SBG Core Team',
-        path: '/equipo',
+        path: '/team',
         icon: UserCheck,
       },
       {
         id: 'nav-legacy',
         label: 'Legado',
-        path: '/legado',
+        path: '/legacy',
         icon: Flame,
       },
       {
         id: 'nav-events',
         label: 'Eventos',
-        path: '/eventos',
+        path: '/events',
         icon: Calendar,
       },
       {
@@ -79,27 +81,21 @@ export const NAV_MODULES = [
   },
   {
     id: 'modulo-rewards',
-    title: 'Student Rewards & Canje',
-    icon: Gift,
+    title: 'Student Rewards',
+    icon: GraduationCapIcon,
     defaultExpanded: true,
     items: [
       {
         id: 'nav-rewards-overview',
-        label: 'Beneficios Estudiantiles',
+        label: 'Beneficios',
         path: '/rewards',
         icon: Gift,
       },
       {
-        id: 'nav-verify-steps',
-        label: 'Verificación SheerID',
-        path: '/rewards/verificacion',
+        id: 'nav-unified-guide',
+        label: 'Guía Paso a Paso',
+        path: '/rewards/guide',
         icon: ShieldCheck,
-      },
-      {
-        id: 'nav-redemption-guide',
-        label: 'Canje de Beneficios',
-        path: '/rewards/canje',
-        icon: Compass,
       },
       {
         id: 'nav-checklist',
@@ -110,7 +106,7 @@ export const NAV_MODULES = [
       {
         id: 'nav-courses',
         label: 'Cursos Recomendados',
-        path: '/rewards/cursos',
+        path: '/rewards/courses',
         icon: BookOpen,
       },
       {
@@ -127,7 +123,7 @@ export const BOTTOM_NAV_ITEMS = [
   {
     id: 'community-contact',
     label: 'Contacto',
-    path: '/contacto',
+    path: '/contact',
     icon: Mail,
   },
 ];

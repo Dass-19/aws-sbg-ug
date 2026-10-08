@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '@components/ui';
-import { SOCIAL_LINKS, OFFICIAL_AWS_LINKS, COMMUNITY_INFO } from '@data';
+import { SOCIAL_LINKS, OFFICIAL_AWS_LINKS } from '@/data/socialData';
+import { COMMUNITY_INFO } from '@/data/communityData';
 import { 
   MapPin, 
   Mail, 
@@ -13,7 +14,7 @@ import {
   Globe2,
   Share2
 } from 'lucide-react';
-import { AwsChipIcon } from '@/components/icons';
+import AwsChipIcon from '@/components/icons/AwsChipIcon';
 
 const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
 
@@ -55,11 +56,10 @@ export default function ContactSection() {
     <section id="contacto" className="relative py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Dynamic ambient accent glows */}
       <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-[#42b4ff]/12 blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-indigo-600/12 blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute -bottom-10 left-1/3 w-[400px] h-[300px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
         badge="Canales de Comunicación"
+        code={{ lang: 'js', line: "fetch('/contacto', { method: 'POST' })" }}
         title="Contacto & Comunidad Oficial"
         subtitle="Encuentra todas nuestras redes sociales, grupos de WhatsApp, enlaces oficiales de AWS y la información para conectarte directamente con nosotros."
       />
@@ -90,7 +90,7 @@ export default function ContactSection() {
                 {/* Top accent strip & radial hover glow */}
                 <div 
                   className="absolute inset-x-0 top-0 h-1" 
-                  style={{ background: `linear-gradient(90deg, ${accent}, ${tint(accent, 15)})` }} 
+                  style={{ background: accent }} 
                 />
                 <div
                   className="absolute inset-x-0 top-0 h-36 opacity-30 group-hover:opacity-100 transition-opacity pointer-events-none"
@@ -140,7 +140,7 @@ export default function ContactSection() {
         {/* Col 1: Enlaces Oficiales de AWS & Builder Center */}
         <div className="relative p-6 sm:p-8 rounded-3xl bg-[#141b24] border border-[#253241] shadow-xl overflow-hidden group">
           {/* Top accent strip & radial glow */}
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#42b4ff] via-[#60c3ff] to-[#38bdf8]" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#42b4ff]" />
           <div
             className="absolute inset-x-0 top-0 h-40 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at top left, rgba(66,180,255,0.15), transparent 70%)' }}
@@ -188,7 +188,7 @@ export default function ContactSection() {
         {/* Col 2: Ubicación & Universidad */}
         <div className="relative p-6 sm:p-8 rounded-3xl bg-[#141b24] border border-[#253241] shadow-xl flex flex-col justify-between overflow-hidden group">
           {/* Top accent strip & radial glow */}
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ff9900] via-[#fbbf24] to-[#f59e0b]" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
           <div
             className="absolute inset-x-0 top-0 h-40 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at top left, rgba(255,153,0,0.15), transparent 70%)' }}
@@ -240,11 +240,11 @@ export default function ContactSection() {
       {/* Formulario de Mensaje Directo */}
       <div className="relative p-6 sm:p-10 rounded-3xl bg-[#141b24] border border-[#253241] shadow-2xl overflow-hidden group">
         {/* Top accent strip */}
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#42b4ff] via-[#818cf8] to-[#ff9900]" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-[#ad5cff]" />
         
         <div className="relative max-w-2xl mx-auto">
           <div className="text-center mb-8">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6366f1]/10 border border-[#6366f1]/30 text-[#818cf8] text-xs font-mono uppercase tracking-wider mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ad5cff]/10 border border-[#ad5cff]/30 text-[#ad5cff] text-xs font-mono uppercase tracking-wider mb-2">
               <MessageSquare className="w-3.5 h-3.5" />
               Mensaje Directo
             </span>
@@ -333,7 +333,7 @@ export default function ContactSection() {
               <div className="pt-2 text-center">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-[#42b4ff] to-[#6366f1] text-[#0b0f15] font-extrabold text-sm hover:shadow-[0_0_25px_rgba(66,180,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 rounded-xl bg-[#42b4ff] text-[#161d26] font-extrabold text-sm hover:bg-[#60c3ff] active:scale-95 transition-colors duration-200 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   Enviar Consulta

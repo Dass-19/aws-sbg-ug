@@ -8,11 +8,11 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step1_email_sheerid.png',
+        src: '/images/redemption/step1_email_sheerid.webp',
         alt: 'Correo de SheerID confirmando verificación estudiantil',
       },
       {
-        src: '/images/redemption/step1_email_aws.png',
+        src: '/images/redemption/step1_email_aws.webp',
         alt: 'Correo de AWS Builder Center con suscripción disponible',
       },
     ],
@@ -27,7 +27,7 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step2_rewards_page.png',
+        src: '/images/redemption/step2_rewards_page.webp',
         alt: 'Página de recompensas en AWS Builder Center mostrando el código',
       },
     ],
@@ -42,7 +42,7 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step3_add_subscription.jpeg',
+        src: '/images/redemption/step3_add_subscription.webp',
         alt: 'Página de administración de suscripciones con botón Agregar',
       },
     ],
@@ -56,7 +56,7 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step4_annual_plan.jpeg',
+        src: '/images/redemption/step4_annual_plan.webp',
         alt: 'Planes de suscripción de AWS Skill Builder - seleccionar anual',
       },
     ],
@@ -71,11 +71,11 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step5_discount_code.jpeg',
+        src: '/images/redemption/step5_discount_code.webp',
         alt: 'Checkout mostrando campo de código de descuento',
       },
       {
-        src: '/images/redemption/step5b_discount_applied.jpeg',
+        src: '/images/redemption/step5b_discount_applied.webp',
         alt: 'Descuento aplicado exitosamente - pago $0.00',
       },
     ],
@@ -90,7 +90,7 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step6_confirm_free.jpeg',
+        src: '/images/redemption/step6_confirm_free.webp',
         alt: 'Modal de confirmación de suscripción gratuita',
       },
     ],
@@ -105,15 +105,15 @@ export const REDEMPTION_STEPS = [
     ],
     images: [
       {
-        src: '/images/redemption/step7_thanks_subscribing.jpeg',
+        src: '/images/redemption/step7_thanks_subscribing.webp',
         alt: 'Página de confirmación - Thanks for subscribing',
       },
       {
-        src: '/images/redemption/step7b_email_confirmation.jpeg',
+        src: '/images/redemption/step7b_email_confirmation.webp',
         alt: 'Correo de confirmación de suscripción activa',
       },
       {
-        src: '/images/redemption/step7c_subscription_active.jpeg',
+        src: '/images/redemption/step7c_subscription_active.webp',
         alt: 'Administración de suscripciones mostrando estado Activa',
       },
     ],

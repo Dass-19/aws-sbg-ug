@@ -15,6 +15,17 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/images/aws_ug_chip.png" />
 
+    <!-- Preload Responsive LCP Hero Image for Instant Discovery -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/community_day_ug.webp"
+      imagesrcset="/images/community_day_ug-640.webp 640w, /images/community_day_ug-1024.webp 1024w, /images/community_day_ug-1400.webp 1400w"
+      imagesizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
     <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sbg-builder-center.vercel.app/" />
@@ -32,10 +43,6 @@
     <meta name="twitter:title" content="Student Rewards | AWS SBG en Universidad de Guayaquil" />
     <meta name="twitter:description" content="Guía paso a paso para estudiantes de la UG: desbloquea 12 meses de AWS Skill Builder Premium, hasta $30 en créditos y vouchers de certificación." />
     <meta name="twitter:image" content="https://sbg-builder-center.vercel.app/images/aws_ug_banner.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#080d1a] text-slate-100 selection:bg-cyan-500 selection:text-black min-h-screen antialiased">
     <div id="root"></div>

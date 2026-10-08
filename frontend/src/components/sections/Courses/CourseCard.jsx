@@ -13,7 +13,7 @@ export default function CourseCard({ course }) {
       className="relative bg-[#141b24] border border-[#253241] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 shadow-xl hover:-translate-y-1 group"
     >
       {/* Accent strip + soft glow from the top */}
-      <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, var(--accent), ${tint(15)})` }} />
+      <div className="h-1 w-full" style={{ background: 'var(--accent)' }} />
       <div
         className="absolute inset-x-0 top-0 h-32 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none"
         style={{ background: `radial-gradient(ellipse at top left, ${tint(14)}, transparent 70%)` }}
@@ -100,7 +100,7 @@ export default function CourseCard({ course }) {
           href={course.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all active:scale-[0.98] text-white border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] hover:bg-[color:var(--accent)] hover:text-[#0b0f15] hover:shadow-lg hover:shadow-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all active:scale-[0.98] text-white border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] hover:bg-[color:var(--accent)] hover:text-[#0b0f15]"
         >
           <span>Abrir en Skill Builder</span>
           <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

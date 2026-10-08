@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AwsChipIcon, SidebarCollapseIcon, SidebarExpandIcon } from '@icons';
+import AwsChipIcon from '@/components/icons/AwsChipIcon';
+import { SidebarCollapseIcon, SidebarExpandIcon } from '@/components/icons/SidebarToggleIcons';
 
 export default function SidebarBrand({ isCollapsed, onToggleCollapse }) {
   return (
@@ -17,8 +18,8 @@ export default function SidebarBrand({ isCollapsed, onToggleCollapse }) {
             title="AWS Student Builder Group UG"
           >
             {/* AWS SBG Chip Container */}
-            <div className="w-[38px] h-[38px] rounded-xl bg-[#161d26] border border-[#42b4ff]/40 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(66,180,255,0.2)] group-hover:border-[#6366f1] group-hover:shadow-[0_0_20px_rgba(99,102,241,0.35)] transition-all duration-200">
-              <AwsChipIcon className="w-6 h-6 text-[#42b4ff] group-hover:text-[#818cf8] transition-colors" />
+            <div className="w-[38px] h-[38px] rounded-xl bg-[#161d26] border border-[#42b4ff]/40 flex items-center justify-center shrink-0 group-hover:border-[#ad5cff] transition-all duration-200">
+              <AwsChipIcon className="w-6 h-6 text-[#42b4ff] group-hover:text-[#ad5cff] transition-colors" />
             </div>
 
             <div className="flex flex-col min-w-0">
@@ -46,12 +47,12 @@ export default function SidebarBrand({ isCollapsed, onToggleCollapse }) {
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="relative w-[40px] h-[40px] rounded-xl bg-[#161d26] border border-[#42b4ff]/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(66,180,255,0.2)] hover:border-[#6366f1] hover:shadow-[0_0_22px_rgba(99,102,241,0.4)] transition-all duration-200 cursor-pointer group"
+          className="relative w-[40px] h-[40px] rounded-xl bg-[#161d26] border border-[#42b4ff]/30 flex items-center justify-center shrink-0 hover:border-[#ad5cff] transition-all duration-200 cursor-pointer group"
           title="Desplegar barra lateral"
           aria-label="Desplegar barra lateral"
         >
           <AwsChipIcon className="w-6 h-6 text-[#42b4ff] group-hover:scale-0 transition-all duration-200" />
-          <SidebarExpandIcon className="w-5 h-5 text-[#818cf8] absolute scale-0 group-hover:scale-100 transition-all duration-200" />
+          <SidebarExpandIcon className="w-5 h-5 text-[#ad5cff] absolute scale-0 group-hover:scale-100 transition-all duration-200" />
         </button>
       )}
     </div>

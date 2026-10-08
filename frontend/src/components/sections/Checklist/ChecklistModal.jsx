@@ -87,7 +87,7 @@ export default function ChecklistModal({ isOpen, onClose }) {
             href="https://jemjaf.com/certificaciones/aws/clf-c02/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:flex-1 py-2.5 px-4 bg-gradient-to-r from-amber-400 via-amber-300 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
+            className="w-full sm:flex-1 py-2.5 px-4 bg-sbg-orange hover:bg-[#ffad33] text-sbg-onAccent font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-95"
           >
             <span>Abrir Simulacro en jemjaf.com</span>
             <ExternalLink className="w-4 h-4" />

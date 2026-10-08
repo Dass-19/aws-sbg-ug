@@ -31,16 +31,19 @@ export default function ChecklistItem({
         isShaking
           ? 'animate-shake border-red-500/60 bg-red-950/20'
           : isJustUnlocked
-          ? 'animate-unlock bg-[#42b4ff]/20 border-[#42b4ff] text-white ring-2 ring-[#42b4ff] shadow-lg shadow-[#42b4ff]/30'
+          ? 'animate-unlock bg-[#42b4ff]/20 border-[#42b4ff] text-white ring-2 ring-[#42b4ff]'
           : task.done
           ? 'bg-[#161d26]/80 border-[#42b4ff]/40 text-slate-200 cursor-pointer hover:bg-[#1a232f]'
           : isCurrentActive
-          ? 'bg-[#1c2430] border-[#42b4ff]/70 text-white shadow-md shadow-[#42b4ff]/20 ring-1 ring-[#42b4ff]/40 hover:border-[#42b4ff] cursor-pointer'
+          ? 'bg-[#1c2430] border-[#42b4ff]/70 text-white ring-1 ring-[#42b4ff]/40 hover:border-[#42b4ff] cursor-pointer'
           : 'bg-[#0f141c]/60 border-[#253241]/80 text-slate-500 opacity-60 cursor-not-allowed'
       }`}
       title={!isUnlocked ? 'Te recomendamos completar el paso anterior para desbloquear este' : ''}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
+        <span className="w-8 h-8 grid place-items-center shrink-0 bg-sbg-blue text-sbg-onAccent font-mono text-xs">
+          {String(index + 1).padStart(2, '0')}
+        </span>
         {task.done ? (
           <CheckCircle2 className="w-4 h-4 text-[#42b4ff] shrink-0" />
         ) : isCurrentActive ? (
@@ -70,7 +73,7 @@ export default function ChecklistItem({
                 e.stopPropagation();
                 onOpenModal();
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 hover:from-amber-500/35 hover:to-orange-500/35 border border-amber-400/50 text-amber-300 text-[10px] sm:text-[11px] font-semibold transition-all hover:scale-105 shrink-0 shadow-sm cursor-pointer ml-1 animate-pulse"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sbg-orange/25 hover:bg-sbg-orange/35 border border-amber-400/50 text-amber-300 text-[10px] sm:text-[11px] font-semibold transition-all hover:scale-105 shrink-0 cursor-pointer ml-1 animate-pulse"
               title="¡Desbloqueado! Ver recurso plus de la comunidad: Simulacro CLF-C02"
             >
               <Eye className="w-3.5 h-3.5 text-amber-400" />
