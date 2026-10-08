@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { AwsChipIcon } from '@icons';
+import AwsChipIcon from '@/components/icons/AwsChipIcon';
 
 export default function MobileHeader({ isOpen, onToggle }) {
   const location = useLocation();
@@ -11,7 +11,7 @@ export default function MobileHeader({ isOpen, onToggle }) {
     <header className="lg:hidden sticky top-0 z-30 h-16 bg-[#0b0f15]/90 backdrop-blur-xl border-b border-[#253241] px-4 flex items-center justify-between select-none">
       {/* Brand Link to Home */}
       <Link to="/" className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-lg bg-[#161d26] border border-[#42b4ff]/40 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(66,180,255,0.2)]">
+        <div className="w-8 h-8 rounded-lg bg-[#161d26] border border-[#42b4ff]/40 flex items-center justify-center shrink-0">
           <AwsChipIcon className="w-5 h-5 text-[#42b4ff]" />
         </div>
         <div className="flex flex-col">
@@ -28,7 +28,7 @@ export default function MobileHeader({ isOpen, onToggle }) {
       <div className="flex items-center gap-2">
         <Link
           to={isRewards ? '/' : '/rewards'}
-          className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#6366f1]/20 text-[#818cf8] border border-[#6366f1]/30 hover:bg-[#6366f1]/30 transition-colors"
+          className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#ad5cff]/20 text-[#ad5cff] border border-[#ad5cff]/30 hover:bg-[#ad5cff]/30 transition-colors"
         >
           {isRewards ? '👥 Comunidad' : '🎁 Recompensas'}
         </Link>

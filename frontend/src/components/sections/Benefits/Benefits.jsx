@@ -6,16 +6,15 @@ import BenefitsCta from './BenefitsCta';
 
 export default function Benefits() {
   return (
-    <section id="beneficios-detalles" className="py-14 sm:py-20 bg-gradient-to-b from-[#0e131c] via-[#111722] to-[#101520] relative overflow-hidden">
-      {/* Dynamic ambient accent glows matching the 3 reward cards */}
-      <div className="absolute top-1/4 -left-20 w-[450px] h-[350px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+    <section id="beneficios-detalles" className="py-14 sm:py-20 bg-transparent relative overflow-hidden">
+      {/* Single soft ambient glow */}
       <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#ff9900]/10 blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute -bottom-10 left-1/3 w-[400px] h-[300px] bg-purple-600/10 blur-[130px] rounded-full pointer-events-none -z-10" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <SectionHeader
           badge="Beneficios SBG UG"
+          code={{ lang: 'js', line: "const rewards = await builderCenter.unlock();" }}
           title="¿Qué recompensas te ayudamos a desbloquear?"
           subtitle={
             <>

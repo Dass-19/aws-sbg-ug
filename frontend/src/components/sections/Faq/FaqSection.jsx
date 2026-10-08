@@ -11,7 +11,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="py-6 sm:py-10 bg-gradient-to-b from-[#0a0e17] via-[#131a29] to-[#080c14] relative overflow-hidden">
+    <section id="faq" className="py-6 sm:py-10 bg-gradient-to-b from-[#0a0e17]/70 via-[#131a29]/70 to-[#080c14]/70 relative overflow-hidden">
       {/* Ambient glows */}
       <div className="absolute top-1/4 -right-10 w-[500px] h-[350px] bg-blue-600/15 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 -left-10 w-[450px] h-[350px] bg-cyan-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -20,6 +20,7 @@ export default function FaqSection() {
         {/* Header */}
         <SectionHeader
           badge="Preguntas Frecuentes"
+          code={{ lang: 'python', line: "if tienes_dudas: preguntar()" }}
           title="FAQ"
           subtitle="Reunimos las respuestas a las dudas más comunes que nos hacen los compañeros al iniciar su verificación."
         />

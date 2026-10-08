@@ -1,7 +1,7 @@
 # .windsurfrules — Instrucciones del Proyecto
 
 <!-- DASS-AOS-MANAGED-START -->
-# Instrucciones Gestionadas por DASS-AOS (v0.5.0 · generado 2026-10-07)
+# Instrucciones Gestionadas por DASS-AOS (v0.5.0 · generado 2026-10-08)
 
 > **Raíz del Estado del Proyecto**: `.aos/`
 > Todas las reglas, planes activos, contratos, decisiones y trampas (gotchas) se almacenan localmente en `.aos/`.
@@ -19,7 +19,7 @@ Si no existe `.aos/native/<tu-herramienta>.json` o `aos refresh` lo marca DESACT
 `app-builder`, `architect`, `qa-tester`, `refactorer`, `reviewer`, `security-auditor`
 
 ## Skills y Comandos Principales Disponibles
-`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `plan`, `refresh`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
+`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `plan`, `refresh`, `sbg-handbook-design`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
 
 ## Contratos y Codebase Memory
 - **Contratos**: Consulta `.aos/contracts/http/`, `.aos/contracts/events/` y `.aos/contracts/schemas/`.

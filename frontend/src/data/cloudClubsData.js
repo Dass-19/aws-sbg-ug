@@ -33,7 +33,7 @@ export const CLOUD_CLUBS_LEGACY = {
       tip: 'Hito fundacional: La primera semilla del aprendizaje cloud dentro del campus Salvador Allende.',
       images: [
         {
-          src: '/images/community_day_ug.jpg',
+          src: '/images/community_day_ug.webp',
           alt: 'Comunidad AWS en la Universidad de Guayaquil',
         },
       ],
@@ -47,10 +47,10 @@ export const CLOUD_CLUBS_LEGACY = {
       description: 'El Capitán Fundador del Cloud Club entregó la posta y el liderazgo de la comunidad al nuevo equipo directivo, asegurando la permanencia, el crecimiento y la pasión builder en la universidad.',
       icon: Flame,
       badge: 'Legado & Posta',
-      badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
-      accentColor: 'text-[#818cf8]',
-      accentBg: 'bg-[#6366f1]/10',
-      accentBorder: 'border-[#6366f1]/30',
+      badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+      accentColor: 'text-[#ad5cff]',
+      accentBg: 'bg-[#ad5cff]/10',
+      accentBorder: 'border-[#ad5cff]/30',
       bullets: [
         'Entrega formal de la posta por parte del Capitán Fundador al nuevo equipo organizador del SBG.',
         'Consolidación de los 4 pilares comunitarios: Hands-on Labs, Certificaciones, Networking e Innovación.',
@@ -59,7 +59,7 @@ export const CLOUD_CLUBS_LEGACY = {
       tip: 'Liderazgo generacional: Construir sobre hombros de gigantes para llegar más lejos.',
       images: [
         {
-          src: '/images/aws_ug_banner.png',
+          src: '/images/aws_ug_banner.webp',
           alt: 'Traspaso de la posta y visión institucional',
         },
       ],
@@ -85,7 +85,7 @@ export const CLOUD_CLUBS_LEGACY = {
       tip: 'Mayor alcance: Desbloqueo de rutas guiadas y vouchers del 100% para certificaciones oficiales.',
       images: [
         {
-          src: '/images/community/step2_student_rewards.png',
+          src: '/images/community/step2_student_rewards.webp',
           alt: 'Jornadas de activación y Student Rewards',
         },
       ],
@@ -111,7 +111,7 @@ export const CLOUD_CLUBS_LEGACY = {
       tip: 'Comunidad viva: Formando la próxima generación de ingenieros cloud de la Universidad de Guayaquil.',
       images: [
         {
-          src: '/images/community/step2_certifications.png',
+          src: '/images/community/step2_certifications.webp',
           alt: 'Estudiantes certificados y delegación UG',
         },
       ],

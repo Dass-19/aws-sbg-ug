@@ -33,3 +33,7 @@ dist-ssr
 # Vercel
 .vercel
 .aos/native/
+
+# >>> DASS-AOS adapt-native: claude-code (generado, no editar) >>>
+.claude/skills/sbg-handbook-design/SKILL.md
+# <<< DASS-AOS adapt-native: claude-code <<<

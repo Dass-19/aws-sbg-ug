@@ -1,4 +1,9 @@
-import { MeetupIcon, LinkedInIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from '@/components/icons';
+import MeetupIcon from '@/components/icons/MeetupIcon';
+import LinkedInIcon from '@/components/icons/LinkedInIcon';
+import InstagramIcon from '@/components/icons/InstagramIcon';
+import TikTokIcon from '@/components/icons/TikTokIcon';
+import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
+import YouTubeIcon from '@/components/icons/YouTubeIcon';
 
 export const SOCIAL_LINKS = [
   {

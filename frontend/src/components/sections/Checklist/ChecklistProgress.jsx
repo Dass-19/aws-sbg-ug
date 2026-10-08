@@ -10,7 +10,7 @@ export default function ChecklistProgress({ completedCount, totalCount, progress
       </div>
       <div className="w-full h-2.5 bg-[#161d26] rounded-full overflow-hidden border border-[#253241]/60">
         <div
-          className="h-full bg-gradient-to-r from-[#42b4ff] via-[#38bdf8] to-amber-400 rounded-full transition-all duration-500 shadow-sm shadow-[#42b4ff]/40"
+          className="h-full bg-sbg-blue rounded-full transition-all duration-500"
           style={{ width: `${progressPercent}%` }}
         />
       </div>

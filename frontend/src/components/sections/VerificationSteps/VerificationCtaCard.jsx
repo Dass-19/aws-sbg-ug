@@ -17,7 +17,7 @@ export default function VerificationCtaCard() {
         href="https://builder.aws.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="px-4 py-2 bg-gradient-to-r from-[#42b4ff] to-[#008be3] hover:from-[#60c3ff] hover:to-[#1a9cf0] text-[#0b0f15] font-bold text-xs rounded-xl shadow-lg shadow-[#42b4ff]/25 transition-all active:scale-95"
+        className="px-4 py-2 bg-[#42b4ff] hover:bg-[#60c3ff] text-[#161d26] font-bold text-xs rounded-xl transition-colors active:scale-95"
       >
         Comenzar Verificación Ahora
       </a>

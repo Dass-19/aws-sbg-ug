@@ -147,7 +147,7 @@ export default function Sidebar({
                   className={({ isActive }) =>
                     `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40 shadow-[0_0_15px_rgba(66,180,255,0.25)]'
+                        ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40'
                         : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
                     }`
                   }
@@ -175,7 +175,7 @@ export default function Sidebar({
                     title={mod.title}
                     className={`relative w-full flex items-center justify-center p-2.5 my-0.5 rounded-xl transition-colors duration-150 cursor-pointer ${
                       isFlyoutOpen
-                        ? 'bg-[#6366f1]/25 text-[#818cf8] border border-[#6366f1]/40 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
+                        ? 'bg-[#42b4ff]/25 text-[#42b4ff] border border-[#42b4ff]/50'
                         : hasActiveChild
                         ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/30 shadow-sm'
                         : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
@@ -197,7 +197,7 @@ export default function Sidebar({
                     <NavLink
                       key={item.id}
                       to={item.path}
-                      end={item.path === '/contacto'}
+                      end={item.path === '/contact'}
                       onClick={() => {
                         if (onItemClick) onItemClick();
                       }}
@@ -205,7 +205,7 @@ export default function Sidebar({
                       className={({ isActive }) =>
                         `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
                           isActive
-                            ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40 shadow-[0_0_15px_rgba(66,180,255,0.25)]'
+                            ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40'
                             : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
                         }`
                       }

@@ -1,8 +1,8 @@
 import React from 'react';
-import { ArrowUp, Mail, Heart } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
-import { AwsChipIcon } from '@/components/icons';
+import AwsChipIcon from '@/components/icons/AwsChipIcon';
 
 export default function CommunityFooter() {
   const showScrollTop = useScrollThreshold(350);
@@ -30,25 +30,31 @@ export default function CommunityFooter() {
             </p>
           </div>
 
-          {/* Quick Nav Links */}
+          {/* Quick Nav Links (English Paths) */}
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-mono">
             <Link to="/" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
               Inicio
             </Link>
-            <Link to="/nosotros" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
+            <Link to="/about" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
               Nosotros
             </Link>
-            <Link to="/equipo" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
+            <Link to="/team" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
               Core Team
             </Link>
-            <Link to="/eventos" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
+            <Link to="/legacy" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
+              Legado
+            </Link>
+            <Link to="/events" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
               Eventos
+            </Link>
+            <Link to="/badges" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
+              Badges
             </Link>
             <Link to="/rewards" className="text-slate-400 hover:text-[#42b4ff] transition-colors">
               Beneficios
             </Link>
             <Link 
-              to="/contacto" 
+              to="/contact" 
               className="px-2.5 py-1 rounded-md bg-[#161d26] border border-[#42b4ff]/30 text-[#42b4ff] hover:bg-[#42b4ff] hover:text-[#0b0f15] transition-all font-bold"
             >
               Contacto & Redes →
@@ -62,7 +68,7 @@ export default function CommunityFooter() {
       <button
         onClick={scrollToTop}
         aria-label="Subir al inicio"
-        className={`fixed bottom-6 right-6 z-50 p-3 sm:px-4 sm:py-2.5 rounded-full bg-[#161d26]/90 backdrop-blur-md border border-[#42b4ff]/40 text-[#42b4ff] hover:text-[#0b0f15] hover:bg-[#42b4ff] shadow-2xl shadow-black/80 hover:shadow-[#42b4ff]/40 transition-all duration-300 flex items-center gap-2 group cursor-pointer ${
+        className={`fixed bottom-6 right-6 z-50 p-3 sm:px-4 sm:py-2.5 rounded-full bg-[#161d26]/90 backdrop-blur-md border border-[#42b4ff]/40 text-[#42b4ff] hover:text-[#0b0f15] hover:bg-[#42b4ff] shadow-2xl shadow-black/80 transition-all duration-300 flex items-center gap-2 group cursor-pointer ${
           showScrollTop
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'

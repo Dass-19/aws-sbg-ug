@@ -35,7 +35,7 @@ builderCenterAWS/
 │   │   ├── data/               # Modelos de datos estáticos desacoplados de la vista
 │   │   ├── hooks/              # Custom React hooks (useLocalStorage, useScrollThreshold)
 │   │   ├── App.jsx             # Componente raíz ensamblador
-│   │   ├── index.css           # Directivas Tailwind y patrones de fondo
+│   │   ├── index.css           # Directivas Tailwind, patrones de fondo y animación de íconos flotantes
 │   │   └── main.jsx            # Punto de entrada de la aplicación
 │   ├── index.html              # Entry point HTML para Vite
 │   ├── jsconfig.json           # Definición de path aliases
@@ -150,7 +150,10 @@ El proyecto utiliza alias de importación definidos en `frontend/vite.config.js`
 3. **Persistencia de Estado de Usuario:**
    El progreso de la checklist interactiva se almacena en el almacenamiento local del navegador mediante el hook `useLocalStorage`, garantizando persistencia entre sesiones sin depender de backend.
 
-4. **Accesibilidad y Estándares Web:**
+4. **Sistema Visual SBG:**
+   El diseño sigue la skill `sbg-handbook-design` (`.aos/skills/specs/sbg-handbook-design.md`): paleta de marca `sbg-*` en `tailwind.config.js` (verde, azul, morado, rosa, naranja; texto oscuro `sbg-onAccent` sobre acentos sólidos), números de pasos en bloque sólido, sobretítulos como línea de código (`SectionHeader` acepta `code={{ lang, line }}`) e íconos de servicios AWS flotando en el fondo (`FloatingAwsIcons`, datos en `src/data/awsIconsData.js`, Simple Icons CC0).
+
+5. **Accesibilidad y Estándares Web:**
    Se implementa el componente `SkipLink` para navegación rápida por teclado, directivas `aria-*` en modales y menús interactivos, y encabezados de seguridad HTTP configurados en `vercel.json`.
 
 ---

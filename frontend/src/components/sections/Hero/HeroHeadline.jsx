@@ -9,13 +9,11 @@ export default function HeroHeadline() {
       {/* Main Headline */}
       <h1 className="hero-title">
         Te ayudamos a desbloquear cursos{' '}
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#42b4ff] via-[#60c3ff] to-[#38bdf8]">
+        <span className="text-[#42b4ff]">
           Premium
         </span>
         , créditos y{' '}
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#818cf8] to-[#c084fc]">
-          Vouchers
-        </span>{' '}
+        Vouchers{' '}
         de AWS
       </h1>
 

@@ -95,8 +95,8 @@ export default function EventCard({ event, isSupported = false }) {
     ? '#f59e0b' 
     : event.badgeColor?.includes('emerald') 
     ? '#10b981' 
-    : event.badgeColor?.includes('purple') 
-    ? '#a855f7' 
+    : (event.badgeColor?.includes('purple') || event.badgeColor?.includes('#ad5cff'))
+    ? '#ad5cff' 
     : '#42b4ff';
 
   return (
@@ -105,14 +105,10 @@ export default function EventCard({ event, isSupported = false }) {
         style={{ '--accent': accent }}
         className="relative p-6 rounded-2xl bg-[#141b24] border border-[#253241] shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
       >
-        {/* Accent top strip & radial hover glow */}
+        {/* Solid accent top strip */}
         <div 
           className="absolute inset-x-0 top-0 h-1" 
-          style={{ background: `linear-gradient(90deg, ${accent}, color-mix(in srgb, ${accent} 15%, transparent))` }} 
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-36 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none"
-          style={{ background: `radial-gradient(ellipse at top left, color-mix(in srgb, ${accent} 15%, transparent), transparent 70%)` }}
+          style={{ background: accent }} 
         />
         <div
           className="absolute inset-0 rounded-2xl border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
@@ -144,7 +140,7 @@ export default function EventCard({ event, isSupported = false }) {
 
           {/* Support Role if applicable */}
           {isSupported && event.role && (
-            <div className="mb-3 text-xs font-mono text-[#818cf8] bg-[#6366f1]/10 px-2.5 py-1 rounded-md border border-[#6366f1]/20">
+            <div className="mb-3 text-xs font-mono text-[#ad5cff] bg-[#ad5cff]/10 px-2.5 py-1 rounded-md border border-[#ad5cff]/20">
               Rol UG: {event.role}
             </div>
           )}
@@ -157,7 +153,7 @@ export default function EventCard({ event, isSupported = false }) {
             </div>
             {event.time && (
               <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#818cf8] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#ad5cff] shrink-0" />
                 <span>{event.time}</span>
               </div>
             )}
@@ -304,7 +300,7 @@ export default function EventCard({ event, isSupported = false }) {
                       <div
                         key={idx}
                         onClick={() => setActiveZoomIndex(idx)}
-                        className={`group relative rounded-2xl overflow-hidden border border-[#253241] hover:border-[#42b4ff]/70 bg-[#161d26] shadow-md hover:shadow-2xl hover:shadow-[#42b4ff]/15 cursor-pointer transition-all duration-300 hover:-translate-y-1 ${itemClass}`}
+                        className={`group relative rounded-2xl overflow-hidden border border-[#253241] hover:border-[#42b4ff]/70 bg-[#161d26] shadow-md hover:shadow-2xl cursor-pointer transition-all duration-300 hover:-translate-y-1 ${itemClass}`}
                       >
                         <img
                           src={item.image}

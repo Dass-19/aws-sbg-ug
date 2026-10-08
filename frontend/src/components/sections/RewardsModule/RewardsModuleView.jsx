@@ -12,7 +12,7 @@ export default function RewardsModuleView() {
     <div className="space-y-6">
       {/* Banner de Módulo Activo */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-[#161d26] via-[#1c2430] to-[#161d26] border border-[#6366f1]/30 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_0_20px_rgba(99,102,241,0.15)]">
+        <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-[#161d26] via-[#1c2430] to-[#161d26] border border-sbg-purple/30 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-center sm:text-left">
             <span className="w-2.5 h-2.5 rounded-full bg-[#42b4ff] animate-pulse shrink-0 hidden sm:inline-block" />
             <div>
@@ -24,7 +24,7 @@ export default function RewardsModuleView() {
               </span>
             </div>
           </div>
-          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#6366f1]/20 text-[#818cf8] border border-[#6366f1]/30 shrink-0">
+          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-sbg-purple text-sbg-onAccent font-semibold shrink-0">
             12 Meses Skill Builder + $30 Créditos
           </span>
         </div>

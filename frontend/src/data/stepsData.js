@@ -14,7 +14,7 @@ export const INITIAL_VERIFICATION_STEPS = [
     actionUrl: 'https://builder.aws.com/',
     images: [
       {
-        src: '/images/verification/step1_login.png',
+        src: '/images/verification/step1_login.webp',
         alt: 'Ventana de inicio de sesión de AWS Builder Center con Builder ID, Google, Apple, GitHub o Amazon',
       },
     ],
@@ -31,7 +31,7 @@ export const INITIAL_VERIFICATION_STEPS = [
     icon: UserCog,
     images: [
       {
-        src: '/images/verification/step2_profile_menu.png',
+        src: '/images/verification/step2_profile_menu.webp',
         alt: 'Menú de usuario en Builder Center con la opción Administrar perfil',
       },
     ],
@@ -48,7 +48,7 @@ export const INITIAL_VERIFICATION_STEPS = [
     icon: ShieldCheck,
     images: [
       {
-        src: '/images/verification/step3_students_verify.png',
+        src: '/images/verification/step3_students_verify.webp',
         alt: 'Página de Estudiantes en Builder Center con el botón Verificar ahora',
       },
     ],
@@ -68,7 +68,7 @@ export const POST_VERIFICATION_STEPS = [
     icon: Award,
     images: [
       {
-        src: '/images/community/step1_share_learning.png',
+        src: '/images/community/step1_share_learning.webp',
         alt: 'Sección Comparte lo que has aprendido en Builder Center: spaces, artículos y Community Groups',
       },
     ],
@@ -84,11 +84,11 @@ export const POST_VERIFICATION_STEPS = [
     icon: Trophy,
     images: [
       {
-        src: '/images/community/step2_student_rewards.png',
+        src: '/images/community/step2_student_rewards.webp',
         alt: 'Recompensas para estudiantes en Builder Center: 7, 14 y 21 insignias',
       },
       {
-        src: '/images/community/step2_certifications.png',
+        src: '/images/community/step2_certifications.webp',
         alt: 'Certificaciones Foundational: AWS Certified Cloud Practitioner y AWS Certified AI Practitioner',
       },
     ],

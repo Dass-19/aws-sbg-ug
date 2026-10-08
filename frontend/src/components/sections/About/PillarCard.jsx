@@ -2,20 +2,21 @@ import React from 'react';
 
 const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
 
-export default function PillarCard({ pillar }) {
+export default function PillarCard({ pillar, index = 0 }) {
   const Icon = pillar.icon;
   const accent = pillar.accentColorHex || '#42b4ff';
 
   return (
     <div
       style={{ '--accent': accent }}
-      className="relative p-6 rounded-2xl bg-[#141b24] border border-[#253241] overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
+      className="relative p-6 pt-14 rounded-2xl bg-[#141b24] border border-[#253241] overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
     >
-      {/* Accent strip & top glow */}
-      <div 
-        className="absolute inset-x-0 top-0 h-1" 
-        style={{ background: `linear-gradient(90deg, ${accent}, ${tint(accent, 15)})` }} 
-      />
+      {/* Solid number block */}
+      <span
+        className="absolute top-0 left-0 w-10 h-10 rounded-tl-2xl grid place-items-center bg-[#42b4ff] font-mono text-xs font-semibold text-[#161d26]"
+      >
+        {String(index + 1).padStart(2, '0')}
+      </span>
       <div
         className="absolute inset-x-0 top-0 h-36 opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none"
         style={{ background: `radial-gradient(ellipse at top left, ${tint(accent, 15)}, transparent 70%)` }}

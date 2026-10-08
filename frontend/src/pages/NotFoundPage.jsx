@@ -6,8 +6,8 @@ export default function NotFoundPage() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 text-center animate-in fade-in duration-200">
       <div className="max-w-md mx-auto space-y-6">
-        <div className="w-16 h-16 rounded-2xl bg-[#6366f1]/10 border border-[#6366f1]/30 flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(99,102,241,0.2)]">
-          <ShieldAlert className="w-8 h-8 text-[#818cf8]" />
+        <div className="w-16 h-16 rounded-2xl bg-[#ad5cff]/10 border border-[#ad5cff]/30 flex items-center justify-center mx-auto">
+          <ShieldAlert className="w-8 h-8 text-[#ad5cff]" />
         </div>
 
         <div className="space-y-2">
@@ -25,7 +25,7 @@ export default function NotFoundPage() {
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#42b4ff] to-[#6366f1] text-[#0b0f15] font-extrabold text-sm shadow-md hover:shadow-[0_0_20px_rgba(66,180,255,0.4)] transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#42b4ff] text-[#161d26] font-extrabold text-sm hover:bg-[#60c3ff] transition-colors"
           >
             <Home className="w-4 h-4" />
             <span>Volver al Inicio</span>

@@ -1,7 +1,6 @@
 export * from './communityData';
 export * from './cloudClubsData';
 export * from './eventsData';
-export * from './galleryData';
 export * from './badgesData';
 export * from './navigationData';
 export * from './benefitsData';

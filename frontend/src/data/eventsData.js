@@ -14,7 +14,7 @@ export const ORGANIZED_EVENTS = [
     modality: 'Online',
     attendees: 20,
     badge: 'AWS SBG UG · Especial',
-    badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
     description: 'Participación especial de Paúl Rizo (Software Engineer UG, AWS Certified Cloud Practitioner y Cloud Clubs Founder Ecuador), compartiendo la historia y retos de crear el primer Cloud Club y las claves para aprobar el examen CLF.',
     highlights: [
       'Historia e impacto detrás del primer Cloud Club en Ecuador',
@@ -27,16 +27,16 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community_day_ug.jpg',
+        image: '/images/community_day_ug.webp',
         title: 'Foto Oficial · Encuentro de la Comunidad UG',
         caption: 'Miembros y líderes de la comunidad estudiantil de AWS reunidos frente al edificio de la FCMF.',
       },
       {
-        image: '/images/community/step2_certifications.png',
+        image: '/images/community/step2_certifications.webp',
         caption: 'Estudiantes certificados compartiendo recomendaciones y bancos de preguntas.',
       },
       {
-        image: '/images/aws_ug_banner.png',
+        image: '/images/aws_ug_banner.webp',
         caption: 'Presentación y ruta oficial para rendir el examen AWS Certified Cloud Practitioner.',
       },
     ],
@@ -63,12 +63,12 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community/step1_share_learning.png',
+        image: '/images/community/step1_share_learning.webp',
         title: 'Laboratorio Práctico Serverless',
         caption: 'Sesión en vivo de modelado NoSQL y funciones AWS Lambda con Node.js y Python.',
       },
       {
-        image: '/images/aws_ug_banner.png',
+        image: '/images/aws_ug_banner.webp',
         caption: 'Diagrama de arquitectura del Campus Event Tracker en AWS.',
       },
     ],
@@ -95,12 +95,12 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community_day_ug.jpg',
+        image: '/images/community_day_ug.webp',
         title: 'Encuentro Presencial en la FCMF',
         caption: 'Estudiantes de ingeniería participando en la jornada presencial de fundamentos AWS.',
       },
       {
-        image: '/images/community/step2_student_rewards.png',
+        image: '/images/community/step2_student_rewards.webp',
         caption: 'Activación colectiva de beneficios estudiantiles de $30 en créditos y suscripciones.',
       },
     ],
@@ -127,12 +127,12 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community/step1_share_learning.png',
+        image: '/images/community/step1_share_learning.webp',
         title: 'Masterclass Serverless en Vivo',
         caption: 'Despliegue y optimización de funciones Lambda con monitoreo en Amazon CloudWatch.',
       },
       {
-        image: '/images/aws_ug_banner.png',
+        image: '/images/aws_ug_banner.webp',
         caption: 'Patrones de arquitectura Serverless y microservicios escalables.',
       },
     ],
@@ -159,7 +159,7 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community/step1_share_learning.png',
+        image: '/images/community/step1_share_learning.webp',
         title: 'Exploración de la Consola de AWS',
         caption: 'Paso a paso navegando por la consola, creando usuarios IAM y activando MFA.',
       },
@@ -175,7 +175,7 @@ export const ORGANIZED_EVENTS = [
     modality: 'Online',
     attendees: 17,
     badge: 'Cloud Club · GenAI',
-    badgeColor: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
     description: 'Charla técnica de la comunidad Cloud Club para dar los primeros pasos creando soluciones con Inteligencia Artificial Generativa y agentes autónomos en la nube con Amazon Bedrock.',
     highlights: [
       'Fundamentos de Modelos Fundacionales (FMs) en Amazon Bedrock',
@@ -187,12 +187,12 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community/step1_share_learning.png',
+        image: '/images/community/step1_share_learning.webp',
         title: 'Agentes de IA en Amazon Bedrock',
         caption: 'Demostración de prompts, bases de conocimiento RAG y agentes interactivos en AWS.',
       },
       {
-        image: '/images/aws_ug_banner.png',
+        image: '/images/aws_ug_banner.webp',
         caption: 'Arquitectura generativa con Amazon Titan y Claude en Bedrock.',
       },
     ],
@@ -207,7 +207,7 @@ export const ORGANIZED_EVENTS = [
     modality: 'Online',
     attendees: 15,
     badge: 'Cloud Club Inaugural',
-    badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
     description: 'Primera charla inaugural fundacional de AWS Cloud Club UG. Introducción al cloud computing, servicios esenciales como Amazon S3 y panorama de certificaciones de AWS.',
     highlights: [
       '¿Qué es AWS y por qué lidera la industria?',
@@ -219,12 +219,12 @@ export const ORGANIZED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community_day_ug.jpg',
+        image: '/images/community_day_ug.webp',
         title: 'Sesión Inaugural del Club',
         caption: 'Lanzamiento del capítulo estudiantil en la Universidad de Guayaquil.',
       },
       {
-        image: '/images/aws_ug_banner.png',
+        image: '/images/aws_ug_banner.webp',
         caption: 'Presentación oficial de la comunidad y primeros objetivos.',
       },
     ],
@@ -242,7 +242,7 @@ export const SUPPORTED_EVENTS = [
     location: 'Sede Oficial AWS User Group Ecuador',
     modality: 'Presencial & Streaming',
     badge: 'Conferencia Nacional',
-    badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
     description: 'Participación y soporte logístico activo del equipo de AWS SBG UG en la máxima conferencia de AWS del país, conectando a la comunidad estudiantil con AWS Heroes y Solutions Architects.',
     highlights: [
       'Apoyo en registro de asistentes, moderación y streaming técnico',
@@ -255,12 +255,12 @@ export const SUPPORTED_EVENTS = [
     actionLabel: 'Ver en LinkedIn',
     gallery: [
       {
-        image: '/images/community_day_ug.jpg',
+        image: '/images/community_day_ug.webp',
         title: 'Delegación UG en Community Day Ecuador',
         caption: 'Equipo estudiantil y organizadores presentes en el evento nacional de AWS.',
       },
       {
-        image: '/images/brand-asset-logo-76cfb827-20260913T184913.png',
+        image: '/images/brand-asset-logo-76cfb827-20260913T184913.webp',
         caption: 'Identidad y acreditación oficial de la delegación universitaria.',
       },
     ],
@@ -287,7 +287,7 @@ export const SUPPORTED_EVENTS = [
     actionLabel: 'Ver en Meetup',
     gallery: [
       {
-        image: '/images/community/step1_share_learning.png',
+        image: '/images/community/step1_share_learning.webp',
         title: 'Meetup Conjunto Profesional & Estudiantil',
         caption: 'Compartiendo sesiones técnicas con la comunidad nacional de AWS.',
       },
@@ -303,7 +303,7 @@ export const SUPPORTED_EVENTS = [
     location: 'Campus Salvador Allende - Universidad de Guayaquil',
     modality: 'Presencial',
     badge: 'Académico UG',
-    badgeColor: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
     description: 'Apoyo y mentoría técnica a proyectos de titulación y materias integradoras de la facultad que implementan arquitecturas en la nube de AWS.',
     highlights: [
       'Asesoría técnica en selección de servicios y costos de AWS',
@@ -315,12 +315,12 @@ export const SUPPORTED_EVENTS = [
     actionLabel: 'Ver en Instagram',
     gallery: [
       {
-        image: '/images/community_day_ug.jpg',
+        image: '/images/community_day_ug.webp',
         title: 'Feria Tecnológica FCMF',
         caption: 'Stand de proyectos y asesoría técnica de arquitecturas en la nube.',
       },
       {
-        image: '/images/community/step2_certifications.png',
+        image: '/images/community/step2_certifications.webp',
         caption: 'Premiación y entrega de vouchers y recursos a proyectos destacados.',
       },
     ],

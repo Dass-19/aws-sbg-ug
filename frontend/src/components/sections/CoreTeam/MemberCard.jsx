@@ -1,163 +1,162 @@
-import React from 'react';
-import { Linkedin, Github, Mail, Sparkles, UserCheck, Award } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Linkedin,
+  Github,
+  Mail,
+  Award,
+  Cloud,
+  Quote,
+  Film,
+  Compass,
+  GraduationCap,
+} from 'lucide-react';
+import InstagramIcon from '@/components/icons/InstagramIcon';
+import TikTokIcon from '@/components/icons/TikTokIcon';
 
 const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
 
-export default function MemberCard({ member }) {
-  const {
-    name,
-    role,
-    category,
-    bio,
-    avatar,
-    initials,
-    tags = [],
-    badge = 'Core',
-    socials = {},
-  } = member;
+const SOCIAL_LINKS = [
+  { key: 'credly', label: 'Credly', icon: Award },
+  { key: 'linkedin', label: 'LinkedIn', icon: Linkedin },
+  { key: 'github', label: 'GitHub', icon: Github },
+  { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
+  { key: 'tiktok', label: 'TikTok', icon: TikTokIcon },
+  { key: 'email', label: 'Correo', icon: Mail },
+];
 
-  const accent = member.accentHex || (badge === 'Lead' ? '#f59e0b' : '#42b4ff');
+function Avatar({ member, accent, size }) {
+  const { avatar, name, initials } = member;
+  const box = `${size} rounded-2xl border-2 shadow-lg`;
+
+  return avatar ? (
+    <img
+      src={avatar}
+      alt={name}
+      className={`${box} object-cover object-top`}
+      style={{ borderColor: tint(accent, 55), boxShadow: `0 8px 30px -8px ${tint(accent, 50)}` }}
+    />
+  ) : (
+    <div
+      className={`${box} flex items-center justify-center font-bold font-mono`}
+      style={{ color: accent, background: tint(accent, 12), borderColor: tint(accent, 35) }}
+    >
+      {initials || 'SBG'}
+    </div>
+  );
+}
+
+export default function MemberCard({ member, compact = false }) {
+  const { name, role, career, bio, favoriteAws, quote, hobby, passion, socials = {} } = member;
+  const accent = member.accentHex || '#42b4ff';
+
+  const funFacts = [
+    favoriteAws && { id: 'aws', label: 'AWS fav', icon: Cloud, title: 'Servicio AWS favorito', value: favoriteAws, color: '#ff9900' },
+    quote && { id: 'quote', label: 'Frase', icon: Quote, title: 'Frase que lo inspira', value: `“${quote}”`, color: '#42b4ff' },
+    hobby && { id: 'hobby', label: 'Hobby', icon: Film, title: 'Hobby', value: hobby, color: '#ad5cff' },
+    passion && { id: 'passion', label: 'Le gusta', icon: Compass, title: 'Pasión e intereses', value: passion, color: '#00e582' },
+  ].filter(Boolean);
+
+  // The first fact is open by default so the card never shows an empty gap.
+  const [activeFact, setActiveFact] = useState(funFacts[0]?.id);
+  const selectedFact = funFacts.find((f) => f.id === activeFact);
+  const socialLinks = SOCIAL_LINKS.filter((s) => socials[s.key]);
 
   return (
-    <div
+    <article
       style={{ '--accent': accent }}
-      className="group relative rounded-2xl bg-[#141b24] border border-[#253241] overflow-hidden p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl"
+      className={`relative rounded-3xl bg-gradient-to-b from-[#161e29] to-[#10161f] border border-[#253241] overflow-hidden flex flex-col ${
+        compact ? 'p-5' : 'p-5 sm:p-6'
+      }`}
     >
-      {/* Accent strip + soft glow from the top */}
-      <div 
-        className="absolute inset-x-0 top-0 h-1" 
-        style={{ background: `linear-gradient(90deg, ${accent}, ${tint(accent, 15)})` }} 
-      />
+      {/* Accent strip with a light sweep + soft glow */}
       <div
-        className="absolute inset-x-0 top-0 h-36 opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at top left, ${tint(accent, 15)}, transparent 70%)` }}
-      />
+        className="absolute inset-x-0 top-0 h-1 overflow-hidden"
+        style={{ background: accent }}
+      >
+        {!compact && <div className="absolute top-0 h-full w-24 bg-white/90 animate-beam-sweep blur-[1px]" />}
+      </div>
       <div
-        className="absolute inset-0 rounded-2xl border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{ borderColor: tint(accent, 45) }}
+        className="absolute inset-x-0 top-0 h-36 pointer-events-none"
+        style={{ background: `radial-gradient(ellipse at top, ${tint(accent, 16)}, transparent 70%)` }}
       />
 
-      {/* Card Header: Avatar + Status Badge */}
-      <div className="relative">
-        <div className="flex items-start justify-between gap-4 mb-5">
-          {/* Avatar / Fallback Placeholder */}
-          <div className="relative">
-            {avatar ? (
-              <img
-                src={avatar}
-                alt={name}
-                className="w-16 h-16 rounded-2xl object-cover border-2 shadow-md group-hover:scale-105 transition-transform duration-300"
-                style={{ borderColor: tint(accent, 40) }}
-              />
-            ) : (
-              <div 
-                className="w-16 h-16 rounded-2xl border-2 flex items-center justify-center text-xl font-bold font-mono shadow-inner group-hover:scale-105 transition-transform duration-300"
-                style={{ color: accent, background: tint(accent, 12), borderColor: tint(accent, 35) }}
-              >
-                <span>{initials || 'SBG'}</span>
-              </div>
-            )}
-            
-            {/* Online/Active Badge Indicator */}
-            <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#0b0f15] border-2 border-[#141b24] flex items-center justify-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            </div>
-          </div>
-
-          {/* Role Badge */}
-          <span 
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider border shadow-sm"
-            style={{ color: accent, background: tint(accent, 10), borderColor: tint(accent, 30) }}
-          >
-            <Sparkles className="w-3 h-3" style={{ color: accent }} />
-            {badge}
-          </span>
-        </div>
-
-        {/* Member Details */}
-        <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-white transition-colors leading-tight mb-1">
-          {name}
-        </h4>
-        <p 
-          className="text-xs font-semibold font-mono uppercase tracking-wide mb-3"
-          style={{ color: accent }}
-        >
+      {/* Identity */}
+      <div className="relative flex flex-col items-center text-center pt-2">
+        <Avatar member={member} accent={accent} size={compact ? 'w-16 h-16 text-lg' : 'w-20 h-20 text-xl'} />
+        <h3 className={`font-bold text-white leading-tight mt-4 ${compact ? 'text-base' : 'text-lg'}`}>{name}</h3>
+        <p className="text-[11px] font-semibold font-mono uppercase tracking-wider mt-1.5" style={{ color: accent }}>
           {role}
         </p>
-
-        {/* Bio / Description */}
-        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
-          {bio}
-        </p>
-
-        {/* Tags */}
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="px-2 py-0.5 rounded-md bg-[#0f151e] border border-[#253241] text-[10px] text-slate-400 font-mono"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
+        {career && (
+          <p className={`text-slate-400 mt-2.5 ${compact ? 'text-[11px] leading-snug' : 'inline-flex items-center gap-1.5 text-xs'}`}>
+            {!compact && <GraduationCap className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />}
+            {career}
+          </p>
         )}
       </div>
 
-      {/* Footer Social Links */}
-      <div className="relative pt-4 border-t border-[#253241]/70 flex items-center justify-between mt-auto">
-        <span className="text-[11px] text-slate-400 font-mono flex items-center gap-1">
-          <UserCheck className="w-3.5 h-3.5 text-slate-400" />
-          {category}
-        </span>
+      {!compact && (
+        <>
+          <p className="relative text-[13px] text-slate-300 leading-relaxed text-center mt-3">{bio}</p>
 
-        <div className="flex items-center gap-2">
-          {socials.credly && (
-            <a
-              href={socials.credly}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Credly de ${name}`}
-              title="Ver Badges en Credly"
-              className="p-1.5 rounded-lg bg-[#0f151e] border border-amber-500/30 text-amber-400 hover:text-white hover:border-amber-400 hover:bg-amber-500/20 transition-all shadow-sm"
-            >
-              <Award className="w-3.5 h-3.5" />
-            </a>
+          {/* Fun facts: tabs + always-visible panel */}
+          {selectedFact && (
+            <div className="relative mt-4">
+              <div role="tablist" aria-label={`Datos curiosos de ${name}`} className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#0b1017] border border-[#253241]">
+                {funFacts.map((fact) => {
+                  const isSelected = fact.id === activeFact;
+                  return (
+                    <button
+                      key={fact.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveFact(fact.id)}
+                      className={`flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                        isSelected ? 'bg-[#1c2633] text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <fact.icon className="w-3 h-3 shrink-0" style={{ color: fact.color }} />
+                      <span className="whitespace-nowrap">{fact.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                key={selectedFact.id}
+                role="tabpanel"
+                className="mt-2 px-3.5 py-2.5 rounded-xl border-l-2 bg-[#0f151e]/80 min-h-[60px] animate-fact-in"
+                style={{ borderColor: selectedFact.color }}
+              >
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider mb-1" style={{ color: selectedFact.color }}>
+                  {selectedFact.title}
+                </div>
+                <p className="text-xs text-slate-200 leading-snug">{selectedFact.value}</p>
+              </div>
+            </div>
           )}
-          {socials.linkedin && (
-            <a
-              href={socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`LinkedIn de ${name}`}
-              className="p-1.5 rounded-lg bg-[#0f151e] border border-[#253241] text-slate-400 hover:text-white hover:border-[#0a66c2] hover:bg-[#0a66c2]/20 transition-all shadow-sm"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-            </a>
+
+          {/* Socials */}
+          {socialLinks.length > 0 && (
+            <div className="relative flex items-center justify-center gap-2 mt-4 pt-4 border-t border-[#253241]/70">
+              {socialLinks.map(({ key, label, icon: Icon }) => (
+                <a
+                  key={key}
+                  href={key === 'email' ? `mailto:${socials.email}` : socials[key]}
+                  target={key === 'email' ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={`${label} de ${name}`}
+                  title={label}
+                  className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#0f151e] border border-[#253241] text-slate-400 hover:text-white hover:border-[color:var(--accent)] hover:-translate-y-0.5 transition-all"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </a>
+              ))}
+            </div>
           )}
-          {socials.github && (
-            <a
-              href={socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`GitHub de ${name}`}
-              className="p-1.5 rounded-lg bg-[#0f151e] border border-[#253241] text-slate-400 hover:text-white hover:border-slate-400 hover:bg-white/10 transition-all shadow-sm"
-            >
-              <Github className="w-3.5 h-3.5" />
-            </a>
-          )}
-          {socials.email && (
-            <a
-              href={`mailto:${socials.email}`}
-              aria-label={`Enviar correo a ${name}`}
-              className="p-1.5 rounded-lg bg-[#0f151e] border border-[#253241] text-slate-400 hover:text-white hover:border-[#42b4ff] hover:bg-[#42b4ff]/20 transition-all shadow-sm"
-            >
-              <Mail className="w-3.5 h-3.5" />
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
+        </>
+      )}
+    </article>
   );
 }

@@ -106,19 +106,6 @@
     margin-top: 0.125rem;
   }
 
-  .nav-cta-button {
-    font-size: 13px;
-    font-weight: 700;
-    padding: 0.4rem 0.95rem;
-    background: linear-gradient(135deg, #42b4ff 0%, #008be3 100%);
-    color: #0b0f15;
-    box-shadow: 0 0 16px rgba(66, 180, 255, 0.35);
-  }
-  .nav-cta-button:hover {
-    background: linear-gradient(135deg, #60c3ff 0%, #1a9cf0 100%);
-    box-shadow: 0 0 22px rgba(66, 180, 255, 0.5);
-  }
-
   /* =========================================
      HERO SCOPED STYLES
      ========================================= */
@@ -165,16 +152,6 @@
     }
   }
 
-  .btn-gradient-cyan {
-    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-xl font-bold text-[#0b0f15] bg-gradient-to-r from-[#42b4ff] via-[#38bdf8] to-[#60a5fa] hover:from-[#60c3ff] hover:to-[#93c5fd] shadow-xl shadow-[#42b4ff]/30 hover:shadow-[#42b4ff]/50 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs;
-  }
-  @media (min-width: 640px) {
-    .btn-gradient-cyan {
-      padding: 0.875rem 2rem;
-      font-size: 0.875rem;
-    }
-  }
-
   .banner-fade-bottom {
     background: linear-gradient(to top, #0b0f15 0%, rgba(11, 15, 21, 0.95) 25%, rgba(11, 15, 21, 0.75) 55%, rgba(11, 15, 21, 0.3) 80%, transparent 100%);
   }
@@ -192,24 +169,6 @@
 .bg-pixel-dots {
   background-image: radial-gradient(rgba(66, 180, 255, 0.15) 1px, transparent 1px);
   background-size: 24px 24px;
-}
-
-.glow-pill {
-  position: relative;
-}
-.glow-pill::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(90deg, #42b4ff, #2563eb, #ff9900);
-  border-radius: inherit;
-  z-index: -1;
-  filter: blur(8px);
-  opacity: 0.4;
-  transition: opacity 0.3s ease;
-}
-.glow-pill:hover::before {
-  opacity: 0.8;
 }
 
 /* Custom scrollbar */
@@ -257,4 +216,117 @@
 
 .animate-shake {
   animation: lockShake 0.4s ease-in-out;
+}
+
+/* =========================================
+   3D CAROUSEL DESIGNER TRANSITIONS
+   ========================================= */
+@keyframes carouselSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(45px) scale(0.93) rotateY(-6deg);
+    filter: blur(5px);
+  }
+  60% {
+    transform: translateX(-3px) scale(1.01) rotateY(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotateY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes carouselSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-45px) scale(0.93) rotateY(6deg);
+    filter: blur(5px);
+  }
+  60% {
+    transform: translateX(3px) scale(1.01) rotateY(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotateY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes carouselSideLeftIn {
+  0% {
+    opacity: 0;
+    transform: translateX(35px) scale(0.88);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateX(0) scale(0.95);
+  }
+}
+
+@keyframes carouselSideRightIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(0.88);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateX(0) scale(0.95);
+  }
+}
+
+@keyframes beamSweep {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    left: 200%;
+    opacity: 0;
+  }
+}
+
+.animate-carousel-slide-right {
+  animation: carouselSlideRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-carousel-slide-left {
+  animation: carouselSlideLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-carousel-side-left {
+  animation: carouselSideLeftIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-carousel-side-right {
+  animation: carouselSideRightIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-beam-sweep {
+  animation: beamSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes factIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fact-in {
+  animation: factIn 0.25s ease-out both;
+}
+
+/* Floating AWS service icons in the page background (FloatingAwsIcons) */
+@keyframes awsFloat {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(6px, -14px) rotate(4deg); }
+}
+.aws-float {
+  animation: awsFloat var(--float-dur, 18s) ease-in-out var(--float-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aws-float { animation: none; }
 }

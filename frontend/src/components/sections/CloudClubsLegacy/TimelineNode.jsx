@@ -14,7 +14,10 @@ export default function TimelineNode({ milestone, index, totalMilestones, onOpen
     <div className="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start">
       {/* Node Number & Icon */}
       <div className="flex items-center md:items-start gap-4 md:w-16 md:shrink-0 relative z-10">
-        <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 border ${accentBg} ${accentBorder} backdrop-blur-sm shadow-xl bg-[#0f151e]`}>
+        <div className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border ${accentBg} ${accentBorder} backdrop-blur-sm shadow-xl bg-[#0f151e]`}>
+          <span className="absolute top-0 left-0 w-6 h-6 grid place-items-center bg-[#42b4ff] text-[#161d26] font-mono text-[10px] font-semibold">
+            {milestone.step || String(index + 1).padStart(2, '0')}
+          </span>
           <Icon className={`w-7 h-7 sm:w-8 sm:h-8 ${accentColor}`} />
         </div>
       </div>
