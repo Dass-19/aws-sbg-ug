@@ -12,3 +12,4 @@ export * from './heroData';
 export * from './redemptionData';
 export * from './socialData';
 export * from './stepsData';
+export * from './teamData';

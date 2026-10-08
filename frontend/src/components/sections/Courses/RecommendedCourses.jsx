@@ -12,7 +12,7 @@ export default function RecommendedCourses() {
     : RECOMMENDED_COURSES.filter(c => c.category === filter);
 
   return (
-    <section id="recomendaciones" className="py-14 sm:py-20 bg-gradient-to-b from-[#0c111a] via-[#141b28] to-[#0a0e17] relative overflow-hidden">
+    <section id="recomendaciones" className="py-6 sm:py-10 bg-gradient-to-b from-[#0c111a] via-[#141b28] to-[#0a0e17] relative overflow-hidden">
       {/* Dynamic ambient glows */}
       <div className="absolute top-1/4 -right-20 w-[500px] h-[350px] bg-indigo-600/15 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-[#ff9900]/13 blur-[130px] rounded-full pointer-events-none -z-10" />

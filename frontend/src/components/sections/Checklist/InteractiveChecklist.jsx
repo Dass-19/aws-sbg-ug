@@ -92,7 +92,7 @@ export default function InteractiveChecklist() {
   const progressPercent = Math.round((completedCount / tasks.length) * 100);
 
   return (
-    <section id="tracker" className="py-14 sm:py-20 bg-gradient-to-b from-[#0b1018] via-[#131c2a] to-[#0c111a] relative overflow-hidden">
+    <section id="tracker" className="py-4 sm:py-8 bg-gradient-to-b from-[#0b1018] via-[#131c2a] to-[#0c111a] relative overflow-hidden">
       {/* Ambient glows */}
       <div className="absolute top-1/3 -left-20 w-[500px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 -right-20 w-[450px] h-[350px] bg-cyan-500/15 blur-[120px] rounded-full pointer-events-none -z-10" />

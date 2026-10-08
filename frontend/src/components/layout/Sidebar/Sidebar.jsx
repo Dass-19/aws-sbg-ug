@@ -7,6 +7,7 @@ import SidebarFlyout from './SidebarFlyout';
 export default function Sidebar({
   standaloneItems,
   modules,
+  bottomItems = [],
   onItemClick,
 }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -121,6 +122,7 @@ export default function Sidebar({
           <SidebarNavItems
             standaloneItems={standaloneItems}
             modules={modules}
+            bottomItems={bottomItems}
             expandedModules={expandedModules}
             currentPath={currentPath}
             onToggleModule={toggleModule}
@@ -129,7 +131,7 @@ export default function Sidebar({
         ) : (
           /* Collapsed Mode: Icon Buttons triggering flyouts */
           <div className="space-y-2">
-            {/* Standalone items */}
+            {/* Standalone items (Top) */}
             {standaloneItems.map((item) => {
               const Icon = item.icon;
 
@@ -184,6 +186,36 @@ export default function Sidebar({
                 </div>
               );
             })}
+
+            {/* Bottom Standalone Items (e.g. Contacto) */}
+            {bottomItems.length > 0 && (
+              <div className="pt-1 border-t border-[#253241]/60 space-y-1">
+                {bottomItems.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <NavLink
+                      key={item.id}
+                      to={item.path}
+                      end={item.path === '/contacto'}
+                      onClick={() => {
+                        if (onItemClick) onItemClick();
+                      }}
+                      title={item.label}
+                      className={({ isActive }) =>
+                        `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                          isActive
+                            ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40 shadow-[0_0_15px_rgba(66,180,255,0.25)]'
+                            : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
+                        }`
+                      }
+                    >
+                      <Icon className="w-5 h-5 shrink-0" />
+                    </NavLink>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Flyout Window on Click in Collapsed Mode */}
             {isCollapsed && openFlyout && (

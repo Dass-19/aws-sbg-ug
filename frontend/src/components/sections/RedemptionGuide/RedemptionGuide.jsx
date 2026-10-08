@@ -8,7 +8,7 @@ export default function RedemptionGuide() {
   return (
     <section
       id="canje-codigo"
-      className="py-16 sm:py-24 bg-gradient-to-b from-[#0d1219] via-[#101620] to-[#0d1219] relative overflow-hidden"
+      className="py-6 sm:py-10 bg-gradient-to-b from-[#0d1219] via-[#101620] to-[#0d1219] relative overflow-hidden"
     >
       {/* Background circuit grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none" />

@@ -4,6 +4,8 @@ import { AppLayout } from '@/components';
 import {
   HomePage,
   AboutPage,
+  TeamPage,
+  ContactPage,
   LegacyPage,
   EventsPage,
   GalleryPage,
@@ -25,6 +27,10 @@ export default function App() {
           {/* Main Community Routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/nosotros" element={<AboutPage />} />
+          <Route path="/equipo" element={<TeamPage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/contacto" element={<ContactPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/legado" element={<LegacyPage />} />
           <Route path="/eventos" element={<EventsPage />} />
           <Route path="/galeria" element={<GalleryPage />} />

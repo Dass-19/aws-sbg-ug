@@ -1,53 +1,83 @@
 import React from 'react';
+import { ChevronRight } from 'lucide-react';
 
-export default function TimelineNode({ milestone, index, isLast }) {
+export default function TimelineNode({ milestone, index, totalMilestones, onOpenLightbox }) {
   const Icon = milestone.icon;
-  const isEven = index % 2 === 0;
+  const hasImages = milestone.images?.length > 0;
+  const isLast = index === totalMilestones - 1;
+
+  const accentColor = milestone.accentColor || (isLast ? 'text-emerald-400' : 'text-[#42b4ff]');
+  const accentBg = milestone.accentBg || (isLast ? 'bg-emerald-500/10' : 'bg-[#42b4ff]/10');
+  const accentBorder = milestone.accentBorder || (isLast ? 'border-emerald-500/30' : 'border-[#42b4ff]/30');
 
   return (
-    <div className="relative flex flex-col md:flex-row items-start group">
-      {/* Central Cyber Node / Badge */}
-      <div className="hidden md:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-0 bottom-0 z-20">
-        <div className="w-10 h-10 rounded-full bg-[#0b0f15] border-2 border-[#6366f1] group-hover:border-[#42b4ff] flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.4)] group-hover:shadow-[0_0_20px_rgba(66,180,255,0.6)] group-hover:scale-110 transition-all duration-300">
-          <Icon className="w-5 h-5 text-[#818cf8] group-hover:text-[#42b4ff] transition-colors" />
+    <div className="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+      {/* Node Number & Icon */}
+      <div className="flex items-center md:items-start gap-4 md:w-16 md:shrink-0 relative z-10">
+        <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 border ${accentBg} ${accentBorder} backdrop-blur-sm shadow-xl bg-[#0f151e]`}>
+          <Icon className={`w-7 h-7 sm:w-8 sm:h-8 ${accentColor}`} />
         </div>
-        {!isLast && (
-          <div className="w-[2px] flex-1 bg-gradient-to-b from-[#6366f1]/60 via-[#42b4ff]/40 to-[#6366f1]/20 my-2" />
-        )}
       </div>
 
-      {/* Card Content (Alternating Left / Right on Desktop) */}
-      <div
-        className={`w-full md:w-[45%] mb-8 md:mb-12 ${
-          isEven ? 'md:mr-auto md:text-right' : 'md:ml-auto md:text-left'
-        }`}
-      >
-        <div
-          className={`p-6 rounded-2xl bg-[#161d26]/85 border ${milestone.accentColor} ${milestone.glow} transition-all duration-300 group-hover:border-[#42b4ff]/60`}
-        >
-          {/* Node Header on mobile */}
-          <div className={`flex items-center gap-2.5 mb-2.5 ${isEven ? 'md:justify-end' : 'md:justify-start'}`}>
-            <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${milestone.badgeColor}`}>
-              {milestone.badge}
-            </span>
-            <span className="text-xs font-mono text-slate-400 font-semibold">
-              {milestone.year}
-            </span>
-          </div>
+      {/* Content (Title, Phase & Bullets) */}
+      <div className={`${hasImages ? 'md:w-1/3' : 'md:flex-1 max-w-2xl'} pt-1`}>
+        <div className={`text-xs sm:text-sm font-bold font-mono tracking-widest ${accentColor} mb-1.5`}>
+          {milestone.phase || `HITO ${milestone.step || index + 1}`}
+        </div>
+        <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 leading-snug">
+          {milestone.title}
+        </h3>
 
-          <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-[#42b4ff] transition-colors">
-            {milestone.title}
-          </h4>
-
-          <p className="text-xs font-mono text-[#818cf8] mt-1 mb-2">
-            {milestone.subtitle}
-          </p>
-
+        {milestone.bullets && milestone.bullets.length > 0 ? (
+          <ul className="space-y-2.5">
+            {milestone.bullets.map((bullet, bIdx) => (
+              <li key={bIdx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <ChevronRight className={`w-3.5 h-3.5 ${accentColor} shrink-0 mt-1`} />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {milestone.description}
           </p>
-        </div>
+        )}
+
+        {milestone.tip && (
+          <div className="mt-4 p-3 rounded-xl bg-[#0f151e] border border-[#253241] text-xs sm:text-sm text-[#60c3ff] leading-relaxed">
+            {milestone.tip}
+          </div>
+        )}
       </div>
+
+      {/* Images gallery (Right Column) */}
+      {hasImages && (
+        <div className="w-full md:w-auto md:flex-1 overflow-hidden">
+          <div className="flex gap-4">
+            {milestone.images.map((img, imgIdx) => (
+              <div
+                key={imgIdx}
+                className="pixel-corners relative rounded-xl overflow-hidden border border-[#253241] shrink-0 w-full md:w-[400px] cursor-pointer group shadow-2xl transition-transform duration-300 hover:scale-[1.02] hover:border-[#42b4ff]/60 snap-center bg-[#0f151e]"
+                onClick={() => onOpenLightbox(img)}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt || milestone.title}
+                  className="w-full h-auto object-cover max-h-72 select-none"
+                  loading="lazy"
+                />
+
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#42b4ff]/0 group-hover:bg-[#42b4ff]/15 transition-colors duration-300 flex items-center justify-center">
+                  <span className="opacity-0 group-hover:opacity-100 bg-[#161d26]/90 text-white px-4 py-2 rounded-lg backdrop-blur-sm transition-opacity duration-300 font-medium text-xs sm:text-sm shadow-xl border border-[#42b4ff]/50">
+                    Ampliar foto
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

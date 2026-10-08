@@ -10,11 +10,14 @@ import {
   CheckSquare,
   BookOpen,
   HelpCircle,
+  UserCheck,
+  Mail,
 } from 'lucide-react';
 
 export const NAV_LINKS = [
   { label: 'Inicio', path: '/' },
   { label: 'Quiénes Somos', path: '/nosotros' },
+  { label: 'Core Team', path: '/equipo' },
   { label: 'Origen Cloud Clubs', path: '/legado' },
   { label: 'Eventos & Workshops', path: '/eventos' },
   { label: 'Galería de Fotos', path: '/galeria' },
@@ -23,12 +26,13 @@ export const NAV_LINKS = [
   { label: 'Verificación SheerID', path: '/rewards/verificacion' },
   { label: 'Guía de Canje', path: '/rewards/canje' },
   { label: 'Checklist de Metas', path: '/rewards/checklist' },
+  { label: 'Contacto & Canales', path: '/contacto' },
 ];
 
 export const STANDALONE_NAV_ITEMS = [
   {
     id: 'community-home',
-    label: 'Inicio Comunidad',
+    label: 'Inicio',
     path: '/',
     icon: Compass,
   },
@@ -43,31 +47,31 @@ export const NAV_MODULES = [
     items: [
       {
         id: 'nav-about',
-        label: 'Sobre Nosotros & Pilares',
+        label: 'Nosotros',
         path: '/nosotros',
         icon: Users,
       },
       {
+        id: 'nav-team',
+        label: 'SBG Core Team',
+        path: '/equipo',
+        icon: UserCheck,
+      },
+      {
         id: 'nav-legacy',
-        label: 'Origen Cloud Clubs & Posta',
+        label: 'Legado',
         path: '/legado',
         icon: Flame,
       },
       {
         id: 'nav-events',
-        label: 'Eventos & Community Days',
+        label: 'Eventos',
         path: '/eventos',
         icon: Calendar,
       },
       {
-        id: 'nav-gallery',
-        label: 'Galería de Fotos',
-        path: '/galeria',
-        icon: Image,
-      },
-      {
         id: 'nav-badges',
-        label: 'Badges & Insignias',
+        label: 'Badges',
         path: '/badges',
         icon: Award,
       },
@@ -81,25 +85,25 @@ export const NAV_MODULES = [
     items: [
       {
         id: 'nav-rewards-overview',
-        label: 'Beneficios $30 + 12M',
+        label: 'Beneficios Estudiantiles',
         path: '/rewards',
         icon: Gift,
       },
       {
         id: 'nav-verify-steps',
-        label: 'Pasos de Verificación SheerID',
+        label: 'Verificación SheerID',
         path: '/rewards/verificacion',
         icon: ShieldCheck,
       },
       {
         id: 'nav-redemption-guide',
-        label: 'Guía de Canje (Capturas)',
+        label: 'Canje de Beneficios',
         path: '/rewards/canje',
         icon: Compass,
       },
       {
         id: 'nav-checklist',
-        label: 'Checklist Interactiva',
+        label: 'Tú avance',
         path: '/rewards/checklist',
         icon: CheckSquare,
       },
@@ -111,10 +115,19 @@ export const NAV_MODULES = [
       },
       {
         id: 'nav-faq',
-        label: 'Preguntas Frecuentes (FAQ)',
+        label: 'FAQ',
         path: '/rewards/faq',
         icon: HelpCircle,
       },
     ],
+  },
+];
+
+export const BOTTOM_NAV_ITEMS = [
+  {
+    id: 'community-contact',
+    label: 'Contacto',
+    path: '/contacto',
+    icon: Mail,
   },
 ];

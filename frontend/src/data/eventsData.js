@@ -1,3 +1,8 @@
+/**
+ * eventsData.js - Eventos organizados y apoyados por AWS SBG UG
+ * Incluye galerías de fotos por evento para apertura en modal.
+ */
+
 export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-316660032',
@@ -20,6 +25,21 @@ export const ORGANIZED_EVENTS = [
     tags: ['Cloud Practitioner', 'Cloud Club Origin', 'Certificación', 'Paúl Rizo'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316660032/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community_day_ug.jpg',
+        title: 'Foto Oficial · Encuentro de la Comunidad UG',
+        caption: 'Miembros y líderes de la comunidad estudiantil de AWS reunidos frente al edificio de la FCMF.',
+      },
+      {
+        image: '/images/community/step2_certifications.png',
+        caption: 'Estudiantes certificados compartiendo recomendaciones y bancos de preguntas.',
+      },
+      {
+        image: '/images/aws_ug_banner.png',
+        caption: 'Presentación y ruta oficial para rendir el examen AWS Certified Cloud Practitioner.',
+      },
+    ],
   },
   {
     id: 'meetup-316207246',
@@ -41,6 +61,17 @@ export const ORGANIZED_EVENTS = [
     tags: ['Serverless', 'DynamoDB', 'AWS Lambda', 'API Gateway'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316207246/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community/step1_share_learning.png',
+        title: 'Laboratorio Práctico Serverless',
+        caption: 'Sesión en vivo de modelado NoSQL y funciones AWS Lambda con Node.js y Python.',
+      },
+      {
+        image: '/images/aws_ug_banner.png',
+        caption: 'Diagrama de arquitectura del Campus Event Tracker en AWS.',
+      },
+    ],
   },
   {
     id: 'meetup-315602173',
@@ -62,6 +93,17 @@ export const ORGANIZED_EVENTS = [
     tags: ['Presencial UG', 'FCMF', 'Fundamentos', 'Builder Center'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/315602173/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community_day_ug.jpg',
+        title: 'Encuentro Presencial en la FCMF',
+        caption: 'Estudiantes de ingeniería participando en la jornada presencial de fundamentos AWS.',
+      },
+      {
+        image: '/images/community/step2_student_rewards.png',
+        caption: 'Activación colectiva de beneficios estudiantiles de $30 en créditos y suscripciones.',
+      },
+    ],
   },
   {
     id: 'meetup-313959184',
@@ -83,6 +125,17 @@ export const ORGANIZED_EVENTS = [
     tags: ['AWS Lambda', 'APIs', 'Producción', 'Cost Optimization'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313959184/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community/step1_share_learning.png',
+        title: 'Masterclass Serverless en Vivo',
+        caption: 'Despliegue y optimización de funciones Lambda con monitoreo en Amazon CloudWatch.',
+      },
+      {
+        image: '/images/aws_ug_banner.png',
+        caption: 'Patrones de arquitectura Serverless y microservicios escalables.',
+      },
+    ],
   },
   {
     id: 'meetup-313645374',
@@ -104,6 +157,13 @@ export const ORGANIZED_EVENTS = [
     tags: ['AWS Console', 'Free Tier', 'IAM', 'Beginners'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313645374/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community/step1_share_learning.png',
+        title: 'Exploración de la Consola de AWS',
+        caption: 'Paso a paso navegando por la consola, creando usuarios IAM y activando MFA.',
+      },
+    ],
   },
   {
     id: 'meetup-312069347',
@@ -125,6 +185,17 @@ export const ORGANIZED_EVENTS = [
     tags: ['Amazon Bedrock', 'GenAI', 'Agentes IA', 'Cloud Club'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/312069347/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community/step1_share_learning.png',
+        title: 'Agentes de IA en Amazon Bedrock',
+        caption: 'Demostración de prompts, bases de conocimiento RAG y agentes interactivos en AWS.',
+      },
+      {
+        image: '/images/aws_ug_banner.png',
+        caption: 'Arquitectura generativa con Amazon Titan y Claude en Bedrock.',
+      },
+    ],
   },
   {
     id: 'meetup-309810585',
@@ -146,6 +217,17 @@ export const ORGANIZED_EVENTS = [
     tags: ['Inaugural', 'Amazon S3', 'Certificaciones', 'Cloud Club UG'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/309810585/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community_day_ug.jpg',
+        title: 'Sesión Inaugural del Club',
+        caption: 'Lanzamiento del capítulo estudiantil en la Universidad de Guayaquil.',
+      },
+      {
+        image: '/images/aws_ug_banner.png',
+        caption: 'Presentación oficial de la comunidad y primeros objetivos.',
+      },
+    ],
   },
 ];
 
@@ -170,7 +252,18 @@ export const SUPPORTED_EVENTS = [
     ],
     tags: ['Community Day', 'AWS UG Ecuador', 'Logística', 'Networking'],
     link: 'https://www.linkedin.com/company/aws-sbg-at-universidad-de-guayaquil',
-    actionLabel: 'Ver Publicación en LinkedIn',
+    actionLabel: 'Ver en LinkedIn',
+    gallery: [
+      {
+        image: '/images/community_day_ug.jpg',
+        title: 'Delegación UG en Community Day Ecuador',
+        caption: 'Equipo estudiantil y organizadores presentes en el evento nacional de AWS.',
+      },
+      {
+        image: '/images/brand-asset-logo-76cfb827-20260913T184913.png',
+        caption: 'Identidad y acreditación oficial de la delegación universitaria.',
+      },
+    ],
   },
   {
     id: 'sup-meetups-conjuntos',
@@ -192,6 +285,13 @@ export const SUPPORTED_EVENTS = [
     tags: ['User Group', 'Meetup Conjunto', 'DevOps', 'GenAI'],
     link: 'https://www.meetup.com/es-es/aws-cloud-club-at-universidad-de-guayaquil/',
     actionLabel: 'Ver en Meetup',
+    gallery: [
+      {
+        image: '/images/community/step1_share_learning.png',
+        title: 'Meetup Conjunto Profesional & Estudiantil',
+        caption: 'Compartiendo sesiones técnicas con la comunidad nacional de AWS.',
+      },
+    ],
   },
   {
     id: 'sup-feria-fcmf',
@@ -212,6 +312,17 @@ export const SUPPORTED_EVENTS = [
     ],
     tags: ['FCMF', 'Feria Tecnológica', 'Innovación', 'Proyectos UG'],
     link: 'https://www.instagram.com/aws_sbg_ug/',
-    actionLabel: 'Ver Resumen en Instagram',
+    actionLabel: 'Ver en Instagram',
+    gallery: [
+      {
+        image: '/images/community_day_ug.jpg',
+        title: 'Feria Tecnológica FCMF',
+        caption: 'Stand de proyectos y asesoría técnica de arquitecturas en la nube.',
+      },
+      {
+        image: '/images/community/step2_certifications.png',
+        caption: 'Premiación y entrega de vouchers y recursos a proyectos destacados.',
+      },
+    ],
   },
 ];

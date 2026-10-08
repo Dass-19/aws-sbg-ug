@@ -3,8 +3,8 @@ import { X, Award, Upload, Check, Link2, Sparkles, Terminal } from 'lucide-react
 
 export default function UploadBadgeModal({ isOpen, onClose, onAddBadge }) {
   const [title, setTitle] = useState('');
-  const [issuer, setIssuer] = useState('Amazon Web Services / Credly');
-  const [category, setCategory] = useState('sbg');
+  const [issuer, setIssuer] = useState('AWS Community');
+  const [category, setCategory] = useState('sbg-leadership');
   const [date, setDate] = useState('2026');
   const [description, setDescription] = useState('');
   const [verifyUrl, setVerifyUrl] = useState('');
@@ -17,23 +17,21 @@ export default function UploadBadgeModal({ isOpen, onClose, onAddBadge }) {
     if (!title.trim()) return;
 
     const categoryLabels = {
-      'cloud-clubs': 'Era AWS Cloud Club',
-      'sbg': 'Era AWS SBG',
-      'certifications': 'Certificaciones Oficiales',
-      'quest': 'Cloud Quest & Skills',
+      'sbg-leadership': 'AWS Student Builder Group',
+      'cloud-clubs': 'AWS Cloud Club',
     };
 
     const newBadge = {
       id: `custom-badge-${Date.now()}`,
       title: title.trim(),
-      issuer: issuer.trim() || 'Comunidad AWS UG',
-      era: category,
+      issuer: issuer.trim() || 'AWS Community',
+      era: category === 'cloud-clubs' ? 'cloud-clubs' : 'sbg',
       category,
-      categoryLabel: categoryLabels[category] || 'Insignia de la Comunidad',
+      categoryLabel: categoryLabels[category] || 'AWS Community',
       date: date.trim() || '2026',
-      description: description.trim() || 'Insignia oficial registrada por miembros de la comunidad AWS UG.',
+      description: description.trim() || 'Insignia oficial registrada por la comunidad.',
       badgeIcon,
-      accentColor: category === 'cloud-clubs' ? 'border-indigo-500/40 text-indigo-400 bg-indigo-500/10' : 'border-sky-500/40 text-sky-400 bg-sky-500/10',
+      accentColor: category === 'cloud-clubs' ? 'border-amber-400/40 text-amber-300 bg-amber-400/10' : 'border-sky-500/40 text-sky-400 bg-sky-500/10',
       glowColor: 'shadow-[0_0_20px_rgba(66,180,255,0.2)]',
       verifyUrl: verifyUrl.trim() || 'https://www.credly.com/',
       verified: true,
@@ -59,7 +57,7 @@ export default function UploadBadgeModal({ isOpen, onClose, onAddBadge }) {
                 Registrar Nueva Badge
               </h3>
               <span className="text-xs text-slate-400">
-                Insignias de Cloud Club, SBG o Certificaciones
+                Insignias de AWS SBG o AWS Cloud Club
               </span>
             </div>
           </div>
@@ -84,7 +82,7 @@ export default function UploadBadgeModal({ isOpen, onClose, onAddBadge }) {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ej. AWS Certified Solutions Architect Associate"
+              placeholder="Ej. AWS SBG Leader Badge"
               className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f15] border border-[#253241] focus:border-[#42b4ff] focus:outline-none text-sm text-white placeholder-slate-500"
             />
           </div>
@@ -92,17 +90,15 @@ export default function UploadBadgeModal({ isOpen, onClose, onAddBadge }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-mono text-slate-300 font-semibold mb-1">
-                Categoría / Era
+                Categoría / Programa
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl bg-[#0b0f15] border border-[#253241] focus:border-[#42b4ff] focus:outline-none text-xs text-white"
               >
-                <option value="sbg">Era AWS SBG</option>
-                <option value="cloud-clubs">Era AWS Cloud Club</option>
-                <option value="certifications">Certificación Oficial</option>
-                <option value="quest">Cloud Quest / Skills</option>
+                <option value="sbg-leadership">AWS Student Builder Group</option>
+                <option value="cloud-clubs">AWS Cloud Club</option>
               </select>
             </div>
 

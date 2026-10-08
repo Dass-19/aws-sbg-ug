@@ -2,11 +2,16 @@ import React from 'react';
 import EventsBlock from './EventsBlock';
 import { SectionHeader } from '@components/ui';
 import { ORGANIZED_EVENTS, SUPPORTED_EVENTS } from '@data';
-import { Calendar, Users, Terminal, Globe } from 'lucide-react';
+import { Terminal, Globe } from 'lucide-react';
 
 export default function EventsSection() {
   return (
-    <section id="eventos" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="eventos" className="relative py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+      {/* Dynamic ambient accent glows */}
+      <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-cyan-500/12 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-indigo-600/12 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute -bottom-10 left-1/3 w-[400px] h-[300px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+
       <SectionHeader
         badge="Actividades & Talleres"
         title="Eventos de la Comunidad"

@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Sidebar, MobileHeader } from './Sidebar';
-import { CommunityFooter } from './Footer';
 import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
-import { STANDALONE_NAV_ITEMS, NAV_MODULES } from '@data';
+import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@data';
 
 export default function AppLayout({ children }) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -37,6 +36,7 @@ export default function AppLayout({ children }) {
           <Sidebar
             standaloneItems={STANDALONE_NAV_ITEMS}
             modules={NAV_MODULES}
+            bottomItems={BOTTOM_NAV_ITEMS}
           />
         </div>
 
@@ -54,6 +54,7 @@ export default function AppLayout({ children }) {
               <Sidebar
                 standaloneItems={STANDALONE_NAV_ITEMS}
                 modules={NAV_MODULES}
+                bottomItems={BOTTOM_NAV_ITEMS}
                 onItemClick={handleCloseDrawer}
               />
             </div>
@@ -65,8 +66,6 @@ export default function AppLayout({ children }) {
           <main id="main-content" tabIndex="-1" className="flex-grow focus:outline-none">
             {children}
           </main>
-
-          <CommunityFooter />
         </div>
       </div>
     </div>

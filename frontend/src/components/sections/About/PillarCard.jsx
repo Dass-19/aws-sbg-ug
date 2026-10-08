@@ -1,19 +1,40 @@
 import React from 'react';
 
+const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
+
 export default function PillarCard({ pillar }) {
   const Icon = pillar.icon;
+  const accent = pillar.accentColorHex || '#42b4ff';
 
   return (
     <div
-      className={`p-6 rounded-2xl bg-[#161d26]/80 border ${pillar.borderColor} hover:border-[#42b4ff]/50 shadow-md ${pillar.glow} transition-all duration-300 flex flex-col justify-between group`}
+      style={{ '--accent': accent }}
+      className="relative p-6 rounded-2xl bg-[#141b24] border border-[#253241] overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
     >
-      <div>
+      {/* Accent strip & top glow */}
+      <div 
+        className="absolute inset-x-0 top-0 h-1" 
+        style={{ background: `linear-gradient(90deg, ${accent}, ${tint(accent, 15)})` }} 
+      />
+      <div
+        className="absolute inset-x-0 top-0 h-36 opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none"
+        style={{ background: `radial-gradient(ellipse at top left, ${tint(accent, 15)}, transparent 70%)` }}
+      />
+      <div
+        className="absolute inset-0 rounded-2xl border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+        style={{ borderColor: tint(accent, 45) }}
+      />
+
+      <div className="relative">
         {/* Icon & Badge Header */}
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#1c2430] to-[#0b0f15] border border-[#253241] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-          <Icon className={`w-6 h-6 ${pillar.accentColor}`} />
+        <div 
+          className="w-12 h-12 rounded-2xl border flex items-center justify-center mb-4 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300 shadow-md"
+          style={{ color: accent, background: tint(accent, 12), borderColor: tint(accent, 30) }}
+        >
+          <Icon className="w-6 h-6" />
         </div>
 
-        <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#42b4ff] transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-white transition-colors leading-snug">
           {pillar.title}
         </h3>
 
@@ -22,9 +43,14 @@ export default function PillarCard({ pillar }) {
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-[#253241]/60 flex items-center justify-between text-[11px] font-mono text-slate-400">
-        <span>Pilar Formativo</span>
-        <span className={pillar.accentColor}>AWS SBG UG</span>
+      <div className="relative mt-5 pt-3 border-t border-[#253241]/70 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <span 
+          className="px-2 py-0.5 rounded-md border text-[10px] font-semibold uppercase tracking-wider"
+          style={{ color: accent, background: tint(accent, 10), borderColor: tint(accent, 25) }}
+        >
+          Pilar Formativo
+        </span>
+        <span className="font-semibold" style={{ color: accent }}>AWS SBG UG</span>
       </div>
     </div>
   );
