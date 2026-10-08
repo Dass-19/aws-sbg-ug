@@ -12,3 +12,5 @@ export { RedemptionGuide } from './RedemptionGuide';
 export { InteractiveChecklist } from './Checklist';
 export { RecommendedCourses } from './Courses';
 export { FaqSection } from './Faq';
+export { CoreTeamSection } from './CoreTeam';
+export { ContactSection } from './Contact';
