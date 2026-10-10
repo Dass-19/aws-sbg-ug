@@ -3,47 +3,92 @@ import { ArrowRight, Users, ExternalLink, ShieldCheck } from 'lucide-react';
 import { COMMUNITY_INFO } from '@/data/communityData';
 import { SOCIAL_LINKS } from '@/data/socialData';
 
+import { StatCounterCard } from '@components/ui';
+
 export default function CommunityHero({ onExploreBenefits }) {
   const whatsappLink = SOCIAL_LINKS.find((s) => s.name === 'WhatsApp')?.url || '#';
   const meetupLink = SOCIAL_LINKS.find((s) => s.name === 'Meetup')?.url || '#';
 
   return (
-    <section id="inicio" className="relative pt-6 sm:pt-10 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section id="inicio" className="relative pt-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Single soft ambient glow */}
       <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-[#42b4ff]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       {/* Headline */}
-      <div className="text-center max-w-4xl mx-auto mb-8">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+      <div className="text-center max-w-4xl mx-auto mb-4">
+        <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight md:leading-[1]">
           Impulsamos el talento Cloud en la{' '}
-          <span className="text-[#42b4ff]">
+          <span className="text-[#0F47AD]">
             Universidad de Guayaquil
           </span>
         </h1>
-        <p className="mt-5 text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Comunidad estudiantil oficial de AWS en la FCMF. Te guiamos con talleres prácticos, preparación para certificaciones oficiales, retos y acceso a los beneficios de AWS Builder Center.
+        <p className="mt-5 text-sm md:text-[0.95rem] text-slate-600 max-w-2xl mx-auto leading-[1.25rem]">
+          Comunidad estudiantil en la FCMF. Te guiamos con talleres prácticos, preparación para certificaciones oficiales, retos y acceso a los mejores beneficios para estudiantes.
         </p>
       </div>
 
-      {/* Dual CTAs */}
+      {/* Hero Community Photo Showcase */}
+      <div className="relative mb-14 sm:mb-8">
+        <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl group">
+          {/* Top accent line */}
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD] z-20" />
+          
+          <div className="aspect-[16/9] sm:aspect-[21/9] w-full relative overflow-hidden">
+            <img
+              src="/images/community_day_ug.webp"
+              srcSet="
+                /images/community_day_ug-640.webp 640w,
+                /images/community_day_ug-1024.webp 1024w,
+                /images/community_day_ug-1400.webp 1400w
+              "
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
+              width="1400"
+              height="600"
+              alt="Comunidad AWS SBG Universidad de Guayaquil frente a la facultad"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div className="absolute bg-gradient-to-t from-slate-900/40 via-transparent to-transparent inset-0 pointer-events-none" />
+          </div>
+        </div>
+
+        {/* Photo Overlay Caption - monta a caballo (mitad adentro, mitad afuera) en el borde inferior */}
+        <div className="absolute -bottom-8 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-6 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-1 sm:gap-3 bg-white/95 backdrop-blur-md p-2.5 sm:p-4 rounded-xl border border-slate-200/90 shadow-xl">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] sm:text-xs tracking-tight mb-0.5 sm:mb-1 truncate">
+              <span className="text-slate-500 mr-1.5">yaml</span>
+              <span className="text-[#9333ea]">campus: "Ciudadela Universitaria UG"</span>
+            </p>
+            <h3 className="text-xs sm:text-base font-bold text-slate-900 leading-snug sm:leading-normal">
+              Comunidad Oficial AWS SBG at Universidad de Guayaquil
+            </h3>
+          </div>
+          <span className="text-[10px] sm:text-[11px] font-mono text-slate-500 shrink-0">
+            Facultad de Ciencias Matemáticas y Físicas
+          </span>
+        </div>
+      </div>
+
+      {/* Dual CTAs Buttons */}
       <div className="flex flex-wrap items-center justify-center gap-3.5 mb-14">
         <a
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#42b4ff] hover:bg-[#60c3ff] text-[#161d26] font-extrabold text-sm sm:text-base active:scale-[0.98] transition-all duration-200"
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-extrabold text-sm sm:text-base active:scale-[0.98] transition-all duration-200 shadow-lg shadow-[#0F47AD]/25"
         >
-          <Users className="w-4 h-4 text-[#161d26]" />
+          <Users className="w-4 h-4 text-white" />
           <span>Unirse a la Comunidad</span>
-          <ArrowRight className="w-4 h-4 text-[#161d26]" />
+          <ArrowRight className="w-4 h-4 text-white" />
         </a>
 
         <button
           type="button"
           onClick={onExploreBenefits}
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#161d26] border border-[#253241] hover:border-[#42b4ff] text-white font-semibold text-sm sm:text-base hover:bg-[#1c2430] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-[#0F47AD] text-slate-800 font-semibold text-sm sm:text-base hover:bg-slate-50 active:scale-[0.98] transition-all duration-200 cursor-pointer shadow-sm"
         >
-          <ShieldCheck className="w-4 h-4 text-[#42b4ff]" />
+          <ShieldCheck className="w-4 h-4 text-[#0F47AD]" />
           <span>Desbloquear Beneficios ($30 + 12M)</span>
         </button>
 
@@ -51,70 +96,21 @@ export default function CommunityHero({ onExploreBenefits }) {
           href={meetupLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#161d26]/60 border border-[#253241] text-slate-300 hover:text-white hover:border-slate-500 font-medium text-sm transition-all"
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 hover:text-[#0F47AD] hover:border-[#0F47AD] font-medium text-sm transition-all shadow-sm"
         >
           <span>Meetup Oficial</span>
-          <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+          <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
         </a>
       </div>
 
-      {/* Hero Community Photo Showcase */}
-      <div className="relative rounded-2xl overflow-hidden border border-[#253241] bg-[#161d26]/80 shadow-[0_20px_50px_rgba(0,0,0,0.6)] mb-12 group">
-        {/* Top accent line */}
-        <div className="absolute inset-x-0 top-0 h-1 bg-[#42b4ff] z-20" />
-        
-        <div className="aspect-[16/9] sm:aspect-[21/9] w-full relative overflow-hidden">
-          <img
-            src="/images/community_day_ug.webp"
-            srcSet="
-              /images/community_day_ug-640.webp 640w,
-              /images/community_day_ug-1024.webp 1024w,
-              /images/community_day_ug-1400.webp 1400w
-            "
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
-            width="1400"
-            height="600"
-            alt="Comunidad AWS SBG Universidad de Guayaquil frente a la facultad"
-            className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f15] via-[#0b0f15]/30 to-transparent" />
-        </div>
-
-        {/* Photo Overlay Caption */}
-        <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-[#0b0f15]/85 backdrop-blur-md p-4 rounded-xl border border-[#253241] shadow-xl">
-          <div>
-            <p className="font-mono text-xs tracking-tight mb-1">
-              <span className="text-slate-500 mr-2">yaml</span>
-              <span className="text-[#ad5cff]">campus: "Salvador Allende"  # FCMF</span>
-            </p>
-            <h3 className="text-sm sm:text-base font-bold text-white">
-              Comunidad Oficial AWS SBG at Universidad de Guayaquil
-            </h3>
-          </div>
-          <span className="text-[11px] font-mono text-slate-400">
-            Facultad de Ciencias Matemáticas y Físicas
-          </span>
-        </div>
-      </div>
-
-      {/* Live Community Impact Stats */}
+      {/* Live Community Impact Stats with Animated Numbers */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {COMMUNITY_INFO.stats.map((stat, idx) => (
-          <div
+          <StatCounterCard
             key={idx}
-            className="relative p-4 sm:p-5 rounded-xl bg-[#141b24] border border-[#253241] hover:border-[#42b4ff]/60 shadow-xl transition-all duration-300 text-center group overflow-hidden hover:-translate-y-1"
-          >
-            {/* Top accent line */}
-            <div className="absolute inset-x-0 top-0 h-0.5 bg-[#42b4ff] opacity-40 group-hover:opacity-100 transition-opacity" />
-            <div className="relative text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white group-hover:text-[#42b4ff] transition-colors">
-              {stat.value}
-            </div>
-            <div className="relative text-xs sm:text-sm font-medium text-slate-400 mt-1">
-              {stat.label}
-            </div>
-          </div>
+            value={stat.value}
+            label={stat.label}
+          />
         ))}
       </div>
     </section>

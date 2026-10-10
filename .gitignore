@@ -35,5 +35,5 @@ dist-ssr
 .aos/native/
 
 # >>> DASS-AOS adapt-native: claude-code (generado, no editar) >>>
-.claude/skills/sbg-handbook-design/SKILL.md
+.claude/skills/page-aws-design/SKILL.md
 # <<< DASS-AOS adapt-native: claude-code <<<

@@ -36,12 +36,12 @@ export default function AwsBannerIcon({ className = 'w-auto h-12', ...props }) {
         fontSize="72"
         letterSpacing="2"
         fontFamily="monospace"
-        fontWeight="500"
-        fill="#161d26"
+        fontWeight="bold"
+        fill="#0F47AD"
       >
         AWS Student Builder Group
       </text>
-      <rect x="660" y="330" width="1340" height="330" fill="#42b4ff" />
+      <rect x="660" y="330" width="1340" height="330" fill="#0F47AD" />
       <text
         x="1330"
         y="520"
@@ -49,8 +49,8 @@ export default function AwsBannerIcon({ className = 'w-auto h-12', ...props }) {
         fontSize="72"
         letterSpacing="2"
         fontFamily="monospace"
-        fontWeight="500"
-        fill="#161d26"
+        fontWeight="bold"
+        fill="#ffffff"
       >
         at Universidad de Guayaquil
       </text>

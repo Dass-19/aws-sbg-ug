@@ -3,6 +3,7 @@ import { Sidebar, MobileHeader } from './Sidebar';
 import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@/data/navigationData';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
@@ -15,7 +16,7 @@ export default function AppLayout({ children }) {
   };
 
   return (
-    <div className="isolate min-h-screen bg-[#0b0f15] text-slate-100 flex flex-col font-sans selection:bg-[#42b4ff] selection:text-[#0b0f15]">
+    <div className="isolate min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-[#0F47AD] selection:text-white">
       {/* Scroll restoration helper */}
       <ScrollToTop />
 
@@ -35,8 +36,8 @@ export default function AppLayout({ children }) {
 
       {/* Main Framework with Sidebar + Content */}
       <div className="flex-1 flex min-h-screen">
-        {/* Desktop Sidebar (Fixed sticky) */}
-        <div className="hidden lg:block shrink-0">
+        {/* Desktop Sidebar (Fixed sticky viewport) */}
+        <div className="hidden lg:block shrink-0 sticky top-0 h-screen z-40">
           <Sidebar
             standaloneItems={STANDALONE_NAV_ITEMS}
             modules={NAV_MODULES}
@@ -49,17 +50,19 @@ export default function AppLayout({ children }) {
           <div className="fixed inset-0 z-50 lg:hidden flex">
             {/* Backdrop */}
             <div
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
               onClick={handleCloseDrawer}
             />
 
             {/* Drawer Content */}
-            <div className="relative z-50 w-72 h-full bg-[#0b0f15] border-r border-[#253241] shadow-2xl animate-in slide-in-from-left duration-200">
+            <div className="relative z-50 w-[272px] max-w-[85vw] h-full bg-white shadow-2xl animate-in slide-in-from-left duration-200 overflow-hidden">
               <Sidebar
                 standaloneItems={STANDALONE_NAV_ITEMS}
                 modules={NAV_MODULES}
                 bottomItems={BOTTOM_NAV_ITEMS}
                 onItemClick={handleCloseDrawer}
+                isMobile={true}
+                onClose={handleCloseDrawer}
               />
             </div>
           </div>
@@ -72,6 +75,9 @@ export default function AppLayout({ children }) {
           </main>
         </div>
       </div>
+
+      {/* Floating Scroll To Top Button (esquina inferior izquierda) */}
+      <ScrollToTopButton />
     </div>
   );
 }

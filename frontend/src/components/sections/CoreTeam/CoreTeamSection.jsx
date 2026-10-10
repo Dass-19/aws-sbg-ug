@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { SectionHeader } from '@components/ui';
 import MemberCard from './MemberCard';
+import FacultyAdvisorCard from './FacultyAdvisorCard';
 import { CORE_TEAM_MEMBERS } from '@/data/teamData';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -43,19 +44,38 @@ export default function CoreTeamSection() {
   const centerMember = CORE_TEAM_MEMBERS[centerIndex];
   const nextMember = CORE_TEAM_MEMBERS[nextIndex];
   const accent = centerMember.accentHex || '#42b4ff';
+  const leftAccent = prevMember.accentHex || '#42b4ff';
+  const rightAccent = nextMember.accentHex || '#42b4ff';
 
   return (
-    <section id="core-team" className="relative pt-2 pb-6 sm:pt-4 sm:pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Dynamic ambient accent glows */}
-      <div className="absolute bottom-10 -left-20 w-[500px] h-[400px] bg-[#42b4ff]/15 blur-[140px] rounded-full pointer-events-none -z-10" />
+    <section id="core-team" className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+      {/* Dynamic ambient accent glows matching the members in each position - subtle and constrained */}
+      {/* Left Glow */}
+      <div
+        className="absolute top-1/2 -left-20 -translate-y-1/2 w-[180px] sm:w-[220px] h-[180px] sm:h-[220px] blur-[90px] rounded-full pointer-events-none -z-10 transition-colors duration-500 opacity-15"
+        style={{ backgroundColor: leftAccent }}
+      />
+      {/* Right Glow */}
+      <div
+        className="absolute top-1/2 -right-20 -translate-y-1/2 w-[180px] sm:w-[220px] h-[180px] sm:h-[220px] blur-[90px] rounded-full pointer-events-none -z-10 transition-colors duration-500 opacity-15"
+        style={{ backgroundColor: rightAccent }}
+      />
+      {/* Center subtle glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] blur-[100px] rounded-full pointer-events-none -z-10 transition-colors duration-500 opacity-10"
+        style={{ backgroundColor: accent }}
+      />
 
       <SectionHeader
         badge="Equipo & Liderazgo"
         code={{ lang: 'bash', line: "$ aws iam list-users --group core-team" }}
-        title="Core Team · AWS SBG UG"
-        subtitle="Conoce a los estudiantes y líderes que impulsan las iniciativas, workshops y actividades de computación en la nube en la Universidad de Guayaquil."
-        className="mb-3 sm:mb-4"
+        title="AWS SBG Core Team"
+        subtitle="Conoce a nuestro mentor académico y a los estudiantes líderes que impulsan las iniciativas Cloud en la Universidad de Guayaquil."
+        className="sm:mb-4"
       />
+
+      {/* Faculty Advisor Highlight */}
+      <FacultyAdvisorCard />
 
       {/* Carousel stage */}
       <div className="relative mt-2" aria-roledescription="carrusel">
@@ -68,7 +88,7 @@ export default function CoreTeamSection() {
             type="button"
             onClick={prev}
             aria-label={`Ver a ${prevMember.name}`}
-            className="hidden lg:block text-left scale-90 brightness-[.4] hover:brightness-75 transition-all duration-300 cursor-pointer"
+            className="hidden lg:block text-left scale-90 opacity-40 hover:opacity-80 transition-all duration-300 cursor-pointer"
           >
             <MemberCard member={prevMember} compact />
           </button>
@@ -76,7 +96,6 @@ export default function CoreTeamSection() {
           <div
             key={`${centerMember.id}-${currentIndex}`}
             className={`relative z-20 w-full max-w-sm mx-auto rounded-3xl ${direction === 'right' ? 'animate-carousel-slide-right' : 'animate-carousel-slide-left'}`}
-            style={{ boxShadow: `0 25px 70px -25px ${accent}80, 0 0 0 1px ${accent}55` }}
           >
             <MemberCard member={centerMember} />
           </div>
@@ -85,7 +104,7 @@ export default function CoreTeamSection() {
             type="button"
             onClick={next}
             aria-label={`Ver a ${nextMember.name}`}
-            className="hidden lg:block text-left scale-90 brightness-[.4] hover:brightness-75 transition-all duration-300 cursor-pointer"
+            className="hidden lg:block text-left scale-90 opacity-40 hover:opacity-80 transition-all duration-300 cursor-pointer"
           >
             <MemberCard member={nextMember} compact />
           </button>
@@ -106,7 +125,7 @@ export default function CoreTeamSection() {
                 aria-label={`Ver a ${member.name}`}
                 aria-current={isActive}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive ? 'w-8' : 'w-2 bg-[#253241] hover:bg-slate-500'
+                  isActive ? 'w-8' : 'w-2 bg-slate-300 hover:bg-slate-400'
                 }`}
                 style={isActive ? { background: member.accentHex } : undefined}
               />
@@ -125,7 +144,7 @@ function ArrowButton({ onClick, label, Icon, className = '' }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`${className} w-11 h-11 items-center justify-center rounded-full bg-[#0f151e]/90 border border-[#253241] text-[#42b4ff] hover:text-white hover:border-[#42b4ff]/70 hover:bg-[#16202e] transition-all active:scale-95 cursor-pointer backdrop-blur-md`}
+      className={`${className} w-11 h-11 items-center justify-center rounded-full bg-white border border-slate-200 text-[#0F47AD] hover:bg-slate-50 hover:border-[#0F47AD]/50 shadow-md transition-all active:scale-95 cursor-pointer`}
     >
       <Icon className="w-5 h-5" />
     </button>

@@ -12,6 +12,23 @@ export const TEAM_ROLES_FILTER = [
   { id: 'media', label: 'Marketing & Media' },
 ];
 
+export const FACULTY_ADVISOR = {
+  id: 'miguel-botto-tobar',
+  name: 'Dr. Miguel Botto-Tobar, Ph.D.',
+  title: 'Director de la Carrera de Ciencia de Datos e Inteligencia Artificial',
+  faculty: 'Facultad de Ciencias Matemáticas y Físicas',
+  roleBadge: 'Faculty Advisor & Mentor de Honor',
+  avatar: '/images/team/miguel_botto.webp',
+  initials: 'MB',
+  accentHex: '#0F47AD',
+  bio: 'Docente, investigador y director académico, amigo y aliado de la comunidad estudiantil. Creyó en nuestra visión y nos brindó su respaldo, abriendo puertas para que los estudiantes sean los verdaderos protagonistas de esta historia.',
+  socials: {
+    scholar: 'https://scholar.google.com/citations?user=y5wwfqoAAAAJ&hl=es',
+    researchgate: 'https://www.researchgate.net/profile/Miguel-Botto-Tobar-2',
+    linkedin: 'https://www.linkedin.com/in/mbotto/',
+  }
+};
+
 export const CORE_TEAM_MEMBERS = [
   {
     id: 'magno-barco',

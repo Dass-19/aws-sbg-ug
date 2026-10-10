@@ -1,7 +1,9 @@
 export { default as AwsBannerIcon } from './AwsBannerIcon';
 export { default as AwsChipIcon } from './AwsChipIcon';
+export { default as AwsOfficialLogo } from './AwsOfficialLogo';
 export { default as BuildingCommunityIcon } from './BuildingCommunityIcon';
 export { default as CloudHomeIcon } from './CloudHomeIcon';
+export { default as GraduationCapIcon } from './GraduationCapIcon';
 export { default as InstagramIcon } from './InstagramIcon';
 export { default as LinkedInIcon } from './LinkedInIcon';
 export { default as MeetupIcon } from './MeetupIcon';

@@ -19,10 +19,10 @@ export default function HeroBanner() {
         />
 
         {/* Edge fades integrating seamlessly with page background */}
-        <div className="absolute top-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-b from-[#070b14] to-transparent pointer-events-none z-10" />
+        <div className="absolute top-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-b from-white to-transparent pointer-events-none z-10" />
         <div className="absolute bottom-0 left-0 right-0 h-36 sm:h-48 md:h-56 banner-fade-bottom pointer-events-none z-10" />
-        <div className="absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#070b14] to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#070b14] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-white to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-white to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Main Content */}

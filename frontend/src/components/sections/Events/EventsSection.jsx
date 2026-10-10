@@ -1,43 +1,85 @@
-import React from 'react';
-import EventsBlock from './EventsBlock';
+import React, { useState } from 'react';
+import EventCard from './EventCard';
 import { SectionHeader } from '@components/ui';
 import { ORGANIZED_EVENTS, SUPPORTED_EVENTS } from '@/data/eventsData';
 import { Terminal, Globe } from 'lucide-react';
 
+const EVENT_TABS = [
+  {
+    id: 'organized',
+    label: 'Nuestros Eventos',
+    badge: 'Organizados',
+    icon: Terminal,
+    count: ORGANIZED_EVENTS.length,
+    description: 'Sesiones formativas y laboratorios en la Universidad de Guayaquil.',
+  },
+  {
+    id: 'supported',
+    label: 'Nuestra Participación',
+    badge: 'Apoyo & Alianzas',
+    icon: Globe,
+    count: SUPPORTED_EVENTS.length,
+    description: 'Participación activa, co-organización estudiantil y soporte logístico en diferentes eventos Cloud.',
+  },
+];
+
 export default function EventsSection() {
+  const [activeTab, setActiveTab] = useState('organized');
+
+  const currentEvents = activeTab === 'organized' ? ORGANIZED_EVENTS : SUPPORTED_EVENTS;
+  const isSupported = activeTab === 'supported';
+
   return (
-    <section id="eventos" className="relative py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section id="eventos" className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Single soft ambient glow */}
       <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-[#42b4ff]/10 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
-        badge="Actividades & Talleres"
-        code={{ lang: 'sql', line: "SELECT * FROM eventos ORDER BY fecha DESC;" }}
+        code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
         title="Eventos de la Comunidad"
-        subtitle="Explora nuestras sesiones prácticas presenciales en la FCMF y nuestra participación en los eventos más importantes del ecosistema cloud nacional."
+        subtitle="Explora nuestros encuentro virtuals/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."
+        className="mb-8"
       />
 
-      {/* Bloque 1: Nuestros Talleres & Eventos Propios */}
-      <EventsBlock
-        badge="Bloque 1 · Eventos Propios"
-        badgeVariant="sky"
-        icon={Terminal}
-        title="Nuestros Talleres & Workshops Organizados"
-        subtitle="Sesiones formativas, laboratorios de Serverless, Study Jams y torneos de Cloud Quest en laboratorios de la Universidad de Guayaquil."
-        events={ORGANIZED_EVENTS}
-        isSupported={false}
-      />
+      {/* Tabs Navigation */}
+      <div className="flex items-center justify-start sm:justify-center gap-2.5 mb-8 overflow-x-auto pb-2 custom-scrollbar">
+        {EVENT_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          const TabIcon = tab.icon;
 
-      {/* Bloque 2: Apoyo Logístico, Colaboraciones y AWS Community Days */}
-      <EventsBlock
-        badge="Bloque 2 · Alianzas & Apoyo"
-        badgeVariant="purple"
-        icon={Globe}
-        title="Colaboraciones, Apoyo Logístico & AWS Community Days"
-        subtitle="Participación activa, co-organización estudiantil y soporte logístico en conferencias magnas con AWS User Group Ecuador."
-        events={SUPPORTED_EVENTS}
-        isSupported={true}
-      />
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                isActive
+                  ? 'bg-[#0F47AD] text-white shadow-md shadow-[#0F47AD]/20'
+                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-[#0F47AD]/40 shadow-2xs'
+              }`}
+            >
+              <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#0F47AD]'}`} />
+              <span>{tab.label}</span>
+              <span
+                className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded-md ${
+                  isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+
+
+      {/* Grid of Events */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {currentEvents.map((event, idx) => (
+          <EventCard key={event.id} event={event} isSupported={isSupported} index={idx} />
+        ))}
+      </div>
     </section>
   );
 }

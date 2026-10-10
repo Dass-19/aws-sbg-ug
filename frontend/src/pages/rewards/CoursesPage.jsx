@@ -3,7 +3,7 @@ import { RecommendedCourses } from '@components/sections/Courses';
 
 export default function CoursesPage() {
   return (
-    <div className="animate-in fade-in duration-200 py-6">
+    <div className="animate-in fade-in duration-200">
       <RecommendedCourses />
     </div>
   );

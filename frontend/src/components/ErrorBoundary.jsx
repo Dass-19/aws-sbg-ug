@@ -35,16 +35,16 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#070b14] text-slate-100 flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-4">
+        <div className="min-h-screen bg-white text-slate-800 flex items-center justify-center p-4">
+          <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center shadow-xl relative overflow-hidden">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h2 className="text-xl font-bold text-white mb-2">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">
               Algo no salió como esperábamos
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
               Ocurrió un error inesperado al cargar la aplicación. Puedes intentar recargar la página para continuar navegando.
             </p>
 
@@ -52,7 +52,7 @@ export default class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-[#161d26] bg-[#42b4ff] hover:bg-[#60c3ff] text-xs sm:text-sm transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white bg-[#0F47AD] hover:bg-[#0c398a] text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-md"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Recargar página</span>
@@ -61,7 +61,7 @@ export default class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="px-4 py-2.5 rounded-xl font-medium text-slate-400 hover:text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-xs transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs transition-colors cursor-pointer shadow-xs"
               >
                 Restablecer datos
               </button>

@@ -6,10 +6,13 @@ import React from 'react';
  */
 // Color por lenguaje para la línea de código del encabezado (paleta de marca).
 const CODE_COLORS = {
-  python: '#ff9900',
-  js: '#42b4ff',
+  python: '#3b82f6',
+  js: '#eab308',
+  ts: '#3178c6',
+  java: '#f97316',
   sql: '#00e582',
-  bash: '#94a3b8',
+  nosql: '#10b981',
+  bash: '#64748b',
   yaml: '#ad5cff',
   json: '#ff57e9',
 };
@@ -20,6 +23,7 @@ export default function SectionHeader({
   subtitle,
   align = 'center',
   maxWidth = 'max-w-3xl',
+  as: TitleTag = 'h2',
   className = '',
   titleClassName = '',
   subtitleClassName = '',
@@ -31,16 +35,16 @@ export default function SectionHeader({
       {code && (
         <p className="mb-2 font-mono text-[11px] sm:text-xs tracking-tight">
           <span className="text-slate-500 mr-2">{code.lang}</span>
-          <span style={{ color: CODE_COLORS[code.lang] || '#42b4ff' }}>{code.line}</span>
+          <span style={{ color: CODE_COLORS[code.lang] || '#0F47AD' }}>{code.line}</span>
         </p>
       )}
       {title && (
-        <h2 className={`text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight ${titleClassName}`}>
+        <TitleTag className={`text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight ${titleClassName}`}>
           {title}
-        </h2>
+        </TitleTag>
       )}
       {subtitle && (
-        <p className={`mt-2 text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed max-w-2xl ${align === 'center' ? 'mx-auto' : ''} ${subtitleClassName}`}>
+        <p className={`mt-2 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-2xl ${align === 'center' ? 'mx-auto' : ''} ${subtitleClassName}`}>
           {subtitle}
         </p>
       )}

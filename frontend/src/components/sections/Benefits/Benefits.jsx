@@ -6,7 +6,7 @@ import BenefitsCta from './BenefitsCta';
 
 export default function Benefits() {
   return (
-    <section id="beneficios-detalles" className="py-14 sm:py-20 bg-transparent relative overflow-hidden">
+    <section id="beneficios-detalles" className="pt-6 sm:pt-8 pb-12 sm:pb-16 bg-transparent relative overflow-hidden">
       {/* Single soft ambient glow */}
       <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#ff9900]/10 blur-[140px] rounded-full pointer-events-none -z-10" />
       
@@ -18,7 +18,7 @@ export default function Benefits() {
           title="¿Qué recompensas te ayudamos a desbloquear?"
           subtitle={
             <>
-              Desde el grupo organizamos esta guía para que no te pierdas ningún beneficio. A medida que actives tu perfil y sumes badges en <span className="text-[#42b4ff] font-semibold">AWS Builder Center</span>, vas a conseguir estos 3 grandes premios:
+              Desde el grupo organizamos esta guía para que no te pierdas ningún beneficio. A medida que actives tu perfil y sumes badges en <span className="text-[#0F47AD] font-semibold">AWS Builder Center</span>, vas a conseguir estos 3 grandes premios:
             </>
           }
         />

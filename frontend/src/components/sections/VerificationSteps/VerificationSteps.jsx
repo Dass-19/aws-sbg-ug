@@ -5,9 +5,9 @@ import { StepTimeline } from '@/components/sections/RedemptionGuide';
 
 export default function VerificationSteps() {
   return (
-    <section id="paso-a-paso" className="py-6 sm:py-10 bg-gradient-to-b from-[#101520]/70 via-[#111722]/70 to-[#0d1219]/70 relative overflow-hidden">
+    <section id="paso-a-paso" className="py-6 sm:py-10 bg-transparent relative overflow-hidden">
       {/* Single soft ambient glow */}
-      <div className="absolute top-1/3 -right-20 w-[500px] h-[350px] bg-sbg-blue/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/3 -right-20 w-[500px] h-[350px] bg-sbg-blue/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

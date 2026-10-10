@@ -10,8 +10,8 @@ export default function CourseFilters({ activeFilter, onSelectFilter, totalCount
           onClick={() => onSelectFilter(cat.id)}
           className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
             activeFilter === cat.id
-              ? 'bg-[#42b4ff] text-sbg-onAccent font-bold'
-              : 'bg-[#161d26] text-slate-300 hover:text-white border border-[#253241] hover:border-[#42b4ff]/40'
+              ? 'bg-[#0F47AD] text-white font-bold shadow-sm'
+              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-[#0F47AD]/40 shadow-xs'
           }`}
         >
           {cat.label} {cat.id === 'all' ? `(${totalCount})` : ''}

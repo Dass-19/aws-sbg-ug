@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #0b0f15;
-    color: #e2e8f0;
+    background-color: #ffffff;
+    color: #1e293b;
     overflow-x: hidden;
   }
 }
@@ -14,13 +14,6 @@
   /* =========================================
      SBG THEME & PIXEL CHIP UTILITIES
      ========================================= */
-  .sbg-card {
-    @apply relative bg-[#161d26] border border-[#253241] rounded-2xl transition-all duration-300;
-  }
-  .sbg-card:hover {
-    @apply border-[#42b4ff]/50 bg-[#1a232f] shadow-lg shadow-[#42b4ff]/10;
-  }
-
   /* Pixel corner indicators like the AWS chip */
   .pixel-corners {
     position: relative;
@@ -32,8 +25,8 @@
     left: -1px;
     width: 6px;
     height: 6px;
-    border-top: 2px solid #42b4ff;
-    border-left: 2px solid #42b4ff;
+    border-top: 2px solid #0F47AD;
+    border-left: 2px solid #0F47AD;
     pointer-events: none;
   }
   .pixel-corners::after {
@@ -43,67 +36,14 @@
     right: -1px;
     width: 6px;
     height: 6px;
-    border-bottom: 2px solid #42b4ff;
-    border-right: 2px solid #42b4ff;
+    border-bottom: 2px solid #0F47AD;
+    border-right: 2px solid #0F47AD;
     pointer-events: none;
   }
 
   /* Microchip pixel badge */
   .sbg-chip-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#161d26] border border-[#42b4ff]/40 text-[#42b4ff] text-xs font-mono font-medium shadow-sm shadow-[#42b4ff]/10 tracking-wide;
-  }
-
-  /* Scoped Redemption Guide Title */
-  .redemption-guide-title {
-    font-size: 1.75rem; /* mobile */
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-  @media (min-width: 640px) {
-    .redemption-guide-title {
-      font-size: 2rem; /* 2rem */
-    }
-  }
-
-  /* =========================================
-     NAVBAR SCOPED STYLES
-     ========================================= */
-  .nav-link-item {
-    font-size: 12px;
-    font-weight: 500;
-    color: #cbd5e1;
-    transition: all 0.15s ease;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
-  }
-  .nav-link-item:hover {
-    color: #42b4ff;
-    background-color: rgba(66, 180, 255, 0.08);
-  }
-
-  .nav-brand-title {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #ffffff;
-    line-height: 1.2;
-    display: block;
-  }
-  @media (min-width: 640px) {
-    .nav-brand-title {
-      font-size: 15px;
-    }
-  }
-
-  .nav-brand-subtitle {
-    font-size: 11px;
-    color: #94a3b8;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    line-height: 1;
-    margin-top: 0.125rem;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-50 border border-[#0F47AD]/30 text-[#0F47AD] text-xs font-mono font-medium shadow-xs tracking-wide;
   }
 
   /* =========================================
@@ -111,12 +51,11 @@
      ========================================= */
   .hero-halo {
     @apply absolute -inset-6 blur-2xl rounded-full -z-10 pointer-events-none;
-    background: radial-gradient(circle, rgba(66, 180, 255, 0.18) 0%, rgba(22, 29, 38, 0.4) 60%, transparent 100%);
+    background: radial-gradient(circle, rgba(15, 71, 173, 0.12) 0%, rgba(241, 245, 249, 0.6) 60%, transparent 100%);
   }
 
   .hero-title {
-    @apply text-2xl font-extrabold tracking-tight text-white leading-tight;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));
+    @apply text-2xl font-extrabold tracking-tight text-slate-900 leading-tight;
   }
   @media (min-width: 640px) {
     .hero-title {
@@ -136,9 +75,8 @@
   }
 
   .hero-subtitle {
-    @apply mt-5 max-w-2xl mx-auto font-normal text-slate-300 leading-relaxed;
+    @apply mt-5 max-w-2xl mx-auto font-normal text-slate-600 leading-relaxed;
     font-size: 13.5px;
-    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5));
   }
   @media (min-width: 640px) {
     .hero-subtitle {
@@ -153,7 +91,7 @@
   }
 
   .banner-fade-bottom {
-    background: linear-gradient(to top, #0b0f15 0%, rgba(11, 15, 21, 0.95) 25%, rgba(11, 15, 21, 0.75) 55%, rgba(11, 15, 21, 0.3) 80%, transparent 100%);
+    background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.95) 25%, rgba(255, 255, 255, 0.75) 55%, rgba(255, 255, 255, 0.3) 80%, transparent 100%);
   }
 }
 
@@ -161,13 +99,13 @@
 .bg-grid-pattern {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(66, 180, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(66, 180, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 71, 173, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 71, 173, 0.05) 1px, transparent 1px);
 }
 
 /* Subtle circuit dot matrix */
 .bg-pixel-dots {
-  background-image: radial-gradient(rgba(66, 180, 255, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 71, 173, 0.10) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -176,15 +114,15 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f15;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #161d26;
-  border: 1px solid #253241;
+  background: #cbd5e1;
+  border: 1px solid #e2e8f0;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #42b4ff;
+  background: #0F47AD;
 }
 
 @keyframes unlockGlow {
@@ -318,15 +256,144 @@
   animation: factIn 0.25s ease-out both;
 }
 
-/* Floating AWS service icons in the page background (FloatingAwsIcons) */
-@keyframes awsFloat {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to   { transform: translate(6px, -14px) rotate(4deg); }
+/* Floating Multi-direction AWS service icons (FloatingAwsIcons) */
+@keyframes awsFloatDiagonal {
+  0% {
+    transform: translate3d(0, 105vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  88% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 10vw), -20vh, 0) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
 }
-.aws-float {
-  animation: awsFloat var(--float-dur, 18s) ease-in-out var(--float-delay, 0s) infinite alternate;
-  will-change: transform;
+
+@keyframes awsFloatVertical {
+  0% {
+    transform: translate3d(0, 105vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  88% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  100% {
+    transform: translate3d(0, -20vh, 0) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
 }
+
+@keyframes awsFloatHorizontal {
+  0% {
+    transform: translate3d(-15vw, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  88% {
+    opacity: var(--icon-opacity, 0.08);
+  }
+  100% {
+    transform: translate3d(115vw, 0, 0) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
+}
+
+.aws-float-diagonal {
+  animation: awsFloatDiagonal var(--float-dur, 38s) linear var(--float-delay, 0s) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.aws-float-vertical {
+  animation: awsFloatVertical var(--float-dur, 36s) linear var(--float-delay, 0s) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.aws-float-horizontal {
+  animation: awsFloatHorizontal var(--float-dur, 42s) linear var(--float-delay, 0s) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Floating ? question buttons continuous movement with wider range */
+@keyframes borderFloatRight {
+  0% { transform: translateY(0) translateX(0); }
+  35% { transform: translateY(18px) translateX(6px); }
+  70% { transform: translateY(-14px) translateX(2px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes borderFloatLeft {
+  0% { transform: translateY(0) translateX(0); }
+  35% { transform: translateY(-18px) translateX(-6px); }
+  70% { transform: translateY(14px) translateX(-2px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes borderFloatRightWide {
+  0% { transform: translateY(0) translateX(0); }
+  40% { transform: translateY(-24px) translateX(8px); }
+  75% { transform: translateY(20px) translateX(4px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes borderFloatLeftWide {
+  0% { transform: translateY(0) translateX(0); }
+  40% { transform: translateY(24px) translateX(-8px); }
+  75% { transform: translateY(-20px) translateX(-4px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes borderFloatBottom {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(10px) translateX(-18px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes borderFloatBottomWide {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(10px) translateX(18px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+.animate-float-right {
+  animation: borderFloatRight 5.5s ease-in-out infinite;
+}
+.animate-float-left {
+  animation: borderFloatLeft 5s ease-in-out infinite;
+}
+.animate-float-right-wide {
+  animation: borderFloatRightWide 6.5s ease-in-out infinite;
+}
+.animate-float-left-wide {
+  animation: borderFloatLeftWide 6s ease-in-out infinite;
+}
+.animate-float-bottom {
+  animation: borderFloatBottom 5.2s ease-in-out infinite;
+}
+.animate-float-bottom-wide {
+  animation: borderFloatBottomWide 5.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .aws-float { animation: none; }
+  .aws-float,
+  .animate-float-right,
+  .animate-float-left,
+  .animate-float-right-wide,
+  .animate-float-left-wide,
+  .animate-float-bottom,
+  .animate-float-bottom-wide {
+    animation: none !important;
+  }
 }
