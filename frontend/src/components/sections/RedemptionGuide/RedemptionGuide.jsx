@@ -8,13 +8,13 @@ export default function RedemptionGuide() {
   return (
     <section
       id="canje-codigo"
-      className="py-6 sm:py-10 bg-gradient-to-b from-[#0d1219]/70 via-[#101620]/70 to-[#0d1219]/70 relative overflow-hidden"
+      className="py-6 sm:py-10 bg-transparent relative overflow-hidden"
     >
       {/* Background circuit grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
       
       {/* Single soft ambient glow */}
-      <div className="absolute -top-12 -right-20 w-[550px] h-[400px] bg-sbg-purple/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute -top-12 -right-20 w-[550px] h-[400px] bg-sbg-purple/5 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Abstracted Header */}

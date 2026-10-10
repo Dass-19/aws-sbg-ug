@@ -1,26 +1,28 @@
 import React from 'react';
 import { RotateCcw } from 'lucide-react';
+import { SectionHeader } from '@/components/ui';
 
 export default function ChecklistHeader({ onReset }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-      <div>
-        <h3 className="text-xl sm:text-2xl font-bold text-white">
-          Tu Checklist de Verificación
-        </h3>
-        <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-          Te preparamos esta lista para que marques tu avance en orden y desbloquees cada beneficio con nosotros.
-        </p>
-      </div>
+    <div className="mb-6">
+      <SectionHeader
+        code={{ lang: 'bash', line: "$ ./verificar-progreso.sh --estudiante-ug" }}
+        title="Tu Checklist de Verificación"
+        subtitle="Te preparamos esta lista para que marques tu avance en orden y desbloquees cada beneficio con nosotros."
+        className="mb-4"
+      />
 
-      <button
-        onClick={onReset}
-        className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg self-start sm:self-auto transition-colors cursor-pointer"
-        title="Reiniciar lista"
-      >
-        <RotateCcw className="w-3 h-3" />
-        <span>Reiniciar</span>
-      </button>
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-xs hover:border-slate-300 active:scale-95"
+          title="Reiniciar lista"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span>Reiniciar progreso</span>
+        </button>
+      </div>
     </div>
   );
 }

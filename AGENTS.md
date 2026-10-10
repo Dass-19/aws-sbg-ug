@@ -19,7 +19,7 @@ Si no existe `.aos/native/<tu-herramienta>.json` o `aos refresh` lo marca DESACT
 `app-builder`, `architect`, `qa-tester`, `refactorer`, `reviewer`, `security-auditor`
 
 ## Skills y Comandos Principales Disponibles
-`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `plan`, `refresh`, `sbg-handbook-design`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
+`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `page-aws-design`, `plan`, `refresh`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
 
 ## Contratos y Codebase Memory
 - **Contratos**: Consulta `.aos/contracts/http/`, `.aos/contracts/events/` y `.aos/contracts/schemas/`.
@@ -39,4 +39,36 @@ aos sync
 
 ## Notas personalizadas del proyecto
 
-(Añade aquí notas libres, detalles específicos del stack y consejos para desarrolladores — se conservarán intactas en cada sincronización)
+### 📌 Descripción General
+**`builder-center-aws-ug`** es una aplicación web interactiva desarrollada para la comunidad **AWS User Group**. Su objetivo principal es guiar a estudiantes, desarrolladores y miembros de la comunidad en la obtención, verificación y canje de beneficios de AWS y programas asociados (GitHub Student Developer Pack, AWS Educate, AWS Builder Center, cursos recomendados y preparación para certificaciones).
+
+---
+
+### 🛠️ Stack Tecnológico
+
+| Categoría | Tecnología / Librería | Propósito |
+| :--- | :--- | :--- |
+| **Frontend Framework** | React 18 (`react`, `react-dom`) | Arquitectura modular de componentes UI |
+| **Enrutamiento** | React Router DOM 7 (`react-router-dom`) | Sistema de rutas declarativas por vista |
+| **Build Tool & Dev Server** | Vite 5 (`@vitejs/plugin-react`) | Entorno de desarrollo rápido y bundling optimizado |
+| **Estilos & Diseño** | Tailwind CSS 3, PostCSS, Autoprefixer | Diseño responsivo con paleta semántica y efectos de glow |
+| **Iconografía** | `lucide-react` & Custom SVG Icons | Iconos vectoriales consistentes y badges de redes sociales / AWS |
+| **Interactividad** | `canvas-confetti` | Efectos visuales al completar metas en la checklist |
+| **Contenedores & Despliegue** | Docker, Docker Compose, Vercel | Containerización local y despliegue estático |
+
+---
+
+### 🎨 Convenciones y Buenas Prácticas
+
+1. **Separación de Datos y Vista**: Mantener textos, enlaces y datos estructurados dentro del directorio `src/data/` para facilitar su actualización sin alterar la lógica de renderizado.
+2. **Atomicidad y Barriles (`index.js`)**: Los componentes se estructuran en carpetas por módulo con su respectivo `index.js` para simplificar las importaciones.
+3. **Persistencia Local y Sincronización Síncrona**: La checklist del usuario y el estado plegado/desplegado del sidebar persisten mediante `localStorage` de forma síncrona en el montaje inicial para evitar saltos o parpadeos de interfaz.
+4. **Accesibilidad**: Utilizar `SkipLink` para navegación rápida por teclado, atributos `aria-*` adecuados y etiquetas semánticas (`<main>`, `<section>`, `<nav>`, `<footer>`).
+5. **Estilos y Optimización de Carga**: 
+   - Utilizar la paleta semántica (`sbg-*`, `brand-*`) definida en `tailwind.config.js`.
+   - Compresión dual Gzip + Brotli con `vite-plugin-compression`.
+   - Cabeceras de caché inmutable (`Cache-Control`) para assets y revalidación para imágenes en `vercel.json`.
+   - Carga síncrona (`eager`) de la página de inicio `HomePage` para optimizar FCP y LCP sin esperas por chunks diferidos.
+   - Botón flotante `ScrollToTopButton` en la esquina inferior derecha con umbral pasivo de scroll.
+   - Página 404 aislada e inmersiva (`/404`) sin menús, con alias de rutas en español (`/equipo`, `/beneficios`, `/eventos`, `/contacto`).
+   - Iconos flotantes de fondo multi-direccionales (`FloatingAwsIcons`) con desplazamiento diagonal, vertical y horizontal contenido dentro del viewport.

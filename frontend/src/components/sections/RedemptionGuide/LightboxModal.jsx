@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export default function LightboxModal({ image, onClose }) {
@@ -10,14 +11,19 @@ export default function LightboxModal({ image, onClose }) {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
   }, [image, onClose]);
 
-  if (!image) return null;
+  if (!image || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn select-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -25,7 +31,7 @@ export default function LightboxModal({ image, onClose }) {
     >
       {/* Close button */}
       <button
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-white rounded-full flex items-center justify-center transition-colors z-10 cursor-pointer shadow-lg"
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 text-white rounded-full flex items-center justify-center transition-all z-20 cursor-pointer shadow-xl hover:scale-105 active:scale-95"
         onClick={onClose}
         aria-label="Cerrar imagen ampliada"
       >
@@ -40,9 +46,10 @@ export default function LightboxModal({ image, onClose }) {
         <img
           src={image.src}
           alt={image.alt}
-          className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-slate-800"
+          className="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-slate-800"
         />
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

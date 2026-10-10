@@ -13,9 +13,9 @@ const PHASES = [
     shortLabel: 'Verificación',
     desc: '3 pasos · Validación institucional',
     icon: ShieldCheck,
-    border: 'border-[#42b4ff]/40',
-    bg: 'bg-[#42b4ff]/10',
-    text: 'text-[#42b4ff]',
+    border: 'border-[#0F47AD]/40',
+    bg: 'bg-blue-50',
+    text: 'text-[#0F47AD]',
   },
   {
     id: 'fase-2',
@@ -25,7 +25,7 @@ const PHASES = [
     desc: '7 pasos · Cupón del 100% ($449 USD)',
     icon: Gift,
     border: 'border-sbg-purple/40',
-    bg: 'bg-sbg-purple/10',
+    bg: 'bg-purple-50',
     text: 'text-sbg-purple',
   },
   {
@@ -36,7 +36,7 @@ const PHASES = [
     desc: 'Acumula $30 créditos + Voucher',
     icon: Trophy,
     border: 'border-sbg-orange/40',
-    bg: 'bg-sbg-orange/10',
+    bg: 'bg-amber-50',
     text: 'text-sbg-orange',
   },
 ];
@@ -53,21 +53,16 @@ export default function GuidePage() {
   };
 
   return (
-    <div className="animate-in fade-in duration-200 py-6 sm:py-10 space-y-12">
+    <div className="animate-in fade-in duration-200 pt-6 sm:pt-8 pb-12 sm:pb-16 space-y-12">
       {/* Master Overview Header */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <p className="mb-3 font-mono text-xs sm:text-sm tracking-tight">
-            <span className="text-slate-500 mr-2">bash</span>
-            <span className="text-[#94a3b8]">$ ./activar-beneficios.sh --fases 1,2,3</span>
-          </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            Guía Paso a Paso de Verificación y Canje
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Te guiamos desde la validación de tu estatus estudiantil con SheerID en AWS Builder Center hasta la activación de tu suscripción anual gratuita y el canje de tus primeros créditos de nube.
-          </p>
-        </div>
+        <SectionHeader
+          as="h1"
+          code={{ lang: 'bash', line: "$ ./activar-beneficios.sh --fases 1,2,3" }}
+          title="Guía Paso a Paso de Verificación y Canje"
+          subtitle="Te guiamos desde la validación de tu estatus estudiantil con SheerID en AWS Builder Center hasta la activación de tu suscripción anual gratuita y el canje de tus primeros créditos de nube."
+          className="mb-8"
+        />
 
         {/* Phase Quick Selector Stepper */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -79,15 +74,15 @@ export default function GuidePage() {
               <button
                 key={p.id}
                 onClick={() => scrollToPhase(p.id)}
-                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
+                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group shadow-sm ${
                   isSelected
-                    ? `${p.border} ${p.bg} shadow-lg shadow-black/40 scale-[1.02]`
-                    : 'bg-[#141b24] border-[#253241] hover:border-slate-600'
+                    ? `${p.border} ${p.bg} shadow-md scale-[1.02]`
+                    : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 grid place-items-center bg-sbg-blue text-sbg-onAccent font-mono text-xs">
+                    <span className="w-8 h-8 grid place-items-center bg-[#0F47AD] text-white font-mono text-xs font-bold rounded-lg">
                       <span className="sr-only">Fase </span>{p.number}
                     </span>
                     <div className={`w-8 h-8 rounded-xl ${p.bg} border ${p.border} flex items-center justify-center`}>
@@ -96,10 +91,10 @@ export default function GuidePage() {
                   </div>
                   <ArrowDown className={`w-3.5 h-3.5 ${p.text} opacity-60 group-hover:translate-y-0.5 transition-transform`} />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">
+                <h3 className="text-sm font-bold text-slate-900 mb-1">
                   {p.shortLabel}
                 </h3>
-                <p className="text-[12px] text-slate-400">
+                <p className="text-[12px] text-slate-500">
                   {p.desc}
                 </p>
               </button>
@@ -109,8 +104,8 @@ export default function GuidePage() {
       </section>
 
       {/* Fase 1: Verificación de Estudiante */}
-      <section id="fase-1" className="scroll-mt-20 py-8 bg-gradient-to-b from-[#101520]/70 via-[#111722]/70 to-[#0d1219]/70 relative overflow-hidden border-y border-[#253241]/50">
-        <div className="absolute top-1/3 -right-20 w-[500px] h-[350px] bg-sbg-blue/10 blur-[130px] rounded-full pointer-events-none" />
+      <section id="fase-1" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden border-y border-slate-200">
+        <div className="absolute top-1/3 -right-20 w-[500px] h-[350px] bg-sbg-blue/5 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeader
@@ -124,9 +119,9 @@ export default function GuidePage() {
       </section>
 
       {/* Fase 2: Canje de Código en Skill Builder */}
-      <section id="fase-2" className="scroll-mt-20 py-8 bg-gradient-to-b from-[#0d1219]/70 via-[#101620]/70 to-[#0d1219]/70 relative overflow-hidden">
+      <section id="fase-2" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-        <div className="absolute -top-12 -right-20 w-[550px] h-[400px] bg-sbg-purple/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute -top-12 -right-20 w-[550px] h-[400px] bg-sbg-purple/5 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeader
@@ -140,8 +135,8 @@ export default function GuidePage() {
       </section>
 
       {/* Fase 3: Comunidad, Badges y Premios */}
-      <section id="fase-3" className="scroll-mt-20 py-8 bg-gradient-to-b from-[#0d1219]/70 via-[#16202e]/70 to-[#0b1018]/70 relative overflow-hidden border-t border-[#253241]/50">
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-sbg-orange/10 blur-[130px] rounded-full pointer-events-none" />
+      <section id="fase-3" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden border-t border-slate-200">
+        <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-sbg-orange/5 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeader

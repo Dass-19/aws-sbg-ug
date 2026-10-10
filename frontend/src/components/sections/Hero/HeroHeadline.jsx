@@ -9,7 +9,7 @@ export default function HeroHeadline() {
       {/* Main Headline */}
       <h1 className="hero-title">
         Te ayudamos a desbloquear cursos{' '}
-        <span className="text-[#42b4ff]">
+        <span className="text-[#0F47AD]">
           Premium
         </span>
         , créditos y{' '}
@@ -19,8 +19,8 @@ export default function HeroHeadline() {
 
       {/* Subheading */}
       <p className="hero-subtitle">
-        Como comunidad de la <strong className="text-white font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en{' '}
-        <strong className="text-[#42b4ff] font-semibold">AWS Builder Center</strong> y aproveches de los mejores beneficios como estudiante.
+        Como comunidad de la <strong className="text-slate-900 font-semibold">Universidad de Guayaquil</strong>, te guiamos para que verifiques tu estatus en{' '}
+        <strong className="text-[#0F47AD] font-semibold">AWS Builder Center</strong> y aproveches de los mejores beneficios como estudiante.
       </p>
     </div>
   );

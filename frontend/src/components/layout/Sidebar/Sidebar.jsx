@@ -9,44 +9,84 @@ export default function Sidebar({
   modules,
   bottomItems = [],
   onItemClick,
+  isMobile = false,
+  onClose,
 }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [openFlyout, setOpenFlyout] = useState(null);
-  const location = useLocation();
-  const currentPath = location.pathname;
-
-  const [expandedModules, setExpandedModules] = useState({
-    'modulo-comunidad': true,
-    'modulo-rewards': true,
+  const [expandedModules, setExpandedModules] = useState(() => {
+    try {
+      const savedModules = localStorage.getItem('aws-sbg-sidebar-expanded');
+      if (savedModules !== null) {
+        return JSON.parse(savedModules);
+      }
+    } catch {}
+    return {};
   });
   const sidebarRef = useRef(null);
 
-  // Restore state from localStorage
-  useEffect(() => {
+  // Restore collapsed state from localStorage synchronously
+  const [isCollapsed, setIsCollapsed] = useState(() => {
     try {
       const savedCollapsed = localStorage.getItem('aws-sbg-sidebar-collapsed');
       if (savedCollapsed !== null) {
-        setIsCollapsed(savedCollapsed === 'true');
-      }
-      const savedModules = localStorage.getItem('aws-sbg-sidebar-expanded');
-      if (savedModules) {
-        setExpandedModules(JSON.parse(savedModules));
+        return savedCollapsed === 'true';
       }
     } catch {}
+    return false;
+  });
+
+  const [isHovered, setIsHovered] = useState(false);
+  const [openFlyout, setOpenFlyout] = useState(null);
+  const hoverTimeoutRef = useRef(null);
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  // Cleanup hover timer on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
   }, []);
 
-  // Auto-expand the module that matches the current route
+  // Smooth hover expansion handling (only when collapsed in desktop)
+  const handleMouseEnter = () => {
+    if (isMobile || !isCollapsed) return;
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (isMobile || !isCollapsed) return;
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    // Slight grace delay (120ms) so quick cursor slips don't jitter
+    hoverTimeoutRef.current = setTimeout(() => {
+      setIsHovered(false);
+      setOpenFlyout(null);
+    }, 120);
+  };
+
+  // When effectively expanded (either pinned open or temporarily hovered open)
+  const isEffectivelyExpanded = isMobile || !isCollapsed || isHovered;
+
+  // Auto-expand module only on route navigation if user hasn't explicitly set preferences
+  const prevPathRef = useRef(currentPath);
   useEffect(() => {
-    modules.forEach((mod) => {
-      const hasActiveChild = mod.items.some((item) =>
-        item.path === '/'
-          ? currentPath === '/'
-          : currentPath === item.path || currentPath.startsWith(item.path + '/')
-      );
-      if (hasActiveChild) {
-        setExpandedModules((prev) => ({ ...prev, [mod.id]: true }));
-      }
-    });
+    // Only auto-expand if the route has actually changed during user navigation
+    if (prevPathRef.current !== currentPath) {
+      prevPathRef.current = currentPath;
+      modules.forEach((mod) => {
+        const hasActiveChild = mod.items.some((item) =>
+          item.path === '/'
+            ? currentPath === '/'
+            : currentPath === item.path || currentPath.startsWith(item.path + '/')
+        );
+        if (hasActiveChild) {
+          setExpandedModules({ [mod.id]: true });
+          try {
+            localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify({ [mod.id]: true }));
+          } catch {}
+        }
+      });
+    }
     setOpenFlyout(null);
   }, [currentPath, modules]);
 
@@ -84,7 +124,9 @@ export default function Sidebar({
 
   const toggleModule = (moduleId) => {
     setExpandedModules((prev) => {
-      const next = { ...prev, [moduleId]: !prev[moduleId] };
+      const isCurrentlyOpen = !!prev[moduleId];
+      // If opening, close others; if closing, keep it closed
+      const next = isCurrentlyOpen ? {} : { [moduleId]: true };
       try {
         localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify(next));
       } catch {}
@@ -98,26 +140,46 @@ export default function Sidebar({
 
   const activeFlyoutModule = modules.find((m) => m.id === openFlyout);
 
+  const isUnpinnedHover = !isMobile && isCollapsed && isHovered;
+
   return (
-    <aside
-      ref={sidebarRef}
-      className={`border-r border-[#253241] bg-[#0b0f15]/95 backdrop-blur-xl flex flex-col h-screen sticky top-0 select-none transition-[width] duration-200 ease-in-out z-40 ${
-        isCollapsed ? 'w-[74px] overflow-visible' : 'w-[272px]'
+    <div
+      className={`relative h-full shrink-0 ${
+        isMobile ? 'w-full' : isCollapsed ? 'w-[74px]' : 'w-[272px]'
       }`}
     >
+      <aside
+        ref={sidebarRef}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className={`bg-white flex flex-col h-screen select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+          isMobile
+            ? 'w-full h-full overflow-hidden'
+            : isUnpinnedHover
+            ? 'absolute top-0 left-0 w-[272px] h-screen border-r border-slate-200 shadow-2xl shadow-slate-900/15 z-50 rounded-r-2xl'
+            : `border-r border-slate-200 ${
+                isEffectivelyExpanded
+                  ? 'w-[272px] shadow-xs'
+                  : 'w-[74px] shadow-xs'
+              }`
+        }`}
+      >
       {/* Brand Header */}
       <SidebarBrand
-        isCollapsed={isCollapsed}
+        isCollapsed={!isEffectivelyExpanded}
+        isPinned={!isCollapsed}
         onToggleCollapse={toggleCollapse}
+        isMobile={isMobile}
+        onClose={onClose}
       />
 
       {/* Navigation Area */}
       <nav
-        className={`flex-1 px-2.5 py-3 custom-scrollbar ${
-          isCollapsed ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
+        className={`flex-1 px-2.5 py-3 custom-scrollbar bg-white ${
+          !isEffectivelyExpanded ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
         }`}
       >
-        {!isCollapsed ? (
+        {isEffectivelyExpanded ? (
           /* Expanded Mode: List with accordions */
           <SidebarNavItems
             standaloneItems={standaloneItems}
@@ -126,6 +188,39 @@ export default function Sidebar({
             expandedModules={expandedModules}
             currentPath={currentPath}
             onToggleModule={toggleModule}
+            onModuleHover={
+              !isMobile
+                ? (modId) => {
+                    // Solo en desktop: pliega los demás y despliega el que tiene el mouse
+                    setExpandedModules((prev) => {
+                      if (prev[modId] && Object.keys(prev).filter((k) => prev[k]).length === 1) {
+                        return prev;
+                      }
+                      const next = { [modId]: true };
+                      try {
+                        localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify(next));
+                      } catch {}
+                      return next;
+                    });
+                  }
+                : undefined
+            }
+            onCollapseAll={
+              !isMobile
+                ? () => {
+                    // Solo en desktop: pliega al pasar por Home o Contacto
+                    setExpandedModules((prev) => {
+                      if (Object.keys(prev).length === 0 || Object.values(prev).every((v) => !v)) {
+                        return prev;
+                      }
+                      try {
+                        localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify({}));
+                      } catch {}
+                      return {};
+                    });
+                  }
+                : undefined
+            }
             onItemClick={onItemClick}
           />
         ) : (
@@ -147,8 +242,8 @@ export default function Sidebar({
                   className={({ isActive }) =>
                     `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40'
-                        : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
+                        ? 'text-[#08265E]'
+                        : 'text-slate-500 hover:text-[#08265E]'
                     }`
                   }
                 >
@@ -168,17 +263,15 @@ export default function Sidebar({
               );
 
               return (
-                <div key={mod.id} className="relative pt-1 border-t border-[#253241]/60">
+                <div key={mod.id} className="relative pt-1 border-t border-slate-200">
                   <button
                     type="button"
                     onClick={() => toggleFlyout(mod.id)}
                     title={mod.title}
                     className={`relative w-full flex items-center justify-center p-2.5 my-0.5 rounded-xl transition-colors duration-150 cursor-pointer ${
-                      isFlyoutOpen
-                        ? 'bg-[#42b4ff]/25 text-[#42b4ff] border border-[#42b4ff]/50'
-                        : hasActiveChild
-                        ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/30 shadow-sm'
-                        : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
+                      isFlyoutOpen || hasActiveChild
+                        ? 'text-[#08265E]'
+                        : 'text-slate-500 hover:text-[#08265E]'
                     }`}
                   >
                     <ModIcon className="w-5 h-5 shrink-0" />
@@ -189,7 +282,7 @@ export default function Sidebar({
 
             {/* Bottom Standalone Items (e.g. Contacto) */}
             {bottomItems.length > 0 && (
-              <div className="pt-1 border-t border-[#253241]/60 space-y-1">
+              <div className="pt-1 border-t border-slate-200 space-y-1">
                 {bottomItems.map((item) => {
                   const Icon = item.icon;
 
@@ -205,8 +298,8 @@ export default function Sidebar({
                       className={({ isActive }) =>
                         `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
                           isActive
-                            ? 'bg-[#42b4ff]/20 text-[#42b4ff] border border-[#42b4ff]/40'
-                            : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
+                            ? 'text-[#08265E]'
+                            : 'text-slate-500 hover:text-[#08265E]'
                         }`
                       }
                     >
@@ -228,5 +321,6 @@ export default function Sidebar({
         )}
       </nav>
     </aside>
+  </div>
   );
 }

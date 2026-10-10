@@ -12,9 +12,9 @@ export default function RecommendedCourses() {
     : RECOMMENDED_COURSES.filter(c => c.category === filter);
 
   return (
-    <section id="recomendaciones" className="py-6 sm:py-10 bg-gradient-to-b from-[#0c111a]/70 via-[#141b28]/70 to-[#0a0e17]/70 relative overflow-hidden">
+    <section id="recomendaciones" className="pt-6 sm:pt-8 pb-12 sm:pb-16 bg-transparent relative overflow-hidden">
       {/* Dynamic ambient glows */}
-      <div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-[#ff9900]/13 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-[#ff9900]/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -25,7 +25,7 @@ export default function RecommendedCourses() {
           title="Cursos que te recomendamos como comunidad"
           subtitle={
             <>
-              Entre los más de 900 cursos disponibles en Skill Builder, desde el grupo seleccionamos estas <strong className="text-white">4 joyas formativas</strong> para que arranques desde las bases hasta lo más demandado hoy en día.
+              Entre los más de 900 cursos disponibles en Skill Builder, desde el grupo seleccionamos estas <strong className="text-slate-900">4 joyas formativas</strong> para que arranques desde las bases hasta lo más demandado hoy en día.
             </>
           }
         />
@@ -39,8 +39,8 @@ export default function RecommendedCourses() {
 
         {/* Course Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {filteredCourses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+          {filteredCourses.map((course, idx) => (
+            <CourseCard key={course.id} course={course} index={idx} />
           ))}
         </div>
 

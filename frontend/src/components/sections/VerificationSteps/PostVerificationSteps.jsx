@@ -6,9 +6,9 @@ import VerificationCtaCard from './VerificationCtaCard';
 
 export default function PostVerificationSteps() {
   return (
-    <section id="recompensas-ruta" className="py-14 sm:py-20 bg-gradient-to-b from-[#0d1219]/70 via-[#16202e]/70 to-[#0b1018]/70 relative overflow-hidden">
+    <section id="recompensas-ruta" className="py-14 sm:py-20 bg-transparent relative overflow-hidden">
       {/* Single soft ambient glow */}
-      <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-sbg-orange/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-sbg-orange/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}

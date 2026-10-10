@@ -3,7 +3,7 @@ import { ContactSection } from '@components/sections/Contact';
 
 export default function ContactPage() {
   return (
-    <div className="animate-in fade-in duration-200 py-6">
+    <div className="animate-in fade-in duration-200">
       <ContactSection />
     </div>
   );

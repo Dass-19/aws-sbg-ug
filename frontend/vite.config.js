@@ -15,6 +15,10 @@ export default defineConfig({
       algorithm: 'gzip',
       ext: '.gz',
     }),
+    compression({
+      algorithm: 'brotliCompress',
+      ext: '.br',
+    }),
   ],
   resolve: {
     alias: {

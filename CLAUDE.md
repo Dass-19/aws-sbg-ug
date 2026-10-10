@@ -19,7 +19,7 @@ Si no existe `.aos/native/<tu-herramienta>.json` o `aos refresh` lo marca DESACT
 `app-builder`, `architect`, `qa-tester`, `refactorer`, `reviewer`, `security-auditor`
 
 ## Skills y Comandos Principales Disponibles
-`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `plan`, `refresh`, `sbg-handbook-design`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
+`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `page-aws-design`, `plan`, `refresh`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
 
 ## Contratos y Codebase Memory
 - **Contratos**: Consulta `.aos/contracts/http/`, `.aos/contracts/events/` y `.aos/contracts/schemas/`.
@@ -44,4 +44,19 @@ aos sync
 
 ## Notas personalizadas del proyecto
 
-(Añade aquí notas libres, detalles específicos del stack y consejos para desarrolladores — se conservarán intactas en cada sincronización)
+### 📌 Descripción General
+**`builder-center-aws-ug`** es el portal oficial y plataforma interactiva del **AWS Student Builder Group at Universidad de Guayaquil (AWS SBG at UG)**. Ofrece navegación fluida entre la vida comunitaria y el módulo de recompensas estudiantiles (GitHub Student Pack, AWS Educate, AWS Builder Center, cursos de preparación y certificaciones).
+
+### 🛠️ Stack Tecnológico
+- **Frontend**: React 18 (`react`, `react-dom`), React Router DOM 6.
+- **Bundler & Tooling**: Vite 5 (`@vitejs/plugin-react`), `vite-plugin-compression` (Gzip + Brotli).
+- **Estilos**: Tailwind CSS 3, PostCSS, Autoprefixer con paleta dark/cyber (`sbg-*`, `brand-*`).
+- **Iconografía & Animación**: `lucide-react`, Custom SVG Icons, `canvas-confetti`.
+
+### 📂 Convenciones Clave
+1. **Desacoplamiento Datos-Vista**: Todos los datos residen en `frontend/src/data/`.
+2. **Sidebar Viewport Lock**: El sidebar en desktop permanece fijado a pantalla (`sticky top-0 h-screen`) con scroll independiente.
+3. **Optimización Core Web Vitals**: Carga eager de `HomePage`, imágenes con `fetchpriority="high"`, compresión dual y directivas inmutables de caché en `vercel.json`.
+4. **Página 404 Aislada**: Vista `/404` sin navegación global, sin scroll innecesario y con soporte de alias en español.
+5. **Íconos Flotantes Multidireccionales**: Animaciones balanceadas en diagonales, verticales y horizontales con dispersión visual óptima.
+

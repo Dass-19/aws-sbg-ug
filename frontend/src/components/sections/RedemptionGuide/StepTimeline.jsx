@@ -17,8 +17,8 @@ export default function StepTimeline({ steps, accent = 'blue' }) {
     <>
       {/* Stepper with connecting line */}
       <div className="relative">
-        {/* Vertical trace line in the timeline accent */}
-        <div className={`hidden md:block absolute left-8 top-8 bottom-8 w-0.5 rounded-full ${colors.line}`} />
+        {/* Vertical trace line with glowing gradient */}
+        <div className="hidden md:block absolute left-8 top-8 bottom-8 w-0.5 rounded-full bg-gradient-to-b from-[#0F47AD] via-purple-400 to-[#0F47AD] opacity-40 shadow-xs" />
 
         <div className="space-y-14 md:space-y-20">
           {steps.map((stepData, index) => (

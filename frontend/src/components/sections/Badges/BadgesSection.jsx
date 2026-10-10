@@ -11,20 +11,19 @@ export default function BadgesSection() {
     : INITIAL_BADGES.filter((b) => b.category === activeCategory);
 
   return (
-    <section id="badges" className="relative py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section id="badges" className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Single soft ambient glow */}
-      <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#42b4ff]/12 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#0F47AD]/5 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
-        align="left"
-        code={{ lang: 'json', line: "{ \"badges\": [\"Spark\", \"Ignite\", \"Surge\"] }" }}
-        title="Badges del AWS Cloud Club & SBG UG"
+        code={{ lang: 'python', line: "credly.get_badges(issuer='AWS Community', status='verified')" }}
+        title="Badges obtenidos en la Comunidad"
         subtitle="Insignias oficiales de liderazgo comunitario otorgadas por Amazon Web Services a los líderes y capitanes de nuestra universidad."
         className="mb-8"
       />
 
       {/* Category Filter Tabs */}
-      <div className="flex items-center justify-start sm:justify-center gap-2 mb-10 overflow-x-auto pb-2 custom-scrollbar">
+      <div className="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 custom-scrollbar">
         {BADGE_CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
 
@@ -35,8 +34,8 @@ export default function BadgesSection() {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'bg-[#42b4ff] text-[#161d26] font-bold'
-                  : 'bg-[#141b24] text-slate-300 hover:text-white border border-[#253241] hover:border-[#42b4ff]/40'
+                  ? 'bg-[#0F47AD] text-white font-bold shadow-sm'
+                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-[#0F47AD]/40 shadow-xs'
               }`}
             >
               {cat.label}
@@ -47,8 +46,8 @@ export default function BadgesSection() {
 
       {/* Badges Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredBadges.map((badge) => (
-          <BadgeCard key={badge.id} badge={badge} />
+        {filteredBadges.map((badge, idx) => (
+          <BadgeCard key={badge.id} badge={badge} index={idx} />
         ))}
       </div>
     </section>

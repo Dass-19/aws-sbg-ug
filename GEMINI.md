@@ -19,7 +19,7 @@ Si no existe `.aos/native/<tu-herramienta>.json` o `aos refresh` lo marca DESACT
 `app-builder`, `architect`, `qa-tester`, `refactorer`, `reviewer`, `security-auditor`
 
 ## Skills y Comandos Principales Disponibles
-`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `plan`, `refresh`, `sbg-handbook-design`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
+`adapt-native`, `api-smoke-test`, `bootstrap-project`, `checkov-scan`, `generate-client`, `git-atomic-commit`, `init`, `memory-refresh`, `page-aws-design`, `plan`, `refresh`, `scan`, `semgrep-scan`, `sync`, `sync-agent-instructions`, `verify`
 
 ## Contratos y Codebase Memory
 - **Contratos**: Consulta `.aos/contracts/http/`, `.aos/contracts/events/` y `.aos/contracts/schemas/`.
@@ -141,6 +141,13 @@ docker compose -f docker/docker-compose.yml down
 
 1. **Separación de Datos y Vista**: Mantener textos, enlaces y datos estructurados dentro del directorio `src/data/` para facilitar su actualización sin alterar la lógica de renderizado.
 2. **Atomicidad y Barriles (`index.js`)**: Los componentes se estructuran en carpetas por módulo con su respectivo `index.js` para simplificar las importaciones.
-3. **Persistencia Local**: La checklist del usuario persiste su progreso mediante `useLocalStorage` para mantener la experiencia tras recargar la página.
+3. **Persistencia Local y Sincronización Síncrona**: La checklist del usuario y el estado plegado/desplegado del sidebar persisten mediante `localStorage` de forma síncrona en el montaje inicial para evitar saltos o parpadeos de interfaz.
 4. **Accesibilidad**: Utilizar `SkipLink` para navegación rápida por teclado, atributos `aria-*` adecuados y etiquetas semánticas (`<main>`, `<section>`, `<nav>`, `<footer>`).
-5. **Estilos con Tailwind**: Utilizar la paleta semántica (`sbg-*`, `brand-*`) definida en `tailwind.config.js` para asegurar coherencia visual y modo oscuro nativo.
+5. **Estilos y Optimización de Carga**: 
+   - Utilizar la paleta semántica (`sbg-*`, `brand-*`) definida en `tailwind.config.js`.
+   - Compresión dual Gzip + Brotli con `vite-plugin-compression`.
+   - Cabeceras de caché inmutable (`Cache-Control`) para assets y revalidación para imágenes en `vercel.json`.
+   - Carga síncrona (`eager`) de la página de inicio `HomePage` para optimizar FCP y LCP sin esperas por chunks diferidos.
+   - Botón flotante `ScrollToTopButton` en la esquina inferior derecha con umbral pasivo de scroll.
+   - Página 404 aislada e inmersiva (`/404`) sin menús, con alias de rutas en español (`/equipo`, `/beneficios`, `/eventos`, `/contacto`).
+   - Iconos flotantes de fondo multi-direccionales (`FloatingAwsIcons`) con desplazamiento diagonal, vertical y horizontal contenido dentro del viewport.

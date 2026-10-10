@@ -97,7 +97,7 @@ export default function InteractiveChecklist() {
   const firstIncompleteIndex = tasks.findIndex((t) => !t.done);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 sm:pb-16">
       <ChecklistHeader onReset={resetChecklist} />
 
       <div className="mt-8 space-y-6">

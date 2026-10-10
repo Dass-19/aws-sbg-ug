@@ -3,7 +3,7 @@ import { FaqSection } from '@components/sections/Faq';
 
 export default function FaqPage() {
   return (
-    <div className="animate-in fade-in duration-200 py-6">
+    <div className="animate-in fade-in duration-200">
       <FaqSection />
     </div>
   );
