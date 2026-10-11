@@ -5,8 +5,7 @@ export { EventsSection } from './Events';
 export { BadgesSection } from './Badges';
 
 export { Benefits } from './Benefits';
-export { VerificationSteps, PostVerificationSteps } from './VerificationSteps';
-export { RedemptionGuide } from './RedemptionGuide';
+export { StepTimeline, RedemptionHelpCard, LightboxModal } from './RedemptionGuide';
 export { InteractiveChecklist } from './Checklist';
 export { RecommendedCourses } from './Courses';
 export { FaqSection } from './Faq';

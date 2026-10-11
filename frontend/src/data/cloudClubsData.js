@@ -1,4 +1,5 @@
-import { Flag, Flame, Sparkles, TrendingUp } from 'lucide-react';
+import { Flame, TrendingUp } from 'lucide-react';
+import { AwsCloudClubLogoIcon, AwsChipIcon } from '@/components/icons';
 
 export const CLOUD_CLUBS_LEGACY = {
   sectionTitle: 'Origen & Legado',
@@ -9,13 +10,10 @@ export const CLOUD_CLUBS_LEGACY = {
     {
       id: 'foundation',
       step: '01',
-      phase: 'FASE FUNDACIONAL',
+      year: '2025',
       title: 'AWS Cloud Club',
-      subtitle: 'Primeros pasos en la FCMF - Universidad de Guayaquil',
       description: 'Creación del club estudiantil oficial en la Facultad de Ciencias Matemáticas y Físicas. Primeros talleres introductorios de AWS IAM, EC2 y S3 para estudiantes de ingeniería.',
-      icon: Flag,
-      badge: 'Génesis 2025',
-      badgeColor: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
+      icon: AwsCloudClubLogoIcon,
       accentColor: 'text-[#42b4ff]',
       accentBg: 'bg-[#42b4ff]/10',
       accentBorder: 'border-[#42b4ff]/30',
@@ -24,7 +22,6 @@ export const CLOUD_CLUBS_LEGACY = {
         'Primeras Conferencias introductorias sobre AWS. Servicios IA con Bedrock y Serverless con Lambda',
         'Convocatoria y conformación de la primera generación de miembros activos en la universidad.',
       ],
-      tip: 'Hito fundacional: La primera semilla del aprendizaje cloud dentro del campus Ciudadela Universitaria de la Universidad de Guayaquil.',
       images: [
         {
           src: '/images/legacy/cloud_club_foundation_2.webp',
@@ -43,13 +40,10 @@ export const CLOUD_CLUBS_LEGACY = {
     {
       id: 'torch-pass',
       step: '02',
-      phase: 'HITO DE LIDERAZGO',
+      year: '2026',
       title: 'Nominación del Sucesor',
-      subtitle: 'Continuidad, visión y compromiso generacional',
       description: 'En el marco del AWS Security Day conectamos con el Ingeniero Paul Rizo, Capitán Fundador del Cloud Club UG. Allí comenzó el traspaso de la posta y el compromiso de continuar liderando la comunidad en la Universidad de Guayaquil.',
       icon: Flame,
-      badge: 'Legado & Posta',
-      badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
       accentColor: 'text-[#ad5cff]',
       accentBg: 'bg-[#ad5cff]/10',
       accentBorder: 'border-[#ad5cff]/30',
@@ -68,13 +62,10 @@ export const CLOUD_CLUBS_LEGACY = {
     {
       id: 'evolution-sbg',
       step: '03',
-      phase: 'EVOLUCIÓN OFICIAL',
+      year: '2026',
       title: 'AWS Student Builder Group',
-      subtitle: 'Ampliación de beneficios, certificaciones y laboratorios',
       description: 'La comunidad evoluciona para integrar el programa AWS Builder Center y Student Rewards, habilitando suscripciones anuales gratuitas de Skill Builder, créditos de nube y torneos Cloud Quest.',
-      icon: Sparkles,
-      badge: 'Nueva Era',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      icon: AwsChipIcon,
       accentColor: 'text-[#38bdf8]',
       accentBg: 'bg-[#38bdf8]/10',
       accentBorder: 'border-[#38bdf8]/30',
@@ -83,7 +74,6 @@ export const CLOUD_CLUBS_LEGACY = {
         'Consolidación y presentación oficial del nuevo Core Team de AWS SBG UG ante la comunidad estudiantil y la industria tecnológica.',
         'Inicio de los primeros eventos presenciales y talleres técnicos comunitarios en la universidad.',
       ],
-      tip: 'Mayor alcance: Desbloqueo de rutas guiadas y vouchers del 100% para certificaciones oficiales.',
       images: [
         {
           src: '/images/legacy/transition_sbg.webp',
@@ -98,13 +88,10 @@ export const CLOUD_CLUBS_LEGACY = {
     {
       id: 'expansion',
       step: '04',
-      phase: 'PRESENTE & FUTURO',
+      year: '2026',
       title: 'Impacto Comunitario',
-      subtitle: '+500 estudiantes, apoyo en Community Days y certificaciones',
       description: 'Consolidación como una de las comunidades universitarias de AWS más activas de la región, participando activamente en AWS Community Day Ecuador y formando a los futuros arquitectos cloud de la UG.',
       icon: TrendingUp,
-      badge: 'Crecimiento Continuo',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       accentColor: 'text-emerald-400',
       accentBg: 'bg-emerald-500/10',
       accentBorder: 'border-emerald-500/30',
@@ -113,7 +100,6 @@ export const CLOUD_CLUBS_LEGACY = {
         'En camino de la excelencia, participación activa en eventos nacionales e internacionales enla industria tecnológica.',
         'Próximamente, expansión de la comunidad a otros proveedores de nube y tecnologías emergentes en la región.',
       ],
-      tip: 'Comunidad viva: Formando la próxima generación de ingenieros cloud de la Universidad de Guayaquil.',
       images: [
         {
           src: '/images/legacy/community_impact_1.webp',

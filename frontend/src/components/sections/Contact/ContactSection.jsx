@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { SectionHeader } from '@components/ui';
-import { SOCIAL_LINKS, OFFICIAL_AWS_LINKS } from '@/data/socialData';
-import { COMMUNITY_INFO } from '@/data/communityData';
+import { SOCIAL_LINKS, OFFICIAL_AWS_LINKS } from '@data/socialData';
+import { COMMUNITY_INFO } from '@data/communityData';
 import { 
   MapPin, 
   ExternalLink, 
-  Sparkles, 
   Building2, 
   Share2,
   Copy,
@@ -15,20 +14,18 @@ import {
 } from 'lucide-react';
 import AwsOfficialLogo from '@/components/icons/AwsOfficialLogo';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
-import { useInView } from '@/hooks/useInView';
-
-const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
+import { useInView } from '@hooks/useInView';
+import { useClipboard } from '@hooks/useClipboard';
+import { tint } from '@/utils/styleUtils';
 
 export default function ContactSection() {
   const { ref: socialRef, isInView: socialInView } = useInView({ threshold: 0.1, triggerOnce: true });
   const { ref: infoRef, isInView: infoInView } = useInView({ threshold: 0.1, triggerOnce: true });
 
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const { copied: copiedEmail, copy: copyEmail } = useClipboard({ timeout: 2500 });
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('awssbgug@gmail.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+    copyEmail('awssbgug@gmail.com');
   };
 
   const getSocialAccent = (name) => {
@@ -274,7 +271,7 @@ export default function ContactSection() {
           className="relative p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
         >
           {/* Top accent strip & radial glow */}
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#0F47AD]" />
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-sbg-blue" />
           <div
             className="absolute inset-x-0 top-0 h-40 opacity-20 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at top left, rgba(15,71,173,0.14), transparent 70%)' }}
@@ -302,15 +299,15 @@ export default function ContactSection() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link flex items-center justify-between p-3.5 rounded-xl bg-slate-50/80 border border-slate-200 hover:border-[#0F47AD]/50 hover:bg-blue-50/40 transition-all duration-200 shadow-xs hover:-translate-y-0.5"
+                    className="group/link flex items-center justify-between p-3.5 rounded-xl bg-slate-50/80 border border-slate-200 hover:border-sbg-blue/50 hover:bg-blue-50/40 transition-all duration-200 shadow-xs hover:-translate-y-0.5"
                   >
                     <div className="flex items-center gap-3 min-w-0 pr-2">
-                      <div className="w-2 h-2 rounded-full bg-[#0F47AD] shrink-0 group-hover/link:scale-150 transition-transform duration-200" />
-                      <span className="text-xs font-semibold text-slate-700 group-hover/link:text-[#0F47AD] truncate">
+                      <div className="w-2 h-2 rounded-full bg-sbg-blue shrink-0 group-hover/link:scale-150 transition-transform duration-200" />
+                      <span className="text-xs font-semibold text-slate-700 group-hover/link:text-sbg-blue truncate">
                         {link.label}
                       </span>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-slate-400 group-hover/link:text-[#0F47AD] shrink-0 group-hover/link:translate-x-0.5 transition-all" />
+                    <ExternalLink className="w-4 h-4 text-slate-400 group-hover/link:text-sbg-blue shrink-0 group-hover/link:translate-x-0.5 transition-all" />
                   </a>
                 ))}
               </div>

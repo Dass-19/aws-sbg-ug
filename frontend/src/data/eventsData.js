@@ -7,7 +7,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-316660032',
     title: 'The history behind the first Cloud Club and the Certified Cloud Practitioner',
-    type: 'Sesión Exclusiva & Certificación',
     image: '/images/events/the_history_behind.webp',
     date: '25 de Septiembre, 2026',
     time: '18:00 - 20:00 (ECT)',
@@ -23,7 +22,6 @@ export const ORGANIZED_EVENTS = [
       'De la universidad a la ingeniería de software profesional',
       'Espacio de preguntas y respuestas en vivo',
     ],
-    tags: ['Cloud Practitioner', 'Cloud Club Origin', 'Certificación', 'Paúl Rizo'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316660032/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -66,7 +64,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-316207246',
     title: 'Workshop: Serverless API con DynamoDB — Campus Event Tracker',
-    type: 'Workshop Práctico (Nivel 100)',
     image: '/images/events/serverless_api.webp',
     date: '28 de Agosto, 2026',
     time: '18:00 - 20:00 (ECT)',
@@ -81,7 +78,6 @@ export const ORGANIZED_EVENTS = [
       'Integración de la arquitectura completa: API Gateway → Lambda → DynamoDB',
       'Configuración de accesos y seguridad con AWS IAM',
     ],
-    tags: ['Serverless', 'DynamoDB', 'AWS Lambda', 'API Gateway'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316207246/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -106,7 +102,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-315602173',
     title: 'AWS from Scratch — Fundamentos y Primeros Pasos en la Nube',
-    type: 'Charla y Taller Presencial',
     image: '/images/events/aws_from_scratch.webp',
     date: '20 de Julio, 2026',
     time: '10:00 - 12:00 (ECT)',
@@ -122,7 +117,6 @@ export const ORGANIZED_EVENTS = [
       'Primeras herramientas: Servicios clave en AWS Management Console',
       'Recursos estudiantiles: AWS Builder Center & Skill Builder',
     ],
-    tags: ['Presencial UG', 'FCMF', 'Fundamentos', 'Builder Center'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/315602173/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -216,7 +210,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-313959184',
     title: 'De Cero a Producción: Cómo construir APIs serverless con AWS Lambda',
-    type: 'Masterclass Técnica',
     image: '/images/events/de_cero_a_produccion.webp',
     date: '1 de Abril, 2026',
     time: '20:00 - 22:00 (ECT)',
@@ -231,7 +224,6 @@ export const ORGANIZED_EVENTS = [
       'Optimización de cold starts y asignación de memoria',
       'Estrategias de despliegue y monitoreo en producción',
     ],
-    tags: ['AWS Lambda', 'APIs', 'Producción', 'Cost Optimization'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313959184/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -244,7 +236,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-313645374',
     title: 'Conociendo la Consola de AWS: Da el Salto a la Nube',
-    type: 'Taller Introductorio',
     image: '/images/events/conociendo_la_consola.webp',
     date: '6 de Marzo, 2026',
     time: '20:00 - 22:00 (ECT)',
@@ -259,7 +250,6 @@ export const ORGANIZED_EVENTS = [
       'Creación de primeros recursos y gestión de límites Free Tier',
       'Buenas prácticas de seguridad inicial con IAM',
     ],
-    tags: ['AWS Console', 'Free Tier', 'IAM', 'Beginners'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313645374/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -272,7 +262,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-312069347',
     title: 'Crea tu propio Agente de IA con AWS Bedrock: del concepto al código',
-    type: 'Charla de IA Generativa',
     image: '/images/events/crea_tu_propio_agente.webp',
     date: '21 de Noviembre, 2025',
     time: '20:00 - 21:00 (ECT)',
@@ -287,7 +276,6 @@ export const ORGANIZED_EVENTS = [
       'Construcción de Agentes con Bedrock Knowledge Bases',
       'Del prototipo a la integración con APIs de aplicación',
     ],
-    tags: ['Amazon Bedrock', 'GenAI', 'Agentes IA', 'Cloud Club'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/312069347/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -300,7 +288,6 @@ export const ORGANIZED_EVENTS = [
   {
     id: 'meetup-309810585',
     title: 'Bienvenido al Cloud Club: Introducción a AWS y al poder de la nube',
-    type: 'Sesión Inaugural Fundacional',
     image: '/images/legacy/cloud_club_foundation.webp',
     date: '18 de Julio, 2025',
     time: '20:30 - 21:30 (ECT)',
@@ -315,7 +302,6 @@ export const ORGANIZED_EVENTS = [
       'Introducción a Amazon S3 y almacenamiento cloud',
       'Ruta de certificaciones de AWS y proyección profesional',
     ],
-    tags: ['Inaugural', 'Amazon S3', 'Certificaciones', 'Cloud Club UG'],
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/309810585/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -331,7 +317,6 @@ export const SUPPORTED_EVENTS = [
   {
     id: 'meetup-314902222',
     title: 'AWS Community Day Ecuador 2026 Cuenca',
-    type: 'Conferencia Nacional Anual',
     image: '/images/events/community_day_cuenca_2026.webp',
     role: 'Delegación UG (Bus Completo), Stand Oficial SBG UG & Networking',
     date: '5 de Septiembre, 2026',
@@ -348,7 +333,6 @@ export const SUPPORTED_EVENTS = [
       'Networking con comunidades, empresas y profesionales del ecosistema tech',
       'Oportunidades de colaboración, aprendizaje y crecimiento'
     ],
-    tags: ['Community Day', 'AWS UG Ecuador', 'Bus UG Cuenca', 'Stand Oficial', 'Networking'],
     link: 'https://www.meetup.com/es-es/aws-ecuador/events/314902222/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -394,7 +378,6 @@ export const SUPPORTED_EVENTS = [
   {
     id: 'meetup-315012075',
     title: 'AWS GenAI Security Day',
-    type: 'Jornada Especializada de Seguridad e IA',
     image: '/images/events/genai_security_day.webp',
     role: 'Co-Organización SBG UG, Delegación Estudiantil & Networking',
     date: '18 de Julio, 2026',
@@ -408,7 +391,6 @@ export const SUPPORTED_EVENTS = [
       'Un día completo de charlas técnicas, talleres y networking enfocado en cómo construir sistemas de IA seguros, confiables y conformes.',
       'Charlas en español, contenido aplicable, networking con la comunidad.',
     ],
-    tags: ['GenAI Security', 'Amazon Bedrock', 'Co-Organización', 'ECOTEC Guayaquil'],
     link: 'https://www.meetup.com/aws-user-group-security-ecuador/events/315012075/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -433,7 +415,6 @@ export const SUPPORTED_EVENTS = [
   {
     id: 'meetup-313531510',
     title: 'Inspirando Futuras Líderes Extraordinarias',
-    type: 'Encuentro de Liderazgo & Diversidad Tech',
     image: '/images/events/mujeres_tech.webp',
     role: 'Partícipes, Dinámicas & Networking',
     date: '21 de Marzo, 2026',
@@ -448,7 +429,6 @@ export const SUPPORTED_EVENTS = [
       'Un espacio para inspirarse, aprender de referentes reales, fortalecer la confianza y descubrir que el liderazgo femenino en tecnología no es el futuro… es el presente.',
       'Estrategias para impulsar la participación de mujeres en carreras STEM',
     ],
-    tags: ['Women in Tech', 'Oyentes', 'Dinámicas', 'UCSG Guayaquil', 'Networking'],
     link: 'https://www.meetup.com/es-es/aws-ecuador/events/313531510/',
     actionLabel: 'Ver en Meetup',
             gallery: [
@@ -464,7 +444,6 @@ export const SUPPORTED_EVENTS = [
   {
     id: 'meetup-312993921',
     title: 'AWS Security Day Ecuador',
-    type: 'Jornada Nacional de Seguridad en la Nube',
     image: '/images/events/security_day_guayaquil.webp',
     role: 'Partícipes & Networking',
     date: '7 de Febrero, 2026',
@@ -479,7 +458,6 @@ export const SUPPORTED_EVENTS = [
       'Networking con líderes, expertos y profesionales de seguridad cloud en Ecuador.',
       'Inspiración y motivación para estudiantes que buscan crecer en la industria tecnológica, en especial en el ámbito de la seguridad en la nube.',
     ],
-    tags: ['AWS Security', 'Oyentes', 'Conexión Paúl Rizo', 'UPS Guayaquil', 'Networking'],
     link: 'https://www.meetup.com/aws-ecuador/events/312993921/',
     actionLabel: 'Ver en Meetup',
             gallery: [

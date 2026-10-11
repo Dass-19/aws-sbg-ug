@@ -4,8 +4,9 @@ import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
-import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@/data/navigationData';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@data/navigationData';
+import { useDocumentTitle } from '@hooks/useDocumentTitle';
+import { useModal } from '@hooks/useModal';
 
 export default function AppLayout({ children }) {
   useDocumentTitle();
@@ -15,8 +16,13 @@ export default function AppLayout({ children }) {
     setMobileDrawerOpen(false);
   };
 
+  useModal({
+    isOpen: mobileDrawerOpen,
+    onClose: handleCloseDrawer,
+  });
+
   return (
-    <div className="isolate min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-[#0F47AD] selection:text-white">
+    <div className="isolate min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sbg-blue selection:text-white">
       {/* Scroll restoration helper */}
       <ScrollToTop />
 
@@ -47,11 +53,17 @@ export default function AppLayout({ children }) {
 
         {/* Mobile Drawer Sidebar */}
         {mobileDrawerOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navegación móvil">
             {/* Backdrop */}
             <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 cursor-pointer"
               onClick={handleCloseDrawer}
+              role="button"
+              tabIndex={0}
+              aria-label="Cerrar navegación móvil"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') handleCloseDrawer();
+              }}
             />
 
             {/* Drawer Content */}

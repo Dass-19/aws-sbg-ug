@@ -1,47 +1,26 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import { SectionHeader } from '@components/ui';
 import MemberCard from './MemberCard';
 import FacultyAdvisorCard from './FacultyAdvisorCard';
 import { CORE_TEAM_MEMBERS } from '@/data/teamData';
+import { useCarousel } from '@/hooks/useCarousel';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function CoreTeamSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState('right');
   const total = CORE_TEAM_MEMBERS.length;
-
-  const prev = useCallback(() => {
-    setDirection('left');
-    setCurrentIndex((curr) => (curr - 1 + total) % total);
-  }, [total]);
-
-  const next = useCallback(() => {
-    setDirection('right');
-    setCurrentIndex((curr) => (curr + 1) % total);
-  }, [total]);
-
-  const goToIndex = (idx) => {
-    if (idx === currentIndex) return;
-    setDirection(idx > currentIndex ? 'right' : 'left');
-    setCurrentIndex(idx);
-  };
-
-  // Keyboard navigation support
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') prev();
-      if (e.key === 'ArrowRight') next();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [prev, next]);
-
-  const prevIndex = (currentIndex - 1 + total) % total;
-  const centerIndex = currentIndex;
-  const nextIndex = (currentIndex + 1) % total;
+  const {
+    currentIndex,
+    direction,
+    prev,
+    next,
+    goTo: goToIndex,
+    prevIndex,
+    nextIndex,
+    swipeHandlers,
+  } = useCarousel({ totalItems: total });
 
   const prevMember = CORE_TEAM_MEMBERS[prevIndex];
-  const centerMember = CORE_TEAM_MEMBERS[centerIndex];
+  const centerMember = CORE_TEAM_MEMBERS[currentIndex];
   const nextMember = CORE_TEAM_MEMBERS[nextIndex];
   const accent = centerMember.accentHex || '#42b4ff';
   const leftAccent = prevMember.accentHex || '#42b4ff';
@@ -77,12 +56,16 @@ export default function CoreTeamSection() {
       {/* Faculty Advisor Highlight */}
       <FacultyAdvisorCard />
 
-      {/* Carousel stage */}
-      <div className="relative mt-2" aria-roledescription="carrusel">
+      {/* Carousel stage with touch swipe navigation */}
+      <div
+        className="relative mt-2 touch-pan-y"
+        aria-roledescription="carrusel"
+        {...swipeHandlers}
+      >
         <ArrowButton onClick={prev} label="Miembro anterior" Icon={ChevronLeft} className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-30" />
         <ArrowButton onClick={next} label="Siguiente miembro" Icon={ChevronRight} className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-30" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,360px)_1fr] gap-6 items-center lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,360px)_1fr] gap-6 items-center lg:px-16 select-none">
           {/* Side previews: compact, dimmed, clickable */}
           <button
             type="button"

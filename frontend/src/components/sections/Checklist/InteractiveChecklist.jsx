@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { INITIAL_TASKS } from '@/data/checklistData';
-import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { INITIAL_TASKS } from '@data/checklistData';
+import { useLocalStorage } from '@hooks/useLocalStorage';
+import { fireConfetti } from '@/utils/confetti';
 import ChecklistHeader from './ChecklistHeader';
 import ChecklistProgress from './ChecklistProgress';
 import ChecklistItem from './ChecklistItem';
 import ChecklistModal from './ChecklistModal';
-
-const fireConfetti = async (options) => {
-  const confetti = (await import('canvas-confetti')).default;
-  confetti(options);
-};
 
 export default function InteractiveChecklist() {
   const [tasks, setTasks] = useLocalStorage('aws_ug_verification_checklist', INITIAL_TASKS);
