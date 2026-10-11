@@ -24,7 +24,7 @@ export default function TimelineNode({ milestone, index, totalMilestones, onOpen
       }`}
     >
       {/* Node Number & Icon with interactive hover float */}
-      <div className="flex items-center md:items-start gap-4 md:w-16 md:shrink-0 relative z-10">
+      <div className="flex flex-col items-center md:w-16 md:shrink-0 relative z-10">
         <div className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border ${accentBg} ${accentBorder} shadow-sm bg-white transition-all duration-300 group-hover:scale-110 group-hover:shadow-md group-hover:border-[#0F47AD]/50`}>
           <span className="absolute top-0 left-0 w-6 h-6 grid place-items-center bg-[#0F47AD] text-white font-mono text-[10px] font-semibold transition-transform duration-300 group-hover:scale-110">
             {milestone.step || String(index + 1).padStart(2, '0')}
@@ -33,19 +33,17 @@ export default function TimelineNode({ milestone, index, totalMilestones, onOpen
         </div>
       </div>
 
-      {/* Content (Title, Phase & Bullets) */}
+      {/* Content (Title, Year & Bullets) */}
       <div className={`${hasImages ? 'md:w-1/3' : 'md:flex-1 max-w-2xl'} pt-1`}>
-        <div className={`text-xs sm:text-sm font-bold font-mono tracking-widest ${accentColor} mb-1.5 flex items-center gap-2`}>
-          <span>{milestone.phase || `HITO ${milestone.step || index + 1}`}</span>
-          {milestone.badge && (
-            <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${milestone.badgeColor || 'border-slate-200 text-slate-500 bg-slate-50'}`}>
-              {milestone.badge}
-            </span>
-          )}
-        </div>
-        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-snug group-hover:text-[#0F47AD] transition-colors duration-300">
+        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug group-hover:text-[#0F47AD] transition-colors duration-300">
           {milestone.title}
         </h3>
+
+        {milestone.year && (
+          <p className="text-xs sm:text-sm font-mono text-slate-500 font-medium mt-1 mb-3">
+            {milestone.year}
+          </p>
+        )}
 
         {milestone.bullets && milestone.bullets.length > 0 ? (
           <ul className="space-y-2.5">

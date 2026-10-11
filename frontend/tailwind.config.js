@@ -18,6 +18,7 @@ export default {
           blue: '#0F47AD', // UG Official Blue
           blueHover: '#0c398a',
           blueDark: '#08255b',
+          blueDarker: '#08265E',
           accent: '#0F47AD',
           ugBlue: '#0F47AD',
           green: '#16a34a',
@@ -27,6 +28,17 @@ export default {
           onAccent: '#ffffff',
           textMuted: '#64748b',
           textLight: '#334155',
+        },
+        aws: {
+          orange: '#ff9900',
+          dark: '#232f3e',
+          lightOrange: '#ffad33',
+        },
+        social: {
+          whatsapp: '#25D366',
+          linkedin: '#0A66C2',
+          scholar: '#4285F4',
+          researchgate: '#00CCBB',
         },
         brand: {
           page: '#ffffff',

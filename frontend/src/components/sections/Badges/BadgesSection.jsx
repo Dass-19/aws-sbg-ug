@@ -17,13 +17,13 @@ export default function BadgesSection() {
 
       <SectionHeader
         code={{ lang: 'python', line: "credly.get_badges(issuer='AWS Community', status='verified')" }}
-        title="Badges obtenidos en la Comunidad"
+        title="Badges obtenidas en la Comunidad"
         subtitle="Insignias oficiales de liderazgo comunitario otorgadas por Amazon Web Services a los líderes y capitanes de nuestra universidad."
         className="mb-8"
       />
 
       {/* Category Filter Tabs */}
-      <div className="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 custom-scrollbar">
+      <div role="tablist" aria-label="Categorías de insignias" className="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 custom-scrollbar">
         {BADGE_CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
 
@@ -31,11 +31,13 @@ export default function BadgesSection() {
             <button
               key={cat.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'bg-[#0F47AD] text-white font-bold shadow-sm'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-[#0F47AD]/40 shadow-xs'
+                  ? 'bg-sbg-blue text-white font-bold shadow-sm'
+                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-xs'
               }`}
             >
               {cat.label}

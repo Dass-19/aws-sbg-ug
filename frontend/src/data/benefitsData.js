@@ -4,7 +4,6 @@ export const BENEFITS_DATA = [
   {
     id: 'skillbuilder',
     title: '12 Meses de AWS Skill Builder Premium',
-    badge: 'Recompensa de Bienvenida · Verificación + Perfil',
     icon: GraduationCap,
     accent: '#22d3ee',
     description: 'Te explicamos cómo: valida tu condición de estudiante con SheerID, sube tu foto y completa el "About" de tu perfil para recibir acceso inmediato por todo un año sin pagar nada.',
@@ -20,7 +19,6 @@ export const BENEFITS_DATA = [
   {
     id: 'credits',
     title: 'Hasta $30 USD en Créditos de AWS',
-    badge: 'Metas de 7 y 14 Badges de Comunidad',
     icon: CreditCard,
     accent: '#fbbf24',
     description: 'Queremos que experimentes en la nube real: gana badges publicando artículos, comentando y aportando en Builder Center para recibir saldo directo:',
@@ -35,7 +33,6 @@ export const BENEFITS_DATA = [
   {
     id: 'voucher',
     title: 'Voucher Certificación AWS Foundational',
-    badge: 'Meta de 21 Badges · Master Builder',
     icon: Award,
     accent: '#fb923c',
     description: 'Nuestra meta es que te certifiques: alcanza los 21 badges en la comunidad y AWS te otorga un cupón con 100% de descuento para rendir tu examen oficial sin costo.',

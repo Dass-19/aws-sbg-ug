@@ -23,25 +23,27 @@ export default function ImageGalleryScroll({
         }`}
       >
         {images.map((img, idx) => (
-          <div
+          <button
+            type="button"
             key={idx}
-            className={`pixel-corners relative rounded-xl overflow-hidden border border-slate-200 shrink-0 w-full sm:w-[360px] md:w-[400px] h-60 sm:h-64 cursor-pointer group shadow-md transition-transform duration-300 hover:scale-[1.02] hover:border-[#0F47AD]/60 snap-center ${itemClassName}`}
+            className={`pixel-corners relative text-left rounded-xl overflow-hidden border border-slate-200 shrink-0 w-full sm:w-[360px] md:w-[400px] h-60 sm:h-64 cursor-pointer group shadow-md transition-transform duration-300 hover:scale-[1.02] hover:border-sbg-blue/60 snap-center focus:outline-none focus-visible:ring-2 focus-visible:ring-sbg-blue ${itemClassName}`}
             onClick={() => onOpenLightbox && onOpenLightbox(img)}
+            aria-label={img.alt ? `Ampliar foto: ${img.alt}` : 'Ampliar imagen de la comunidad'}
           >
             <img
               src={img.src}
-              alt={img.alt || 'Imagen de la comunidad'}
+              alt=""
               className="w-full h-full object-cover select-none"
               loading="lazy"
             />
 
             {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-[#0F47AD]/0 group-hover:bg-[#0F47AD]/15 transition-colors duration-300 flex items-center justify-center">
+            <div className="absolute inset-0 bg-sbg-blue/0 group-hover:bg-sbg-blue/15 transition-colors duration-300 flex items-center justify-center">
               <span className="opacity-0 group-hover:opacity-100 bg-white/95 text-slate-900 px-4 py-2 rounded-lg backdrop-blur-sm transition-opacity duration-300 font-medium text-xs sm:text-sm shadow-xl border border-slate-200">
                 Ampliar foto
               </span>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>

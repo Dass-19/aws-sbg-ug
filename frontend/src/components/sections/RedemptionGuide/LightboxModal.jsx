@@ -1,23 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import { useModal } from '@/hooks/useModal';
 
 export default function LightboxModal({ image, onClose }) {
-  useEffect(() => {
-    if (!image) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [image, onClose]);
+  useModal({ isOpen: !!image, onClose });
 
   if (!image || typeof document === 'undefined') return null;
 

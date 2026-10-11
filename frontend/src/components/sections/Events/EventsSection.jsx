@@ -42,7 +42,7 @@ export default function EventsSection() {
       />
 
       {/* Tabs Navigation */}
-      <div className="flex items-center justify-start sm:justify-center gap-2.5 mb-8 overflow-x-auto pb-2 custom-scrollbar">
+      <div role="tablist" aria-label="Categorías de eventos" className="flex items-center justify-start sm:justify-center gap-2.5 mb-8 overflow-x-auto pb-2 custom-scrollbar">
         {EVENT_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           const TabIcon = tab.icon;
@@ -51,14 +51,16 @@ export default function EventsSection() {
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'bg-[#0F47AD] text-white shadow-md shadow-[#0F47AD]/20'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-[#0F47AD]/40 shadow-2xs'
+                  ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/20'
+                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-2xs'
               }`}
             >
-              <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#0F47AD]'}`} />
+              <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-sbg-blue'}`} />
               <span>{tab.label}</span>
               <span
                 className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded-md ${

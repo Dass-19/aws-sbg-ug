@@ -18,7 +18,7 @@ export default function BenefitCard({ perk, index }) {
         '--accent': perk.accent || '#0F47AD',
         transitionDelay: `${delayMs}ms` 
       }}
-      className={`relative lg:row-span-3 grid lg:grid-rows-subgrid gap-0 rounded-2xl bg-white border border-slate-200 overflow-hidden transition-all duration-700 ease-out hover:-translate-y-2 shadow-md hover:shadow-xl hover:shadow-[#0F47AD]/5 group ${
+      className={`relative lg:row-span-3 grid lg:grid-rows-subgrid gap-0 rounded-2xl bg-white border border-slate-200 overflow-hidden transition-all duration-700 ease-out hover:-translate-y-2 shadow-md hover:shadow-xl hover:shadow-sbg-blue/5 group ${
         isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.98]'
       }`}
     >
@@ -33,18 +33,15 @@ export default function BenefitCard({ perk, index }) {
       />
 
       {/* Row 1: header */}
-      <div className="relative px-6 pt-14 pb-4 flex items-start gap-4">
+      <div className="relative px-6 pt-14 pb-4 flex items-center gap-4">
         <div
           className="w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm"
           style={{ color: 'var(--accent)', background: tint(12), borderColor: tint(30) }}
         >
           <Icon className="w-6 h-6 transition-transform duration-300" />
         </div>
-        <div className="min-w-0">
-          <div className="text-[10px] font-mono font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            {perk.badge}
-          </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-[#0F47AD] transition-colors duration-300">{perk.title}</h3>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-sbg-blue transition-colors duration-300">{perk.title}</h3>
         </div>
       </div>
 

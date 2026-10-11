@@ -1,8 +1,7 @@
 import React from 'react';
 import { Award, Sparkles, Terminal, ExternalLink, User, Calendar } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
-
-const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
+import { tint } from '@/utils/styleUtils';
 
 export default function BadgeCard({ badge, index = 0 }) {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
@@ -42,7 +41,7 @@ export default function BadgeCard({ badge, index = 0 }) {
         '--accent': accent,
         transitionDelay: `${delayMs}ms`,
       }}
-      className={`pixel-corners relative p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-[#0F47AD]/5 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden transition-all duration-700 ease-out ${
+      className={`pixel-corners relative p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-sbg-blue/5 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden transition-all duration-700 ease-out ${
         isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.97]'
       }`}
     >
@@ -59,7 +58,7 @@ export default function BadgeCard({ badge, index = 0 }) {
       <div className="relative flex-1 flex flex-col">
         {/* Top Header: Badge Title Centered */}
         <div className="mb-3.5 min-h-[44px] flex items-center justify-center text-center">
-          <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0F47AD] transition-colors leading-snug line-clamp-2">
+          <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-sbg-blue transition-colors leading-snug line-clamp-2">
             {badge.title}
           </h4>
         </div>
@@ -105,9 +104,23 @@ export default function BadgeCard({ badge, index = 0 }) {
         </div>
 
         {/* Description */}
-        <p className="text-xs text-slate-600 mb-4 leading-relaxed line-clamp-3">
+        <p className="text-xs text-slate-600 mb-3 leading-relaxed line-clamp-3">
           {badge.description}
         </p>
+
+        {/* Skills Validadas por Credly */}
+        {badge.skills?.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-4">
+            {badge.skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-slate-100 text-slate-600 border border-slate-200/60"
+              >
+                #{skill}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Footer Verified Link */}
@@ -117,10 +130,10 @@ export default function BadgeCard({ badge, index = 0 }) {
             href={badge.verifyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link inline-flex items-center justify-center gap-2 w-full py-2 px-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0F47AD] text-xs font-semibold text-slate-700 hover:bg-[#0F47AD] hover:text-white transition-all duration-200 shadow-2xs"
+            className="group/link inline-flex items-center justify-center gap-2 w-full py-2 px-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-sbg-blue text-xs font-semibold text-slate-700 hover:bg-sbg-blue hover:text-white transition-all duration-200 shadow-2xs"
           >
             <span>Verificar en Credly</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#0F47AD] group-hover/link:text-white group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all duration-200" />
+            <ExternalLink className="w-3.5 h-3.5 text-sbg-blue group-hover/link:text-white group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all duration-200" />
           </a>
         )}
       </div>

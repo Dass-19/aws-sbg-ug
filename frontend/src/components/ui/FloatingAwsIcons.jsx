@@ -7,12 +7,13 @@ const ICONS_BY_ID = Object.fromEntries(AWS_ICONS.map((icon) => [icon.id, icon]))
 // Vibrant yet subtle AWS branding colors matching our theme
 const AWS_PALETTE = ['#ff9900', '#ad5cff', '#42b4ff', '#00e582', '#ef4444'];
 
-// Predefined available service icon pool for variety
+// Predefined available service icon pool for variety (all 29 icons active)
 const SERVICE_POOL = [
   'lambda', 's3', 'ec2', 'dynamodb', 'apigateway', 'cloudwatch',
   'sqs', 'rds', 'amplify', 'route53', 'cognito', 'ecs', 'redshift',
   'cloudfront', 'eventbridge', 'stepfunctions', 'kinesis', 'appsync',
-  'waf', 'athena', 'glue', 'documentdb', 'secretsmanager'
+  'waf', 'athena', 'glue', 'documentdb', 'secretsmanager',
+  'iam', 'eks', 'fargate', 'elb', 'organizations', 'aws'
 ];
 
 /**
@@ -208,6 +209,7 @@ export default function FloatingAwsIcons() {
               '--rot': `${rot}deg`,
             }}
           >
+            <title>{icon.name}</title>
             <path d={icon.path} />
           </svg>
         );

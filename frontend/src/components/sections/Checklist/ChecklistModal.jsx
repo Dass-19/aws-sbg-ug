@@ -1,26 +1,13 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Sparkles, X, ExternalLink } from 'lucide-react';
+import { useModal } from '@/hooks/useModal';
 
 /**
  * Accessible Modal dialog showing the CLF-C02 practice exam plus resource.
  * Features Escape-key closing and focus containment.
  */
 export default function ChecklistModal({ isOpen, onClose }) {
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [isOpen, onClose]);
+  useModal({ isOpen, onClose });
 
   if (!isOpen) return null;
 
@@ -63,7 +50,7 @@ export default function ChecklistModal({ isOpen, onClose }) {
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Para complementar tus <strong className="text-slate-900">12 meses de AWS Skill Builder Premium</strong>, desde el equipo de AWS Student Builder Group UG te compartimos este plus: un simulacro gratuito con preguntas actualizadas para que practiques y asegures con nosotros tu certificación oficial de <strong className="text-[#0F47AD]">AWS Certified Cloud Practitioner</strong>.
+          Para complementar tus <strong className="text-slate-900">12 meses de AWS Skill Builder Premium</strong>, desde el equipo de AWS Student Builder Group UG te compartimos este plus: un simulacro gratuito con preguntas actualizadas para que practiques y asegures con nosotros tu certificación oficial de <strong className="text-sbg-blue">AWS Certified Cloud Practitioner</strong>.
         </p>
 
         {/* Link Preview Card */}
@@ -87,7 +74,7 @@ export default function ChecklistModal({ isOpen, onClose }) {
             href="https://jemjaf.com/certificaciones/aws/clf-c02/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:flex-1 py-2.5 px-4 bg-sbg-orange hover:bg-[#ffad33] text-sbg-onAccent font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-95 shadow-md"
+            className="w-full sm:flex-1 py-2.5 px-4 bg-sbg-orange hover:bg-aws-lightOrange text-sbg-onAccent font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-95 shadow-md"
           >
             <span>Abrir Simulacro en jemjaf.com</span>
             <ExternalLink className="w-4 h-4" />

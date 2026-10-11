@@ -70,10 +70,12 @@ export default function SidebarNavItems({
             <button
               type="button"
               onClick={() => onToggleModule(mod.id)}
+              aria-expanded={isExpanded}
+              aria-controls={`module-menu-${mod.id}`}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-bold transition-colors duration-250 cursor-pointer group text-left border ${
                 hasActiveChild
-                  ? 'bg-[#0F47AD] text-white border-[#0b3687] shadow-md shadow-[#0F47AD]/20'
-                  : 'bg-[#0F47AD]/95 text-white hover:bg-[#0F47AD] border-[#0b3687] shadow-xs'
+                  ? 'bg-sbg-blue text-white border-[#0b3687] shadow-md shadow-sbg-blue/20'
+                  : 'bg-sbg-blue/95 text-white hover:bg-sbg-blue border-[#0b3687] shadow-xs'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -90,6 +92,9 @@ export default function SidebarNavItems({
 
             {/* Accordion Subitems with ultra smooth spring-like grid expansion */}
             <div
+              id={`module-menu-${mod.id}`}
+              role="region"
+              aria-label={mod.title}
               className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                 isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
               }`}

@@ -4,17 +4,17 @@ import React from 'react';
  * SectionHeader - Encabezado limpio y unificado para todas las vistas y secciones.
  * Sin badges de chip superiores y con espaciado vertical optimizado sin padding excesivo.
  */
-// Color por lenguaje para la línea de código del encabezado (paleta de marca).
-const CODE_COLORS = {
-  python: '#3b82f6',
-  js: '#eab308',
-  ts: '#3178c6',
-  java: '#f97316',
-  sql: '#00e582',
-  nosql: '#10b981',
-  bash: '#64748b',
-  yaml: '#ad5cff',
-  json: '#ff57e9',
+// Color por lenguaje para la línea de código del encabezado usando clases de Tailwind.
+const CODE_CLASS_MAP = {
+  python: 'text-blue-500',
+  js: 'text-amber-500',
+  ts: 'text-sky-600',
+  java: 'text-orange-500',
+  sql: 'text-emerald-500',
+  nosql: 'text-emerald-600',
+  bash: 'text-slate-500',
+  yaml: 'text-sbg-purple',
+  json: 'text-pink-500',
 };
 
 export default function SectionHeader({
@@ -29,13 +29,21 @@ export default function SectionHeader({
   subtitleClassName = '',
 }) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+  const syntaxClass = CODE_CLASS_MAP[code?.lang] || 'text-sbg-blue';
 
   return (
     <div className={`${alignClass} ${maxWidth} mb-6 sm:mb-8 ${className}`}>
       {code && (
         <p className="mb-2 font-mono text-[11px] sm:text-xs tracking-tight">
           <span className="text-slate-500 mr-2">{code.lang}</span>
-          <span style={{ color: CODE_COLORS[code.lang] || '#0F47AD' }}>{code.line}</span>
+          {code.lang === 'bash' && code.line.startsWith('$ ') ? (
+            <>
+              <span className="font-bold text-sbg-blue">$ </span>
+              <span className={syntaxClass}>{code.line.slice(2)}</span>
+            </>
+          ) : (
+            <span className={syntaxClass}>{code.line}</span>
+          )}
         </p>
       )}
       {title && (

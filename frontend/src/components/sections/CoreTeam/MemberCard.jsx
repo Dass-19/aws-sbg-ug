@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Linkedin,
   Github,
@@ -8,14 +8,12 @@ import {
   Quote,
   Film,
   Compass,
-  GraduationCap,
 } from 'lucide-react';
 import InstagramIcon from '@/components/icons/InstagramIcon';
 import TikTokIcon from '@/components/icons/TikTokIcon';
+import { tint, getAccentStyle } from '@/utils/styleUtils';
 
 import MemberFunFactButtons from './MemberFunFactButtons';
-
-const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
 
 const SOCIAL_LINKS = [
   { key: 'credly', label: 'Credly', icon: Award },
@@ -47,9 +45,22 @@ function Avatar({ member, accent, size }) {
   );
 }
 
+function toPascalCase(str) {
+  if (!str) return 'Member';
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9\s]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('');
+}
+
 export default function MemberCard({ member, compact = false }) {
   const { name, role, career, bio, favoriteAws, quote, hobby, passion, socials = {} } = member;
   const accent = member.accentHex || '#42b4ff';
+  const classNameIdentifier = toPascalCase(name);
 
   const funFacts = [
     favoriteAws && { id: 'aws', label: 'AWS fav', icon: Cloud, title: 'Servicio AWS favorito', value: favoriteAws, color: '#ff9900' },
@@ -62,41 +73,92 @@ export default function MemberCard({ member, compact = false }) {
 
   return (
     <article
-      style={{
-        '--accent': accent,
-        borderTopColor: accent,
-      }}
-      className={`relative rounded-3xl bg-white border border-slate-200 border-t-[4px] overflow-visible flex flex-col shadow-sm ${
-        compact ? 'p-5' : 'p-5 sm:p-6'
-      }`}
+      style={getAccentStyle(accent)}
+      className={`sbg-card-accent ${compact ? 'p-5' : 'p-5 sm:p-6'}`}
     >
-      <div
-        className="absolute inset-x-0 top-0 h-36 rounded-t-3xl pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at top, ${tint(accent, 16)}, transparent 70%)` }}
-      />
+      <div className="sbg-card-halo" />
 
       {/* Floating ? fact buttons along card borders */}
       {!compact && <MemberFunFactButtons facts={funFacts} accent={accent} memberId={member.id} />}
 
-      {/* Identity */}
-      <div className="relative flex flex-col items-center text-center pt-2">
-        <Avatar member={member} accent={accent} size={compact ? 'w-16 h-16 text-lg' : 'w-20 h-20 text-xl'} />
-        <h3 className={`font-bold text-slate-900 leading-tight mt-4 ${compact ? 'text-base' : 'text-lg'}`}>{name}</h3>
-        <p className="text-[11px] font-semibold font-mono uppercase tracking-wider mt-1.5" style={{ color: accent }}>
-          {role}
-        </p>
-        {career && (
-          <p className={`text-slate-600 mt-2.5 ${compact ? 'text-[11px] leading-snug' : 'inline-flex items-center gap-1.5 text-xs'}`}>
-            {!compact && <GraduationCap className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />}
-            {career}
-          </p>
-        )}
+      {/* Identity & Code Block */}
+      <div className="relative flex flex-col items-center pt-2">
+        <Avatar member={member} accent={accent} size={compact ? 'w-14 h-14 text-base' : 'w-20 h-20 text-xl'} />
+
+        {/* Python OOP Class Representation */}
+        <div
+          className={`w-full font-mono transition-all mt-4 ${
+            compact
+              ? 'text-center text-xs sm:text-[13px] px-1 pb-2'
+              : 'text-left text-xs sm:text-[12.5px] leading-relaxed space-y-1'
+          }`}
+        >
+          {/* class ClassName: */}
+          <div className={`break-words ${compact ? 'text-center' : ''}`}>
+            <span className="text-purple-600 font-semibold">class </span>
+            <span className="text-sbg-blue font-bold">{classNameIdentifier}</span>
+            <span className="text-slate-400">:</span>
+          </div>
+
+          {!compact && (
+            <>
+              {/* def __init__(self): */}
+              <div className="pl-3 sm:pl-3.5 break-words">
+                <span className="text-purple-600 font-semibold">def </span>
+                <span className="text-sky-600 font-semibold">__init__</span>
+                <span className="text-slate-400">(</span>
+                <span className="text-amber-600 font-medium">self</span>
+                <span className="text-slate-400">):</span>
+              </div>
+
+              {/* role = '...' */}
+              <div className="pl-6 sm:pl-7 break-words">
+                <span className="text-slate-700 font-medium">role</span>
+                <span className="text-slate-400"> = </span>
+                <span className="text-amber-500 font-normal">&apos;</span>
+                <span className="font-bold" style={{ color: accent }}>{role}</span>
+                <span className="text-amber-500 font-normal">&apos;</span>
+              </div>
+
+              {/* data = { */}
+              <div className="pl-6 sm:pl-7 break-words">
+                <span className="text-emerald-600 font-semibold">data</span>
+                <span className="text-slate-400"> = </span>
+                <span className="text-slate-400 font-bold">&#123;</span>
+              </div>
+
+              {/* dictionary items */}
+              <div className="pl-9 sm:pl-10 space-y-1 my-0.5">
+                {career && (
+                  <div className="break-words">
+                    <span className="text-sky-600 font-medium">&apos;career&apos;</span>
+                    <span className="text-slate-400">: </span>
+                    <span className="text-amber-500">&apos;</span>
+                    <span className="text-slate-700 font-medium">{career}</span>
+                    <span className="text-amber-500">&apos;</span>
+                    {bio ? <span className="text-slate-400">,</span> : null}
+                  </div>
+                )}
+                {bio && (
+                  <div className="break-words">
+                    <span className="text-sky-600 font-medium">&apos;bio&apos;</span>
+                    <span className="text-slate-400">: </span>
+                    <span className="text-amber-500">&apos;</span>
+                    <span className="text-slate-600 leading-relaxed font-normal">{bio}</span>
+                    <span className="text-amber-500">&apos;</span>
+                  </div>
+                )}
+              </div>
+
+              {/* closing brace } */}
+              <div className="pl-6 sm:pl-7 text-slate-400 font-bold">&#125;</div>
+            </>
+          )}
+        </div>
       </div>
 
       {!compact && (
         <>
-          <p className="relative text-[13px] text-slate-600 leading-relaxed text-center mt-3">{bio}</p>
-
           {/* Socials */}
           {socialLinks.length > 0 && (
             <div className="relative flex items-center justify-center gap-2 mt-4 pt-4 border-t border-slate-100">
@@ -108,7 +170,7 @@ export default function MemberCard({ member, compact = false }) {
                   rel="noopener noreferrer"
                   aria-label={`${label} de ${name}`}
                   title={label}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#0F47AD] hover:border-[color:var(--accent)] hover:-translate-y-0.5 transition-all shadow-2xs"
+                  className="sbg-social-icon-btn"
                 >
                   <Icon className="w-3.5 h-3.5" />
                 </a>

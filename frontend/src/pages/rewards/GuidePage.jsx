@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '@/components/ui';
-import { INITIAL_VERIFICATION_STEPS, POST_VERIFICATION_STEPS } from '@/data/stepsData';
-import { REDEMPTION_STEPS } from '@/data/redemptionData';
+import { INITIAL_VERIFICATION_STEPS, POST_VERIFICATION_STEPS } from '@data/stepsData';
+import { REDEMPTION_STEPS } from '@data/redemptionData';
 import { StepTimeline, RedemptionHelpCard } from '@/components/sections/RedemptionGuide';
 import { ShieldCheck, Gift, Trophy, ArrowDown } from 'lucide-react';
 
@@ -13,9 +13,9 @@ const PHASES = [
     shortLabel: 'Verificación',
     desc: '3 pasos · Validación institucional',
     icon: ShieldCheck,
-    border: 'border-[#0F47AD]/40',
+    border: 'border-sbg-blue/40',
     bg: 'bg-blue-50',
-    text: 'text-[#0F47AD]',
+    text: 'text-sbg-blue',
   },
   {
     id: 'fase-2',
@@ -82,7 +82,7 @@ export default function GuidePage() {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 grid place-items-center bg-[#0F47AD] text-white font-mono text-xs font-bold rounded-lg">
+                    <span className="w-8 h-8 grid place-items-center bg-sbg-blue text-white font-mono text-xs font-bold rounded-lg">
                       <span className="sr-only">Fase </span>{p.number}
                     </span>
                     <div className={`w-8 h-8 rounded-xl ${p.bg} border ${p.border} flex items-center justify-center`}>

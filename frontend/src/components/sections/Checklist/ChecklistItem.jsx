@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Circle, Lock, Sparkles, Check, Zap, Eye } from 'lucide-react';
-import { useInView } from '@/hooks/useInView';
+import { useInView } from '@hooks/useInView';
 
 export default function ChecklistItem({
   task,
@@ -33,29 +33,29 @@ export default function ChecklistItem({
       tabIndex={isUnlocked ? 0 : -1}
       onKeyDown={handleKeyDown}
       onClick={() => onToggle(index)}
-      className={`py-2.5 px-3.5 rounded-xl border select-none flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD] transition-all duration-500 ease-out hover:-translate-y-0.5 ${
+      className={`py-2.5 px-3.5 rounded-xl border select-none flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-sbg-blue transition-all duration-500 ease-out hover:-translate-y-0.5 ${
         isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       } ${
         isShaking
           ? 'animate-shake border-red-400 bg-red-50 text-red-700'
           : isJustUnlocked
-          ? 'animate-unlock bg-blue-50 border-[#0F47AD] text-[#0F47AD] ring-2 ring-[#0F47AD]'
+          ? 'animate-unlock bg-blue-50 border-sbg-blue text-sbg-blue ring-2 ring-sbg-blue'
           : task.done
           ? 'bg-slate-50/70 border-slate-200 text-slate-500 cursor-pointer hover:bg-slate-100/70 shadow-xs hover:border-slate-300'
           : isCurrentActive
-          ? 'bg-white border-[#0F47AD] text-slate-900 ring-1 ring-[#0F47AD]/30 hover:border-[#0F47AD] cursor-pointer shadow-md'
+          ? 'bg-white border-sbg-blue text-slate-900 ring-1 ring-sbg-blue/30 hover:border-sbg-blue cursor-pointer shadow-md'
           : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed'
       }`}
       title={!isUnlocked ? 'Te recomendamos completar el paso anterior para desbloquear este' : ''}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <span className="w-8 h-8 grid place-items-center shrink-0 bg-[#0F47AD] text-white font-mono text-xs font-bold rounded-lg">
+        <span className="w-8 h-8 grid place-items-center shrink-0 bg-sbg-blue text-white font-mono text-xs font-bold rounded-lg">
           {String(index + 1).padStart(2, '0')}
         </span>
         {task.done ? (
-          <CheckCircle2 className="w-4 h-4 text-[#0F47AD] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-sbg-blue shrink-0" />
         ) : isCurrentActive ? (
-          <Circle className="w-4 h-4 text-[#0F47AD] shrink-0 animate-pulse" />
+          <Circle className="w-4 h-4 text-sbg-blue shrink-0 animate-pulse" />
         ) : (
           <Lock className="w-4 h-4 text-slate-400 shrink-0" />
         )}
@@ -109,8 +109,8 @@ export default function ChecklistItem({
       {/* Gamification Status Badge */}
       <div className="shrink-0">
         {task.done ? (
-          <span className="text-[10px] font-semibold text-[#0F47AD] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-            <Check className="w-3 h-3 text-[#0F47AD] shrink-0" />
+          <span className="text-[10px] font-semibold text-sbg-blue bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+            <Check className="w-3 h-3 text-sbg-blue shrink-0" />
             Completado
           </span>
         ) : isJustUnlocked ? (
@@ -119,8 +119,8 @@ export default function ChecklistItem({
             ¡Desbloqueado!
           </span>
         ) : isCurrentActive ? (
-          <span className="text-[10px] font-semibold text-[#0F47AD] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-            <Zap className="w-2.5 h-2.5 text-[#0F47AD] shrink-0" />
+          <span className="text-[10px] font-semibold text-sbg-blue bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+            <Zap className="w-2.5 h-2.5 text-sbg-blue shrink-0" />
             Tu siguiente paso
           </span>
         ) : (
