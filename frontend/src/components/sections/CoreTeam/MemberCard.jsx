@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
 
 function Avatar({ member, accent, size }) {
   const { avatar, name, initials } = member;
-  const box = `${size} rounded-2xl border-2 shadow-lg`;
+  const box = `${size} rounded-2xl sm:rounded-3xl border-2 shadow-lg transition-transform duration-300`;
 
   return avatar ? (
     <img
@@ -83,7 +83,7 @@ export default function MemberCard({ member, compact = false }) {
 
       {/* Identity & Code Block */}
       <div className="relative flex flex-col items-center pt-2">
-        <Avatar member={member} accent={accent} size={compact ? 'w-14 h-14 text-base' : 'w-20 h-20 text-xl'} />
+        <Avatar member={member} accent={accent} size={compact ? 'w-16 h-16 text-lg' : 'w-28 h-28 sm:w-32 sm:h-32 text-2xl sm:text-3xl'} />
 
         {/* Python OOP Class Representation */}
         <div
