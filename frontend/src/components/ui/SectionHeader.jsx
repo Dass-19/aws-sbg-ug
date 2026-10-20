@@ -28,11 +28,18 @@ export default function SectionHeader({
   titleClassName = '',
   subtitleClassName = '',
 }) {
-  const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+  const alignClass =
+    align === 'center'
+      ? 'text-center mx-auto'
+      : align === 'left'
+      ? 'text-left'
+      : align;
+  const isResponsive = typeof align === 'string' && align.includes('md:text-left');
+  const marginClass = className.includes('mb-') ? '' : 'mb-6 sm:mb-8';
   const syntaxClass = CODE_CLASS_MAP[code?.lang] || 'text-sbg-blue';
 
   return (
-    <div className={`${alignClass} ${maxWidth} mb-6 sm:mb-8 ${className}`}>
+    <div className={`${alignClass} ${maxWidth} ${marginClass} ${className}`.trim()}>
       {code && (
         <p className="mb-2 font-mono text-[11px] sm:text-xs tracking-tight">
           <span className="text-slate-500 mr-2">{code.lang}</span>
@@ -52,7 +59,7 @@ export default function SectionHeader({
         </TitleTag>
       )}
       {subtitle && (
-        <p className={`mt-2 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-2xl ${align === 'center' ? 'mx-auto' : ''} ${subtitleClassName}`}>
+        <p className={`mt-2 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-2xl ${align === 'center' ? 'mx-auto' : isResponsive ? 'mx-auto md:mx-0' : ''} ${subtitleClassName}`}>
           {subtitle}
         </p>
       )}

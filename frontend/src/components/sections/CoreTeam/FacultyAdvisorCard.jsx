@@ -22,7 +22,7 @@ const fireConfetti = async () => {
   }
 };
 
-export default function FacultyAdvisorCard() {
+export default function FacultyAdvisorCard({ className = '' }) {
   const [isOpen, setIsOpen] = useState(false);
   const advisor = FACULTY_ADVISOR;
 
@@ -53,7 +53,7 @@ export default function FacultyAdvisorCard() {
   return (
     <>
       {/* Sleek Trigger Button */}
-      <div className="flex justify-center mb-4">
+      <div className={className || "flex justify-center mb-4"}>
         <button
           type="button"
           onClick={handleOpen}

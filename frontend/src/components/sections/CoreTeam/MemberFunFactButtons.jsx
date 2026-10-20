@@ -34,7 +34,71 @@ const ZONE_OPTIONS = [
 
 export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', memberId = '' }) {
   const [activeFactId, setActiveFactId] = useState(null);
+  const [popoverStyle, setPopoverStyle] = useState(null);
   const containerRef = useRef(null);
+
+  // Cerrar popover cuando cambia el miembro del carrusel
+  useEffect(() => {
+    setActiveFactId(null);
+    setPopoverStyle(null);
+  }, [memberId]);
+
+  const handleToggleFact = (fact, event) => {
+    if (activeFactId === fact.id) {
+      setActiveFactId(null);
+      setPopoverStyle(null);
+      return;
+    }
+
+    const container = containerRef.current;
+    const button = event?.currentTarget;
+
+    if (container && button) {
+      const card = container.closest('article') || container;
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = button.getBoundingClientRect();
+
+      const btnCenterY = btnRect.top - cardRect.top + btnRect.height / 2;
+      const btnCenterX = btnRect.left - cardRect.left + btnRect.width / 2;
+
+      const isLeftSide = btnCenterX < cardRect.width / 2;
+      const isBottom = (btnRect.bottom - cardRect.top) > cardRect.height * 0.78;
+
+      if (isBottom) {
+        setPopoverStyle({
+          bottom: `${Math.max(16, cardRect.bottom - btnRect.top + 8)}px`,
+          left: isLeftSide ? '14px' : 'auto',
+          right: !isLeftSide ? '14px' : 'auto',
+          width: 'calc(100% - 28px)',
+          maxWidth: '280px',
+        });
+      } else {
+        const rawTop = btnCenterY - 50;
+        const clampedTop = Math.max(12, Math.min(cardRect.height - 130, rawTop));
+
+        setPopoverStyle({
+          top: `${clampedTop}px`,
+          left: isLeftSide ? '14px' : 'auto',
+          right: !isLeftSide ? '14px' : 'auto',
+          width: 'calc(100% - 28px)',
+          maxWidth: '280px',
+        });
+      }
+    } else {
+      const isRight = Boolean(fact.posConfig?.right);
+      const isBottom = Boolean(fact.posConfig?.bottom);
+      setPopoverStyle({
+        top: isBottom ? 'auto' : (fact.posConfig?.top || '36%'),
+        bottom: isBottom ? '36px' : 'auto',
+        left: isRight ? 'auto' : '14px',
+        right: isRight ? '14px' : 'auto',
+        width: 'calc(100% - 28px)',
+        maxWidth: '280px',
+      });
+    }
+
+    setActiveFactId(fact.id);
+  };
 
   const activeFact = facts.find((f) => f.id === activeFactId);
 
@@ -79,10 +143,12 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
 
     if (activeFactId) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside);
       document.addEventListener('keydown', handleKeyDown);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeFactId]);
@@ -108,10 +174,10 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
                 borderColor: isActive ? (fact.color || accent) : undefined,
                 boxShadow: isActive ? `0 0 14px ${fact.color || accent}60` : undefined,
               }}
-              onClick={() => setActiveFactId(isActive ? null : fact.id)}
+              onClick={(e) => handleToggleFact(fact, e)}
               aria-label={`Dato curioso: ${fact.label}`}
               title={`Descubrir dato curioso: ${fact.label}`}
-              className={`w-7 h-7 rounded-full flex items-center justify-center border font-mono font-bold text-xs shadow-sm transition-all duration-300 cursor-pointer group/btn ${
+              className={`w-7 h-7 rounded-full flex items-center justify-center border font-mono font-bold text-xs shadow-sm transition-all duration-300 cursor-pointer touch-manipulation group/btn ${
                 isActive
                   ? 'bg-white scale-125 shadow-md ring-2 ring-offset-1'
                   : 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:scale-125 hover:rotate-12 hover:shadow-md'
@@ -129,13 +195,14 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
         );
       })}
 
-      {/* Popover flotante al clickear un "?" */}
+      {/* Popover flotante anclado en la posición exacta del click / tap */}
       {activeFact && (
         <div
-          className="absolute inset-x-3 top-8 z-40 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)] animate-in fade-in zoom-in-95 duration-200 border-t-2"
           style={{
+            ...(popoverStyle || { top: '36%', right: '14px', width: 'calc(100% - 28px)', maxWidth: '280px' }),
             borderTopColor: activeFact.color || accent,
           }}
+          className="absolute z-40 p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.22)] animate-in fade-in zoom-in-95 duration-200 border-t-2"
         >
           <div className="flex items-center justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
