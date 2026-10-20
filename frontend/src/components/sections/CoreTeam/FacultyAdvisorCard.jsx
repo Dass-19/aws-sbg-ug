@@ -7,20 +7,7 @@ import LinkedInIcon from '@/components/icons/LinkedInIcon';
 import ResearchGateIcon from '@/components/icons/ResearchGateIcon';
 import GoogleScholarIcon from '@/components/icons/GoogleScholarIcon';
 import { FACULTY_ADVISOR } from '@/data/teamData';
-
-const fireConfetti = async () => {
-  try {
-    const confetti = (await import('canvas-confetti')).default;
-    confetti({
-      particleCount: 85,
-      spread: 80,
-      origin: { y: 0.6 },
-      colors: ['#0F47AD', '#ff9900', '#25d366', '#ad5cff', '#00f2fe'],
-    });
-  } catch {
-    // fallback if confetti fails
-  }
-};
+import { fireConfetti } from '@/utils/confetti';
 
 export default function FacultyAdvisorCard({ className = '' }) {
   const [isOpen, setIsOpen] = useState(false);
