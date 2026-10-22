@@ -1,0 +1,488 @@
+/**
+ * eventsData.js - Eventos organizados y apoyados por AWS SBG UG
+ * Incluye galerías de fotos por evento para apertura en modal.
+ */
+
+export const ORGANIZED_EVENTS = [
+  {
+    id: 'meetup-316660032',
+    title: 'The history behind the first Cloud Club and the Certified Cloud Practitioner',
+    image: '/images/events/the_history_behind.webp',
+    date: '25 de Septiembre, 2026',
+    time: '18:00 - 20:00 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 20,
+    badge: 'AWS SBG UG · Especial',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    description: 'Participación especial de Paúl Rizo (Software Engineer UG, AWS Certified Cloud Practitioner y Cloud Clubs Founder Ecuador), compartiendo la historia y retos de crear el primer Cloud Club y las claves para aprobar el examen CLF.',
+    highlights: [
+      'Historia e impacto detrás del primer Cloud Club en Ecuador',
+      'Claves de preparación y consejos para AWS Certified Cloud Practitioner',
+      'De la universidad a la ingeniería de software profesional',
+      'Espacio de preguntas y respuestas en vivo',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316660032/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/the_history_behind.webp',
+        title: 'Portada Oficial del Evento',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_04.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_05.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_06.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_07.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_08.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_09.webp',
+      },
+      {
+        image: '/images/events/gallery/the_history_behind/photo_10.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-316207246',
+    title: 'Workshop: Serverless API con DynamoDB — Campus Event Tracker',
+    image: '/images/events/serverless_api.webp',
+    date: '28 de Agosto, 2026',
+    time: '18:00 - 20:00 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 28,
+    badge: 'Hands-on Lab',
+    badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+    description: 'Construcción de una API REST serverless desde cero conectando Amazon DynamoDB, AWS Lambda y Amazon API Gateway para gestionar eventos en la nube paso a paso.',
+    highlights: [
+      'Modelado y consultas NoSQL en Amazon DynamoDB (tablas e índices GSI)',
+      'Integración de la arquitectura completa: API Gateway → Lambda → DynamoDB',
+      'Configuración de accesos y seguridad con AWS IAM',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316207246/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/serverless_api.webp',
+        title: 'Portada Oficial del Workshop',
+      },
+      {
+        image: '/images/events/gallery/serverless_api/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/serverless_api/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/serverless_api/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/serverless_api/photo_04.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-315602173',
+    title: 'AWS from Scratch — Fundamentos y Primeros Pasos en la Nube',
+    image: '/images/events/aws_from_scratch.webp',
+    date: '20 de Julio, 2026',
+    time: '10:00 - 12:00 (ECT)',
+    location: 'FCMF',
+    locationUrl: 'https://maps.app.goo.gl/7XxpxZ1KpTFZwq337',
+    modality: 'Presencial',
+    attendees: 27,
+    badge: 'Presencial FCMF',
+    badgeColor: 'border-blue-500/30 text-blue-400 bg-blue-500/10',
+    description: 'Sesión presencial en la FCMF para entender qué es la nube sin vueltas, explorando servicios clave en AWS Management Console y recursos para estudiantes en AWS Builder Center.',
+    highlights: [
+      'Cloud Computing sin vueltas: Por qué AWS mueve casi todo Internet',
+      'Primeras herramientas: Servicios clave en AWS Management Console',
+      'Recursos estudiantiles: AWS Builder Center & Skill Builder',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/315602173/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/aws_from_scratch.webp',
+        title: 'Portada Oficial del Taller',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_04.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_05.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_06.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_07.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_08.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_09.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_10.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_11.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_12.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_13.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_14.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_15.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_16.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_17.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_18.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_19.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_20.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_21.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_22.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_23.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_24.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_25.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_26.webp',
+      },
+      {
+        image: '/images/events/gallery/aws_from_scratch/photo_27.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-313959184',
+    title: 'De Cero a Producción: Cómo construir APIs serverless con AWS Lambda',
+    image: '/images/events/de_cero_a_produccion.webp',
+    date: '1 de Abril, 2026',
+    time: '20:00 - 22:00 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 20,
+    badge: 'Serverless',
+    badgeColor: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
+    description: 'Descubre cómo pasar de una idea a una API lista para producción sin servidores, aprendiendo a crear, desplegar y escalar servicios con AWS Lambda optimizando costos y rendimiento.',
+    highlights: [
+      'Arquitectura de funciones sin servidores con AWS Lambda',
+      'Optimización de cold starts y asignación de memoria',
+      'Estrategias de despliegue y monitoreo en producción',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313959184/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/de_cero_a_produccion.webp',
+        title: 'Portada Oficial de la Masterclass',
+      },
+    ],
+  },
+  {
+    id: 'meetup-313645374',
+    title: 'Conociendo la Consola de AWS: Da el Salto a la Nube',
+    image: '/images/events/conociendo_la_consola.webp',
+    date: '6 de Marzo, 2026',
+    time: '20:00 - 22:00 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 10,
+    badge: 'Cloud Basics',
+    badgeColor: 'border-teal-500/30 text-teal-400 bg-teal-500/10',
+    description: 'Navegación por la consola de administración de AWS para crear y gestionar recursos en la nube de forma sencilla, ideal para quienes inician en el ecosistema Cloud.',
+    highlights: [
+      'Estructura de regiones y zonas de disponibilidad en AWS',
+      'Creación de primeros recursos y gestión de límites Free Tier',
+      'Buenas prácticas de seguridad inicial con IAM',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/313645374/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/conociendo_la_consola.webp',
+        title: 'Portada Oficial del Taller',
+      },
+    ],
+  },
+  {
+    id: 'meetup-312069347',
+    title: 'Crea tu propio Agente de IA con AWS Bedrock: del concepto al código',
+    image: '/images/events/crea_tu_propio_agente.webp',
+    date: '21 de Noviembre, 2025',
+    time: '20:00 - 21:00 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 17,
+    badge: 'Cloud Club · GenAI',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    description: 'Charla técnica de la comunidad Cloud Club para dar los primeros pasos creando soluciones con Inteligencia Artificial Generativa y agentes autónomos en la nube con Amazon Bedrock.',
+    highlights: [
+      'Fundamentos de Modelos Fundacionales (FMs) en Amazon Bedrock',
+      'Construcción de Agentes con Bedrock Knowledge Bases',
+      'Del prototipo a la integración con APIs de aplicación',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/312069347/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/crea_tu_propio_agente.webp',
+        title: 'Portada Oficial de la Charla',
+      },
+    ],
+  },
+  {
+    id: 'meetup-309810585',
+    title: 'Bienvenido al Cloud Club: Introducción a AWS y al poder de la nube',
+    image: '/images/legacy/cloud_club_foundation.webp',
+    date: '18 de Julio, 2025',
+    time: '20:30 - 21:30 (ECT)',
+    location: 'Sesión Online en Vivo',
+    modality: 'Online',
+    attendees: 15,
+    badge: 'Cloud Club Inaugural',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    description: 'Primera charla inaugural fundacional de AWS Cloud Club UG. Introducción al cloud computing, servicios esenciales como Amazon S3 y panorama de certificaciones de AWS.',
+    highlights: [
+      '¿Qué es AWS y por qué lidera la industria?',
+      'Introducción a Amazon S3 y almacenamiento cloud',
+      'Ruta de certificaciones de AWS y proyección profesional',
+    ],
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/309810585/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/legacy/cloud_club_foundation.webp',
+        title: 'Portada Oficial Sesión Inaugural',
+      },
+    ],
+  },
+];
+
+export const SUPPORTED_EVENTS = [
+  {
+    id: 'meetup-314902222',
+    title: 'AWS Community Day Ecuador 2026 Cuenca',
+    image: '/images/events/community_day_cuenca_2026.webp',
+    role: 'Delegación UG (Bus Completo), Stand Oficial SBG UG & Networking',
+    date: '5 de Septiembre, 2026',
+    time: '09:30 - 16:00 (ECT)',
+    location: 'Universidad Politécnica Salesiana (Cuenca)',
+    modality: 'Presencial & Networking',
+    badge: 'Community Day',
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    description: ' El futuro de la nube vuelve a reunirse. AWS Community Day Ecuador 2026 llega a Cuenca para conectar a líderes, empresas, desarrolladores, estudiantes y comunidades tecnológicas en uno de los encuentros cloud más importantes del país.',
+    highlights: [
+      'Speakers nacionales e internacionales',
+      'Tendencias en Cloud, IA, Ciberseguridad, DevOps y Data',
+      'Casos reales de transformación digital e innovación empresarial',
+      'Networking con comunidades, empresas y profesionales del ecosistema tech',
+      'Oportunidades de colaboración, aprendizaje y crecimiento'
+    ],
+    link: 'https://www.meetup.com/es-es/aws-ecuador/events/314902222/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/community_day_cuenca_2026.webp',
+        title: 'Afiche Oficial · AWS Community Day Ecuador 2026',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_04.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_05.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_06.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_07.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_08.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_09.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_10.webp',
+      },
+      {
+        image: '/images/events/gallery/community_day/photo_11.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-315012075',
+    title: 'AWS GenAI Security Day',
+    image: '/images/events/genai_security_day.webp',
+    role: 'Co-Organización SBG UG, Delegación Estudiantil & Networking',
+    date: '18 de Julio, 2026',
+    time: '08:30 - 16:00 (ECT)',
+    location: 'Universidad Tecnológica ECOTEC, Campus Guayaquil',
+    modality: 'Presencial',
+    badge: 'GenAI & Security',
+    badgeColor: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
+    description: 'AWS GenAI Security Day es un evento presencial dedicado a explorar las amenazas, riesgos y mejores prácticas de la Inteligencia Artificial Generativa en AWS. Pensado para profesionales de seguridad cloud, arquitectos, desarrolladores e investigadores que están construyendo, asegurando o auditando soluciones de IA en AWS.',
+    highlights: [
+      'Un día completo de charlas técnicas, talleres y networking enfocado en cómo construir sistemas de IA seguros, confiables y conformes.',
+      'Charlas en español, contenido aplicable, networking con la comunidad.',
+    ],
+    link: 'https://www.meetup.com/aws-user-group-security-ecuador/events/315012075/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/genai_security_day.webp',
+        title: 'Afiche Oficial · AWS GenAI Security Day',
+      },
+      {
+        image: '/images/events/gallery/gen_ai_security_day/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/gen_ai_security_day/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/gen_ai_security_day/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/gen_ai_security_day/photo_04.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-313531510',
+    title: 'Inspirando Futuras Líderes Extraordinarias',
+    image: '/images/events/mujeres_tech.webp',
+    role: 'Partícipes, Dinámicas & Networking',
+    date: '21 de Marzo, 2026',
+    time: '09:00 - 13:00 (ECT)',
+    location: 'Universidad Católica Santiago de Guayaquil (UCSG)',
+    modality: 'Presencial',
+    badge: 'Women in Tech',
+    badgeColor: 'border-pink-500/30 text-pink-500 bg-pink-500/10',
+    description: 'Inspirando futuras líderes EXTRAORDINARIAS en el mundo Tech es un evento de la comunidad AWS User Group Ecuador creado para empoderar, conectar e impulsar a la próxima generación de mujeres que desean dejar huella en la tecnología, la innovación y la transformación digital.',
+    highlights: [
+      'La tecnología está transformando el mundo… y el mundo necesita más mujeres liderando esa transformación.',
+      'Un espacio para inspirarse, aprender de referentes reales, fortalecer la confianza y descubrir que el liderazgo femenino en tecnología no es el futuro… es el presente.',
+      'Estrategias para impulsar la participación de mujeres en carreras STEM',
+    ],
+    link: 'https://www.meetup.com/es-es/aws-ecuador/events/313531510/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/mujeres_tech.webp',
+        title: 'Afiche Oficial · Inspirando Futuras Líderes Tech',
+      },
+      {
+        image: '/images/events/gallery/inspirando_futuras_lideres/photo_01.webp',
+      },
+    ],
+  },
+  {
+    id: 'meetup-312993921',
+    title: 'AWS Security Day Ecuador',
+    image: '/images/events/security_day_guayaquil.webp',
+    role: 'Partícipes & Networking',
+    date: '7 de Febrero, 2026',
+    time: '10:00 - 16:00 (ECT)',
+    location: 'Universidad Politécnica Salesiana (UPS Guayaquil)',
+    modality: 'Presencial',
+    badge: 'Cloud Security',
+    badgeColor: 'border-emerald-500/30 text-emerald-600 bg-emerald-500/10',
+    description: 'Asistencia como oyentes en la jornada de seguridad en la nube en la UPS Guayaquil. En este evento conectamos con Paúl Rizo (Software Engineer y Cloud Clubs Founder Ecuador), abriendo el camino para invitarlo a compartir su historia y experiencia en nuestro meetup fundacional.',
+    highlights: [
+      'Aprendizaje, innovación y comunidad para fortalecer seguridad cloud.',
+      'Networking con líderes, expertos y profesionales de seguridad cloud en Ecuador.',
+      'Inspiración y motivación para estudiantes que buscan crecer en la industria tecnológica, en especial en el ámbito de la seguridad en la nube.',
+    ],
+    link: 'https://www.meetup.com/aws-ecuador/events/312993921/',
+    actionLabel: 'Ver en Meetup',
+            gallery: [
+      {
+        image: '/images/events/security_day_guayaquil.webp',
+        title: 'Afiche Oficial · AWS Security Day Ecuador',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_01.webp',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_02.webp',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_03.webp',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_04.webp',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_05.webp',
+      },
+      {
+        image: '/images/events/gallery/security_day/photo_06.webp',
+      },
+    ],
+  },
+];
