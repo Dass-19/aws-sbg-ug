@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@components": ["src/components/index.js"],
+      "@pages/*": ["src/pages/*"],
+      "@pages": ["src/pages/index.js"],
+      "@data/*": ["src/data/*"],
+      "@data": ["src/data/index.js"],
+      "@hooks/*": ["src/hooks/*"],
+      "@hooks": ["src/hooks/index.js"],
+      "@icons/*": ["src/components/icons/*"],
+      "@icons": ["src/components/icons/index.js"]
+    },
+    "jsx": "react-jsx"
+  },
+  "include": ["src/**/*"]
+}
