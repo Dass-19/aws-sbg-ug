@@ -34,47 +34,54 @@ export default function EventsSection() {
       {/* Single soft ambient glow */}
       <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-[#42b4ff]/10 blur-[130px] rounded-full pointer-events-none -z-10" />
 
-      <SectionHeader
-        code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
-        title="Eventos de la Comunidad"
-        subtitle="Explora nuestros encuentro virtuals/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."
-        className="mb-8"
-      />
+      {/* Header + Tabs Navigation in 2 columns (same layout pattern as Core Team) */}
+      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-8">
+        <SectionHeader
+          code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
+          title="Eventos de la Comunidad"
+          subtitle="Explora nuestros encuentros virtuales/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."
+          align="text-center md:text-left"
+          maxWidth="max-w-xl"
+          className="mb-0"
+        />
 
-      {/* Tabs Navigation */}
-      <div role="tablist" aria-label="Categorías de eventos" className="flex items-center justify-start sm:justify-center gap-2.5 mb-8 overflow-x-auto pb-2 custom-scrollbar">
-        {EVENT_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          const TabIcon = tab.icon;
+        {/* Tabs Navigation on the right */}
+        <div
+          role="tablist"
+          aria-label="Categorías de eventos"
+          className="shrink-0 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5"
+        >
+          {EVENT_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const TabIcon = tab.icon;
 
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/20'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-2xs'
-              }`}
-            >
-              <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-sbg-blue'}`} />
-              <span>{tab.label}</span>
-              <span
-                className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded-md ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/20'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-2xs'
                 }`}
               >
-                {tab.count}
-              </span>
-            </button>
-          );
-        })}
+                <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-sbg-blue'}`} />
+                <span>{tab.label}</span>
+                <span
+                  className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded-md ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
-
-
 
       {/* Grid of Events */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

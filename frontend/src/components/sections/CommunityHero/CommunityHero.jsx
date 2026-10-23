@@ -17,13 +17,14 @@ export default function CommunityHero({ onExploreBenefits }) {
       {/* Headline */}
       <div className="text-center max-w-4xl mx-auto mb-4">
         <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight md:leading-[1]">
-          Impulsamos el talento Cloud en la{' '}
+          Impulsamos el futuro de la tecnología en la{' '}
           <span className="text-[#0F47AD]">
             Universidad de Guayaquil
           </span>
         </h1>
         <p className="mt-5 text-sm md:text-[0.95rem] text-slate-600 max-w-2xl mx-auto leading-[1.25rem]">
-          Comunidad estudiantil en la FCMF. Te guiamos con talleres prácticos, preparación para certificaciones oficiales, retos y acceso a los mejores beneficios para estudiantes.
+          Comunidad en la FCMF. Te guiamos con talleres prácticos, preparación para certificaciones oficiales,
+          retos y acceso a los mejores beneficios para estudiantes.
         </p>
       </div>
 

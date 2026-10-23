@@ -6,7 +6,8 @@ import {
   ExternalLink, 
   CheckCircle2, 
   Maximize2, 
-  Users 
+  Users,
+  ArrowUpRight
 } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import { getAccentStyle } from '@/utils/styleUtils';
@@ -19,8 +20,11 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
 
   const gallery = event.gallery || [];
   const hasGallery = gallery.length > 0;
+  const isUpcoming = Boolean(event.isUpcoming);
 
-  const accent = event.badgeColor?.includes('amber') 
+  const accent = isUpcoming
+    ? '#ff9900'
+    : event.badgeColor?.includes('amber') 
     ? '#f59e0b' 
     : event.badgeColor?.includes('emerald') 
     ? '#10b981' 
@@ -36,7 +40,11 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
           ...getAccentStyle(accent),
           transitionDelay: `${delayMs}ms`,
         }}
-        className={`pixel-corners relative rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-sbg-blue/5 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden transition-all duration-700 ease-out border-t-[3.5px] ${
+        className={`pixel-corners relative rounded-2xl bg-white border ${
+          isUpcoming 
+            ? 'border-amber-400/70 ring-2 ring-amber-400/15 shadow-lg shadow-amber-500/10' 
+            : 'border-slate-200 shadow-sm'
+        } hover:shadow-xl hover:shadow-sbg-blue/5 hover:-translate-y-1.5 flex flex-col justify-between group overflow-hidden transition-all duration-700 ease-out border-t-[3.5px] ${
           isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.97]'
         }`}
       >
@@ -121,9 +129,13 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
           )}
 
           {/* Meta info: Date, Time, Attendees */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 my-1.5 p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 my-1.5 p-2.5 rounded-xl border ${
+            isUpcoming 
+              ? 'bg-amber-50/60 border-amber-200/70' 
+              : 'bg-slate-50/70 border-slate-100'
+          }`}>
             <div className="flex items-center gap-2">
-              <Calendar className="w-3.5 h-3.5 text-sbg-blue shrink-0" />
+              <Calendar className={`w-3.5 h-3.5 shrink-0 ${isUpcoming ? 'text-amber-600' : 'text-sbg-blue'}`} />
               <span className="font-medium text-slate-800 font-mono text-[11.5px]">{event.date}</span>
             </div>
             {event.time && (
@@ -152,10 +164,25 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
             <div className="space-y-1.5 mb-2 pt-3 border-t border-slate-100">
               {event.highlights.map((h, i) => (
                 <div key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sbg-blue shrink-0 mt-0.5" />
+                  <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${isUpcoming ? 'text-amber-500' : 'text-sbg-blue'}`} />
                   <span>{h}</span>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* Call to action button for Upcoming Event */}
+          {isUpcoming && event.link && (
+            <div className="mt-auto pt-3">
+              <a
+                href={event.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueHover text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
+              >
+                <span>{event.actionLabel || 'Registrarse en Meetup'}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </div>
           )}
         </div>

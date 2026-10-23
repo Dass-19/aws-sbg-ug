@@ -58,7 +58,9 @@ function toPascalCase(str) {
 }
 
 export default function MemberCard({ member, compact = false }) {
-  const { name, role, career, bio, favoriteAws, quote, hobby, passion, socials = {} } = member;
+  const { name, role, career, degree, bio, favoriteAws, quote, hobby, passion, socials = {} } = member;
+  const studentOrProfessional = career || degree;
+  const currently = career ? 'career' : 'degree';
   const accent = member.accentHex || '#42b4ff';
   const classNameIdentifier = toPascalCase(name);
 
@@ -93,11 +95,13 @@ export default function MemberCard({ member, compact = false }) {
               : 'text-left text-xs sm:text-[12.5px] leading-relaxed space-y-1'
           }`}
         >
-          {/* class ClassName: */}
+          {/* class ClassName(Builder): */}
           <div className={`break-words ${compact ? 'text-center' : ''}`}>
             <span className="text-purple-600 font-semibold">class </span>
             <span className="text-sbg-blue font-bold">{classNameIdentifier}</span>
-            <span className="text-slate-400">:</span>
+            <span className="text-slate-400">(</span>
+            <span className="text-emerald-600 font-semibold">Builder</span>
+            <span className="text-slate-400">):</span>
           </div>
 
           {!compact && (
@@ -129,12 +133,13 @@ export default function MemberCard({ member, compact = false }) {
 
               {/* dictionary items */}
               <div className="pl-9 sm:pl-10 space-y-1 my-0.5">
-                {career && (
+                
+                {studentOrProfessional && (
                   <div className="break-words">
-                    <span className="text-sky-600 font-medium">&apos;career&apos;</span>
+                    <span className="text-sky-600 font-medium">{currently}</span>
                     <span className="text-slate-400">: </span>
                     <span className="text-amber-500">&apos;</span>
-                    <span className="text-slate-700 font-medium">{career}</span>
+                    <span className="text-slate-700 font-medium">{studentOrProfessional}</span>
                     <span className="text-amber-500">&apos;</span>
                     {bio ? <span className="text-slate-400">,</span> : null}
                   </div>
