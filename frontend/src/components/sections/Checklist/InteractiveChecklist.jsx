@@ -94,13 +94,14 @@ export default function InteractiveChecklist() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 sm:pb-16">
-      <ChecklistHeader onReset={resetChecklist} />
+      <ChecklistHeader />
 
       <div className="mt-8 space-y-6">
         <ChecklistProgress
           completedCount={completedCount}
           totalCount={tasks.length}
           progressPercent={progressPercent}
+          onReset={resetChecklist}
         />
 
         <div className="space-y-3">
