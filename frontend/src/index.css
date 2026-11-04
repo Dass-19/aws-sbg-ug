@@ -421,6 +421,115 @@
   animation: borderFloatBottomWide 5.8s ease-in-out infinite;
 }
 
+/* =========================================
+   FIFA PACK OPENING & WALKOUT REVEAL (SUSPENSE TUNED)
+   ========================================= */
+@keyframes fifaCardReveal {
+  0% {
+    transform: perspective(1000px) rotateY(-180deg) scale(0.7) translateY(25px);
+    opacity: 0;
+    filter: brightness(2.6) contrast(1.4);
+  }
+  60% {
+    transform: perspective(1000px) rotateY(14deg) scale(1.08) translateY(-8px);
+    opacity: 1;
+    filter: brightness(1.5) contrast(1.2);
+  }
+  80% {
+    transform: perspective(1000px) rotateY(-4deg) scale(0.98) translateY(2px);
+    filter: brightness(1.15);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+    opacity: 1;
+    filter: brightness(1) contrast(1);
+  }
+}
+
+@keyframes fifaShineSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(260%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fifaShockwave {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fifaAuraPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px -4px var(--aura-color, rgba(255, 153, 0, 0.4)), 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 48px 8px var(--aura-color, rgba(255, 153, 0, 0.7)), 0 16px 36px -5px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.animate-fifa-reveal {
+  animation: fifaCardReveal 1.35s cubic-bezier(0.16, 0.9, 0.28, 1.2) forwards;
+  transform-style: preserve-3d;
+}
+
+.animate-fifa-shine {
+  animation: fifaShineSweep 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.85s forwards;
+}
+
+.animate-fifa-shockwave {
+  animation: fifaShockwave 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards;
+}
+
+.animate-fifa-aura {
+  animation: fifaAuraPulse 2.4s ease-in-out infinite;
+}
+
+/* Modal Walkout Spin (Dramatically tuned for suspense) */
+@keyframes fifaModalSpinIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1500px) scale(0.15) rotateY(-1080deg) rotateZ(-14deg) translateY(130px);
+    filter: brightness(3.5) contrast(1.6);
+  }
+  45% {
+    opacity: 0.9;
+    transform: perspective(1500px) scale(0.68) rotateY(-540deg) rotateZ(-7deg) translateY(45px);
+    filter: brightness(2.1) contrast(1.35);
+  }
+  75% {
+    opacity: 1;
+    transform: perspective(1500px) scale(1.08) rotateY(16deg) rotateZ(2.5deg) translateY(-10px);
+    filter: brightness(1.35) contrast(1.15);
+  }
+  88% {
+    transform: perspective(1500px) scale(0.97) rotateY(-4deg) rotateZ(-1deg) translateY(2px);
+    filter: brightness(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1500px) scale(1) rotateY(0deg) rotateZ(0deg) translateY(0);
+    filter: brightness(1) contrast(1);
+  }
+}
+
+.animate-fifa-modal-spin {
+  animation: fifaModalSpinIn 1.85s cubic-bezier(0.2, 0.82, 0.25, 1) forwards;
+  transform-style: preserve-3d;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aws-float,
   .animate-float-right,

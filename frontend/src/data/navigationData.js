@@ -117,6 +117,59 @@ export const NAV_MODULES = [
       },
     ],
   },
+  {
+    id: 'modulo-hackathon',
+    title: 'Hackathon 2027',
+    icon: Flame,
+    defaultExpanded: true,
+    items: [
+      {
+        id: 'nav-hackathon-info',
+        label: 'Descubre el Hackathon',
+        path: '/hackathon',
+        icon: Compass,
+      },
+      {
+        id: 'nav-hackathon-register',
+        label: 'Inscripción',
+        path: '/hackathon/registro',
+        icon: Users,
+      },
+      {
+        id: 'nav-hackathon-challenge',
+        label: 'Reto',
+        path: '/hackathon/reto',
+        icon: ShieldCheck,
+      },
+      {
+        id: 'nav-hackathon-submission',
+        label: 'Entrega',
+        path: '/hackathon/entrega',
+        icon: CheckSquare,
+      },
+      {
+        id: 'nav-hackathon-evaluation',
+        label: 'Evaluación',
+        path: '/hackathon/evaluacion',
+        icon: Award,
+        roleRequired: 'judge',
+      },
+      {
+        id: 'nav-hackathon-checkin',
+        label: 'Check-in QR',
+        path: '/hackathon/checkin',
+        icon: UserCheck,
+        roleRequired: 'organizer',
+      },
+      {
+        id: 'nav-hackathon-stage',
+        label: 'Stage Podio',
+        path: '/hackathon/stage',
+        icon: Flame,
+        roleRequired: 'organizer',
+      },
+    ],
+  },
 ];
 
 export const BOTTOM_NAV_ITEMS = [
