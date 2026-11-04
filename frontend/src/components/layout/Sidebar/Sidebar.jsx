@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, NavLink } from 'react-router-dom';
+import { LogIn, LogOut, User, QrCode } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { AuthModal, UserQrModal } from '@/components/auth';
 import SidebarBrand from './SidebarBrand';
 import SidebarNavItems from './SidebarNavItems';
 import SidebarFlyout from './SidebarFlyout';
@@ -12,6 +15,10 @@ export default function Sidebar({
   isMobile = false,
   onClose,
 }) {
+  const { user, userProfile, isAuthenticated, logout } = useAuth();
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(false);
+
   const [expandedModules, setExpandedModules] = useState(() => {
     try {
       const savedModules = localStorage.getItem('aws-sbg-sidebar-expanded');
@@ -112,21 +119,20 @@ export default function Sidebar({
   }, []);
 
   const toggleCollapse = () => {
-    setOpenFlyout(null);
     setIsCollapsed((prev) => {
       const next = !prev;
       try {
         localStorage.setItem('aws-sbg-sidebar-collapsed', String(next));
       } catch {}
+      if (next) setOpenFlyout(null);
       return next;
     });
   };
 
-  const toggleModule = (moduleId) => {
+  const toggleModule = (id) => {
     setExpandedModules((prev) => {
-      const isCurrentlyOpen = !!prev[moduleId];
-      // If opening, close others; if closing, keep it closed
-      const next = isCurrentlyOpen ? {} : { [moduleId]: true };
+      const isCurrentlyExpanded = !!prev[id];
+      const next = isCurrentlyExpanded ? {} : { [id]: true };
       try {
         localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify(next));
       } catch {}
@@ -134,18 +140,21 @@ export default function Sidebar({
     });
   };
 
-  const toggleFlyout = (moduleId) => {
-    setOpenFlyout((prev) => (prev === moduleId ? null : moduleId));
+  const toggleFlyout = (id) => {
+    setOpenFlyout((prev) => (prev === id ? null : id));
   };
 
   const activeFlyoutModule = modules.find((m) => m.id === openFlyout);
-
   const isUnpinnedHover = !isMobile && isCollapsed && isHovered;
 
   return (
     <div
-      className={`relative h-full shrink-0 ${
-        isMobile ? 'w-full' : isCollapsed ? 'w-[74px]' : 'w-[272px]'
+      className={`relative h-screen flex-shrink-0 transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+        isMobile
+          ? 'w-full'
+          : isCollapsed
+          ? 'w-[74px]'
+          : 'w-[272px]'
       }`}
     >
       <aside
@@ -164,163 +173,251 @@ export default function Sidebar({
               }`
         }`}
       >
-      {/* Brand Header */}
-      <SidebarBrand
-        isCollapsed={!isEffectivelyExpanded}
-        isPinned={!isCollapsed}
-        onToggleCollapse={toggleCollapse}
-        isMobile={isMobile}
-        onClose={onClose}
-      />
+        {/* Brand Header */}
+        <SidebarBrand
+          isCollapsed={!isEffectivelyExpanded}
+          isPinned={!isCollapsed}
+          onToggleCollapse={toggleCollapse}
+          isMobile={isMobile}
+          onClose={onClose}
+        />
 
-      {/* Navigation Area */}
-      <nav
-        className={`flex-1 px-2.5 py-3 custom-scrollbar bg-white ${
-          !isEffectivelyExpanded ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
-        }`}
-      >
-        {isEffectivelyExpanded ? (
-          /* Expanded Mode: List with accordions */
-          <SidebarNavItems
-            standaloneItems={standaloneItems}
-            modules={modules}
-            bottomItems={bottomItems}
-            expandedModules={expandedModules}
-            currentPath={currentPath}
-            onToggleModule={toggleModule}
-            onModuleHover={
-              !isMobile
-                ? (modId) => {
-                    // Solo en desktop: pliega los demás y despliega el que tiene el mouse
-                    setExpandedModules((prev) => {
-                      if (prev[modId] && Object.keys(prev).filter((k) => prev[k]).length === 1) {
-                        return prev;
-                      }
-                      const next = { [modId]: true };
-                      try {
-                        localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify(next));
-                      } catch {}
-                      return next;
-                    });
-                  }
-                : undefined
-            }
-            onCollapseAll={
-              !isMobile
-                ? () => {
-                    // Solo en desktop: pliega al pasar por Home o Contacto
-                    setExpandedModules((prev) => {
-                      if (Object.keys(prev).length === 0 || Object.values(prev).every((v) => !v)) {
-                        return prev;
-                      }
-                      try {
-                        localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify({}));
-                      } catch {}
-                      return {};
-                    });
-                  }
-                : undefined
-            }
-            onItemClick={onItemClick}
-          />
-        ) : (
-          /* Collapsed Mode: Icon Buttons triggering flyouts */
-          <div className="space-y-2">
-            {/* Standalone items (Top) */}
-            {standaloneItems.map((item) => {
-              const Icon = item.icon;
+        {/* Navigation Area */}
+        <nav
+          className={`flex-1 px-2.5 py-3 custom-scrollbar bg-white ${
+            !isEffectivelyExpanded ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
+          }`}
+        >
+          {isEffectivelyExpanded ? (
+            /* Expanded Mode: List with accordions */
+            <SidebarNavItems
+              standaloneItems={standaloneItems}
+              modules={modules}
+              bottomItems={bottomItems}
+              expandedModules={expandedModules}
+              currentPath={currentPath}
+              onToggleModule={toggleModule}
+              onModuleHover={
+                !isMobile
+                  ? (modId) => {
+                      setExpandedModules((prev) => {
+                        if (prev[modId] && Object.keys(prev).filter((k) => prev[k]).length === 1) {
+                          return prev;
+                        }
+                        const next = { [modId]: true };
+                        try {
+                          localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify(next));
+                        } catch {}
+                        return next;
+                      });
+                    }
+                  : undefined
+              }
+              onCollapseAll={
+                !isMobile
+                  ? () => {
+                      setExpandedModules((prev) => {
+                        if (Object.keys(prev).length === 0 || Object.values(prev).every((v) => !v)) {
+                          return prev;
+                        }
+                        try {
+                          localStorage.setItem('aws-sbg-sidebar-expanded', JSON.stringify({}));
+                        } catch {}
+                        return {};
+                      });
+                    }
+                  : undefined
+              }
+              onItemClick={onItemClick}
+            />
+          ) : (
+            /* Collapsed Mode: Icon Buttons triggering flyouts */
+            <div className="space-y-2">
+              {/* Standalone items (Top) */}
+              {standaloneItems.map((item) => {
+                const Icon = item.icon;
 
-              return (
-                <NavLink
-                  key={item.id}
-                  to={item.path}
-                  end={item.path === '/'}
-                  onClick={() => {
-                    if (onItemClick) onItemClick();
-                  }}
-                  title={item.label}
-                  className={({ isActive }) =>
-                    `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
-                      isActive
-                        ? 'text-[#08265E]'
-                        : 'text-slate-500 hover:text-[#08265E]'
-                    }`
-                  }
+                return (
+                  <NavLink
+                    key={item.id}
+                    to={item.path}
+                    end={item.path === '/'}
+                    onClick={() => {
+                      if (onItemClick) onItemClick();
+                    }}
+                    title={item.label}
+                    className={({ isActive }) =>
+                      `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                        isActive
+                          ? 'text-[#08265E]'
+                          : 'text-slate-500 hover:text-[#08265E]'
+                      }`
+                    }
+                  >
+                    <Icon className="w-5 h-5 shrink-0" />
+                  </NavLink>
+                );
+              })}
+
+              {/* Modules as Trigger Buttons with Flyout */}
+              {modules.map((mod) => {
+                const ModIcon = mod.icon;
+                const isFlyoutOpen = openFlyout === mod.id;
+                const hasActiveChild = mod.items.some((item) =>
+                  item.path === '/'
+                    ? currentPath === '/'
+                    : currentPath === item.path || currentPath.startsWith(item.path + '/')
+                );
+
+                return (
+                  <div key={mod.id} className="relative pt-1 border-t border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => toggleFlyout(mod.id)}
+                      title={mod.title}
+                      className={`relative w-full flex items-center justify-center p-2.5 my-0.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                        isFlyoutOpen || hasActiveChild
+                          ? 'text-[#08265E]'
+                          : 'text-slate-500 hover:text-[#08265E]'
+                      }`}
+                    >
+                      <ModIcon className="w-5 h-5 shrink-0" />
+                    </button>
+                  </div>
+                );
+              })}
+
+              {/* Bottom Standalone Items (e.g. Contacto) */}
+              {bottomItems.length > 0 && (
+                <div className="pt-1 border-t border-slate-200 space-y-1">
+                  {bottomItems.map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <NavLink
+                        key={item.id}
+                        to={item.path}
+                        end={item.path === '/contact'}
+                        onClick={() => {
+                          if (onItemClick) onItemClick();
+                        }}
+                        title={item.label}
+                        className={({ isActive }) =>
+                          `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                            isActive
+                              ? 'text-[#08265E]'
+                              : 'text-slate-500 hover:text-[#08265E]'
+                          }`
+                        }
+                      >
+                        <Icon className="w-5 h-5 shrink-0" />
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Flyout Window on Click in Collapsed Mode */}
+              {isCollapsed && openFlyout && (
+                <SidebarFlyout
+                  module={activeFlyoutModule}
+                  onClose={() => setOpenFlyout(null)}
+                />
+              )}
+            </div>
+          )}
+        </nav>
+
+        {/* User Auth Profile Footer */}
+        <div className="p-2.5 border-t border-slate-200 bg-slate-50/70 shrink-0">
+          {isEffectivelyExpanded ? (
+            isAuthenticated ? (
+              <div className="flex items-center justify-between gap-1.5 p-1.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setShowQrModal(true)}
+                  title="Abrir mi Gafete QR"
+                  className="flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition-opacity cursor-pointer flex-1"
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
-                </NavLink>
-              );
-            })}
+                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-[#42b4ff] font-bold text-xs flex items-center justify-center shrink-0 border border-[#232f3e]">
+                    {(userProfile?.full_name || user?.displayName || 'U').charAt(0).toUpperCase()}
+                  </div>
+                  <div className="truncate">
+                    <p className="text-xs font-bold text-slate-800 truncate leading-tight">
+                      {userProfile?.full_name || user?.displayName || 'Participante'}
+                    </p>
+                    <span className="text-[10px] font-mono text-[#0F47AD] font-semibold uppercase">
+                      {userProfile?.role === 'organizer'
+                        ? 'Organizador'
+                        : userProfile?.role === 'judge'
+                        ? 'Jurado'
+                        : 'Hacker'}
+                    </span>
+                  </div>
+                </button>
 
-            {/* Modules as Trigger Buttons with Flyout */}
-            {modules.map((mod) => {
-              const ModIcon = mod.icon;
-              const isFlyoutOpen = openFlyout === mod.id;
-              const hasActiveChild = mod.items.some((item) =>
-                item.path === '/'
-                  ? currentPath === '/'
-                  : currentPath === item.path || currentPath.startsWith(item.path + '/')
-              );
-
-              return (
-                <div key={mod.id} className="relative pt-1 border-t border-slate-200">
+                <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() => toggleFlyout(mod.id)}
-                    title={mod.title}
-                    className={`relative w-full flex items-center justify-center p-2.5 my-0.5 rounded-xl transition-colors duration-150 cursor-pointer ${
-                      isFlyoutOpen || hasActiveChild
-                        ? 'text-[#08265E]'
-                        : 'text-slate-500 hover:text-[#08265E]'
-                    }`}
+                    onClick={() => setShowQrModal(true)}
+                    title="Mostrar mi Ticket QR para Check-in"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-[#08265E] hover:bg-slate-100 transition-colors cursor-pointer"
                   >
-                    <ModIcon className="w-5 h-5 shrink-0" />
+                    <QrCode className="w-4 h-4 text-[#0F47AD]" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={logout}
+                    title="Cerrar Sesión"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
                   </button>
                 </div>
-              );
-            })}
-
-            {/* Bottom Standalone Items (e.g. Contacto) */}
-            {bottomItems.length > 0 && (
-              <div className="pt-1 border-t border-slate-200 space-y-1">
-                {bottomItems.map((item) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <NavLink
-                      key={item.id}
-                      to={item.path}
-                      end={item.path === '/contact'}
-                      onClick={() => {
-                        if (onItemClick) onItemClick();
-                      }}
-                      title={item.label}
-                      className={({ isActive }) =>
-                        `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
-                          isActive
-                            ? 'text-[#08265E]'
-                            : 'text-slate-500 hover:text-[#08265E]'
-                        }`
-                      }
-                    >
-                      <Icon className="w-5 h-5 shrink-0" />
-                    </NavLink>
-                  );
-                })}
               </div>
-            )}
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsAuthModalOpen(true)}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#08265E] hover:bg-[#051a42] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Iniciar Sesión</span>
+              </button>
+            )
+          ) : (
+            /* Collapsed mode */
+            isAuthenticated ? (
+              <div className="flex flex-col items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setShowQrModal(true)}
+                  title="Abrir mi Gafete QR"
+                  className="w-full flex items-center justify-center p-1.5 rounded-xl hover:bg-slate-200/60 transition-colors cursor-pointer"
+                >
+                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-[#42b4ff] font-bold text-xs flex items-center justify-center border border-[#232f3e]">
+                    {(userProfile?.full_name || user?.displayName || 'U').charAt(0).toUpperCase()}
+                  </div>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsAuthModalOpen(true)}
+                title="Iniciar Sesión"
+                className="w-full flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-[#08265E] hover:bg-slate-200/60 transition-colors cursor-pointer"
+              >
+                <LogIn className="w-5 h-5" />
+              </button>
+            )
+          )}
+        </div>
 
-            {/* Flyout Window on Click in Collapsed Mode */}
-            {isCollapsed && openFlyout && (
-              <SidebarFlyout
-                module={activeFlyoutModule}
-                onClose={() => setOpenFlyout(null)}
-              />
-            )}
-          </div>
-        )}
-      </nav>
-    </aside>
-  </div>
+        {/* Modals */}
+        <UserQrModal isOpen={showQrModal} onClose={() => setShowQrModal(false)} />
+        <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+      </aside>
+    </div>
   );
 }

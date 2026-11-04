@@ -25,7 +25,7 @@ export default function SidebarFlyout({
           <NavLink
             key={item.id}
             to={item.path}
-            end={item.path === '/rewards'}
+            end={item.path === '/rewards' || item.path === '/hackathon'}
             onClick={onClose}
             className={({ isActive }) =>
               `w-full group flex items-center justify-between px-3 py-2 rounded-xl text-[12.5px] font-medium transition-colors duration-150 cursor-pointer text-left ${
@@ -39,6 +39,12 @@ export default function SidebarFlyout({
               <Icon className="w-[17px] h-[17px] shrink-0 transition-colors text-inherit" />
               <span className="truncate">{item.label}</span>
             </div>
+
+            {item.roleRequired && (
+              <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider bg-slate-200/70 text-slate-700 shrink-0">
+                {item.roleRequired === 'judge' ? 'Jurado' : 'Staff'}
+              </span>
+            )}
           </NavLink>
         );
       })}

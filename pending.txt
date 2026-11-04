@@ -1,0 +1,14 @@
+calificacion ponderada de los N jueces
+mejorar checkin
+detalles visuales
+emojis -> iconos
+validar auth firebase
+mejorar modal login
+pagina no encontrada
+mejorar dashboard
+seguridad
+ruteo
+backend clean
+clean comments
+
+despliegue aws
