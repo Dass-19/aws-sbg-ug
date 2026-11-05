@@ -16,6 +16,7 @@ import { hackathonApi } from '@/services/hackathonApi';
 import { AuthModal, UserQrModal } from '@/components/auth';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
+import { ROUTES } from '@constants';
 
 export default function HackathonDashboardPage() {
   const { user, userProfile, token, isAuthenticated } = useAuth();
@@ -223,7 +224,7 @@ export default function HackathonDashboardPage() {
                 {team ? `CÓDIGO: #${team.invite_code}` : 'PENDIENTE'}
               </span>
               <Link
-                to="/hackathon/registro"
+                to={ROUTES.HACKATHON.REGISTER}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>{team ? 'Ver Equipo' : 'Inscribirme'}</span>
@@ -258,7 +259,7 @@ export default function HackathonDashboardPage() {
                 {challenge?.is_unlocked ? 'DESBLOQUEADO' : 'BLOQUEADO'}
               </span>
               <Link
-                to="/hackathon/reto"
+                to={ROUTES.HACKATHON.CHALLENGE}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>Ver Reto</span>
@@ -293,7 +294,7 @@ export default function HackathonDashboardPage() {
                 {submission?.status === 'submitted' ? 'ENVIADO' : (submission ? 'BORRADOR' : 'SIN INICIAR')}
               </span>
               <Link
-                to="/hackathon/entrega"
+                to={ROUTES.HACKATHON.SUBMISSION}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>{submission ? 'Editar Entrega' : 'Crear Entrega'}</span>
@@ -366,7 +367,7 @@ export default function HackathonDashboardPage() {
                 CEREMONIA
               </span>
               <Link
-                to="/hackathon/stage"
+                to={ROUTES.HACKATHON.STAGE}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>Stage Mode</span>

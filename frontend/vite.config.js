@@ -28,6 +28,7 @@ export default defineConfig({
       '@data': path.resolve(__dirname, './src/data'),
       '@hooks': path.resolve(__dirname, './src/hooks'),
       '@icons': path.resolve(__dirname, './src/components/icons'),
+      '@constants': path.resolve(__dirname, './src/constants'),
     },
   },
   server: {

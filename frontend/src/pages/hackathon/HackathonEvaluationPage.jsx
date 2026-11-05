@@ -21,6 +21,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { useInView } from '@/hooks/useInView';
 
@@ -146,7 +147,7 @@ export default function HackathonEvaluationPage() {
     }
   };
 
-  // Dynamic KPIs requested by user
+  // Cálculo de métricas operativas
   const totalTeams = stats?.total_teams ?? Math.max(submissions.length, 1);
   const submittedProjects = stats?.submitted_projects ?? submissions.length;
   const evaluatedProjects = stats?.evaluated_projects ?? podium.length;
@@ -179,7 +180,7 @@ export default function HackathonEvaluationPage() {
             {isJudgeOrOrganizer && (
               <div className="flex flex-wrap items-center gap-3 shrink-0 md:pt-4">
                 <Link
-                  to="/hackathon/stage"
+                  to={ROUTES.HACKATHON.STAGE}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#0F47AD]/25 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
                 >
                   <Trophy className="w-4 h-4 text-[#ff9900]" />
@@ -190,7 +191,7 @@ export default function HackathonEvaluationPage() {
             )}
           </div>
 
-          {/* Requested KPI Metrics: Equipos totales, Proyectos entregados, Proyectos evaluados, Proyectos por evaluar */}
+          {/* Métricas operativas de evaluación */}
           {isJudgeOrOrganizer && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 pb-5 border-b border-slate-100">
               {/* 1. Equipos totales */}
@@ -232,8 +233,15 @@ export default function HackathonEvaluationPage() {
                 <span className={`text-2xl font-mono font-black block ${pendingProjects > 0 ? 'text-amber-600' : 'text-slate-400'}`}>
                   {pendingProjects}
                 </span>
-                <span className="text-[10px] text-slate-500 font-medium">
-                  {pendingProjects === 0 ? 'Mesa al día 🎉' : 'Pendientes de rúbrica'}
+                <span className="text-[10px] text-slate-500 font-medium flex items-center gap-1.5">
+                  {pendingProjects === 0 ? (
+                    <>
+                      <span>Mesa al día</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                    </>
+                  ) : (
+                    'Pendientes de rúbrica'
+                  )}
                 </span>
               </div>
             </div>
@@ -254,7 +262,7 @@ export default function HackathonEvaluationPage() {
               Este módulo está restringido a jueces evaluadores y organizadores acreditados del AWS Student Builder Group.
             </p>
 
-            {/* Quick dev simulator */}
+            {/* Selector de rol en entorno de desarrollo */}
             <div className="pt-4 border-t border-slate-100 space-y-2">
               <p className="text-xs font-mono text-slate-400 uppercase">
                 Simulador Rápido (Entorno de Desarrollo)
@@ -279,7 +287,7 @@ export default function HackathonEvaluationPage() {
               contentInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            {/* Tab switchers (Individual pills matching EventsSection style) */}
+            {/* Selector de vistas */}
             <div role="tablist" aria-label="Secciones de evaluación" className="flex justify-center items-center gap-3 pt-3 pb-1">
               <button
                 type="button"

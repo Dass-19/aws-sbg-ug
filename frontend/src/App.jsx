@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/ui';
+import { ROUTES, SPANISH_REDIRECTS } from '@constants';
 
 // Main Community Pages
 import HomePage from '@/pages/HomePage';
@@ -44,50 +45,48 @@ export default function App() {
               element={
                 <AppLayout>
                   <Routes>
-                    {/* Main Community Routes (English) */}
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/team" element={<TeamPage />} />
-                    <Route path="/legacy" element={<LegacyPage />} />
-                    <Route path="/events" element={<EventsPage />} />
-                    <Route path="/badges" element={<BadgesPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
+                    {/* Rutas principales de la comunidad */}
+                    <Route path={ROUTES.HOME} element={<HomePage />} />
+                    <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+                    <Route path={ROUTES.TEAM} element={<TeamPage />} />
+                    <Route path={ROUTES.LEGACY} element={<LegacyPage />} />
+                    <Route path={ROUTES.EVENTS} element={<EventsPage />} />
+                    <Route path={ROUTES.BADGES} element={<BadgesPage />} />
+                    <Route path={ROUTES.CONTACT} element={<ContactPage />} />
 
-                    {/* Student Rewards & Benefits Routes (English) */}
-                    <Route path="/rewards" element={<RewardsOverviewPage />} />
-                    <Route path="/rewards/guide" element={<GuidePage />} />
-                    <Route path="/rewards/checklist" element={<ChecklistPage />} />
-                    <Route path="/rewards/courses" element={<CoursesPage />} />
-                    <Route path="/rewards/faq" element={<FaqPage />} />
+                    {/* Rutas de Student Rewards */}
+                    <Route path={ROUTES.REWARDS.ROOT} element={<RewardsOverviewPage />} />
+                    <Route path={ROUTES.REWARDS.GUIDE} element={<GuidePage />} />
+                    <Route path={ROUTES.REWARDS.CHECKLIST} element={<ChecklistPage />} />
+                    <Route path={ROUTES.REWARDS.COURSES} element={<CoursesPage />} />
+                    <Route path={ROUTES.REWARDS.FAQ} element={<FaqPage />} />
 
-                    {/* Hackathon Management Routes */}
-                    <Route path="/hackathon" element={<HackathonDashboardPage />} />
-                    <Route path="/hackathon/dashboard" element={<Navigate to="/hackathon" replace />} />
-                    <Route path="/hackathon/registro" element={<HackathonRegisterPage />} />
-                    <Route path="/hackathon/reto" element={<HackathonChallengePage />} />
-                    <Route path="/hackathon/entrega" element={<HackathonSubmissionPage />} />
-                    <Route path="/hackathon/evaluacion" element={<HackathonEvaluationPage />} />
-                    <Route path="/hackathon/checkin" element={<HackathonCheckinPage />} />
+                    {/* Rutas del módulo Hackathon */}
+                    <Route path={ROUTES.HACKATHON.ROOT} element={<HackathonDashboardPage />} />
+                    <Route path="/hackathon/dashboard" element={<Navigate to={ROUTES.HACKATHON.ROOT} replace />} />
+                    <Route path={ROUTES.HACKATHON.REGISTER} element={<HackathonRegisterPage />} />
+                    <Route path={ROUTES.HACKATHON.CHALLENGE} element={<HackathonChallengePage />} />
+                    <Route path={ROUTES.HACKATHON.SUBMISSION} element={<HackathonSubmissionPage />} />
+                    <Route path={ROUTES.HACKATHON.EVALUATION} element={<HackathonEvaluationPage />} />
+                    <Route path={ROUTES.HACKATHON.CHECKIN} element={<HackathonCheckinPage />} />
 
-                    {/* Rutas en español con redirección amigable */}
-                    <Route path="/equipo" element={<Navigate to="/team" replace />} />
-                    <Route path="/beneficios" element={<Navigate to="/rewards" replace />} />
-                    <Route path="/eventos" element={<Navigate to="/events" replace />} />
-                    <Route path="/contacto" element={<Navigate to="/contact" replace />} />
-                    <Route path="/comunidad" element={<Navigate to="/about" replace />} />
+                    {/* Redirecciones de rutas canónicas */}
+                    {SPANISH_REDIRECTS.map(({ from, to }) => (
+                      <Route key={from} path={from} element={<Navigate to={to} replace />} />
+                    ))}
 
                     {/* Fallback interno a NotFoundPage */}
-                    <Route path="*" element={<Navigate to="/404" replace />} />
+                    <Route path="*" element={<Navigate to={ROUTES.NOT_FOUND} replace />} />
                   </Routes>
                 </AppLayout>
               }
             />
 
-            {/* Pantalla Completa para Ceremonia de Premiación (Stage Projection Mode) */}
-            <Route path="/hackathon/stage" element={<HackathonStagePage />} />
+            {/* Modo proyección Stage Premiación */}
+            <Route path={ROUTES.HACKATHON.STAGE} element={<HackathonStagePage />} />
 
-            {/* Página 404 Aislada (Sin Menú, Sidebar ni Header) */}
-            <Route path="/404" element={<NotFoundPage />} />
+            {/* Vista 404 independiente */}
+            <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </AuthProvider>
