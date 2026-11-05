@@ -22,12 +22,15 @@ import {
   Award,
   Zap,
   Target,
+  Timer,
+  Mic,
   Share2,
   Check,
   Copy,
   ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
@@ -181,7 +184,7 @@ export default function HackathonChallengePage() {
         </button>
       ) : (
         <Link
-          to="/hackathon/entrega"
+          to={ROUTES.HACKATHON.SUBMISSION}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95"
         >
           <span>¡Ir a Entrega de Solución!</span>
@@ -244,14 +247,14 @@ export default function HackathonChallengePage() {
 
               <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
                 <Link
-                  to="/hackathon/registro"
+                  to={ROUTES.HACKATHON.REGISTER}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-xs transition-all active:scale-[0.98]"
                 >
                   <span>Mi Equipo</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  to="/hackathon/entrega"
+                  to={ROUTES.HACKATHON.SUBMISSION}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all"
                 >
                   <span>Ir a Entrega</span>
@@ -600,7 +603,7 @@ export default function HackathonChallengePage() {
                       {
                         num: '03',
                         title: 'Diagrama de Arquitectura Cloud',
-                        desc: 'Esquema visual formal de arquitectura (AWS, GCP, Azure o Híbrido) explicando el flujo: Ingesta del Punto X ➔ Modelo Predictivo ➔ Salida y Mapa.',
+                        desc: 'Esquema visual formal de arquitectura (AWS, GCP, Azure o Híbrido) explicando el flujo: Ingesta del Punto X → Modelo Predictivo → Salida y Mapa.',
                         badge: 'Obligatorio',
                         badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
                         checkpoints: ['PDF o enlace público a Figma/Draw.io', 'Componentes y servicios nombrados', 'Mapeo de seguridad y storage'],
@@ -676,8 +679,9 @@ export default function HackathonChallengePage() {
                   <div className="pt-6 space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                       <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <span className="text-xs font-mono font-bold text-[#08265E] uppercase block">
-                          ⏱️ Minuto 00:00 - 02:00
+                        <span className="text-xs font-mono font-bold text-[#08265E] uppercase flex items-center gap-1.5">
+                          <Timer className="w-3.5 h-3.5 text-[#08265E]" />
+                          <span>Minuto 00:00 - 02:00</span>
                         </span>
                         <h4 className="font-bold text-slate-900 text-sm">Problema & Arquitectura</h4>
                         <p className="text-xs text-slate-600 leading-relaxed">
@@ -686,8 +690,9 @@ export default function HackathonChallengePage() {
                       </div>
 
                       <div className="p-4 rounded-2xl bg-sky-50/60 border border-sky-200 space-y-2">
-                        <span className="text-xs font-mono font-bold text-[#0284c7] uppercase block">
-                          🎯 Minuto 02:00 - 03:30
+                        <span className="text-xs font-mono font-bold text-[#0284c7] uppercase flex items-center gap-1.5">
+                          <Target className="w-3.5 h-3.5 text-[#0284c7]" />
+                          <span>Minuto 02:00 - 03:30</span>
                         </span>
                         <h4 className="font-bold text-slate-900 text-sm">Prueba Ciega en Tiempo Real</h4>
                         <p className="text-xs text-slate-600 leading-relaxed">
@@ -696,8 +701,9 @@ export default function HackathonChallengePage() {
                       </div>
 
                       <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <span className="text-xs font-mono font-bold text-slate-700 uppercase block">
-                          🎙️ Minuto 03:30 - 04:30
+                        <span className="text-xs font-mono font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                          <Mic className="w-3.5 h-3.5 text-slate-600" />
+                          <span>Minuto 03:30 - 04:30</span>
                         </span>
                         <h4 className="font-bold text-slate-900 text-sm">Preguntas Técnicas (Q&A)</h4>
                         <p className="text-xs text-slate-600 leading-relaxed">

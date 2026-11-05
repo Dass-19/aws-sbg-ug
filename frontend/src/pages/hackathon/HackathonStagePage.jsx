@@ -14,11 +14,16 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
 
 export default function HackathonStagePage() {
   const { token } = useAuth();
+
+  useEffect(() => {
+    document.title = 'Stage Podio | Hackathon 2027 | AWS SBG UG';
+  }, []);
 
   const [podium, setPodium] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,7 +69,7 @@ export default function HackathonStagePage() {
   };
 
   const triggerBronzeConfetti = () => {
-    // 3er Lugar (Bronce) está ubicado en el lado DERECHO del podio
+    // Posición de podio: Tercer lugar (columna derecha)
     confetti({
       particleCount: 85,
       spread: 75,
@@ -75,7 +80,7 @@ export default function HackathonStagePage() {
   };
 
   const triggerSilverConfetti = () => {
-    // 2do Lugar (Plata) está ubicado en el lado IZQUIERDO del podio
+    // Posición de podio: Segundo lugar (columna izquierda)
     confetti({
       particleCount: 95,
       spread: 80,
@@ -129,17 +134,17 @@ export default function HackathonStagePage() {
 
   const handleRevealNext = () => {
     if (revealStep === 0) {
-      // Reveal 3rd place with spinning modal showcase
+      // Revelación secuencial: Tercer lugar
       setRevealStep(1);
       setActiveModalCard({ rank: 3, data: thirdPlace });
       triggerBronzeConfetti();
     } else if (revealStep === 1) {
-      // Reveal 2nd place with spinning modal showcase
+      // Revelación secuencial: Segundo lugar
       setRevealStep(2);
       setActiveModalCard({ rank: 2, data: secondPlace });
       triggerSilverConfetti();
     } else if (revealStep === 2) {
-      // Reveal 1st place with 3-second suspense countdown
+      // Revelación secuencial: Primer lugar con conteo regresivo
       setCountdown(3);
       const timer = setInterval(() => {
         setCountdown((prev) => {
@@ -164,17 +169,17 @@ export default function HackathonStagePage() {
 
   return (
     <div className="isolate h-screen max-h-screen overflow-hidden bg-white text-slate-800 flex flex-col justify-center items-center selection:bg-[#ff9900] selection:text-slate-900 relative font-sans p-4 sm:p-6">
-      {/* Background cyber mesh patterns matching our design system */}
+      {/* Patrones visuales de fondo */}
       <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
       <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
 
       {/* Floating AWS Service Icons in background */}
       <FloatingAwsIcons />
 
-      {/* Floating Corner Buttons (Over content, without full navbar strip) */}
+      {/* Controles flotantes de navegación y pantalla completa */}
       <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20">
         <Link
-          to="/hackathon/evaluacion"
+          to={ROUTES.HACKATHON.EVALUATION}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200/90 hover:border-slate-300 bg-white/95 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-all shadow-xs backdrop-blur-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-slate-500" />

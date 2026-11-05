@@ -16,6 +16,7 @@ import { hackathonApi } from '@/services/hackathonApi';
 import { AuthModal, UserQrModal } from '@/components/auth';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
+import { ROUTES } from '@constants';
 
 export default function HackathonDashboardPage() {
   const { user, userProfile, token, isAuthenticated } = useAuth();
@@ -90,7 +91,7 @@ export default function HackathonDashboardPage() {
             as="h1"
             code={{ lang: 'bash', line: '$ aws hackathon describe-challenge --domain geospatial-ml --multicloud' }}
             title="AWS Student Builder Hackathon"
-            subtitle="El reto mayor de innovación presencial en FCMF · UG: Predicción Geoespacial & Trayectorias (Punto X ➔ Punto Y). Construye modelos analíticos predictivos y despliega con libertad en arquitecturas Multi-Cloud (AWS, Azure o GCP)."
+            subtitle="El reto mayor de innovación presencial en FCMF · UG: Predicción Geoespacial & Trayectorias (Punto X → Punto Y). Construye modelos analíticos predictivos y despliega con libertad en arquitecturas Multi-Cloud (AWS, Azure o GCP)."
             className="mb-10"
           />
 
@@ -223,7 +224,7 @@ export default function HackathonDashboardPage() {
                 {team ? `CÓDIGO: #${team.invite_code}` : 'PENDIENTE'}
               </span>
               <Link
-                to="/hackathon/registro"
+                to={ROUTES.HACKATHON.REGISTER}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>{team ? 'Ver Equipo' : 'Inscribirme'}</span>
@@ -244,7 +245,7 @@ export default function HackathonDashboardPage() {
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 font-sans">2. Reto Geoespacial (X ➔ Y)</h3>
+              <h3 className="text-lg font-bold text-slate-900 font-sans">2. Reto Geoespacial (X → Y)</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {challenge?.is_unlocked
                   ? challenge.title
@@ -258,7 +259,7 @@ export default function HackathonDashboardPage() {
                 {challenge?.is_unlocked ? 'DESBLOQUEADO' : 'BLOQUEADO'}
               </span>
               <Link
-                to="/hackathon/reto"
+                to={ROUTES.HACKATHON.CHALLENGE}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>Ver Reto</span>
@@ -293,7 +294,7 @@ export default function HackathonDashboardPage() {
                 {submission?.status === 'submitted' ? 'ENVIADO' : (submission ? 'BORRADOR' : 'SIN INICIAR')}
               </span>
               <Link
-                to="/hackathon/entrega"
+                to={ROUTES.HACKATHON.SUBMISSION}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>{submission ? 'Editar Entrega' : 'Crear Entrega'}</span>
@@ -366,7 +367,7 @@ export default function HackathonDashboardPage() {
                 CEREMONIA
               </span>
               <Link
-                to="/hackathon/stage"
+                to={ROUTES.HACKATHON.STAGE}
                 className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] flex items-center gap-1 group"
               >
                 <span>Stage Mode</span>

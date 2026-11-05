@@ -1,14 +1,30 @@
 calificacion ponderada de los N jueces
+
 mejorar checkin
+
 detalles visuales
-emojis -> iconos
+
+emojis -> iconos - ya
+
 validar auth firebase
-mejorar modal login
-pagina no encontrada
+
+pagina no encontrada - ya
+
 mejorar dashboard
+
 seguridad
-ruteo
+
+ruteo - ya
+
 backend clean
-clean comments
+
+clean comments - ya
+
+rutas en ingles - ya
 
 despliegue aws
+
+login/register:
+    - 2 cols:
+        - imagen izquierda
+        - content derecha

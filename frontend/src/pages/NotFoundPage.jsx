@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ROUTES } from '@constants';
 import {
   Home,
   Compass,
@@ -16,12 +17,12 @@ export default function NotFoundPage() {
   const location = useLocation();
 
   const QUICK_LINKS = [
-    { label: 'Sobre la Comunidad', path: '/about', icon: Users, desc: 'Conoce nuestro propósito y directiva' },
-    { label: 'Equipo Organizador', path: '/team', icon: Users, desc: 'Líderes y miembros del Core Team' },
-    { label: 'Eventos & Workshops', path: '/events', icon: Calendar, desc: 'Próximos talleres y conferencias' },
-    { label: 'Beneficios Estudiantiles', path: '/rewards', icon: Compass, desc: 'Créditos AWS, Skill Builder y vouchers' },
-    { label: 'Guía de Verificación', path: '/rewards/guide', icon: BookOpen, desc: 'Paso a paso para el Builder Center' },
-    { label: 'Checklist de Activación', path: '/rewards/checklist', icon: CheckCircle2, desc: 'Seguimiento de tus recompensas' },
+    { label: 'Sobre la Comunidad', path: ROUTES.ABOUT, icon: Users, desc: 'Conoce nuestro propósito y directiva' },
+    { label: 'Equipo Organizador', path: ROUTES.TEAM, icon: Users, desc: 'Líderes y miembros del Core Team' },
+    { label: 'Eventos & Workshops', path: ROUTES.EVENTS, icon: Calendar, desc: 'Próximos talleres y conferencias' },
+    { label: 'Beneficios Estudiantiles', path: ROUTES.REWARDS.ROOT, icon: Compass, desc: 'Créditos AWS, Skill Builder y vouchers' },
+    { label: 'Guía de Verificación', path: ROUTES.REWARDS.GUIDE, icon: BookOpen, desc: 'Paso a paso para el Builder Center' },
+    { label: 'Checklist de Activación', path: ROUTES.REWARDS.CHECKLIST, icon: CheckCircle2, desc: 'Seguimiento de tus recompensas' },
   ];
 
   return (
@@ -64,7 +65,7 @@ export default function NotFoundPage() {
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
-            to="/"
+            to={ROUTES.HOME}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-bold text-sm transition-all duration-200 shadow-md shadow-[#0F47AD]/20 active:scale-95"
           >
             <Home className="w-4 h-4" />

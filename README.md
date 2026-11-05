@@ -132,10 +132,10 @@ npm run dev
 | :--- | :--- | :--- |
 | **Portal Web Principal** | [http://localhost:5173](http://localhost:5173) | Portal de la comunidad y beneficios estudiantiles |
 | **Dashboard del Hackathon** | [http://localhost:5173/hackathon](http://localhost:5173/hackathon) | Información del evento, cuenta regresiva y credencial QR |
-| **Inscripción & Equipos** | [http://localhost:5173/hackathon/registro](http://localhost:5173/hackathon/registro) | Crear o unirse a un equipo con código de 6 caracteres |
-| **Reto Oficial** | [http://localhost:5173/hackathon/reto](http://localhost:5173/hackathon/reto) | Enunciado técnico y catálogo de servicios cloud recomendados |
-| **Entrega de Proyecto** | [http://localhost:5173/hackathon/entrega](http://localhost:5173/hackathon/entrega) | Enlaces de GitHub, Loom/YouTube, Figma/Drive y servicios AWS |
-| **Panel de Jurados** | [http://localhost:5173/hackathon/evaluacion](http://localhost:5173/hackathon/evaluacion) | Rúbrica con sliders 1-10 por criterio ponderado y podio en vivo |
+| **Inscripción & Equipos** | [http://localhost:5173/hackathon/register](http://localhost:5173/hackathon/register) | Crear o unirse a un equipo con código de 6 caracteres |
+| **Reto Oficial** | [http://localhost:5173/hackathon/challenge](http://localhost:5173/hackathon/challenge) | Enunciado técnico y catálogo de servicios cloud recomendados |
+| **Entrega de Proyecto** | [http://localhost:5173/hackathon/submission](http://localhost:5173/hackathon/submission) | Enlaces de GitHub, Loom/YouTube, Figma/Drive y servicios AWS |
+| **Panel de Jurados** | [http://localhost:5173/hackathon/evaluation](http://localhost:5173/hackathon/evaluation) | Rúbrica con sliders 1-10 por criterio ponderado y podio en vivo |
 | **Acreditación Check-in QR** | [http://localhost:5173/hackathon/checkin](http://localhost:5173/hackathon/checkin) | Escáner con cámara para organizadores + búsqueda manual |
 | **Stage Podio Ceremonia** | [http://localhost:5173/hackathon/stage](http://localhost:5173/hackathon/stage) | Vista de auditorio a pantalla completa con revelación secuencial |
 | **Documentación API (Swagger)** | [http://localhost:8000/docs](http://localhost:8000/docs) | Explorador interactivo OpenAPI de todos los endpoints |
@@ -149,7 +149,7 @@ Para probar la plataforma sin necesidad de configurar credenciales de Google Clo
 1. Abre el modal de inicio de sesión haciendo clic en **"Iniciar Sesión"** en la barra lateral o al acceder a una página restringida.
 2. En la sección inferior **"Simulador Rápido (Entorno Local)"**, haz clic en cualquiera de los tres roles preconfigurados:
    - 💻 **Participante (Hacker)**: Acceso a equipos, borrador y entrega final.
-   - ⚖️ **Jurado Calificador**: Acceso al panel de evaluación `/hackathon/evaluacion` y calificación con rúbrica.
+   - ⚖️ **Jurado Calificador**: Acceso al panel de evaluación `/hackathon/evaluation` y calificación con rúbrica.
    - 🎟️ **Organizador / Staff**: Acceso a acreditación por cámara `/hackathon/checkin`, configuración y Stage Mode.
 
 ---

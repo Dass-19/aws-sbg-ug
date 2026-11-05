@@ -33,7 +33,7 @@ export default function HackathonCheckinPage() {
   const [processing, setProcessing] = useState(false);
   const [recentCheckins, setRecentCheckins] = useState([]);
 
-  // Manual search
+  // Búsqueda manual de participantes
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -44,7 +44,7 @@ export default function HackathonCheckinPage() {
   const html5QrCodeRef = useRef(null);
   const scannerContainerId = 'qr-reader-container';
 
-  // Handle QR scanning
+  // Procesamiento de decodificación QR
   const handleScanSuccess = async (decodedText) => {
     if (processing) return;
     setProcessing(true);
@@ -113,7 +113,7 @@ export default function HackathonCheckinPage() {
     };
   }, []);
 
-  // Manual Search handler
+  // Búsqueda de participante por coincidencia de texto
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!searchQuery.trim() || searchQuery.trim().length < 2) return;
@@ -169,7 +169,7 @@ export default function HackathonCheckinPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        {/* UNAUTHORIZED ROLE CARD */}
+        {/* Restricción de acceso para organizadores */}
         {!isOrganizer && (
           <div className="max-w-2xl mx-auto p-8 rounded-3xl bg-white border border-slate-200 text-center space-y-4 shadow-sm relative overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />

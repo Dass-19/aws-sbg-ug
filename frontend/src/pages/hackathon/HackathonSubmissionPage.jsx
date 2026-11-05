@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
@@ -46,7 +47,7 @@ const POPULAR_CLOUD_SERVICES = [
   'FastAPI Server',
 ];
 
-// Helpers de validación de URLs y formatos
+// Validadores de formato de URLs
 const isValidUrl = (url) => {
   if (!url || typeof url !== 'string') return false;
   try {
@@ -140,7 +141,7 @@ export default function HackathonSubmissionPage() {
             }
           }
         } catch {
-          // No submission yet, that's fine
+          // Estado inicial: sin entrega previa registrada
         }
       } catch (err) {
         console.error('Error loading submission data:', err);
@@ -171,7 +172,7 @@ export default function HackathonSubmissionPage() {
     setSelectedServices((prev) => prev.filter((item) => item !== srv));
   };
 
-  // Requisitos de validación (4 requerimientos obligatorios)
+  // Validación de requerimientos obligatorios
   const isProjectNameValid = projectName.trim().length >= 3;
   const isSummaryValid = summary.trim().length >= 30;
   const isRepoValid = isValidGithubRepo(repoUrl);
@@ -202,7 +203,7 @@ export default function HackathonSubmissionPage() {
         return;
       }
     } else {
-      // Envío oficial (submitted)
+      // Envío de entrega definitiva
       setSubmitAttempted(true);
 
       if (!isProjectNameValid) {
@@ -246,7 +247,7 @@ export default function HackathonSubmissionPage() {
       setConfirmModalOpen(false);
 
       if (targetStatus === 'submitted') {
-        setSuccessMessage('¡Proyecto enviado oficialmente! Los jurados evaluarán tu modelo de trayectorias X ➔ Y.');
+        setSuccessMessage('¡Proyecto enviado oficialmente! Los jurados evaluarán tu modelo de trayectorias X → Y.');
       } else {
         setSuccessMessage('Borrador guardado correctamente. Puedes seguir editándolo antes del cierre.');
       }
@@ -272,7 +273,7 @@ export default function HackathonSubmissionPage() {
               as="h1"
               code={{ lang: 'bash', line: '$ git push origin main && deploy --cloud=multicloud' }}
               title="Entrega de Solución & Arquitectura"
-              subtitle="Registra el repositorio de código, video pitch y detalles de tu solución predictiva geoespacial (Punto X ➔ Punto Y), con despliegue en arquitecturas Multi-Cloud (AWS, Azure o GCP)."
+              subtitle="Registra el repositorio de código, video pitch y detalles de tu solución predictiva geoespacial (Punto X → Punto Y), con despliegue en arquitecturas Multi-Cloud (AWS, Azure o GCP)."
               align="text-center md:text-left"
               maxWidth="max-w-2xl"
               className="mb-0"
@@ -334,7 +335,7 @@ export default function HackathonSubmissionPage() {
               Para registrar una entrega debes ser parte de un equipo inscrito en el Hackathon.
             </p>
             <Link
-              to="/hackathon/registro"
+              to={ROUTES.HACKATHON.REGISTER}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-semibold transition-all active:scale-[0.98] shadow-sm"
             >
               Crear o Unirme a un Equipo
@@ -343,7 +344,7 @@ export default function HackathonSubmissionPage() {
           </div>
         )}
 
-        {/* Main Submission Form (Rendered cleanly without an enclosing card) */}
+        {/* Formulario de entrega */}
         {!loading && team && (
           <div
             ref={contentRef}

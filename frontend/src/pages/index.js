@@ -12,4 +12,12 @@ export { default as ChecklistPage } from './rewards/ChecklistPage';
 export { default as CoursesPage } from './rewards/CoursesPage';
 export { default as FaqPage } from './rewards/FaqPage';
 
+export { default as HackathonDashboardPage } from './hackathon/HackathonDashboardPage';
+export { default as HackathonRegisterPage } from './hackathon/HackathonRegisterPage';
+export { default as HackathonChallengePage } from './hackathon/HackathonChallengePage';
+export { default as HackathonSubmissionPage } from './hackathon/HackathonSubmissionPage';
+export { default as HackathonEvaluationPage } from './hackathon/HackathonEvaluationPage';
+export { default as HackathonCheckinPage } from './hackathon/HackathonCheckinPage';
+export { default as HackathonStagePage } from './hackathon/HackathonStagePage';
+
 export { default as NotFoundPage } from './NotFoundPage';

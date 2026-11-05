@@ -16,6 +16,7 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { AuthModal, UserQrModal } from '@/components/auth';
 import { SectionHeader } from '@/components/ui';
@@ -43,7 +44,7 @@ export default function HackathonRegisterPage() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // If code in query params, default to join tab
+  // Inicialización con código de invitación en URL
   useEffect(() => {
     const codeParam = searchParams.get('code');
     if (codeParam) {
@@ -62,7 +63,7 @@ export default function HackathonRegisterPage() {
       const data = await hackathonApi.getMyTeam(token);
       setTeam(data);
     } catch (err) {
-      // 404 means user is not in a team yet
+      // Usuario sin equipo registrado
       setTeam(null);
     } finally {
       setLoading(false);
@@ -133,13 +134,13 @@ export default function HackathonRegisterPage() {
               as="h1"
               code={{ lang: 'bash', line: '$ sbg-teams register --multicloud --max-members 5' }}
               title="Inscripción y Gestión de Equipos"
-              subtitle="Arma tu escuadrón builder de 1 a 5 integrantes para el reto de Predicción Geoespacial (X ➔ Y), con despliegue en arquitecturas Multi-Cloud habilitadas en AWS, Azure o GCP."
+              subtitle="Arma tu escuadrón builder de 1 a 5 integrantes para el reto de Predicción Geoespacial (X → Y), con despliegue en arquitecturas Multi-Cloud habilitadas en AWS, Azure o GCP."
               align="text-center md:text-left"
               maxWidth="max-w-2xl"
               className="mb-0"
             />
 
-            {/* Quick Actions Buttons on the right (like in Events) */}
+            {/* Acciones de navegación rápida */}
             {isAuthenticated && team && (
               <div className="shrink-0 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5">
                 <button
@@ -151,14 +152,14 @@ export default function HackathonRegisterPage() {
                   <span>Mi Ticket QR</span>
                 </button>
                 <Link
-                  to="/hackathon/reto"
+                  to={ROUTES.HACKATHON.CHALLENGE}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-semibold transition-all shadow-xs"
                 >
                   <ShieldCheck className="w-4 h-4 text-[#0F47AD]" />
                   <span>Ver Reto</span>
                 </Link>
                 <Link
-                  to="/hackathon/entrega"
+                  to={ROUTES.HACKATHON.SUBMISSION}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-95"
                 >
                   <span>Ir a Entrega</span>
@@ -254,7 +255,7 @@ export default function HackathonRegisterPage() {
 
                     <button
                       onClick={() => {
-                        const inviteUrl = `${window.location.origin}/hackathon/registro?code=${team.invite_code}`;
+                        const inviteUrl = `${window.location.origin}${ROUTES.HACKATHON.REGISTER}?code=${team.invite_code}`;
                         copyToClipboard(inviteUrl, 'link');
                       }}
                       className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-300 hover:border-slate-400 text-slate-700 text-sm font-semibold shadow-2xs transition-all cursor-pointer active:scale-95"
