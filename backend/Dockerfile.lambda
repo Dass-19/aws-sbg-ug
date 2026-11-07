@@ -1,0 +1,18 @@
+# Imagen de produccion para AWS Lambda (ADR-009).
+# El Dockerfile existente (uvicorn --reload) sigue siendo solo para desarrollo local.
+# Lambda ejecuta la funcion con un usuario sin privilegios; no aplica USER ni HEALTHCHECK.
+FROM public.ecr.aws/lambda/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY requirements.txt requirements-prod.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements-prod.txt
+
+COPY alembic.ini ${LAMBDA_TASK_ROOT}/
+COPY alembic ${LAMBDA_TASK_ROOT}/alembic
+COPY app ${LAMBDA_TASK_ROOT}/app
+
+# La API usa este handler; la funcion de migraciones sobrescribe CMD
+# con app.lambda_migrate.handler desde la IaC.
+CMD ["app.lambda_handler.handler"]

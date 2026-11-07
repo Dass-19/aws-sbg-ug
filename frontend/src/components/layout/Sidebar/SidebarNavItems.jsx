@@ -108,7 +108,7 @@ export default function SidebarNavItems({
                       <NavLink
                         key={item.id}
                         to={item.path}
-                        end={item.path === '/rewards'}
+                        end={item.path === '/rewards' || item.path === '/hackathon'}
                         onClick={onItemClick}
                         style={{
                           transitionDelay: isExpanded ? `${itemIdx * 30}ms` : '0ms',
@@ -129,6 +129,12 @@ export default function SidebarNavItems({
                           <Icon className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 text-inherit" />
                           <span className="truncate">{item.label}</span>
                         </div>
+
+                        {item.roleRequired && (
+                          <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider bg-slate-200/70 text-slate-700 group-hover:bg-slate-300 shrink-0">
+                            {item.roleRequired === 'judge' ? 'Jurado' : 'Staff'}
+                          </span>
+                        )}
                       </NavLink>
                     );
                   })}
@@ -160,7 +166,7 @@ export default function SidebarNavItems({
                   `w-full group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left border ${
                     isActive
                       ? 'bg-[#08265E] hover:bg-[#051a42] text-white font-bold border-[#08265E] shadow-md shadow-[#08265E]/20'
-                      : 'bg-white text-slate-700 hover:text-[#08265E] hover:bg-slate-100 hover:border-slate-300 border-slate-200 shadow-2xs'
+                    : 'bg-white text-slate-700 hover:text-[#08265E] hover:bg-slate-100 hover:border-slate-300 border-slate-200 shadow-2xs'
                   }`
                 }
               >

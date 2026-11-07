@@ -1,3 +1,16 @@
+---
+id: 202610101200
+type: skill-spec
+status: evergreen
+cost: on-demand
+name: "codebase-audit-pipeline"
+description: "Pipeline especializado de auditoría para builderCenterAWS que evalúa tres dimensiones críticas del código: consistencia de datos, arquitectura de estilos y calidad de código/a11y."
+runtime: agent
+entrypoint: "instrucciones para el agente (sin comando)"
+created: 2026-10-10
+updated: 2026-10-10
+---
+
 # Skill: Codebase Audit Pipeline (codebase-audit-pipeline)
 
 Skill técnica de aseguramiento de calidad y arquitectura de código para `builderCenterAWS`.

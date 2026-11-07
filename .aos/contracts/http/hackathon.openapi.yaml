@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  title: AWS SBG UG Hackathon Management API
+  version: 1.0.0
+  description: Endpoints REST para autenticación, gestión de equipos, retos, entregas, check-in por QR y evaluación de jurados.
+
+paths:
+  /api/v1/auth/sync:
+    post:
+      summary: Sincroniza el usuario de Firebase con la BD interna y retorna su rol y perfil.
+      responses:
+        '200':
+          description: Perfil sincronizado con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+
+  /api/v1/teams/my:
+    get:
+      summary: Obtiene el equipo actual del usuario autenticado.
+      responses:
+        '200':
+          description: Detalles del equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamDetail'
+        '404':
+          description: El usuario no pertenece a ningún equipo.
+
+  /api/v1/teams:
+    post:
+      summary: Crea un nuevo equipo y genera su código de invitación.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+      responses:
+        '201':
+          description: Equipo creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamDetail'
+
+  /api/v1/teams/join:
+    post:
+      summary: Unirse a un equipo existente con código de 6 caracteres.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invite_code]
+              properties:
+                invite_code:
+                  type: string
+      responses:
+        '200':
+          description: Unido al equipo con éxito.
+
+  /api/v1/challenge:
+    get:
+      summary: Retorna el reto del hackathon si la hora límite de apertura ya inició.
+      responses:
+        '200':
+          description: Información del reto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChallengeDetail'
+
+  /api/v1/submissions/my:
+    get:
+      summary: Obtiene la entrega actual (borrador o final) del equipo del usuario.
+      responses:
+        '200':
+          description: Detalles de la entrega.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionDetail'
+    put:
+      summary: Crea o actualiza la entrega del equipo (en estado draft o submitted).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionInput'
+      responses:
+        '200':
+          description: Entrega actualizada.
+
+  /api/v1/checkin/scan:
+    post:
+      summary: Escaneo y acreditación de participante vía código QR (Rol Organizador).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [qr_hash]
+              properties:
+                qr_hash:
+                  type: string
+      responses:
+        '200':
+          description: Check-in completado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckinResult'
+
+  /api/v1/evaluations/criteria:
+    get:
+      summary: Lista los criterios ponderados de evaluación configurados.
+      responses:
+        '200':
+          description: Lista de criterios.
+
+  /api/v1/evaluations/score:
+    post:
+      summary: Califica una entrega con la rúbrica (Rol Jurado).
+      responses:
+        '200':
+          description: Calificación registrada.
+
+  /api/v1/evaluations/podium:
+    get:
+      summary: Obtiene el podio en vivo y puntajes consolidados (Acceso Jurados / Organizadores / Stage).
+      responses:
+        '200':
+          description: Ranking y resultados.
+
+components:
+  schemas:
+    UserProfile:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        full_name: { type: string }
+        role: { type: string, enum: [participant, judge, organizer] }
+        qr_code_hash: { type: string }
+        checked_in: { type: boolean }
+
+    TeamDetail:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        invite_code: { type: string }
+        leader_id: { type: string }
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserProfile'
+
+    ChallengeDetail:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        release_at: { type: string, format: date-time }
+        deadline_at: { type: string, format: date-time }
+        is_unlocked: { type: boolean }
+
+    SubmissionInput:
+      type: object
+      required: [project_name, summary, repo_url, cloud_services, architecture_url, status]
+      properties:
+        project_name: { type: string }
+        summary: { type: string }
+        repo_url: { type: string }
+        demo_url: { type: string }
+        cloud_services: { type: string }
+        architecture_url: { type: string }
+        status: { type: string, enum: [draft, submitted] }
+
+    SubmissionDetail:
+      allOf:
+        - $ref: '#/components/schemas/SubmissionInput'
+        - type: object
+          properties:
+            id: { type: string, format: uuid }
+            team_id: { type: string, format: uuid }
+            submitted_at: { type: string, format: date-time }
+
+    CheckinResult:
+      type: object
+      properties:
+        success: { type: boolean }
+        already_checked_in: { type: boolean }
+        user: { $ref: '#/components/schemas/UserProfile' }
+        team_name: { type: string }
+        timestamp: { type: string, format: date-time }

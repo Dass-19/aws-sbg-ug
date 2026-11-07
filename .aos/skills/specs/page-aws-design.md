@@ -1,5 +1,6 @@
 ---
 id: 202610091030
+cost: on-demand
 type: skill-spec
 status: evergreen
 name: "page-aws-design"
@@ -8,7 +9,7 @@ runtime: agent
 entrypoint: "instrucciones para el agente (sin comando)"
 applies_when: ["frontend/tailwind.config.js", "frontend/src/components/**/*.{jsx,js}", "frontend/src/pages/**/*.{jsx,js}"]
 created: 2026-10-08
-updated: 2026-10-09
+updated: 2026-11-02
 ---
 
 # Skill: page-aws-design
@@ -17,19 +18,151 @@ updated: 2026-10-09
 
 ---
 
-## 1. Fundamentos Visuales y Lienzo
+## 1. Fundamentos Visuales, Fondo y Atmósfera Ambiental
 
-- **Fondo Global (Light Canvas)**: Todo el portal utiliza fondo blanco limpio (`#ffffff` / `bg-white`), proporcionando máxima legibilidad y frescura.
-- **Tipografía Base**:
-  - **Sans (Lectura & UI)**: Inter Variable (`font-sans`), texto principal en `text-slate-900` (títulos) y `text-slate-600` / `text-slate-700` (cuerpo/descripciones).
-  - **Mono (Técnico & Badges)**: JetBrains Mono Variable (`font-mono`), empleado para líneas de comando, etiquetas de código, contadores de pasos y microbadges.
-- **Texturas de Fondo Técnicas**:
-  - Malla de cuadrícula `.bg-grid-pattern` (32px) y matriz de puntos `.bg-pixel-dots` en opacidades tenues sobre el fondo blanco.
-  - Íconos de servicios AWS flotantes (`FloatingAwsIcons`) distribuidos con animación lenta (`.aws-float`) y baja opacidad.
+### A. Lienzo Global y Malla Cyber
+- **Lienzo Base (Light Canvas)**: Todo el portal está montado en `bg-white` (`#ffffff`) con tipografía `text-slate-800` / `text-slate-900`.
+- **Texturas Globales en Capa de Fondo (`-z-10`)**: Montadas en `AppLayout.jsx` de forma fija:
+  ```jsx
+  {/* Malla de cuadrícula técnica (32px, líneas sutiles en azul UG con 5% de opacidad) */}
+  <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
+  {/* Matriz de puntos de microcircuito (24px, 10% opacidad) */}
+  <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
+  {/* Servicios AWS flotantes multi-direccionales */}
+  <FloatingAwsIcons />
+  ```
+- **Regla Estricta de Transparencia en Vistas y Secciones**:
+  - Las páginas y contenedores de sección `<section>` deben usar `bg-transparent` o `relative overflow-hidden`, **nunca** fondos sólidos `bg-white` ni degradados opacos en su contenedor raíz exterior que tapen o bloqueen la cuadrícula y las partículas globales.
+  - El fondo blanco (`bg-white`) se reserva **exclusivamente para tarjetas, paneles, modales y widgets modulares**, asegurando máxima legibilidad sobre la atmósfera técnica.
+
+### B. Esferas de Brillo Ambiental Difuso (Ambient Accent Glow Spheres)
+Cada vista o sección principal debe incluir una o dos esferas de luz ambiental desenfocada (`blur-[130px]` a `blur-[140px]`) en capa `-z-10`, colocadas en posiciones estratégicas (arriba, esquina opuesta, o centro) para crear profundidad tridimensional sin sobrecargar el contraste:
+```jsx
+{/* Brillo ambiental Cyan Cloud */}
+<div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#42b4ff]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+
+{/* Brillo ambiental AWS Orange */}
+<div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-[#ff9900]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
+```
 
 ---
 
-## 2. Arquitectura de Navegación y Sidebar
+## 2. Servicios AWS Flotantes (`FloatingAwsIcons`)
+
+El portal cuenta con un sistema de partículas flotantes compuesto por los 29 iconos oficiales de servicios AWS (`lambda`, `s3`, `dynamodb`, `bedrock`, `cognito`, `rds`, `apigateway`, etc.):
+- **12 Corrientes Activas (`STREAM_DEFINITIONS`)** divididas en 3 arquetipos de movimiento cinemático:
+  1. **Diagonal (4 streams)**: Ascenso en ángulo con desplazamiento lateral suave (`driftX`).
+  2. **Vertical (4 streams)**: Ascenso recto desde el borde inferior al superior.
+  3. **Horizontal (4 streams)**: Cruce lateral tenue de izquierda a derecha.
+- **Opacidad y Sutileza**: Se renderizan con opacidad calculada baja (`--icon-opacity: 0.08` a `0.14`) para flotar como filigrana detrás del texto sin interferir en la lectura.
+- **Regla para Vistas**: Mantener las capas intermedias con `relative` y fondo transparente para permitir que las corrientes floten naturalmente en segundo plano en toda la aplicación.
+
+---
+
+## 3. Líneas de Código sobre los Títulos (`SectionHeader`)
+
+En lugar de badges genéricos con emojis o chips oscuros desalineados, todos los encabezados de página y sección deben utilizar el componente estandarizado `<SectionHeader />` con sobretítulo de código (`code={{ lang, line }}`):
+
+```jsx
+import { SectionHeader } from '@/components/ui';
+
+<SectionHeader
+  code={{ lang: 'bash', line: '$ aws hackathon describe-event --id sbg-2027' }}
+  title="AWS Student Builder Hackathon"
+  subtitle="Construye soluciones innovadoras con servicios serverless e IA generativa en la Universidad de Guayaquil."
+  align="center"
+/>
+```
+
+### Mapeo de Sintaxis y Colores por Lenguaje (`CODE_CLASS_MAP`):
+- `bash`: `text-slate-500` (el prefijo `$ ` se resalta automáticamente en negrita con `text-sbg-blue`).
+- `python`: `text-blue-500` (ej. `from aws_cdk import aws_lambda, aws_bedrock`).
+- `js` / `ts`: `text-amber-500` / `text-sky-600`.
+- `yaml`: `text-sbg-purple` (`#9333ea`) (ej. `campus: "Ciudadela Universitaria UG"`).
+- `sql` / `nosql`: `text-emerald-500` / `text-emerald-600`.
+- `json`: `text-pink-500`.
+
+### Directrices de Comandos por Módulo de Hackathon:
+| Módulo | Lenguaje | Comando Sugerido |
+|---|---|---|
+| **Dashboard / Info** | `bash` | `$ aws hackathon describe-event --id sbg-2027` |
+| **Inscripción / Equipos** | `bash` | `$ aws teams register --max-members 5` |
+| **Reto / Challenge** | `python` | `from aws_cdk import aws_bedrock, aws_lambda` |
+| **Entrega / Submissions** | `bash` | `$ git push origin main && aws deploy --prod` |
+| **Evaluación Jurados** | `python` | `def evaluate_rubric(project: Submission) -> Score:` |
+| **Check-in / Escaneo QR** | `bash` | `$ sbg-gate scan --mode qr-camera` |
+| **Podio / En Vivo** | `bash` | `$ aws hackathon stream-podium --live` |
+
+---
+
+## 4. Animaciones, Scroll Reveals y Transiciones
+
+### A. Revelación al Scroll con `useInView`
+Los encabezados y bloques de tarjetas deben animarse suavemente al entrar en el viewport:
+```jsx
+import { useInView } from '@/hooks/useInView';
+
+const { ref: headerRef, isInView: headerInView } = useInView({ threshold: 0.1 });
+
+<div
+  ref={headerRef}
+  className={`transition-all duration-700 ease-out ${
+    headerInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+  }`}
+>
+  <SectionHeader ... />
+</div>
+```
+
+### B. Retraso Escalonado en Grids (Staggered Delays)
+En rejillas de tarjetas, agregar un retraso incremental para una entrada fluida:
+```jsx
+<div
+  style={{ transitionDelay: `${index * 100}ms` }}
+  className={`transition-all duration-700 ease-out ${
+    cardsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+  }`}
+>
+  <CardItem ... />
+</div>
+```
+
+### C. Elevación e Interacción en Tarjetas
+- **Elevación Hover**: `hover:-translate-y-1 hover:shadow-md transition-all duration-200`.
+- **Tira de Acento Superior (Top Accent Strip)**: Toda tarjeta destacada o modular lleva una franja de color en el borde superior:
+  ```jsx
+  <div className="relative rounded-2xl bg-white border border-slate-200 p-6 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200">
+    {/* Tira superior de acento temático */}
+    <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+    ...
+  </div>
+  ```
+
+### D. Keyframes Específicos del Proyecto (`frontend/src/index.css`)
+- `.animate-unlock`: Desbloqueo triunfal con pulso cyan (`@keyframes unlockGlow 1.2s ease-out`). Úsalo para el reto desbloqueado o confirmación de entrega.
+- `.animate-shake`: Sacudida sutil de candado (`@keyframes lockShake 0.4s ease-in-out`). Úsalo para indicar módulos pendientes de desbloqueo o inputs inválidos.
+
+---
+
+## 5. Tokenización Semántica y Paleta de Colores
+
+Utilizar las clases semánticas configuradas en `frontend/tailwind.config.js`:
+
+| Dominio Semántico | Token Tailwind / Hex | Propósito en la UI |
+|---|---|---|
+| **Azul UG Oficial** | `sbg-blue` (`#0F47AD`) | Botones primarios, enlaces activos, branding universitario |
+| **Azul Hover** | `sbg-blueHover` (`#0c398a`) | Estado hover de botones primarios |
+| **Azul Profundo** | `sbg-blueDarker` (`#08265E`) | Sidebar activo, títulos de alto impacto, pie institucional |
+| **AWS Orange** | `aws-orange` (`#ff9900`) | Acentos AWS oficiales, badges de eventos, contadores destacados |
+| **AWS Dark** | `aws-dark` (`#232f3e`) | Badges técnicos estilo consola AWS |
+| **Cyan Cloud** | `#42b4ff` / `border-sky-200` | Circuitos, brillo de halo ambiental, insignias cloud |
+| **Verde Éxito** | `sbg-green` (`#16a34a`) | Estados completados, check-in verificado, puntajes aprobatorios |
+| **Morado Builders** | `sbg-purple` (`#9333ea`) | Código YAML, rúbricas de jurados, roles especiales |
+| **Rojo / Alerta** | `#ef4444` / `bg-red-50` | Alertas de errores, penalizaciones, cuenta regresiva crítica |
+
+---
+
+## 6. Arquitectura de Navegación y Sidebar
 
 El sidebar es el eje central de navegación del portal, diseñado para soportar múltiples módulos y subpáginas tanto en modo expandido como colapsado:
 
@@ -46,10 +179,10 @@ El sidebar es el eje central de navegación del portal, diseñado para soportar 
   - Proporciona contraste accesible grado AAA sobre fondo blanco y destaca con sobriedad la ubicación del usuario.
 - **Estados Inactivos y Hover**:
   - Ítems inactivos en `text-slate-700`.
-  - Hover definido y visible: `hover:bg-slate-100 hover:text-[#08265E] hover:border-slate-300` en ítems principales, y `hover:bg-slate-200/60 hover:text-[#08265E]` en subítems (evitando tonos lavados o imperceptibles).
+  - Hover definido y visible: `hover:bg-slate-100 hover:text-[#08265E] hover:border-slate-300` en ítems principales, y `hover:bg-slate-200/60 hover:text-[#08265E]` en subítems.
 
 ### C. Modo Plegado / Colapsado (`Sidebar` colapsado)
-- **Cero fondos en iconos**: Cuando la barra está colapsada, los iconos flotan de manera limpia directamente sobre el lienzo (`bg-transparent`, sin cajas cuadradas azules, sin bordes y sin sombras pesadas).
+- **Cero fondos en iconos**: Cuando la barra está colapsada, los iconos flotan directamente sobre el lienzo (`bg-transparent`, sin cajas cuadradas azules, sin bordes y sin sombras pesadas).
 - **Interacción**:
   - Activo / Módulo abierto: `text-[#08265E] font-bold`.
   - Inactivo / Hover: `text-slate-500 hover:text-[#08265E]`.
@@ -57,7 +190,7 @@ El sidebar es el eje central de navegación del portal, diseñado para soportar 
 
 ---
 
-## 3. Iconografía Oficial Intocable
+## 7. Iconografía Oficial Intocable
 
 El icono del microchip AWS SBG (`AwsChipIcon` y `AwsBannerIcon`) es el sello de identidad oficial de la comunidad:
 - **Cuerpo del Microchip (`<rect>`)**: Siempre con relleno oscuro `#161d26`.
@@ -66,59 +199,7 @@ El icono del microchip AWS SBG (`AwsChipIcon` y `AwsBannerIcon`) es el sello de 
 
 ---
 
-## 4. Paleta de Acentos de la Comunidad
-
-Para secciones específicas, tarjetas, insignias y categorías temáticas, se emplea una paleta de acentos balanceada para fondos claros:
-
-| Acento | Hex Primario | Hex Claro (Badge/Fondo) | Semántica / Dominio |
-|---|---|---|---|
-| **Azul Institucional** | `#0F47AD` / `#08265E` | `bg-blue-50 border-blue-200 text-[#08265E]` | Core institucional UG, navegación, botones primarios |
-| **Cyan Cloud** | `#0284c7` / `#42b4ff` | `bg-sky-50 border-sky-200 text-sky-700` | Arquitectura AWS, retos técnicos, enlaces cloud |
-| **Morado Legado** | `#9333ea` / `#7e22ce` | `bg-purple-50 border-purple-200 text-purple-700` | Historia Cloud Clubs, entrega de posta, certificaciones |
-| **Verde Éxito** | `#16a34a` / `#15803d` | `bg-emerald-50 border-emerald-200 text-emerald-700` | Checklist completada, verificación SheerID, requisitos |
-| **Naranja Builders** | `#ea580c` / `#c2410c` | `bg-amber-50 border-amber-200 text-amber-800` | Talleres prácticos, Builders Center, créditos |
-| **Rosa Destacado** | `#db2777` / `#be185d` | `bg-pink-50 border-pink-200 text-pink-700` | Beneficios exclusivos, eventos especiales |
-
-- **Regla**: Un acento protagonista por sección o tarjeta; evitar saturar la vista con múltiples acentos en el mismo bloque.
-
----
-
-## 5. Patrones de Componentes UI
-
-### A. Sobretítulos Técnicos como Línea de Código
-En lugar de badges genéricos con emojis o destellos, los encabezados usan una línea de comando o código en mono:
-```jsx
-<p className="font-mono text-xs tracking-tight mb-2">
-  <span className="text-slate-500 mr-2">bash</span>
-  <span className="text-slate-600">$ ls ~/portal-sbg-ug</span>
-</p>
-```
-Soportado de forma nativa en `SectionHeader` mediante la prop `code={{ lang: 'bash', line: 'aws s3 ls sbg-ug' }}`.
-
-### B. Cards y Contenedores Modulares
-- Fondo blanco (`bg-white`), borde sutil (`border border-slate-200`), esquinas redondeadas (`rounded-2xl` o `rounded-xl`).
-- Elevación mediante sombras suaves: `shadow-sm hover:shadow-md transition-all duration-200`.
-- Hover interactivo con cambio de borde al acento correspondiente (`hover:border-[#0F47AD]/60` o `hover:border-[#9333ea]/60`).
-
-### C. Tiles Numerados de Pasos y Fases
-Para guías paso a paso (como la verificación de SheerID o línea de tiempo):
-```jsx
-<article className="relative rounded-2xl border border-slate-200 bg-white p-6 pt-12 shadow-sm">
-  <span className="absolute top-0 left-0 w-10 h-10 rounded-tl-2xl rounded-br-xl grid place-items-center bg-[#08265E] text-white font-mono text-xs font-bold">
-    {String(index + 1).padStart(2, '0')}
-  </span>
-  <h3 className="font-bold text-base text-slate-900">{title}</h3>
-  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
-</article>
-```
-
-### D. Botones de Acción (CTAs)
-- **Primario**: `bg-[#0F47AD] hover:bg-[#08265E] text-white font-extrabold px-6 py-3 rounded-xl shadow-lg shadow-[#0F47AD]/25 transition-all active:scale-[0.98]`.
-- **Secundario / Outline**: `bg-white border border-slate-300 hover:border-[#0F47AD] text-slate-800 font-semibold px-6 py-3 rounded-xl hover:bg-slate-50 shadow-sm transition-all active:scale-[0.98]`.
-
----
-
-## 6. Convenciones y Reglas de Calidad
+## 8. Convenciones y Reglas de Calidad
 
 1. **Separación de Datos y Vista**: Todo texto, enlace externo, catálogo o contenido estático debe almacenarse en `frontend/src/data/` y ser consumido por los componentes.
 2. **Accesibilidad**: Atributos `aria-*` adecuados, foco visible mediante `focus-visible`, textos con contraste mínimo WCAG AA / AAA.
