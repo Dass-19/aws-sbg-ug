@@ -1,5 +1,6 @@
 ---
 id: 202610091645
+cost: on-demand
 type: skill-spec
 status: evergreen
 name: "scrape-meetup-event"
@@ -91,3 +92,4 @@ El script imprime directamente el fragmento en formato JavaScript listo para cop
   ]
 }
 ```
+

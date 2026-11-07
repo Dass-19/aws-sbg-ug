@@ -1,0 +1,23 @@
+{
+  "app": "python app.py",
+  "watch": { "include": ["**"], "exclude": ["cdk.out", "**/__pycache__"] },
+  "context": {
+    "sbg:githubRepo": "Dass-19/builderCenterAWS",
+    "sbg:githubEnvironment": "aws-prod",
+    "sbg:firebaseProjectId": "clubug",
+    "sbg:domainName": "",
+    "sbg:certificateArn": "",
+    "sbg:hostedZoneId": "",
+    "sbg:hostedZoneName": "",
+    "sbg:extraCorsOrigins": "http://localhost:5173",
+    "sbg:alarmEmail": "suarezd409@gmail.com",
+    "sbg:monthlyBudgetUsd": 25,
+    "sbg:eventMode": false,
+    "sbg:reservedConcurrency": 0,
+    "sbg:provisionedConcurrency": 0,
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:enablePartitionLiterals": true
+  }
+}

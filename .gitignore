@@ -14,10 +14,26 @@ dist-ssr
 *.local
 
 # Variables de entorno y secretos
+# (frontend/.env.production SÍ se versiona: solo contiene la config web pública de Firebase)
 .env
 .env.local
 .env.production.local
 .env.development.local
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.db
+*.sqlite3
+
+# AWS CDK / despliegue
+cdk.out/
+cdk-outputs.json
+migrate-out.json
+migrate-meta.json
 
 # Editor y sistema operativo
 .vscode/*
@@ -35,5 +51,48 @@ dist-ssr
 .aos/native/
 
 # >>> DASS-AOS adapt-native: claude-code (generado, no editar) >>>
+.claude/agents/adversarial-verifier.md
+.claude/agents/app-builder.md
+.claude/agents/architect.md
+.claude/agents/qa-tester.md
+.claude/agents/refactorer.md
+.claude/agents/reviewer.md
+.claude/agents/security-auditor.md
+.claude/settings.local.json
+.claude/skills/adversarial-review/SKILL.md
+.claude/skills/api-smoke-test/SKILL.md
+.claude/skills/bootstrap-project/SKILL.md
+.claude/skills/checkov-scan/SKILL.md
+.claude/skills/codebase-audit-pipeline/SKILL.md
+.claude/skills/generate-client/SKILL.md
+.claude/skills/git-atomic-commit/SKILL.md
+.claude/skills/live-verify/SKILL.md
+.claude/skills/memory-refresh/SKILL.md
 .claude/skills/page-aws-design/SKILL.md
+.claude/skills/phased-delivery/SKILL.md
+.claude/skills/scrape-meetup-event/SKILL.md
+.claude/skills/semgrep-scan/SKILL.md
+.claude/skills/spec-driven/SKILL.md
+.claude/skills/sync-agent-instructions/SKILL.md
 # <<< DASS-AOS adapt-native: claude-code <<<
+.aos/.backups/
+.playwright-cli/
+
+# >>> DASS-AOS adapt-native: antigravity (generado, no editar) >>>
+.agents/hooks.json
+.agents/skills/adversarial-review/SKILL.md
+.agents/skills/api-smoke-test/SKILL.md
+.agents/skills/bootstrap-project/SKILL.md
+.agents/skills/checkov-scan/SKILL.md
+.agents/skills/db-migration-check/SKILL.md
+.agents/skills/generate-client/SKILL.md
+.agents/skills/git-atomic-commit/SKILL.md
+.agents/skills/live-verify/SKILL.md
+.agents/skills/memory-refresh/SKILL.md
+.agents/skills/page-aws-design/SKILL.md
+.agents/skills/phased-delivery/SKILL.md
+.agents/skills/scrape-meetup-event/SKILL.md
+.agents/skills/semgrep-scan/SKILL.md
+.agents/skills/spec-driven/SKILL.md
+.agents/skills/sync-agent-instructions/SKILL.md
+# <<< DASS-AOS adapt-native: antigravity <<<

@@ -15,27 +15,13 @@ import {
   UserCheck,
   Mail,
 } from 'lucide-react';
-
-export const NAV_LINKS = [
-  { label: 'Home', path: '/' },
-  { label: 'Nosotros', path: '/about' },
-  { label: 'SBG Core Team', path: '/team' },
-  { label: 'Legado', path: '/legacy' },
-  { label: 'Eventos', path: '/events' },
-  { label: 'Badges', path: '/badges' },
-  { label: 'Beneficios', path: '/rewards' },
-  { label: 'Guía Paso a Paso', path: '/rewards/guide' },
-  { label: 'Tú avance', path: '/rewards/checklist' },
-  { label: 'Cursos Recomendados', path: '/rewards/courses' },
-  { label: 'FAQ', path: '/rewards/faq' },
-  { label: 'Contacto', path: '/contact' },
-];
+import { ROUTES } from '@constants';
 
 export const STANDALONE_NAV_ITEMS = [
   {
     id: 'community-home',
     label: 'Home',
-    path: '/',
+    path: ROUTES.HOME,
     icon: CloudHomeIcon,
   },
 ];
@@ -50,31 +36,31 @@ export const NAV_MODULES = [
       {
         id: 'nav-about',
         label: 'Nosotros',
-        path: '/about',
+        path: ROUTES.ABOUT,
         icon: Users,
       },
       {
         id: 'nav-team',
         label: 'SBG Core Team',
-        path: '/team',
+        path: ROUTES.TEAM,
         icon: UserCheck,
       },
       {
         id: 'nav-legacy',
         label: 'Legado',
-        path: '/legacy',
+        path: ROUTES.LEGACY,
         icon: Flame,
       },
       {
         id: 'nav-events',
         label: 'Eventos',
-        path: '/events',
+        path: ROUTES.EVENTS,
         icon: Calendar,
       },
       {
         id: 'nav-badges',
         label: 'Badges',
-        path: '/badges',
+        path: ROUTES.BADGES,
         icon: Award,
       },
     ],
@@ -88,32 +74,85 @@ export const NAV_MODULES = [
       {
         id: 'nav-rewards-overview',
         label: 'Beneficios',
-        path: '/rewards',
+        path: ROUTES.REWARDS.ROOT,
         icon: Gift,
       },
       {
         id: 'nav-unified-guide',
         label: 'Guía Paso a Paso',
-        path: '/rewards/guide',
+        path: ROUTES.REWARDS.GUIDE,
         icon: ShieldCheck,
       },
       {
         id: 'nav-checklist',
         label: 'Tú avance',
-        path: '/rewards/checklist',
+        path: ROUTES.REWARDS.CHECKLIST,
         icon: CheckSquare,
       },
       {
         id: 'nav-courses',
         label: 'Cursos Recomendados',
-        path: '/rewards/courses',
+        path: ROUTES.REWARDS.COURSES,
         icon: BookOpen,
       },
       {
         id: 'nav-faq',
         label: 'FAQ',
-        path: '/rewards/faq',
+        path: ROUTES.REWARDS.FAQ,
         icon: HelpCircle,
+      },
+    ],
+  },
+  {
+    id: 'modulo-hackathon',
+    title: 'Hackathon 2027',
+    icon: Flame,
+    defaultExpanded: true,
+    items: [
+      {
+        id: 'nav-hackathon-info',
+        label: 'Descubre el Hackathon',
+        path: ROUTES.HACKATHON.ROOT,
+        icon: Compass,
+      },
+      {
+        id: 'nav-hackathon-register',
+        label: 'Inscripción',
+        path: ROUTES.HACKATHON.REGISTER,
+        icon: Users,
+      },
+      {
+        id: 'nav-hackathon-challenge',
+        label: 'Reto',
+        path: ROUTES.HACKATHON.CHALLENGE,
+        icon: ShieldCheck,
+      },
+      {
+        id: 'nav-hackathon-submission',
+        label: 'Entrega',
+        path: ROUTES.HACKATHON.SUBMISSION,
+        icon: CheckSquare,
+      },
+      {
+        id: 'nav-hackathon-evaluation',
+        label: 'Evaluación',
+        path: ROUTES.HACKATHON.EVALUATION,
+        icon: Award,
+        roleRequired: 'judge',
+      },
+      {
+        id: 'nav-hackathon-checkin',
+        label: 'Check-in QR',
+        path: ROUTES.HACKATHON.CHECKIN,
+        icon: UserCheck,
+        roleRequired: 'organizer',
+      },
+      {
+        id: 'nav-hackathon-stage',
+        label: 'Stage Podio',
+        path: ROUTES.HACKATHON.STAGE,
+        icon: Flame,
+        roleRequired: 'organizer',
       },
     ],
   },
@@ -123,7 +162,13 @@ export const BOTTOM_NAV_ITEMS = [
   {
     id: 'community-contact',
     label: 'Contacto',
-    path: '/contact',
+    path: ROUTES.CONTACT,
     icon: Mail,
   },
+];
+
+export const NAV_LINKS = [
+  ...STANDALONE_NAV_ITEMS.map((item) => ({ label: item.label, path: item.path })),
+  ...NAV_MODULES.flatMap((mod) => (mod.items || []).map((item) => ({ label: item.label, path: item.path }))),
+  ...BOTTOM_NAV_ITEMS.map((item) => ({ label: item.label, path: item.path })),
 ];

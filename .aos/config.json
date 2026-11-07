@@ -1,8 +1,29 @@
 {
   "project_name": "builderCenterAWS",
-  "aos_version": "0.5.0",
-  "lint_command": "cd frontend && npm run build",
-  "test_command": "cd frontend && npm run build",
+  "aos_version": "0.7.1",
+  "lint_command": "npm --prefix frontend run build",
+  "test_command": "npm --prefix frontend run build && python -m pytest backend/tests",
   "migration_command": null,
-  "client_generator": null
+  "client_generator": null,
+  "deny_paths": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    "*.kdbx",
+    "id_rsa",
+    "id_ed25519",
+    "*.ppk",
+    ".ssh/",
+    ".aws/",
+    ".gnupg/",
+    ".kube/",
+    ".docker/"
+  ],
+  "tools": [
+    "claude-code",
+    "antigravity"
+  ]
 }

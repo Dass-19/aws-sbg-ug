@@ -12,7 +12,9 @@
       "@hooks/*": ["src/hooks/*"],
       "@hooks": ["src/hooks/index.js"],
       "@icons/*": ["src/components/icons/*"],
-      "@icons": ["src/components/icons/index.js"]
+      "@icons": ["src/components/icons/index.js"],
+      "@constants/*": ["src/constants/*"],
+      "@constants": ["src/constants/index.js"]
     },
     "jsx": "react-jsx"
   },
