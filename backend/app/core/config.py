@@ -9,8 +9,12 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "AWS SBG UG Hackathon API"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
-    ENVIRONMENT: str = "development"
+    # Falla cerrado: sin ENVIRONMENT explícito se asume producción y los tokens "dev:" se rechazan.
+    ENVIRONMENT: str = "production"
     PORT: int = 8000
+
+    # Proyecto de Firebase cuyos ID tokens se verifican (requerido en producción).
+    FIREBASE_PROJECT_ID: str = ""
     
     # Database URL: defaults to postgresql, fallback to sqlite if needed
     DATABASE_URL: str = "postgresql://sbg_user:sbg_password@localhost:5432/sbg_hackathon"

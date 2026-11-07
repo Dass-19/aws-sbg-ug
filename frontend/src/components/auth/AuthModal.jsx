@@ -475,7 +475,8 @@ export const AuthModal = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Simulador rápido de roles en testing */}
+          {/* Simulador rápido de roles: solo en desarrollo local (npm run dev), nunca en builds de producción */}
+          {import.meta.env.DEV && (
           <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
             <span className="flex items-center gap-1 text-[10.5px]">
               <Terminal className="w-3 h-3 text-[#42b4ff]" />
@@ -505,6 +506,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
               </button>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>

@@ -181,6 +181,8 @@ export default function HackathonCheckinPage() {
               El módulo de Check-in y acreditación con escáner QR está reservado para los miembros del equipo organizador del AWS Student Builder Group.
             </p>
 
+            {/* Selector de rol: solo en desarrollo local (npm run dev) */}
+            {import.meta.env.DEV && (
             <div className="pt-4 border-t border-slate-100 space-y-2">
               <p className="text-xs font-mono text-slate-400 uppercase">
                 Simulador Rápido (Entorno de Desarrollo)
@@ -194,6 +196,7 @@ export default function HackathonCheckinPage() {
                 Simular Sesión como Organizador
               </button>
             </div>
+            )}
           </div>
         )}
 

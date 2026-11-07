@@ -1,0 +1,7 @@
+# Dependencias de produccion (AWS Lambda, ADR-009).
+# Extiende requirements.txt.
+-r requirements.txt
+mangum>=0.17.0
+# Verificación de ID tokens de Firebase sin credenciales de GCP (app/core/auth.py).
+google-auth[requests]>=2.29.0
+cachecontrol>=0.14.0

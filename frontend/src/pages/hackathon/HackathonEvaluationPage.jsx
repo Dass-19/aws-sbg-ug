@@ -262,7 +262,8 @@ export default function HackathonEvaluationPage() {
               Este módulo está restringido a jueces evaluadores y organizadores acreditados del AWS Student Builder Group.
             </p>
 
-            {/* Selector de rol en entorno de desarrollo */}
+            {/* Selector de rol: solo en desarrollo local (npm run dev) */}
+            {import.meta.env.DEV && (
             <div className="pt-4 border-t border-slate-100 space-y-2">
               <p className="text-xs font-mono text-slate-400 uppercase">
                 Simulador Rápido (Entorno de Desarrollo)
@@ -276,6 +277,7 @@ export default function HackathonEvaluationPage() {
                 Simular Sesión como Jurado Calificador
               </button>
             </div>
+            )}
           </div>
         )}
 
