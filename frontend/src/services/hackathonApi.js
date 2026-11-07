@@ -1,7 +1,10 @@
 /**
  * Hackathon API Client connecting to FastAPI backend.
  */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+// En AWS la SPA y la API comparten origen (CloudFront enruta /api/* a la Lambda), asi que
+// el build de produccion usa rutas relativas si no se define VITE_API_BASE_URL.
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
 async function fetchWithAuth(endpoint, options = {}, token = null) {
   const headers = {

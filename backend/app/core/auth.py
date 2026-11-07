@@ -1,4 +1,6 @@
 """Authentication and Firebase token verification."""
+import logging
+from functools import lru_cache
 from typing import Dict, Any, Optional, List
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -8,6 +10,7 @@ from app.core.config import settings
 from app.core.database import get_db
 from app.models.user import User
 
+logger = logging.getLogger(__name__)
 security = HTTPBearer(auto_error=False)
 
 
@@ -26,29 +29,53 @@ def verify_firebase_token(token: str) -> Dict[str, Any]:
             "email": email,
             "name": name,
             "role": role,
+            "email_verified": True,
             "auth_time": 0,
         }
 
-    # Production Firebase Admin SDK verification
-    try:
-        import firebase_admin
-        from firebase_admin import auth
-
-        if not firebase_admin._apps:
-            # Initialize with default credentials or project ID
-            if settings.FIREBASE_PROJECT_ID:
-                firebase_admin.initialize_app(options={"projectId": settings.FIREBASE_PROJECT_ID})
-            else:
-                firebase_admin.initialize_app()
-
-        decoded_token = auth.verify_id_token(token)
-        return decoded_token
-    except Exception as exc:
+    # Verificación de ID tokens de Firebase con las claves públicas de Google.
+    # No usa firebase_admin.auth: su cliente exige Application Default
+    # Credentials de GCP, que no existen en AWS Lambda (todo login daría 401).
+    if not settings.FIREBASE_PROJECT_ID:
+        logger.error("FIREBASE_PROJECT_ID no configurado; no se pueden verificar tokens")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=f"Token de autenticación inválido o expirado: {str(exc)}",
+            detail="Autenticación no disponible",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    try:
+        from google.oauth2 import id_token
+
+        claims = id_token.verify_firebase_token(
+            token, _google_request(), audience=settings.FIREBASE_PROJECT_ID
+        )
+        if not claims or not claims.get("sub"):
+            raise ValueError("token sin sujeto")
+        claims["uid"] = claims["sub"]
+        return claims
+    except Exception as exc:
+        logger.info("Token de Firebase rechazado: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token de autenticación inválido o expirado",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+@lru_cache(maxsize=1)
+def _google_request():
+    """Sesión HTTP reutilizable (y con caché de certificados) entre invocaciones."""
+    import requests
+    import google.auth.transport.requests
+
+    session = requests.Session()
+    try:
+        import cachecontrol  # respeta Cache-Control de los certificados de Google
+
+        session = cachecontrol.CacheControl(session)
+    except ImportError:
+        pass
+    return google.auth.transport.requests.Request(session=session)
 
 
 def get_current_user(
@@ -72,12 +99,16 @@ def get_current_user(
         )
 
     email = payload.get("email")
+    # Solo un email verificado por Firebase puede vincularse a una cuenta
+    # existente; si no, cualquiera podría registrarse con el email de un
+    # organizador y heredar su cuenta y su rol.
+    email_verified = payload.get("email_verified") is True
 
     # 1. Look up by firebase_uid
     user = db.query(User).filter(User.firebase_uid == firebase_uid).first()
 
-    # 2. If not found by UID, check if a user with this email already exists
-    if not user and email:
+    # 2. If not found by UID, link an existing user only by a verified email
+    if not user and email and email_verified:
         user = db.query(User).filter(User.email == email).first()
         if user:
             # Associate existing user with the new Firebase UID and update metadata
@@ -104,9 +135,15 @@ def get_current_user(
         except IntegrityError:
             db.rollback()
             # If a concurrent query already inserted this email/UID, retrieve it
-            user = db.query(User).filter(
-                (User.firebase_uid == firebase_uid) | (User.email == email)
-            ).first()
+            match = User.firebase_uid == firebase_uid
+            if email and email_verified:
+                match = match | (User.email == email)
+            user = db.query(User).filter(match).first()
+            if not user and email and not email_verified:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Ese correo ya está registrado; verifica tu correo para vincular la cuenta",
+                )
             if not user:
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

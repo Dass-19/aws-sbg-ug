@@ -23,6 +23,9 @@ Esta plataforma centraliza la presencia comunitaria (beneficios estudiantiles de
 
 ```text
 clubUG/
+├── .github/workflows/         # deploy-aws.yml: despliegue manual a AWS (OIDC)
+├── docs/                      # Diagrama de arquitectura AWS (draw.io)
+├── infra/                     # AWS CDK (Python): stacks SbgUgGithubOidc y SbgUgPlatform
 ├── docker/
 │   ├── docker-compose.yml     # Orquestación de Frontend, Backend y PostgreSQL 16
 │   └── Dockerfile             # Imagen de desarrollo Node 20 para el frontend
@@ -34,7 +37,8 @@ clubUG/
 │   │   ├── models/            # Modelos ORM con claves primarias UUIDv7 (RFC 9562)
 │   │   └── schemas/           # Esquemas de validación Pydantic v2
 │   ├── tests/                 # Suite de pruebas unitarias e integración (pytest)
-│   ├── Dockerfile             # Imagen Python 3.11-slim
+│   ├── Dockerfile             # Imagen Python 3.11-slim (desarrollo)
+│   ├── Dockerfile.lambda      # Imagen Lambda (API con Mangum + migraciones Alembic)
 │   └── requirements.txt       # Dependencias de Python
 └── frontend/                  # SPA en React 18 + Vite 5 + Tailwind CSS
     ├── src/
@@ -57,7 +61,8 @@ clubUG/
 | **Backend API** | FastAPI, Uvicorn, Pydantic v2 | API REST de alto rendimiento con lifespan automático y documentación OpenAPI |
 | **Persistencia** | PostgreSQL 16 Alpine, SQLAlchemy 2.0 | Base de datos relacional con claves primarias **UUIDv7** ordenables cronológicamente |
 | **Migraciones** | Alembic | Versionamiento y control de cambios en el esquema de base de datos |
-| **Autenticación** | Firebase Client & Admin SDK | Manejo de sesiones Google OAuth, Email/Password y tokens simulados en desarrollo |
+| **Autenticación** | Firebase Auth (cliente) + `google-auth` (backend) | Login Google / Email; el backend verifica el ID token con las claves públicas de Google (solo requiere `FIREBASE_PROJECT_ID`) |
+| **Cloud** | AWS CDK, Lambda, Aurora Serverless v2, CloudFront, S3 | Despliegue serverless en `us-east-1` (ver *Despliegue en AWS*) |
 | **Hardware & Cámara** | `html5-qrcode` | Escáner de gafetes digitales QR para acreditación presencial por parte del staff |
 | **Interactividad** | `canvas-confetti` | Efectos visuales de podio olímpico y feedback al completar metas |
 | **Contenedores** | Docker & Docker Compose | Entorno de ejecución reproducible con healthcheck de servicios |
@@ -145,12 +150,29 @@ npm run dev
 
 ## 🎭 Simulador Rápido de Roles (Entorno de Desarrollo)
 
-Para probar la plataforma sin necesidad de configurar credenciales de Google Cloud o Firebase en local:
+Para probar la plataforma sin necesidad de configurar credenciales de Google Cloud o Firebase en local. Solo aparece con `npm run dev` (`import.meta.env.DEV`); los builds de producción no lo incluyen y el backend rechaza los tokens `dev:` con `ENVIRONMENT=production`:
 1. Abre el modal de inicio de sesión haciendo clic en **"Iniciar Sesión"** en la barra lateral o al acceder a una página restringida.
 2. En la sección inferior **"Simulador Rápido (Entorno Local)"**, haz clic en cualquiera de los tres roles preconfigurados:
    - 💻 **Participante (Hacker)**: Acceso a equipos, borrador y entrega final.
    - ⚖️ **Jurado Calificador**: Acceso al panel de evaluación `/hackathon/evaluation` y calificación con rúbrica.
    - 🎟️ **Organizador / Staff**: Acceso a acreditación por cámara `/hackathon/checkin`, configuración y Stage Mode.
+
+---
+
+## ☁️ Despliegue en AWS
+
+![Arquitectura AWS](docs/architecture.drawio.png)
+
+| Ruta | Flujo |
+| :--- | :--- |
+| `/*` | CloudFront → S3 privado (OAC). Una CloudFront Function reescribe rutas sin extensión a `index.html` (SPA). |
+| `/api/*`, `/health` | CloudFront → HTTP API (cabecera secreta `x-origin-verify`) → Lambda FastAPI en subred privada → Aurora PostgreSQL en subred aislada. |
+| Auth | El navegador obtiene el ID token de Firebase; la Lambda lo verifica con los certificados de Google (salida por la NAT instance). |
+| Secretos | Credenciales de Aurora en Secrets Manager, leídas por la Lambda al arrancar. |
+
+- SPA y API comparten el dominio de CloudFront; el frontend llama a `/api/...` con rutas relativas.
+- Aurora escala a 0 ACU fuera del evento; *modo evento*: 0.5–4 ACU + WAF.
+- `cdk deploy`: imagen de la Lambda → ECR, build de la SPA → S3, invalidación de CloudFront. Migraciones: Lambda `sbg-ug-migrate`. Comandos en [`infra/README.md`](infra/README.md).
 
 ---
 
