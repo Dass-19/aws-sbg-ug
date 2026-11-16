@@ -1,6 +1,6 @@
 {
   "project_name": "builderCenterAWS",
-  "aos_version": "0.7.1",
+  "aos_version": "0.8.0",
   "lint_command": "npm --prefix frontend run build",
   "test_command": "npm --prefix frontend run build && python -m pytest backend/tests",
   "migration_command": null,
