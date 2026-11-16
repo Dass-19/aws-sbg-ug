@@ -64,6 +64,7 @@ migrate-meta.json
 .claude/skills/bootstrap-project/SKILL.md
 .claude/skills/checkov-scan/SKILL.md
 .claude/skills/codebase-audit-pipeline/SKILL.md
+.claude/skills/db-migration-check/SKILL.md
 .claude/skills/generate-client/SKILL.md
 .claude/skills/git-atomic-commit/SKILL.md
 .claude/skills/live-verify/SKILL.md
@@ -96,3 +97,4 @@ migrate-meta.json
 .agents/skills/spec-driven/SKILL.md
 .agents/skills/sync-agent-instructions/SKILL.md
 # <<< DASS-AOS adapt-native: antigravity <<<
+.aos/.cache/
