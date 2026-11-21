@@ -101,7 +101,11 @@ def _client_with_payload(monkeypatch, payload):
 
 def test_unverified_email_cannot_take_over_existing_account(monkeypatch):
     client, _ = _client_with_payload(monkeypatch, {
-        "uid": "uid_attacker", "email": "org@ug.edu.ec", "email_verified": False})
+        "uid": "uid_attacker",
+        "email": "org@ug.edu.ec",
+        "email_verified": False,
+        "firebase": {"sign_in_provider": "password"},
+    })
     res = client.get("/api/v1/auth/me", headers={"Authorization": "Bearer x"})
     assert res.status_code == 409
     assert "organizer" not in res.text
@@ -109,7 +113,11 @@ def test_unverified_email_cannot_take_over_existing_account(monkeypatch):
 
 def test_verified_email_links_existing_account(monkeypatch):
     client, Session = _client_with_payload(monkeypatch, {
-        "uid": "uid_google", "email": "org@ug.edu.ec", "email_verified": True})
+        "uid": "uid_google",
+        "email": "org@ug.edu.ec",
+        "email_verified": True,
+        "firebase": {"sign_in_provider": "google.com"},
+    })
     res = client.get("/api/v1/auth/me", headers={"Authorization": "Bearer x"})
     assert res.status_code == 200
     assert res.json()["role"] == "organizer"

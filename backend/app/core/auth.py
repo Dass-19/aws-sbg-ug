@@ -107,7 +107,8 @@ def get_current_user(
         if isinstance(firebase_meta, dict)
         else None
     )
-    if not is_dev_token and sign_in_provider is not None and sign_in_provider not in ALLOWED_SIGN_IN_PROVIDERS:
+    if not is_dev_token and sign_in_provider not in ALLOWED_SIGN_IN_PROVIDERS:
+        logger.warning("Proveedor de autenticacion rechazado: %s", sign_in_provider)
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Proveedor de autenticación no permitido.",
@@ -126,6 +127,12 @@ def get_current_user(
     if not user and email and email_verified:
         user = db.query(User).filter(User.email == email).first()
         if user:
+            if getattr(user, "disabled", False):
+                logger.warning("Acceso bloqueado para usuario deshabilitado: user_id=%s", user.id)
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Tu cuenta ha sido deshabilitada por la organización.",
+                )
             # Associate existing user with the new Firebase UID and update metadata.
             # A3=a: El rol proviene únicamente de la tabla `users`; ignorar claims Firebase.
             user.firebase_uid = firebase_uid
@@ -166,7 +173,7 @@ def get_current_user(
             db.add(user)
             db.commit()
             db.refresh(user)
-        except IntegrityError:
+        except IntegrityError as exc:
             db.rollback()
             # If a concurrent query already inserted this email/UID, retrieve it
             match = User.firebase_uid == firebase_uid
@@ -179,12 +186,14 @@ def get_current_user(
                     detail="Ese correo ya está registrado; verifica tu correo para vincular la cuenta",
                 )
             if not user:
+                logger.error("Fallo irrecuperable al sincronizar usuario: %s", type(exc).__name__)
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                     detail="Error al sincronizar usuario en base de datos",
                 )
 
     if getattr(user, "disabled", False):
+        logger.warning("Acceso bloqueado para usuario deshabilitado: user_id=%s", user.id)
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Tu cuenta ha sido deshabilitada por la organización.",

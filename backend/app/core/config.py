@@ -15,6 +15,14 @@ class Settings(BaseSettings):
 
     # Proyecto de Firebase cuyos ID tokens se verifican (requerido en producción).
     FIREBASE_PROJECT_ID: str = ""
+
+    # SMTP opcional (cola de correos en producción; secretos provistos vía Secrets Manager / .env local)
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
+    SMTP_USE_TLS: bool = True
     
     # Database URL: defaults to postgresql, fallback to sqlite if needed
     DATABASE_URL: str = "postgresql://sbg_user:sbg_password@localhost:5432/sbg_hackathon"

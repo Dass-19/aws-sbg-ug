@@ -194,6 +194,7 @@ def test_unverified_email_does_not_create_user(client, db_session, monkeypatch):
             "email": "sinverificar@ug.edu.ec",
             "name": "Sin Verificar",
             "email_verified": False,
+            "firebase": {"sign_in_provider": "password"},
         },
     )
 

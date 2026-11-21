@@ -9,6 +9,7 @@ import {
   setPersistence,
   signInWithPopup,
   linkWithPopup,
+  reauthenticateWithPopup,
   linkWithCredential,
   getAdditionalUserInfo,
   signInWithEmailAndPassword,
@@ -34,6 +35,7 @@ export const AuthProvider = ({ children }) => {
   const tokenRef = useRef(null);
   const syncedUidRef = useRef(null);
   const devSessionEpochRef = useRef(0);
+  const manualAuthInFlightRef = useRef(false);
 
   const clearAuthState = () => {
     syncedUidRef.current = null;
@@ -87,9 +89,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const completePendingGithubLinkIfAny = async (firebaseUser) => {
-    if (!pendingGithubCredential || !firebaseUser) return null;
+    if (!pendingGithubCredential?.credential || !firebaseUser) return null;
+    const expectedEmail = pendingGithubCredential.email;
+    const actualEmail = (firebaseUser.email || '').toLowerCase();
+    // F7: impedir cross-account linking si el usuario que inicia sesión tiene otro correo
+    if (!expectedEmail || !actualEmail || expectedEmail !== actualEmail) {
+      setPendingGithubCredential(null);
+      return null;
+    }
     try {
-      const linkResult = await linkWithCredential(firebaseUser, pendingGithubCredential);
+      const linkResult = await linkWithCredential(firebaseUser, pendingGithubCredential.credential);
       const ghUsername = getAdditionalUserInfo(linkResult)?.username || null;
       setPendingGithubCredential(null);
       return ghUsername;
@@ -142,14 +151,14 @@ export const AuthProvider = ({ children }) => {
     }
 
     const unsubscribe = onIdTokenChanged(auth, async (firebaseUser) => {
-      if (!active) return;
+      if (!active || manualAuthInFlightRef.current) return;
       const hasLinkedGithub = Boolean(
         firebaseUser?.providerData?.some((p) => p.providerId === 'github.com')
       );
       if (firebaseUser && (firebaseUser.emailVerified || hasLinkedGithub)) {
         try {
           const idToken = await firebaseUser.getIdToken();
-          if (!active) return;
+          if (!active || manualAuthInFlightRef.current) return;
           tokenRef.current = idToken;
           // Evita re-disparar useEffect([token]) en paginas durante rotaciones de 60 min
           if (syncedUidRef.current !== firebaseUser.uid) {
@@ -174,17 +183,23 @@ export const AuthProvider = ({ children }) => {
 
   // S10: no activar `loading` global durante la espera del popup
   const loginWithGoogle = async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    const linkedGh = await completePendingGithubLinkIfAny(result.user);
-    const idToken = await result.user.getIdToken(Boolean(linkedGh));
-    syncedUidRef.current = result.user.uid;
-    setUser(result.user);
-    await syncWithBackend(idToken, { extraGithubLogin: linkedGh });
-    return result.user;
+    manualAuthInFlightRef.current = true;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const linkedGh = await completePendingGithubLinkIfAny(result.user);
+      const idToken = await result.user.getIdToken(Boolean(linkedGh));
+      syncedUidRef.current = result.user.uid;
+      setUser(result.user);
+      await syncWithBackend(idToken, { extraGithubLogin: linkedGh });
+      return result.user;
+    } finally {
+      manualAuthInFlightRef.current = false;
+    }
   };
 
   // G1/G2/G3/G4: inicio de sesión con GitHub y vinculación ante credential conflict
   const loginWithGithub = async () => {
+    manualAuthInFlightRef.current = true;
     try {
       const result = await signInWithPopup(auth, githubProvider);
       const ghUsername = getAdditionalUserInfo(result)?.username || null;
@@ -196,20 +211,39 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       if (err?.code === 'auth/account-exists-with-different-credential') {
         const cred = GithubAuthProvider.credentialFromError(err);
-        if (cred) {
-          setPendingGithubCredential(cred);
+        const conflictEmail = (err?.customData?.email || '').toLowerCase();
+        if (cred && conflictEmail) {
+          setPendingGithubCredential({ credential: cred, email: conflictEmail });
         }
       }
       throw err;
+    } finally {
+      manualAuthInFlightRef.current = false;
     }
   };
 
-  // G1=b: vincular GitHub desde el perfil autenticado
+  // G1=b: vincular GitHub desde el perfil autenticado (soporta reintento si ya estaba vinculado en Firebase)
   const linkGithubAccount = async () => {
     if (!auth.currentUser) {
       throw new Error('Debes iniciar sesión con Google o correo antes de vincular GitHub.');
     }
-    const result = await linkWithPopup(auth.currentUser, githubProvider);
+    const alreadyLinked = auth.currentUser.providerData?.some(
+      (p) => p.providerId === 'github.com'
+    );
+    let result;
+    if (alreadyLinked) {
+      result = await reauthenticateWithPopup(auth.currentUser, githubProvider);
+    } else {
+      try {
+        result = await linkWithPopup(auth.currentUser, githubProvider);
+      } catch (err) {
+        if (err?.code === 'auth/provider-already-linked') {
+          result = await reauthenticateWithPopup(auth.currentUser, githubProvider);
+        } else {
+          throw err;
+        }
+      }
+    }
     const ghUsername = getAdditionalUserInfo(result)?.username || null;
     const idToken = await auth.currentUser.getIdToken(true);
     tokenRef.current = idToken;
@@ -225,31 +259,44 @@ export const AuthProvider = ({ children }) => {
   };
 
   const loginWithEmail = async (email, password) => {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    if (!result.user.emailVerified) {
-      await signOut(auth).catch(() => {});
-      clearAuthState();
-      throw new Error(
-        'Tu correo aún no está verificado. Revisa tu bandeja de entrada o spam antes de iniciar sesión.'
-      );
+    manualAuthInFlightRef.current = true;
+    try {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      if (!result.user.emailVerified) {
+        await signOut(auth).catch(() => {});
+        clearAuthState();
+        throw new Error(
+          'Tu correo aún no está verificado. Revisa tu bandeja de entrada o spam antes de iniciar sesión.'
+        );
+      }
+      const linkedGh = await completePendingGithubLinkIfAny(result.user);
+      const idToken = await result.user.getIdToken(true);
+      syncedUidRef.current = result.user.uid;
+      setUser(result.user);
+      await syncWithBackend(idToken, { extraGithubLogin: linkedGh });
+      return result.user;
+    } finally {
+      manualAuthInFlightRef.current = false;
     }
-    const linkedGh = await completePendingGithubLinkIfAny(result.user);
-    const idToken = await result.user.getIdToken(true);
-    syncedUidRef.current = result.user.uid;
-    setUser(result.user);
-    await syncWithBackend(idToken, { extraGithubLogin: linkedGh });
-    return result.user;
   };
 
   const registerWithEmail = async (email, password, fullName) => {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    if (fullName?.trim()) {
-      await updateProfile(result.user, { displayName: fullName.trim() });
+    manualAuthInFlightRef.current = true;
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      try {
+        if (fullName?.trim()) {
+          await updateProfile(result.user, { displayName: fullName.trim() });
+        }
+        await sendEmailVerification(result.user);
+        return { emailVerificationSent: true, email: result.user.email };
+      } finally {
+        await signOut(auth).catch(() => {});
+        clearAuthState();
+      }
+    } finally {
+      manualAuthInFlightRef.current = false;
     }
-    await sendEmailVerification(result.user);
-    await signOut(auth).catch(() => {});
-    clearAuthState();
-    return { emailVerificationSent: true, email: result.user.email };
   };
 
   const resetPassword = async (email) => {

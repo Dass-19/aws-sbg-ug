@@ -107,7 +107,10 @@ def test_alembic_upgrade_and_downgrade_postgres():
         engine = create_engine(db_url)
         try:
             sub_cols = {c["name"] for c in inspect(engine).get_columns("submissions")}
+            user_cols = {c["name"] for c in inspect(engine).get_columns("users")}
             assert "auto_submitted" not in sub_cols
+            assert "disabled" not in user_cols
+            assert "github_login" not in user_cols
         finally:
             engine.dispose()
 

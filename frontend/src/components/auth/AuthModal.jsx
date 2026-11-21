@@ -24,6 +24,8 @@ const EC2_ICON = AWS_ICONS.find((i) => i.id === 'ec2');
 const DYNAMO_ICON = AWS_ICONS.find((i) => i.id === 'dynamodb');
 const AMPLIFY_ICON = AWS_ICONS.find((i) => i.id === 'amplify');
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const AuthModal = ({ isOpen, onClose }) => {
   const {
     loginWithGoogle,
@@ -32,6 +34,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
     registerWithEmail,
     resetPassword,
     devLogin,
+    isAuthenticated,
     hasPendingGithubLink,
     clearPendingGithubLink,
   } = useAuth();
@@ -39,6 +42,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
+  const [touched, setTouched] = useState({ fullName: false, email: false, password: false });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -58,8 +62,58 @@ export const AuthModal = ({ isOpen, onClose }) => {
       oauthAttemptRef.current += 1;
       setGooglePending(false);
       setGithubPending(false);
+      setTouched({ fullName: false, email: false, password: false });
+      clearPendingGithubLink();
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && isAuthenticated) {
+      onClose();
+    }
+  }, [isOpen, isAuthenticated, onClose]);
+
+  useEffect(() => {
+    setTouched({ fullName: false, email: false, password: false });
+  }, [mode]);
+
+  const minPasswordLen = mode === 'register' ? 8 : 6;
+  const fullNameTrimmed = fullName.trim();
+  const emailTrimmed = email.trim();
+
+  const fullNameError =
+    mode === 'register' && (touched.fullName || fullName.length > 0)
+      ? fullNameTrimmed.length === 0
+        ? 'Ingresa tu nombre completo.'
+        : fullNameTrimmed.length < 2
+          ? 'Ingresa al menos 2 caracteres.'
+          : ''
+      : '';
+
+  const emailError =
+    touched.email || email.length > 0
+      ? emailTrimmed.length === 0
+        ? 'Ingresa tu correo electrónico.'
+        : !EMAIL_REGEX.test(emailTrimmed)
+          ? 'Ingresa un correo electrónico válido.'
+          : ''
+      : '';
+
+  const passwordError =
+    mode !== 'forgot' && (touched.password || password.length > 0)
+      ? password.length === 0
+        ? 'Ingresa tu contraseña.'
+        : password.length < minPasswordLen
+          ? mode === 'register'
+            ? `Faltan ${minPasswordLen - password.length} carácter${minPasswordLen - password.length === 1 ? '' : 'es'} (mínimo ${minPasswordLen}).`
+            : `Ingresa al menos ${minPasswordLen} caracteres.`
+          : ''
+      : '';
+
+  const isFullNameValid = mode !== 'register' || fullNameTrimmed.length >= 2;
+  const isEmailValid = EMAIL_REGEX.test(emailTrimmed);
+  const isPasswordValid = mode === 'forgot' || password.length >= minPasswordLen;
+  const isFormValid = isFullNameValid && isEmailValid && isPasswordValid;
 
   if (!isOpen) return null;
 
@@ -121,22 +175,27 @@ export const AuthModal = ({ isOpen, onClose }) => {
     e.preventDefault();
     setError('');
     setSuccess('');
+    setTouched({ fullName: true, email: true, password: true });
+
+    if (!isFormValid) {
+      return;
+    }
+
     setEmailPending(true);
 
     try {
       if (mode === 'login') {
-        await loginWithEmail(email, password);
+        await loginWithEmail(emailTrimmed, password);
         onClose();
       } else if (mode === 'register') {
-        if (!fullName.trim()) throw new Error('Por favor ingresa tu nombre completo');
-        await registerWithEmail(email, password, fullName);
+        await registerWithEmail(emailTrimmed, password, fullNameTrimmed);
         setPassword('');
         setMode('login');
         setSuccess(
           'Cuenta creada. Revisa tu correo (o carpeta de spam) y verifica tu dirección antes de iniciar sesión.'
         );
       } else if (mode === 'forgot') {
-        await resetPassword(email);
+        await resetPassword(emailTrimmed);
         setSuccess('Enlace de recuperación enviado a tu correo electrónico.');
       }
     } catch (err) {
@@ -384,7 +443,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={handleGoogleLogin}
-                  disabled={emailPending || devPending}
+                  disabled={emailPending || devPending || githubPending}
                   className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-medium text-xs transition-all shadow-sm active:scale-[0.99] disabled:opacity-50 cursor-pointer backdrop-blur-sm"
                 >
                   {googlePending ? (
@@ -420,7 +479,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={handleGithubLogin}
-                  disabled={emailPending || devPending}
+                  disabled={emailPending || devPending || googlePending}
                   className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-medium text-xs transition-all shadow-sm active:scale-[0.99] disabled:opacity-50 cursor-pointer backdrop-blur-sm"
                 >
                   {githubPending ? (
@@ -450,7 +509,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
             )}
 
             {/* Formulario */}
-            <form onSubmit={handleSubmit} className="space-y-2.5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
               {mode === 'register' && (
                 <div>
                   <label htmlFor="auth-fullname" className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400 mb-1">
@@ -462,13 +521,29 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       id="auth-fullname"
                       type="text"
                       required
+                      minLength={2}
                       autoComplete="name"
+                      aria-invalid={Boolean(fullNameError)}
+                      aria-describedby={fullNameError ? 'auth-fullname-feedback' : undefined}
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
+                      onBlur={() => setTouched((prev) => ({ ...prev, fullName: true }))}
                       placeholder="Ada Lovelace"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:border-[#42b4ff] focus:ring-2 focus:ring-[#42b4ff]/20 focus:outline-none transition-all"
+                      className={`w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/40 border text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:ring-2 focus:outline-none transition-all ${
+                        fullNameError
+                          ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
+                          : fullNameTrimmed.length >= 2
+                            ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
+                            : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                      }`}
                     />
                   </div>
+                  {fullNameError && (
+                    <p id="auth-fullname-feedback" className="mt-1 text-[10.5px] font-mono text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3 shrink-0" />
+                      <span>{fullNameError}</span>
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -483,12 +558,27 @@ export const AuthModal = ({ isOpen, onClose }) => {
                     type="email"
                     required
                     autoComplete="email"
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'auth-email-feedback' : undefined}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
                     placeholder="usuario@ug.edu.ec"
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:border-[#42b4ff] focus:ring-2 focus:ring-[#42b4ff]/20 focus:outline-none transition-all"
+                    className={`w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-black/40 border text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:ring-2 focus:outline-none transition-all ${
+                      emailError
+                        ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
+                        : email.length > 0 && isEmailValid
+                          ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
+                          : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                    }`}
                   />
                 </div>
+                {emailError && (
+                  <p id="auth-email-feedback" className="mt-1 text-[10.5px] font-mono text-red-400 flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3 shrink-0" />
+                    <span>{emailError}</span>
+                  </p>
+                )}
               </div>
 
               {mode !== 'forgot' && (
@@ -517,12 +607,21 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       id="auth-password"
                       type={showPassword ? 'text' : 'password'}
                       required
-                      minLength={mode === 'register' ? 8 : 6}
+                      minLength={minPasswordLen}
                       autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                      aria-invalid={Boolean(passwordError)}
+                      aria-describedby={passwordError || mode === 'register' ? 'auth-password-feedback' : undefined}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
                       placeholder="••••••••"
-                      className="w-full pl-9 pr-9 py-2 text-xs rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:border-[#42b4ff] focus:ring-2 focus:ring-[#42b4ff]/20 focus:outline-none transition-all"
+                      className={`w-full pl-9 pr-9 py-2 text-xs rounded-xl bg-black/40 border text-white placeholder:text-slate-500 focus:bg-slate-900/90 focus:ring-2 focus:outline-none transition-all ${
+                        passwordError
+                          ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
+                          : password.length >= minPasswordLen
+                            ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
+                            : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                      }`}
                     />
                     <button
                       type="button"
@@ -533,14 +632,29 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
                   </div>
+                  {passwordError ? (
+                    <p id="auth-password-feedback" className="mt-1 text-[10.5px] font-mono text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3 shrink-0" />
+                      <span>{passwordError}</span>
+                    </p>
+                  ) : mode === 'register' && password.length >= minPasswordLen ? (
+                    <p id="auth-password-feedback" className="mt-1 text-[10.5px] font-mono text-emerald-400 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3 shrink-0" />
+                      <span>Contraseña válida ({password.length} caracteres).</span>
+                    </p>
+                  ) : mode === 'register' ? (
+                    <p id="auth-password-feedback" className="mt-1 text-[10.5px] font-mono text-slate-400">
+                      Mínimo 8 caracteres.
+                    </p>
+                  ) : null}
                 </div>
               )}
 
               {/* Botón principal con el azul oficial UG institucional (#0F47AD) */}
               <button
                 type="submit"
-                disabled={emailPending}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-extrabold text-sm transition-all shadow-md shadow-[#0F47AD]/30 hover:shadow-lg hover:shadow-[#0F47AD]/40 active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer mt-2"
+                disabled={emailPending || !isFormValid}
+                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-extrabold text-sm transition-all shadow-md shadow-[#0F47AD]/30 hover:shadow-lg hover:shadow-[#0F47AD]/40 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 {emailPending ? (
                   <>

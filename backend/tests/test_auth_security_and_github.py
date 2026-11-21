@@ -199,3 +199,50 @@ def test_github_linked_user_accepted_and_updates_github_login(client, db_session
     )
     assert patch_res.status_code == 200
     assert patch_res.json()["github_login"] == "builder-ug"
+
+
+def test_missing_sign_in_provider_rejected_fail_closed(client, monkeypatch):
+    """F2 (S4 fail-closed): tokens Firebase sin claim firebase.sign_in_provider deben rechazarse con 403."""
+    _mock_firebase(
+        monkeypatch,
+        {
+            "sub": "uid_no_provider",
+            "email": "noprovider@ug.edu.ec",
+            "email_verified": True,
+            "name": "No Provider",
+        },
+    )
+    res = client.post("/api/v1/auth/sync", headers={"Authorization": "Bearer fake-jwt"})
+    assert res.status_code == 403
+    assert "proveedor" in res.json()["detail"].lower()
+
+
+def test_disabled_user_not_mutated_on_verified_email_link(client, db_session, monkeypatch):
+    """F1 (A4): una cuenta disabled=True no debe mutar firebase_uid ni full_name antes del 403."""
+    blocked = User(
+        firebase_uid="uid_blocked_original",
+        email="blocked@ug.edu.ec",
+        full_name="Nombre Original",
+        role="participant",
+        disabled=True,
+    )
+    db_session.add(blocked)
+    db_session.commit()
+
+    _mock_firebase(
+        monkeypatch,
+        {
+            "sub": "uid_blocked_new_attempt",
+            "email": "blocked@ug.edu.ec",
+            "email_verified": True,
+            "name": "Nombre Sobrescrito",
+            "firebase": {"sign_in_provider": "google.com"},
+        },
+    )
+    res = client.post("/api/v1/auth/sync", headers={"Authorization": "Bearer fake-jwt"})
+    assert res.status_code == 403
+    assert "deshabilitada" in res.json()["detail"].lower()
+
+    db_session.refresh(blocked)
+    assert blocked.firebase_uid == "uid_blocked_original"
+    assert blocked.full_name == "Nombre Original"

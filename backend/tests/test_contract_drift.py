@@ -91,9 +91,18 @@ def test_contract_security_roles_and_schemas():
 
     assert "TeamMemberPublic" in schemas
     public_props = _collect_schema_properties(schemas["TeamMemberPublic"])
-    assert {"id", "full_name", "university", "role", "checked_in"} <= set(public_props)
+    assert {"id", "full_name", "university", "github_login", "role", "checked_in"} <= set(public_props)
     assert "email" not in public_props
     assert "qr_code_hash" not in public_props
+
+    assert "UserProfile" in schemas
+    assert "github_login" in _collect_schema_properties(schemas["UserProfile"])
+    assert "UserUpdate" in schemas
+    assert "github_login" in _collect_schema_properties(schemas["UserUpdate"])
+
+    live_schemas = app.openapi().get("components", {}).get("schemas", {})
+    for schema_name in ("TeamMemberPublic", "UserProfile", "UserUpdate"):
+        assert "github_login" in _collect_schema_properties(live_schemas[schema_name])
 
     assert "TeamMemberDetail" in schemas
     member_detail_props = _collect_schema_properties(schemas["TeamMemberDetail"])
