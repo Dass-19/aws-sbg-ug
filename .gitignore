@@ -99,3 +99,6 @@ migrate-meta.json
 .agents/skills/sync-agent-instructions/SKILL.md
 # <<< DASS-AOS adapt-native: antigravity <<<
 .aos/.cache/
+
+# Capturas y artefactos temporales de verificación en vivo
+.aos/evidence/
