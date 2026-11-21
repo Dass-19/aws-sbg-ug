@@ -61,87 +61,99 @@ function RevealSection({ children, className = '', ariaLabelledBy, ariaRoledescr
 
 export default function HackathonDiscoverSections() {
   const carouselRef = useRef(null);
-  const slideRefs = useRef([]);
-  const pendingIndexRef = useRef(null);
-  const settledIndexRef = useRef(0);
+  const pendingPageRef = useRef(null);
+  const settledPageRef = useRef(0);
   const scrollRafRef = useRef(null);
   const scrollEndTimerRef = useRef(null);
 
-  const [activeJudgeIndex, setActiveJudgeIndex] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
+  const [activePage, setActivePage] = useState(0);
   const [carouselStatus, setCarouselStatus] = useState('');
 
-  const getNearestSlideIndex = useCallback(() => {
+  const computePageMetrics = useCallback(() => {
     const track = carouselRef.current;
-    if (!track) return 0;
-    const trackRect = track.getBoundingClientRect();
-    let nearestIdx = 0;
-    let minDist = Number.POSITIVE_INFINITY;
+    if (!track) return { totalPages: 1, maxScroll: 0 };
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (maxScroll <= 4) return { totalPages: 1, maxScroll: 0 };
 
-    slideRefs.current.forEach((slide, idx) => {
-      if (!slide) return;
-      const dist = Math.abs(slide.getBoundingClientRect().left - trackRect.left);
-      if (dist < minDist) {
-        minDist = dist;
-        nearestIdx = idx;
-      }
-    });
-
-    return nearestIdx;
+    // Número real de pasos alcanzables según cuántas tarjetas caben en el viewport
+    const totalPages = Math.max(2, Math.ceil((track.scrollWidth - 4) / track.clientWidth));
+    return { totalPages, maxScroll };
   }, []);
 
-  const scrollToJudge = useCallback((targetIdx) => {
+  const getPageFromScroll = useCallback(() => {
     const track = carouselRef.current;
-    const total = HACKATHON_JUDGES.length;
-    if (!track || total === 0) return;
+    const { totalPages, maxScroll } = computePageMetrics();
+    if (!track || maxScroll <= 0 || totalPages <= 1) return 0;
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    return Math.round(ratio * (totalPages - 1));
+  }, [computePageMetrics]);
 
-    const normalized = ((targetIdx % total) + total) % total;
-    const targetSlide = slideRefs.current[normalized];
-    if (!targetSlide) return;
+  const scrollToPage = useCallback(
+    (targetPage) => {
+      const track = carouselRef.current;
+      const { totalPages, maxScroll } = computePageMetrics();
+      if (!track || totalPages <= 1) return;
 
-    pendingIndexRef.current = normalized;
-    setActiveJudgeIndex(normalized);
+      const normalized = ((targetPage % totalPages) + totalPages) % totalPages;
+      const targetLeft = Math.round((maxScroll * normalized) / (totalPages - 1));
 
-    const trackRect = track.getBoundingClientRect();
-    const slideRect = targetSlide.getBoundingClientRect();
-    const delta = slideRect.left - trackRect.left;
-
-    track.scrollBy({ left: delta });
-  }, []);
-
-  const handleStepJudge = useCallback(
-    (direction) => {
-      const base = pendingIndexRef.current ?? getNearestSlideIndex();
-      scrollToJudge(base + direction);
+      pendingPageRef.current = normalized;
+      setActivePage(normalized);
+      track.scrollTo({ left: targetLeft });
     },
-    [getNearestSlideIndex, scrollToJudge]
+    [computePageMetrics]
+  );
+
+  const handleStepPage = useCallback(
+    (direction) => {
+      const base = pendingPageRef.current ?? getPageFromScroll();
+      scrollToPage(base + direction);
+    },
+    [getPageFromScroll, scrollToPage]
   );
 
   useEffect(() => {
     const track = carouselRef.current;
     if (!track) return undefined;
 
-    const handleSettled = () => {
-      const idx = getNearestSlideIndex();
-      pendingIndexRef.current = null;
-      setActiveJudgeIndex(idx);
+    const syncMetrics = () => {
+      const { totalPages } = computePageMetrics();
+      setPageCount(totalPages);
+      const current = getPageFromScroll();
+      setActivePage(current);
+      settledPageRef.current = current;
+    };
 
-      if (idx !== settledIndexRef.current) {
-        settledIndexRef.current = idx;
-        const judge = HACKATHON_JUDGES[idx];
-        setCarouselStatus(
-          `Jurado ${idx + 1} de ${HACKATHON_JUDGES.length}: ${judge?.name || ''}`
-        );
+    syncMetrics();
+
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(syncMetrics);
+      resizeObserver.observe(track);
+    }
+    window.addEventListener('resize', syncMetrics, { passive: true });
+
+    const handleSettled = () => {
+      const pageIdx = getPageFromScroll();
+      pendingPageRef.current = null;
+      setActivePage(pageIdx);
+
+      if (pageIdx !== settledPageRef.current) {
+        settledPageRef.current = pageIdx;
+        const { totalPages } = computePageMetrics();
+        setCarouselStatus(`Vista ${pageIdx + 1} de ${totalPages} del panel de jurados`);
       }
     };
 
     const supportsScrollEnd = 'onscrollend' in window;
 
     const onScroll = () => {
-      if (pendingIndexRef.current === null && scrollRafRef.current === null) {
+      if (pendingPageRef.current === null && scrollRafRef.current === null) {
         scrollRafRef.current = window.requestAnimationFrame(() => {
           scrollRafRef.current = null;
-          const idx = getNearestSlideIndex();
-          setActiveJudgeIndex((prev) => (prev === idx ? prev : idx));
+          const pageIdx = getPageFromScroll();
+          setActivePage((prev) => (prev === pageIdx ? prev : pageIdx));
         });
       }
 
@@ -157,6 +169,8 @@ export default function HackathonDiscoverSections() {
     }
 
     return () => {
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('resize', syncMetrics);
       track.removeEventListener('scroll', onScroll);
       if (supportsScrollEnd) {
         track.removeEventListener('scrollend', handleSettled);
@@ -166,7 +180,7 @@ export default function HackathonDiscoverSections() {
       }
       window.clearTimeout(scrollEndTimerRef.current);
     };
-  }, [getNearestSlideIndex]);
+  }, [computePageMetrics, getPageFromScroll]);
 
   return (
     <div className="space-y-20 pt-10">
@@ -335,16 +349,16 @@ export default function HackathonDiscoverSections() {
               <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
                 <button
                   type="button"
-                  onClick={() => handleStepJudge(-1)}
-                  aria-label="Ver jurado anterior"
+                  onClick={() => handleStepPage(-1)}
+                  aria-label="Ver grupo anterior de jurados"
                   className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-[#0F47AD] hover:bg-blue-50/60 text-slate-700 hover:text-[#08265E] flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleStepJudge(1)}
-                  aria-label="Ver siguiente jurado"
+                  onClick={() => handleStepPage(1)}
+                  aria-label="Ver siguiente grupo de jurados"
                   className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-[#0F47AD] hover:bg-blue-50/60 text-slate-700 hover:text-[#08265E] flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -361,9 +375,6 @@ export default function HackathonDiscoverSections() {
               {HACKATHON_JUDGES.map((judge, idx) => (
                 <article
                   key={judge.id}
-                  ref={(el) => {
-                    slideRefs.current[idx] = el;
-                  }}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${idx + 1} de ${HACKATHON_JUDGES.length}`}
@@ -419,33 +430,35 @@ export default function HackathonDiscoverSections() {
               ))}
             </div>
 
-            {/* Indicadores interactivos de slide (WCAG 2.5.8 target >= 24px + affordance por ancho) */}
-            <nav
-              aria-label="Seleccionar jurado"
-              className="flex items-center justify-center gap-1 pt-2"
-            >
-              {HACKATHON_JUDGES.map((judge, idx) => {
-                const isActive = idx === activeJudgeIndex;
-                return (
-                  <button
-                    key={judge.id}
-                    type="button"
-                    aria-label={`Ir al jurado ${idx + 1}: ${judge.name}`}
-                    aria-current={isActive ? 'true' : undefined}
-                    onClick={() => scrollToJudge(idx)}
-                    className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer touch-manipulation rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
-                  >
-                    <span
-                      className={`block h-2 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? 'w-7 bg-[#08265E]'
-                          : 'w-2 bg-slate-300 hover:bg-slate-400'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </nav>
+            {/* Indicadores interactivos por página real desplazable (WCAG 2.5.8 target >= 24px + affordance por ancho) */}
+            {pageCount > 1 && (
+              <nav
+                aria-label="Seleccionar grupo de jurados"
+                className="flex items-center justify-center gap-1 pt-2"
+              >
+                {Array.from({ length: pageCount }).map((_, idx) => {
+                  const isActive = idx === activePage;
+                  return (
+                    <button
+                      key={`judge-page-${idx}`}
+                      type="button"
+                      aria-label={`Ir a la vista ${idx + 1} de ${pageCount} del panel de jurados`}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={() => scrollToPage(idx)}
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer touch-manipulation rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? 'w-7 bg-[#08265E]'
+                            : 'w-2 bg-slate-300 hover:bg-slate-400'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
 
             <p className="sr-only" role="status" aria-live="polite">
               {carouselStatus}

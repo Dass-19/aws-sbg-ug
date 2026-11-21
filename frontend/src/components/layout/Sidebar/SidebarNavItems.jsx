@@ -129,12 +129,6 @@ export default function SidebarNavItems({
                           <Icon className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 text-inherit" />
                           <span className="truncate">{item.label}</span>
                         </div>
-
-                        {(item.roleRequired === 'judge' || item.roleRequired === 'organizer' || item.roleRequired === 'admin') && (
-                          <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider bg-slate-200/70 text-slate-700 group-hover:bg-slate-300 shrink-0">
-                            {item.roleRequired === 'judge' ? 'Jurado' : 'Staff'}
-                          </span>
-                        )}
                       </NavLink>
                     );
                   })}
