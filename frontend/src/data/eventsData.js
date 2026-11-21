@@ -14,8 +14,6 @@ export const ORGANIZED_EVENTS = [
 
     id: 'meetup-317080513',
 
-    isUpcoming: true,
-
     title: 'Deep Dive: Building on AWS',
 
     image: '/images/events/deep_dive_building_on_aws.webp',
@@ -30,9 +28,9 @@ export const ORGANIZED_EVENTS = [
 
     modality: 'Presencial',
 
-    badge: 'Próximo Evento · Presencial',
+    badge: 'AWS SBG UG · Presencial',
 
-    badgeColor: 'border-amber-500/30 text-amber-500 bg-amber-500/10',
+    badgeColor: 'border-[#0F47AD]/30 text-[#0F47AD] bg-[#0F47AD]/10',
 
     description: 'Sesión técnica avanzada diseñada para profundizar en el diseño e implementación de sistemas escalables, seguros y de alta disponibilidad en AWS, sumergiéndonos directamente en código, patrones de arquitectura y mejores prácticas operativas.',
 
@@ -48,7 +46,7 @@ export const ORGANIZED_EVENTS = [
 
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/317080513/',
 
-    actionLabel: 'Registrarse en Meetup',
+    actionLabel: 'Ver en Meetup',
 
     gallery: [
 
@@ -57,6 +55,42 @@ export const ORGANIZED_EVENTS = [
         image: '/images/events/deep_dive_building_on_aws.webp',
 
         title: 'Afiche Oficial · Deep Dive: Building on AWS',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_01.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_02.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_03.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_04.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_05.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_06.webp',
 
       },
 
@@ -683,6 +717,102 @@ export const ORGANIZED_EVENTS = [
 
 
 export const SUPPORTED_EVENTS = [
+
+  {
+
+    id: 'student-community-day-cuenca-2026',
+
+    title: 'AWS Student Community Day Cuenca',
+
+    image: '/images/events/student_community_day_cuenca_2026.webp',
+
+    role: 'Delegación AWS SBG UG & Networking Estudiantil',
+
+    date: '14 de Noviembre, 2026',
+
+    time: '09:00 - 17:00 (ECT)',
+
+    location: 'Campus Balzay · Universidad de Cuenca',
+
+    modality: 'Presencial & Networking',
+
+    badge: 'Student Community Day',
+
+    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+
+    description: 'El primer AWS Student Community Day enfocado en estudiantes en el Ecuador, organizado por el AWS Student Builder Group de la Universidad de Cuenca. Participamos como delegación de AWS SBG UG compartiendo charlas técnicas, demos y comunidad cloud.',
+
+    highlights: [
+
+      'Primer AWS Student Community Day estudiantil en Ecuador',
+
+      'Charlas técnicas y demostraciones prácticas sobre AWS y Cloud Computing',
+
+      'Integración y networking entre comunidades AWS Student Builder Group del país',
+
+    ],
+
+    link: 'https://ticketin.ec/events/aws-student-community-day-cuenca',
+
+    actionLabel: 'Ver evento en TicketIn',
+
+    gallery: [
+
+      {
+
+        image: '/images/events/student_community_day_cuenca_2026.webp',
+
+        title: 'Afiche Oficial · AWS Student Community Day Cuenca',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_01.webp',
+
+        title: 'Delegación AWS SBG UG en AWS Student Community Day Cuenca',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_02.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_03.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_04.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_05.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_06.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/student_community_day_cuenca/photo_07.webp',
+
+      },
+
+    ],
+
+  },
 
   {
 
