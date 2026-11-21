@@ -12,6 +12,7 @@ from app.models.user import User
 
 logger = logging.getLogger(__name__)
 security = HTTPBearer(auto_error=False)
+ALLOWED_SIGN_IN_PROVIDERS = frozenset({"google.com", "password", "github.com"})
 
 
 def verify_firebase_token(token: str) -> Dict[str, Any]:
@@ -31,6 +32,7 @@ def verify_firebase_token(token: str) -> Dict[str, Any]:
             "role": role,
             "email_verified": True,
             "auth_time": 0,
+            "_is_dev_token": True,
         }
 
     # Verificación de ID tokens de Firebase con las claves públicas de Google.
@@ -98,6 +100,19 @@ def get_current_user(
             detail="Token inválido: falta UID",
         )
 
+    is_dev_token = payload.get("_is_dev_token") is True
+    firebase_meta = payload.get("firebase")
+    sign_in_provider = (
+        firebase_meta.get("sign_in_provider")
+        if isinstance(firebase_meta, dict)
+        else None
+    )
+    if not is_dev_token and sign_in_provider is not None and sign_in_provider not in ALLOWED_SIGN_IN_PROVIDERS:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Proveedor de autenticación no permitido.",
+        )
+
     email = payload.get("email")
     # Solo un email verificado por Firebase puede vincularse a una cuenta
     # existente; si no, cualquiera podría registrarse con el email de un
@@ -111,17 +126,23 @@ def get_current_user(
     if not user and email and email_verified:
         user = db.query(User).filter(User.email == email).first()
         if user:
-            # Associate existing user with the new Firebase UID and update metadata
+            # Associate existing user with the new Firebase UID and update metadata.
+            # A3=a: El rol proviene únicamente de la tabla `users`; ignorar claims Firebase.
             user.firebase_uid = firebase_uid
             if payload.get("name"):
                 user.full_name = payload["name"]
-            if payload.get("role"):
+            if is_dev_token and payload.get("role"):
                 user.role = payload["role"]
             db.commit()
             db.refresh(user)
 
-    # 3. Block unverified email accounts before persisting any row (D8 / TRD §7.13)
+    # 3. Block unverified email accounts before persisting any row (D8 / G3=c / TRD §7.15)
     if not user and not email_verified:
+        if sign_in_provider == "github.com":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Inicia sesión primero con Google o correo verificado y vincula tu cuenta de GitHub desde tu perfil.",
+            )
         if email and db.query(User.id).filter(User.email == email).first():
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
@@ -132,14 +153,15 @@ def get_current_user(
             detail="Verifica tu correo para continuar.",
         )
 
-    # 4. If still not found, create new user safely
+    # 4. If still not found, create new user safely (A3=a: siempre 'participant' fuera de dev)
     if not user:
+        initial_role = payload.get("role", "participant") if is_dev_token else "participant"
         try:
             user = User(
                 firebase_uid=firebase_uid,
                 email=email or f"{firebase_uid}@hackathon.local",
                 full_name=payload.get("name", "Participante"),
-                role=payload.get("role", "participant"),
+                role=initial_role,
             )
             db.add(user)
             db.commit()
@@ -161,6 +183,12 @@ def get_current_user(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                     detail="Error al sincronizar usuario en base de datos",
                 )
+
+    if getattr(user, "disabled", False):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Tu cuenta ha sido deshabilitada por la organización.",
+        )
 
     return user
 

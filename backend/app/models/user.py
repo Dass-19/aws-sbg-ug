@@ -20,7 +20,9 @@ class User(Base):
     email = Column(String(255), unique=True, nullable=False, index=True)
     full_name = Column(String(255), nullable=False)
     university = Column(String(255), nullable=True)
-    role = Column(String(32), nullable=False, default="participant")  # 'participant', 'judge', 'organizer'
+    github_login = Column(String(64), nullable=True)
+    role = Column(String(32), nullable=False, default="participant")  # 'participant', 'judge', 'organizer', 'admin'
+    disabled = Column(Boolean, nullable=False, default=False)
     qr_code_hash = Column(String(64), unique=True, nullable=False, default=generate_qr_hash, index=True)
     checked_in = Column(Boolean, nullable=False, default=False)
     checked_in_at = Column(DateTime(timezone=True), nullable=True)

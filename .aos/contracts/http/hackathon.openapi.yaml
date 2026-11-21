@@ -611,6 +611,8 @@ components:
           type: string
         university:
           type: [string, 'null']
+        github_login:
+          type: [string, 'null']
         role:
           $ref: '#/components/schemas/Role'
         qr_code_hash:
@@ -630,6 +632,8 @@ components:
         full_name:
           type: [string, 'null']
         university:
+          type: [string, 'null']
+        github_login:
           type: [string, 'null']
 
     TeamCreate:
@@ -656,6 +660,8 @@ components:
         full_name:
           type: string
         university:
+          type: [string, 'null']
+        github_login:
           type: [string, 'null']
         role:
           $ref: '#/components/schemas/Role'

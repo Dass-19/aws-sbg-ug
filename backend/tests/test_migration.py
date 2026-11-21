@@ -53,10 +53,12 @@ def test_alembic_upgrade_and_downgrade():
         engine = create_engine(sqlite_url)
         try:
             sub_cols = {c["name"] for c in inspect(engine).get_columns("submissions")}
+            user_cols = {c["name"] for c in inspect(engine).get_columns("users")}
             assert "auto_submitted" in sub_cols
+            assert {"disabled", "github_login"} <= user_cols
             with engine.connect() as conn:
                 rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert rev == "20261120_0002"
+                assert rev == "20261120_0003"
         finally:
             engine.dispose()
 
@@ -64,7 +66,10 @@ def test_alembic_upgrade_and_downgrade():
         engine = create_engine(sqlite_url)
         try:
             sub_cols = {c["name"] for c in inspect(engine).get_columns("submissions")}
+            user_cols = {c["name"] for c in inspect(engine).get_columns("users")}
             assert "auto_submitted" not in sub_cols
+            assert "disabled" not in user_cols
+            assert "github_login" not in user_cols
         finally:
             engine.dispose()
 
@@ -87,10 +92,12 @@ def test_alembic_upgrade_and_downgrade_postgres():
         engine = create_engine(db_url)
         try:
             sub_cols = {c["name"] for c in inspect(engine).get_columns("submissions")}
+            user_cols = {c["name"] for c in inspect(engine).get_columns("users")}
             assert "auto_submitted" in sub_cols
+            assert {"disabled", "github_login"} <= user_cols
             with engine.connect() as conn:
                 rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert rev == "20261120_0002"
+                assert rev == "20261120_0003"
                 crit_count = conn.execute(text("SELECT COUNT(*) FROM evaluation_criteria")).scalar_one()
                 assert crit_count == 4
         finally:
@@ -290,7 +297,7 @@ def test_alembic_cli_uses_database_url_env_over_ini(tmp_path):
     try:
         with engine.connect() as conn:
             rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-            assert rev == "20261120_0002"
+            assert rev == "20261120_0003"
     finally:
         engine.dispose()
 

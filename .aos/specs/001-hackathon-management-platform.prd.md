@@ -132,6 +132,12 @@ Hasta `release_at`, **lo único público sobre el reto** es este texto, literal:
   - *Evidencia*: `test_rbac_matrix`, `test_judges_status_requires_organizer`, `test_contract_security_roles_and_schemas`; captura `02-rbac-toast-redirect-1400.png`.
 - [x] **CA-11 (Privacidad de Datos de Equipo)** *(nuevo 2026-11-20)*: Un integrante ve de sus compañeros solo nombre, universidad, rol y si ya hizo check-in; nunca su email ni el código de su QR. El código QR de un usuario solo lo recibe ese usuario (y el staff al escanearlo).
   - *Evidencia*: `test_team_members_do_not_expose_qr_or_email`.
+- [x] **CA-12 (Seguridad de Proveedores, Corte de Acceso y GitHub)** *(nuevo 2026-11-20, plan 004 A1–A7 y G1–G4)*:
+  1. Solo se aceptan tokens Firebase de los proveedores permitidos (`google.com`, `password` y `github.com`); usuarios anónimos o de proveedores no previstos reciben `403`.
+  2. El rol proviene únicamente de la tabla `users` (asignado vía CLI `set-role`); los claims `role` del token se ignoran en producción. Una cuenta marcada `disabled=true` recibe `403` inmediato en cualquier petición.
+  3. GitHub está disponible en el modal de inicio de sesión y como opción "Vincular GitHub" desde el perfil (G1/G2); ante `auth/account-exists-with-different-credential` se guía al usuario a iniciar con su método verificado previo y vincular.
+  4. Por política G3=(c), una cuenta nueva de GitHub con `email_verified=false` no crea usuario sin correo verificado (recibe `403` indicando que inicie primero con Google o correo verificado y vincule GitHub); cuando la cuenta ya está vinculada o verificada, se persiste su `github_login` opcional en `users` (G4).
+  - *Evidencia*: `test_anonymous_provider_rejected`, `test_unknown_provider_rejected`, `test_google_and_password_accepted`, `test_role_claim_ignored_on_create_and_link`, `test_cli_set_role_and_disabled_user_rejected`, `test_github_unverified_new_user_rejected_g3c`, `test_github_linked_user_accepted_and_updates_github_login`, `test_alembic_upgrade_and_downgrade_postgres` (`20261120_0003`), `verify_plan004.mjs` (`cancelRecoverMs: 102 ms`, `S2 hits: 0`).
 
 ---
 

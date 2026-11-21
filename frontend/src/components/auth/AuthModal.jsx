@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -11,10 +11,12 @@ import {
   EyeOff,
   Loader2,
   Terminal,
+  Github,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useModal } from '@/hooks/useModal';
 import { AWS_ICONS } from '@/data/awsIconsData';
+import { preloadAuthPopup, getFirebaseAuthErrorMessage } from '@/services/firebase';
 
 const LAMBDA_ICON = AWS_ICONS.find((i) => i.id === 'lambda');
 const S3_ICON = AWS_ICONS.find((i) => i.id === 's3');
@@ -23,7 +25,16 @@ const DYNAMO_ICON = AWS_ICONS.find((i) => i.id === 'dynamodb');
 const AMPLIFY_ICON = AWS_ICONS.find((i) => i.id === 'amplify');
 
 export const AuthModal = ({ isOpen, onClose }) => {
-  const { loginWithGoogle, loginWithEmail, registerWithEmail, resetPassword, devLogin } = useAuth();
+  const {
+    loginWithGoogle,
+    loginWithGithub,
+    loginWithEmail,
+    registerWithEmail,
+    resetPassword,
+    devLogin,
+    hasPendingGithubLink,
+    clearPendingGithubLink,
+  } = useAuth();
   const [mode, setMode] = useState('login'); // 'login' | 'register' | 'forgot'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -31,22 +42,78 @@ export const AuthModal = ({ isOpen, onClose }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [googlePending, setGooglePending] = useState(false);
+  const [githubPending, setGithubPending] = useState(false);
+  const [emailPending, setEmailPending] = useState(false);
+  const [devPending, setDevPending] = useState(false);
+
+  const oauthAttemptRef = useRef(0);
 
   useModal({ isOpen, onClose });
 
+  useEffect(() => {
+    if (isOpen) {
+      preloadAuthPopup();
+    } else {
+      oauthAttemptRef.current += 1;
+      setGooglePending(false);
+      setGithubPending(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
+  const cancelOAuthWait = () => {
+    oauthAttemptRef.current += 1;
+    setGooglePending(false);
+    setGithubPending(false);
+  };
+
   const handleGoogleLogin = async () => {
+    if (googlePending) {
+      cancelOAuthWait();
+      return;
+    }
+    const attemptId = ++oauthAttemptRef.current;
     setError('');
-    setIsSubmitting(true);
+    setSuccess('');
+    setGooglePending(true);
     try {
       await loginWithGoogle();
+      if (attemptId !== oauthAttemptRef.current) return;
       onClose();
     } catch (err) {
-      setError(err.message || 'Error al iniciar sesión con Google');
+      if (attemptId !== oauthAttemptRef.current) return;
+      const msg = getFirebaseAuthErrorMessage(err, 'Error al iniciar sesión con Google.');
+      if (msg) setError(msg);
     } finally {
-      setIsSubmitting(false);
+      if (attemptId === oauthAttemptRef.current) {
+        setGooglePending(false);
+      }
+    }
+  };
+
+  const handleGithubLogin = async () => {
+    if (githubPending) {
+      cancelOAuthWait();
+      return;
+    }
+    const attemptId = ++oauthAttemptRef.current;
+    setError('');
+    setSuccess('');
+    setGithubPending(true);
+    try {
+      await loginWithGithub();
+      if (attemptId !== oauthAttemptRef.current) return;
+      onClose();
+    } catch (err) {
+      if (attemptId !== oauthAttemptRef.current) return;
+      const msg = getFirebaseAuthErrorMessage(err, 'Error al iniciar sesión con GitHub.');
+      if (msg) setError(msg);
+    } finally {
+      if (attemptId === oauthAttemptRef.current) {
+        setGithubPending(false);
+      }
     }
   };
 
@@ -54,7 +121,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
     e.preventDefault();
     setError('');
     setSuccess('');
-    setIsSubmitting(true);
+    setEmailPending(true);
 
     try {
       if (mode === 'login') {
@@ -73,23 +140,24 @@ export const AuthModal = ({ isOpen, onClose }) => {
         setSuccess('Enlace de recuperación enviado a tu correo electrónico.');
       }
     } catch (err) {
-      setError(err.message || 'Error en la autenticación');
+      const msg = getFirebaseAuthErrorMessage(err, 'Error en la autenticación.');
+      if (msg) setError(msg);
     } finally {
-      setIsSubmitting(false);
+      setEmailPending(false);
     }
   };
 
   const handleDevRole = async (role) => {
     setError('');
     setSuccess('');
-    setIsSubmitting(true);
+    setDevPending(true);
     try {
       await devLogin(role);
       onClose();
     } catch (err) {
       setError(err.message || 'Error en el inicio de sesión Sandbox');
     } finally {
-      setIsSubmitting(false);
+      setDevPending(false);
     }
   };
 
@@ -295,34 +363,79 @@ export const AuthModal = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* Botón Google 1-Click */}
+            {hasPendingGithubLink && (
+              <div className="mb-3 flex items-start justify-between gap-2 p-2.5 text-xs text-sky-200 bg-sky-950/70 border border-sky-500/40 rounded-xl">
+                <span>
+                  Inicia sesión con Google o tu correo para completar la vinculación de tu cuenta de GitHub.
+                </span>
+                <button
+                  type="button"
+                  onClick={clearPendingGithubLink}
+                  className="text-sky-300 hover:text-white underline shrink-0 cursor-pointer"
+                >
+                  Omitir
+                </button>
+              </div>
+            )}
+
+            {/* Botones OAuth (Google & GitHub) */}
             {mode !== 'forgot' && (
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-medium text-xs transition-all shadow-sm active:scale-[0.99] disabled:opacity-50 cursor-pointer backdrop-blur-sm"
-              >
-                <svg className="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24">
-                  <path
-                    fill="#4285F4"
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                  />
-                </svg>
-                <span>Continuar con Google</span>
-              </button>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  disabled={emailPending || devPending}
+                  className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-medium text-xs transition-all shadow-sm active:scale-[0.99] disabled:opacity-50 cursor-pointer backdrop-blur-sm"
+                >
+                  {googlePending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#42b4ff]" />
+                      <span>Esperando a Google… · Cancelar</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24">
+                        <path
+                          fill="#4285F4"
+                          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        />
+                        <path
+                          fill="#34A853"
+                          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        />
+                        <path
+                          fill="#FBBC05"
+                          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                        />
+                        <path
+                          fill="#EA4335"
+                          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                        />
+                      </svg>
+                      <span>Continuar con Google</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleGithubLogin}
+                  disabled={emailPending || devPending}
+                  className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-medium text-xs transition-all shadow-sm active:scale-[0.99] disabled:opacity-50 cursor-pointer backdrop-blur-sm"
+                >
+                  {githubPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#42b4ff]" />
+                      <span>Esperando a GitHub… · Cancelar</span>
+                    </>
+                  ) : (
+                    <>
+                      <Github className="w-4 h-4 shrink-0 text-white" />
+                      <span>Continuar con GitHub</span>
+                    </>
+                  )}
+                </button>
+              </div>
             )}
 
             {/* Separador de línea */}
@@ -404,7 +517,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       id="auth-password"
                       type={showPassword ? 'text' : 'password'}
                       required
-                      minLength={6}
+                      minLength={mode === 'register' ? 8 : 6}
                       autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
@@ -426,10 +539,10 @@ export const AuthModal = ({ isOpen, onClose }) => {
               {/* Botón principal con el azul oficial UG institucional (#0F47AD) */}
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={emailPending}
                 className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-extrabold text-sm transition-all shadow-md shadow-[#0F47AD]/30 hover:shadow-lg hover:shadow-[#0F47AD]/40 active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
-                {isSubmitting ? (
+                {emailPending ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>Procesando...</span>

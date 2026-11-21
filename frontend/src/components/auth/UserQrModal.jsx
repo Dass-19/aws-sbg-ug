@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { X, CheckCircle2, Clock, Users } from 'lucide-react';
+import { X, CheckCircle2, Clock, Users, Github } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useModal } from '@/hooks/useModal';
 import { hackathonApi } from '@/services/hackathonApi';
+import { getFirebaseAuthErrorMessage } from '@/services/firebase';
 import { AWS_ICONS } from '@/data/awsIconsData';
 
 const ICONS_BY_ID = Object.fromEntries(AWS_ICONS.map((i) => [i.id, i]));
@@ -14,8 +15,10 @@ const dynamoIcon = ICONS_BY_ID.dynamodb;
 const cognitoIcon = ICONS_BY_ID.cognito;
 
 export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
-  const { userProfile, user, token } = useAuth();
+  const { userProfile, user, token, linkGithubAccount } = useAuth();
   const [teamName, setTeamName] = useState(propTeamName || '');
+  const [linkingGithub, setLinkingGithub] = useState(false);
+  const [githubMsg, setGithubMsg] = useState('');
 
   useModal({ isOpen, onClose });
 
@@ -166,8 +169,47 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
                 </span>
               </p>
             )}
+            {userProfile.github_login && (
+              <p className="pl-3.5 flex items-baseline gap-1.5">
+                <span className="text-slate-600 font-semibold">github</span>
+                <span className="text-slate-400">:</span>
+                <span className="text-slate-900 font-bold">
+                  @{userProfile.github_login}
+                </span>
+              </p>
+            )}
           </div>
         </div>
+
+        {/* G1=b: Vincular cuenta GitHub desde el perfil cuando es sesión Firebase */}
+        {token && !String(token).startsWith('dev:') && !userProfile.github_login && (
+          <div className="relative z-10 space-y-1.5">
+            <button
+              type="button"
+              disabled={linkingGithub}
+              onClick={async () => {
+                setGithubMsg('');
+                setLinkingGithub(true);
+                try {
+                  await linkGithubAccount();
+                  setGithubMsg('Cuenta de GitHub vinculada correctamente.');
+                } catch (err) {
+                  const msg = getFirebaseAuthErrorMessage(err, 'No se pudo vincular GitHub.');
+                  if (msg) setGithubMsg(msg);
+                } finally {
+                  setLinkingGithub(false);
+                }
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-200 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>{linkingGithub ? 'Vinculando GitHub...' : 'Vincular cuenta de GitHub'}</span>
+            </button>
+            {githubMsg && (
+              <p className="text-[11px] text-slate-600 font-medium">{githubMsg}</p>
+            )}
+          </div>
+        )}
 
         {/* Check-in status badge (No ID text) */}
         <div className="relative z-10 pt-3 border-t border-slate-100">

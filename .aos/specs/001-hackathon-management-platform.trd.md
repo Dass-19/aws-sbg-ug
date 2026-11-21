@@ -469,3 +469,19 @@ Para cada entrega `submitted` (tras `finalize_expired_drafts`), con `C` = criter
   4. `downgrade()` revierte 1–2 y borra la fila del reto solo si conserva el contenido público.
 - `backend/app/main.py` deja de ejecutar `Base.metadata.create_all` en desarrollo; el esquema siempre sale de `alembic upgrade head` (evita "relation already exists" al migrar una BD creada con `create_all`).
 - Tests: `test_migration.py` cubre upgrade → downgrade → upgrade de `0002`, en SQLite y con `TEST_DATABASE_URL` Postgres.
+
+### 7.15 Enmienda de Autenticación, Proveedores y GitHub (Plan 004 — A1–A8, G1–G4)
+- **Lista permitida de proveedores (`S4`)**: En `backend/app/core/auth.py`, `ALLOWED_SIGN_IN_PROVIDERS = {"google.com", "password", "github.com"}`. Si el token verificado por Firebase no pertenece a la lista (p. ej. `anonymous` o desconocido), `get_current_user` responde `403`. En desarrollo con tokens `dev:` el proveedor sintético queda exento.
+- **Fuente única de rol (`S5 / A3=a`)**: `get_current_user` ignora cualquier claim `role` proveniente de Firebase (al crear o vincular cuentas siempre queda `participant` o el rol ya guardado en `users`). Los roles (`participant`, `judge`, `organizer`, `admin`) se asignan exclusivamente desde `python -m app.cli set-role --email <email> --role <rol>` con log de auditoría.
+- **Corte inmediato de acceso (`S9 / A4=a`)**: Nueva migración `20261120_0003_user_disabled_and_github_login.py` añade a `users`:
+  - `disabled BOOLEAN NOT NULL DEFAULT FALSE`
+  - `github_login VARCHAR(64) NULL` (`G4=a`)
+  `get_current_user` rechaza cualquier usuario con `user.disabled is True` con HTTP `403` `"Tu cuenta ha sido deshabilitada por la organización."`. CLI `python -m app.cli set-disabled --email <email> --disabled true|false`.
+- **Política GitHub (`G1–G4`)**:
+  - Frontend usa `GithubAuthProvider` con scope `user:email`, soporta vinculación ante `auth/account-exists-with-different-credential` (`linkWithCredential`) y opción "Vincular GitHub" desde el perfil/QR modal (`linkWithPopup`), guardando `github_login` vía `PATCH /api/v1/auth/me`.
+  - Backend aplica **G3=(c)**: `github.com` con `email_verified=false` y sin usuario existente por `firebase_uid` devuelve `403` `"Inicia sesión primero con Google o correo verificado y vincula tu cuenta de GitHub desde tu perfil."`; cuando la cuenta ya existe (por haber vinculado GitHub a un usuario Google/email verificado), el login con GitHub funciona normalmente.
+- **Persistencia por rol (`S7 / A2=b`), UX de popup (`S10`) y CSP (`S6`)**:
+  - `organizer`/`judge`/`admin` usan `browserSessionPersistence`; `participant` mantiene `browserLocalPersistence`.
+  - `AuthModal.jsx` separa `googlePending`, `githubPending` y `emailPending`, ofrece botón `"Cancelar"` instantáneo durante la espera de OAuth y traduce códigos Firebase al español (`popup-closed-by-user` y `cancelled-popup-request` no muestran error).
+  - CSP sin `'unsafe-inline'` en `script-src` en `infra/stacks/platform_stack.py` y `vercel.json` (verificado que `frontend/index.html` no tiene scripts inline).
+

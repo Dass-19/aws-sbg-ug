@@ -17,6 +17,7 @@ class TeamMemberPublic(BaseModel):
     id: UUID
     full_name: str
     university: Optional[str] = None
+    github_login: Optional[str] = None
     role: str
     checked_in: bool
 

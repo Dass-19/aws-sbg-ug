@@ -316,7 +316,7 @@ class PlatformStack(cdk.Stack):
         # Firebase Auth (signInWithPopup) necesita.
         csp = "; ".join([
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' https://apis.google.com",
+            "script-src 'self' https://apis.google.com",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' data: https://fonts.gstatic.com",
             "img-src 'self' data: blob: https:",

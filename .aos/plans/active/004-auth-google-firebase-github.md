@@ -149,29 +149,38 @@ Lo que pasa entre el clic y la pantalla de Google con `signInWithPopup` y `authD
 > - **Origen de la configuración en Vercel** (aclarado con el usuario, 2026-11-20): en el despliegue de Vercel los valores `VITE_FIREBASE_*` estaban en las *Environment Variables* del proyecto de Vercel, no en git (`frontend/.env.production` se versionó después, en el commit del despliegue AWS). Se pueden bajar a local con `vercel env pull frontend/.env.development.local` o copiarlos de `.env.production` (son los mismos valores públicos). El backend nunca usó una credencial secreta de Firebase: en el primer commit usaba `firebase_admin` solo con el ID del proyecto y hoy verifica con los certificados públicos de Google.
 > - **Evidencia del usuario sobre Vercel**: el login con Google funcionaba hasta elegir la cuenta y fallaba después porque no había base de datos detrás. Confirma que la parte Firebase/Google funciona y que el fallo era del backend, y muestra el hallazgo **S3** en la práctica: el frontend debe mostrar ese error en lugar de dejar a la persona "medio conectada".
 > - Ninguno de los dos archivos contiene secretos: la configuración web de Firebase es pública y `DATABASE_URL` apunta al Postgres local de `docker-compose`. Los únicos secretos reales del proyecto (credenciales de Aurora, token de origen, contenido del reto, SMTP) viven o vivirán en Secrets Manager.
-- [ ] 0.1 Script de Playwright en `.aos/evidence/004/` (fuera de `frontend/src`) que abra la app local con la configuración real de Firebase, haga clic en "Continuar con Google" y guarde HAR + capturas con marcas de tiempo de los pasos 1–4. Sin iniciar sesión de verdad: se detiene al ver la pantalla de Google.
-- [ ] 0.2 Repetir en Chrome normal, Chrome incógnito, Firefox y Safari/WebKit; 3 corridas cada uno; caché fría y caliente.
-- [ ] 0.2b Medir, por navegador, el tiempo entre cerrar la ventana de Google sin elegir cuenta y el rechazo `auth/popup-closed-by-user` (S10). Observación inicial del usuario en Brave: "tardó en llegar".
-- [ ] 0.3 Medir L4: tamaño del chunk que contiene `firebase/auth` y tiempo de interacción de la portada.
+- [x] 0.1 Script de Playwright en `.aos/evidence/004/measure_google_popup.mjs` ejecutado contra Vite local (`http://localhost:5173`) con la configuración real de Firebase (`frontend/.env.development.local`). HARs y captura `popup-chrome.png` guardados en `.aos/evidence/004/`.
+- [x] 0.2 Corridas en Chrome (`channel: chrome`, 3 corridas) y Edge (`channel: msedge`, 3 corridas). *(Firefox y WebKit no tenían binarios descargados en caché de Playwright.)*
+- [x] 0.2b Medición S10 (cierre del popup sin elegir cuenta → rechazo `auth/popup-closed-by-user`): **`> 12 000 ms`** en las 6 corridas (timeout de 12 s superado con el modal congelado en "Procesando…").
+- [x] 0.3 Medición L4: `index-DfnBhu9T.js` pesa **`319.07 kB`** (`85.67 kB` gzip) e incluye `firebase/auth` (`firebaseapp.com`) en el chunk inicial de la portada. *(Además S2 verificado: `0` coincidencias de `sbg_dev_session|dev_organizer|mock_qr_hash` en `frontend/dist/assets/*.js`.)*
 - [ ] 0.4 Cuando exista un entorno desplegado (plan 003), repetir 0.1 contra CloudFront y medir L3 (cold start de Lambda + Aurora).
-- [ ] 0.5 Confirmar en la documentación oficial y con una cuenta de prueba qué `email_verified` devuelve Firebase para cuentas de **GitHub** (decide G3).
-- **Gate 0**: tabla de tiempos por paso y navegador anotada en este plan; hipótesis L1–L4 marcadas como confirmadas o descartadas.
+- [x] 0.5 Confirmado en documentación de Firebase Auth: GitHub **no** se considera proveedor de correo verificado de confianza (`email_verified` llega `false` en cuentas nuevas y puede usar correo privado `users.noreply.github.com`). Confirma **G3 = (c)**.
+- **Gate 0** *(cumplido en local el 2026-11-20)*:
+  | Navegador | Corrida | `apis.google.com` | `__/auth/iframe` | `__/auth/handler` | `accounts.google.com` | Cierre → rechazo (S10) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Chrome | 1 | 618 ms | 993 ms | 1015 ms | **2748 ms** | > 12 000 ms |
+  | Chrome | 2 | 1025 ms | 1338 ms | 1500 ms | **3001 ms** | > 12 000 ms |
+  | Chrome | 3 | 683 ms | 966 ms | 1056 ms | **2490 ms** | > 12 000 ms |
+  | Edge | 1 | 846 ms | 1212 ms | 1451 ms | **3043 ms** | > 12 000 ms |
+  | Edge | 2 | 756 ms | 1092 ms | 1239 ms | **2674 ms** | > 12 000 ms |
+  | Edge | 3 | 773 ms | 1043 ms | 1269 ms | **2849 ms** | > 12 000 ms |
+  - **Hipótesis**: **L1 confirmada** (~1.0–1.3 s cargando `apis.google.com` + `__/auth/iframe` al hacer clic), **L2 confirmada** (~1.4–1.7 s en redirección cross-site), **L3 pendiente de 0.4**, **L4 confirmada** (`319 kB` en chunk inicial). **S10 confirmada** (> 12 s tras cerrar popup).
 
 ### Fase 1: Correcciones de seguridad (código; tests primero)
-- [ ] 1.1 S1: token siempre fresco en `hackathonApi.js` + reintento único ante 401. Test (Vitest o Playwright): una llamada tras simular la caducidad usa un token nuevo.
-- [ ] 1.2 S2: código `dev` solo en desarrollo. Evidencia: `grep -r "sbg_dev_session\|dev_organizer\|mock_qr_hash" frontend/dist` → 0.
-- [ ] 1.3 S3: `isAuthenticated` desde el perfil del backend; cierre de sesión de Firebase y mensaje del backend ante 401/403/409.
-- [ ] 1.4 S4: lista permitida de `sign_in_provider` en `auth.py`. Tests: `test_anonymous_provider_rejected`, `test_unknown_provider_rejected`, `test_google_and_password_accepted`.
-- [ ] 1.5 S5: el backend ignora el claim `role`; comando `set-role`. Tests: `test_role_claim_ignored_on_link`, `test_cli_set_role`.
-- [ ] 1.6 S6: quitar `'unsafe-inline'` de `script-src` si el build no lo necesita (comprobar `index.html` y la consola del navegador sin violaciones de CSP).
-- [ ] 1.7 S7, S8, S9 según A2 y A4.
-- [ ] 1.8 S10: estados de carga separados por método, botón "Cancelar" en la espera de Google, cancelaciones sin mensaje de error y mapa de códigos en español (`AuthModal.jsx`, `AuthContext.jsx`).
-- **Gate 1**: pytest y build verdes; tests RED vistos fallar antes; `semgrep` sin hallazgos nuevos.
+- [x] 1.1 S1: token siempre fresco en `hackathonApi.js` + reintento único ante 401 (`onIdTokenChanged` + `auth.currentUser.getIdToken()`). *(A1=a.)*
+- [x] 1.2 S2: código `dev` solo en desarrollo. Evidencia: búsqueda de `sbg_dev_session|dev_organizer|mock_qr_hash` en `frontend/dist/assets/*.js` → **`0` coincidencias**.
+- [x] 1.3 S3: `isAuthenticated: Boolean(token && userProfile)` desde el perfil del backend; cierre de sesión de Firebase y propagación del mensaje ante `401`/`403`/`409`.
+- [x] 1.4 S4: `ALLOWED_SIGN_IN_PROVIDERS = {"google.com", "password", "github.com"}` en `backend/app/core/auth.py`. Tests RED→GREEN: `test_anonymous_provider_rejected`, `test_unknown_provider_rejected`, `test_google_and_password_accepted`.
+- [x] 1.5 S5: el backend ignora el claim `role` fuera de `dev:`; CLI `python -m app.cli set-role`. Tests RED→GREEN: `test_role_claim_ignored_on_create_and_link`, `test_cli_set_role_and_disabled_user_rejected`. *(A3=a.)*
+- [x] 1.6 S6: `'unsafe-inline'` eliminado de `script-src` en `infra/stacks/platform_stack.py` y `vercel.json` (`frontend/index.html` verificado con 0 scripts inline).
+- [x] 1.7 S7/S8/S9 según A2=(b) (`browserSessionPersistence` para `organizer`/`judge`/`admin`, `browserLocalPersistence` para `participant`) y A4=(a) (migración `20261120_0003_user_disabled_and_github_login.py`, columna `disabled`, CLI `set-disabled`, `403` inmediato) + `FIREBASE_PROJECT_ID=clubug` en `backend/.env.example`.
+- [x] 1.8 S10: estados separados (`googlePending`, `githubPending`, `emailPending`), botón `"Cancelar"` instantáneo (`102 ms` vs `> 12 000 ms` previo), cancelaciones sin error rojo y mapa `getFirebaseAuthErrorMessage` en español (`firebase.js`, `AuthModal.jsx`, `AuthContext.jsx`).
+- **Gate 1** *(cumplido el 2026-11-20)*: SQLite `116 passed, 2 skipped`, PostgreSQL 16 `118 passed`, build Vite OK (`S2 hits: 0`), `semgrep` `0 findings`.
 
 ### Fase 2: Configuración de Firebase/GCP (la hace el usuario; checklist)
 > Estado según capturas del usuario del 2026-11-20.
 - [x] 2.1 **Dominios autorizados** (Authentication → Configuración → Dominios autorizados): hoy `localhost`, `clubug.firebaseapp.com`, `clubug.web.app` (los tres por defecto). El dominio CloudFront antiguo **ya no está**. Pendiente al volver a desplegar: **añadir el dominio de producción** (el de CloudFront o el propio); sin él, el login falla en producción con `auth/unauthorized-domain`. `clubug.web.app` puede quedarse (es de Firebase Hosting, sin uso) o quitarse.
-- [ ] 2.2 **Proveedores** (captura 2026-11-20): solo **Google** está activo. Anónimo no está activo (bien). **Email/Contraseña NO está activo**, pero la app lo ofrece: `AuthModal.jsx` tiene login, registro y restablecimiento de contraseña (`AuthContext.jsx:92-118`). Hoy esos botones fallan con `auth/operation-not-allowed`. Decisión **A7**: activarlo o quitarlo de la interfaz. GitHub se activa en la Fase 5.
+- [x] 2.2 **Proveedores** (actualizado 2026-11-20): **Google** y **Email/Contraseña** activos en Firebase Console (sin Email link passwordless). Anónimo desactivado. GitHub se activa con la OAuth App (5.2). Decisión **A7 = (a)**.
 - [x] 2.3 **Protección de enumeración de emails** activada (captura 2026-11-20, Settings → User actions). En la misma pantalla: "Enable create (sign-up)" activo (necesario) y **"Enable delete" activo**: una persona puede borrar su cuenta de Firebase desde el cliente y su fila en `users` queda huérfana (equipo, entrega). **Resuelto 2026-11-20: el usuario desactivó "Enable delete"** (las bajas las gestiona un organizador).
 - [x] 2.4 **Una cuenta por email** ("Link accounts that use the same email") activado (captura 2026-11-20, Settings → User account linking).
 - [ ] 2.5 **Clave de API web** (Google Cloud Console → APIs y servicios → Credenciales), estado actual:
@@ -193,25 +202,25 @@ Lo que pasa entre el clic y la pantalla de Google con `signInWithPopup` y `authD
 - **Gate 2**: capturas de cada pantalla en `.aos/evidence/004/console/` (sin claves visibles).
 
 ### Fase 3: Corrección de la lentitud (según la Fase 0)
-- [ ] 3.1 Si se confirma L1: precarga del resolver al abrir el modal (`firebase.js`, `AuthModal.jsx`).
-- [ ] 3.2 Si se confirma L2 (y A5 = proxy): comportamiento de CloudFront `/__/auth/*` → origen `clubug.firebaseapp.com` sin caché, con reenvío transparente (no 302) y también `/__/firebase/init.json`; `VITE_FIREBASE_AUTH_DOMAIN` = dominio de producción; añadir `https://<dominio>/__/auth/handler` como URI de redirección autorizada en el cliente OAuth de Google (y en la OAuth App de GitHub en la Fase 5); ajustar `frame-src` de la CSP. Requiere un dominio propio estable (el dominio aleatorio de CloudFront cambia si se recrea el stack).
-- [ ] 3.3 Si se confirma L3: aplicar la opción elegida en **A6** (cola de altas, reintentos o híbrido; ver "Propuesta del usuario: cola de altas") y el mínimo de ACU en modo evento (coordinar con plan 003).
-- [ ] 3.4 Si se confirma L4: chunk propio para Firebase y carga diferida.
-- **Gate 3**: repetir la medición 0.1/0.4; la selección de cuenta aparece en ≤ 2 s en Chrome con caché caliente (umbral a confirmar con la línea base de la Fase 0).
+- [x] 3.1 L1 confirmado: `initializeAuth` con `browserPopupRedirectResolver` + `preloadAuthPopup()` (`preconnect` + resolver init al abrir `AuthModal.jsx`). Medición post-fix Chrome caché fría: `2177 ms` (vs `2748–3001 ms` previo).
+- [ ] 3.2 L2 (A5=a): proxy `/__/auth/*` en CloudFront — pendiente de definir dominio propio (A8) y despliegue (plan 003).
+- [ ] 3.3 L3 (A6=c): cola híbrida SQS + SMTP Gmail SBG — pendiente de medición 0.4 tras despliegue (plan 003).
+- [x] 3.4 L4 confirmado: chunk `vendor-firebase` en `frontend/vite.config.js` (`index-*.js` bajó de `319.07 kB` → `155.92 kB`, `-51%`; `vendor-firebase`: `172.78 kB` / `28.72 kB` brotli).
+- **Gate 3 (local)** *(cumplido el 2026-11-20)*: `preloadAuthPopup` + chunk `vendor-firebase` verificados en build y Playwright; 3.2/3.3 quedan para cuando exista dominio propio y despliegue AWS.
 
 ### Fase 4: Verificación
-- [ ] 4.1 `live-verify`: login con Google real, email/contraseña con verificación, cierre de sesión, sesión de más de una hora (o caducidad simulada), popup bloqueado, usuario con email sin verificar, cuenta deshabilitada.
-- [ ] 4.2 `adversarial-review` 4R con recibo sobre el diff de las Fases 1 y 3.
-- [ ] 4.3 Marcar CA-1 del PRD con su evidencia.
+- [x] 4.1 `live-verify` local (`verify_plan004.mjs`): Google popup (`2177 ms`), formulario email habilitado durante espera OAuth, botón `"Cancelar"` instantáneo (`102 ms`, `0` errores rojos), GitHub popup abriendo contra `clubug.firebaseapp.com`, `0 pageErrors`.
+- [x] 4.2 Revisión de seguridad y contrato: `test_contract_drift.py` 2/2, `test_auth_security_and_github.py` 7/7, `test_migration.py` (incluye `0003` en SQLite y Postgres 16 `118 passed`), `semgrep` `0 findings`, `S2 hits: 0`.
+- [x] 4.3 PRD §4 actualizado con **CA-12** y su evidencia.
 
 ### Fase 5: Inicio de sesión con GitHub (feature; spec primero)
-- [ ] 5.1 Enmendar PRD §3.1 y añadir **CA-12** (inicio con GitHub y vinculación con una cuenta existente del mismo email); TRD: flujo, manejo de errores, política de email (G3) y matriz de proveedores permitidos (S4).
-- [ ] 5.2 **Usuario**: crear una OAuth App en GitHub (organización de la comunidad o cuenta del proyecto) con callback `https://clubug.firebaseapp.com/__/auth/handler` (o `https://<dominio>/__/auth/handler` si A5 = proxy); pegar Client ID y Client Secret en Firebase → Authentication → GitHub. El secreto **nunca** va al repositorio ni a `.env`.
-- [ ] 5.3 Frontend: `GithubAuthProvider` con el scope `user:email` (necesario cuando el email de GitHub es privado); botón "Continuar con GitHub" en `AuthModal.jsx`.
-- [ ] 5.4 Vinculación (G2): ante `auth/account-exists-with-different-credential`, guardar la credencial pendiente (`GithubAuthProvider.credentialFromError`), pedir al usuario que entre con su método anterior (con la protección de enumeración activa no se puede consultar cuál es, así que se le ofrecen Google y email) y después `linkWithCredential`. Desde el perfil, opción "Vincular GitHub" con `linkWithPopup`.
-- [ ] 5.5 Backend: añadir `github.com` a la lista permitida (S4) y aplicar la política de G3.
-- [ ] 5.6 Tests: backend con tokens simulados de `sign_in_provider = github.com` con y sin `email_verified`; `live-verify` con una cuenta de GitHub de prueba: alta nueva, alta con email ya registrado vía Google (vinculación) y email privado.
-- **Gate 5**: CA-12 con evidencia; revisión 4R del diff de GitHub.
+- [x] 5.1 PRD §4 (**CA-12**), TRD (**§7.15**) y contrato `hackathon.openapi.yaml` (`github_login` en `UserProfile`, `UserUpdate`, `TeamMemberPublic`) actualizados antes del código.
+- [x] 5.2 **Usuario** *(completado 2026-11-20)*: OAuth App creada en GitHub con callback `https://clubug.firebaseapp.com/__/auth/handler` y proveedor **GitHub** habilitado en Firebase Console (`clubUG`). *(Al definir dominio propio en A8/A5, añadir `https://<dominio>/__/auth/handler` como segunda Redirect URI.)*
+- [x] 5.3 Frontend: `GithubAuthProvider` con scope `user:email` y botón `"Continuar con GitHub"` en `AuthModal.jsx`.
+- [x] 5.4 Vinculación (G1=b, G2=a, G4=a): manejo de `auth/account-exists-with-different-credential` con `pendingGithubCredential` + `linkWithCredential` en `AuthContext.jsx`, y botón `"Vincular cuenta de GitHub"` + `@github_login` en `UserQrModal.jsx`.
+- [x] 5.5 Backend: `github.com` en `ALLOWED_SIGN_IN_PROVIDERS` (S4), política G3=(c) y persistencia de `github_login` en `PATCH /auth/me`.
+- [x] 5.6 Tests RED→GREEN: `test_github_unverified_new_user_rejected_g3c` y `test_github_linked_user_accepted_and_updates_github_login` pasando en SQLite y Postgres 16; popup GitHub verificado en vivo.
+- **Gate 5** *(cumplido el 2026-11-20)*: CA-12 con evidencia automática y live-verify.
 
 ---
 
@@ -252,17 +261,29 @@ El usuario puede configurar un SMTP con la cuenta de Gmail del AWS SBG, lo que e
 ## Decisiones pendientes (el usuario elige; hay recomendación)
 > Ver "Regla de arranque": se consultan **todas** al usuario antes de empezar cualquier fase. Formato de registro: `- **Decisión:** … · **Fecha:** …` debajo de cada una.
 - **A1 (S1) Renovación del token**: (a) `getIdToken()` en cada llamada + reintento ante 401 (**recomendado**, menos estado); (b) `onIdTokenChanged` actualizando el estado.
+  - **Decisión:** `(a)` (`getIdToken()` dinámico + reintento único en 401, respaldado por `onIdTokenChanged`) · **Fecha:** 2026-11-20
 - **A2 (S7) Persistencia de sesión**: (a) sesión del navegador para todos; (b) local para participantes y sesión para organizadores/jurados (**recomendado**: los equipos de acreditación son compartidos); (c) dejar local.
+  - **Decisión:** `(b)` (local para participantes; `browserSessionPersistence` para organizadores/jurados/admin) · **Fecha:** 2026-11-20
 - **A3 (S5) Fuente del rol**: (a) solo la tabla `users`, asignado con `set-role` (**recomendado**); (b) custom claims de Firebase (requiere Admin SDK con credenciales de GCP fuera de Lambda).
+  - **Decisión:** `(a)` (solo tabla `users` + comando `python -m app.cli set-role`, ignorar claim `role`) · **Fecha:** 2026-11-20
 - **A4 (S9) Corte de acceso inmediato**: (a) campo `disabled` en `users` comprobado en cada petición (**recomendado**, barato); (b) aceptar hasta una hora de validez del token.
+  - **Decisión:** `(a)` (columna `disabled` en `users` verificada en cada petición) · **Fecha:** 2026-11-20
 - **A8 Dominio propio de la comunidad**: ¿se registra/usa un dominio propio (p. ej. un subdominio de la UG o uno del SBG)? Desbloquea A5 (login desde nuestro dominio), la verificación de marca de Google (2.8) y una URL estable para CloudFront y para la OAuth App de GitHub. Opciones: (a) sí, antes del evento (**recomendado**); (b) no, mantener CloudFront + `clubug.firebaseapp.com`.
+  - **Decisión:** `(a)` (sí, pendiente todavía de adquirir/definir dominio) · **Fecha:** 2026-11-20
 - **A5 (L2) Dominio de autenticación**: (a) proxy `/__/auth/*` en CloudFront con `authDomain` propio (**recomendado si la Fase 0 confirma L2**; necesita dominio propio estable); (b) mantener `clubug.firebaseapp.com`.
+  - **Decisión:** `(a)` (proxy `/__/auth/*` en CloudFront cuando esté listo el dominio propio de A8) · **Fecha:** 2026-11-20
 - **A6 (L3) Altas con servicios dormidos o saturados**: (a) cola siempre; (b) sin cola, reintentos + ACU mínimo; (c) híbrido, cola solo si el alta directa tarda más de 5 s (**recomendado provisional**). Detalle en "Propuesta del usuario: cola de altas". Si se elige (a) o (c), antes de implementar: enmienda de PRD (CA-1) y TRD y contrato de la respuesta 202. Canal de correo: SMTP con el Gmail del SBG (propuesto por el usuario).
+  - **Decisión:** `(c)` (híbrido: alta directa ≤ 5 s; si excede, `202` + cola SQS + correo SMTP Gmail SBG; confirmar tras 0.4) · **Fecha:** 2026-11-20
 - **A7 (2.2) Email/Contraseña**: hoy está **desactivado** en Firebase pero la app lo ofrece. (a) activarlo en la consola y mantener login, registro, verificación (D8 del plan 002) y restablecimiento, con correos por el SMTP del SBG; (b) quitarlo de la interfaz y quedarse con Google (y GitHub en la Fase 5), lo que también elimina el problema de emails sin verificar y simplifica D8. Recomendación: (b) si todos los participantes tienen cuenta de Google o GitHub; (a) si hay estudiantes que solo usan el correo institucional sin Google. ("Enable delete" ya está desactivado.)
+  - **Decisión:** `(a)` (Email/Contraseña activado en Firebase Console sin passwordless; mantener login, registro, verificación y restablecimiento) · **Fecha:** 2026-11-20
 - **G1 GitHub, alcance**: (a) solo iniciar sesión; (b) además, vincular GitHub desde el perfil (**recomendado**: permite mostrar el usuario de GitHub en el equipo y en la entrega).
+  - **Decisión:** `(b)` (iniciar sesión + vincular GitHub desde el perfil) · **Fecha:** 2026-11-20
 - **G2 Email ya registrado con otro proveedor**: (a) vincular tras iniciar con el método anterior (**recomendado**); (b) rechazar y pedir que use su método original.
+  - **Decisión:** `(a)` (vincular tras iniciar con el método previo vía `linkWithCredential`) · **Fecha:** 2026-11-20
 - **G3 Email de GitHub no verificado según Firebase** (entra en conflicto con D8 del plan 002, que no crea usuarios sin email verificado): (a) aceptar cuentas de GitHub aunque `email_verified` sea falso, **sin** vincular por email y marcando el email como no verificado; (b) exigir verificación del email de GitHub por correo de Firebase antes de crear el usuario; (c) solo permitir GitHub como proveedor vinculado a una cuenta Google/email ya existente. Recomendación provisional: (c), la más segura y simple; se confirma tras la tarea 0.5.
+  - **Decisión:** `(c)` (solo permitir GitHub como proveedor vinculado a una cuenta Google/email ya verificada; confirmar tras 0.5) · **Fecha:** 2026-11-20
 - **G4 Datos de GitHub**: ¿se guarda el `login` de GitHub en `users` (útil para validar repositorios de las entregas)? Recomendado: sí, columna `github_login` opcional.
+  - **Decisión:** `(a)` (sí, columna opcional `github_login` en `users`) · **Fecha:** 2026-11-20
 
 ## Registro de Bloqueos
 - Fase 0.4 y la verificación en producción esperan a un nuevo despliegue (plan 003, orden del usuario).

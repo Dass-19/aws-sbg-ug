@@ -32,11 +32,14 @@ def update_my_profile(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Update profile details (name, university)."""
+    """Update profile details (name, university, github_login)."""
     if profile_update.full_name is not None:
         current_user.full_name = profile_update.full_name
     if profile_update.university is not None:
         current_user.university = profile_update.university
+    if profile_update.github_login is not None:
+        cleaned = profile_update.github_login.strip().lstrip("@")[:64]
+        current_user.github_login = cleaned or None
     db.commit()
     db.refresh(current_user)
     return current_user
