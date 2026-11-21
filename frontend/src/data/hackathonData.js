@@ -541,6 +541,6 @@ export const HACKATHON_FAQS = [
   },
   {
     q: '¿Qué debo llevar el día presencial del Hackathon?',
-    a: 'Tu laptop con cargador, tu cuenta activa en el portal con el pase QR listo para el check-in, y tu cuenta de GitHub vinculada para publicar el repositorio del proyecto.',
+    a: 'Tu pase QR del portal listo para el check-in de ingreso y tu laptop con cargador preparada para proyectar el pitch y mostrar la demo en vivo (recuerda que el repositorio y la entrega oficial se envían previamente hasta el jueves).',
   },
 ];

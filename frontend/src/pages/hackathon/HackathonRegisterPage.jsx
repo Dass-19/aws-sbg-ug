@@ -150,7 +150,7 @@ export default function HackathonRegisterPage() {
           >
             <SectionHeader
               as="h1"
-              code={{ lang: 'bash', line: '$ aws teams register --max-members 5' }}
+              code={{ lang: 'ts', line: 'await teams.register({ maxMembers: 5, role: "builder" });' }}
               title="Inscripción y Gestión de Equipos"
               subtitle="Arma tu equipo de 1 a 5 integrantes para el Hackathon de Data Science & IA en AWS de la Universidad de Guayaquil."
               align={isAuthenticated && team ? 'text-center md:text-left' : 'text-center'}

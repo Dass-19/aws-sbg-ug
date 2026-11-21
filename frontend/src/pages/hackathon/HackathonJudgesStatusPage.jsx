@@ -80,7 +80,7 @@ export default function HackathonJudgesStatusPage() {
             <SectionHeader
               as="h1"
               align="left"
-              code={{ lang: 'bash', line: '$ aws hackathon describe-judges-status --no-cache' }}
+              code={{ lang: 'sql', line: 'SELECT jurado, COUNT(*) AS evaluados FROM calificaciones GROUP BY jurado;' }}
               title="Estado de Calificación por Jurado"
               subtitle="Monitoreo operativo para organizadores: avance por jurado acreditado y cobertura completa de rúbrica por proyecto."
               className="max-w-3xl mb-0"

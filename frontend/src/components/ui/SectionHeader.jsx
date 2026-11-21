@@ -10,12 +10,33 @@ const CODE_CLASS_MAP = {
   js: 'text-amber-500',
   ts: 'text-sky-600',
   java: 'text-orange-500',
+  go: 'text-cyan-600',
+  rust: 'text-orange-600',
   sql: 'text-emerald-500',
   nosql: 'text-emerald-600',
   bash: 'text-slate-500',
+  zsh: 'text-slate-500',
   yaml: 'text-sbg-purple',
   json: 'text-pink-500',
 };
+
+const CLI_TOKEN_STYLES = {
+  agy: 'text-blue-600 font-semibold',
+  claude: 'text-orange-500 font-semibold',
+};
+
+function renderCodeLine(text) {
+  const parts = text.split(/(\b(?:agy|claude)\b)/g);
+  return parts.map((part, idx) =>
+    CLI_TOKEN_STYLES[part] ? (
+      <span key={idx} className={CLI_TOKEN_STYLES[part]}>
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
 
 export default function SectionHeader({
   code,
@@ -43,13 +64,13 @@ export default function SectionHeader({
       {code && (
         <p className="mb-2 font-mono text-[11px] sm:text-xs tracking-tight">
           <span className="text-slate-500 mr-2">{code.lang}</span>
-          {code.lang === 'bash' && code.line.startsWith('$ ') ? (
+          {(code.lang === 'bash' || code.lang === 'zsh') && code.line.startsWith('$ ') ? (
             <>
               <span className="font-bold text-sbg-blue">$ </span>
-              <span className={syntaxClass}>{code.line.slice(2)}</span>
+              <span className={syntaxClass}>{renderCodeLine(code.line.slice(2))}</span>
             </>
           ) : (
-            <span className={syntaxClass}>{code.line}</span>
+            <span className={syntaxClass}>{renderCodeLine(code.line)}</span>
           )}
         </p>
       )}

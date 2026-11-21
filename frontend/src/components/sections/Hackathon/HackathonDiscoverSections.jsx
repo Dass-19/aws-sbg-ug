@@ -190,6 +190,34 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
     };
   }, [computePageMetrics, getPageFromScroll]);
 
+  // Fallback for browsers without native <details name="..."> exclusive accordion support
+  useEffect(() => {
+    if (
+      typeof HTMLDetailsElement === 'undefined' ||
+      Object.hasOwn(HTMLDetailsElement.prototype, 'name')
+    ) {
+      return undefined;
+    }
+
+    const handleToggle = (event) => {
+      const details = event.target;
+      if (
+        !(details instanceof HTMLDetailsElement) ||
+        !details.open ||
+        details.getAttribute('name') !== 'hackathon-faq'
+      ) {
+        return;
+      }
+
+      for (const other of document.querySelectorAll('details[name="hackathon-faq"]')) {
+        if (other !== details) other.open = false;
+      }
+    };
+
+    document.addEventListener('toggle', handleToggle, { capture: true });
+    return () => document.removeEventListener('toggle', handleToggle, { capture: true });
+  }, []);
+
   // Modal de detalles de actividad de la agenda (con grid + iconos AWS flotantes)
   const agendaDetailModal = selectedAgendaItem
     ? createPortal(
@@ -291,7 +319,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-guide-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon guide --steps 5 --venue fcmf-ug' }}
+                code={{ lang: 'yaml', line: 'roadmap: [registro, reto, build_aws, entrega, pitch_fcmf]' }}
                 title="Tu ruta para salir de tu zona de confort"
                 subtitle="Cinco hitos clave desde la conformación de tu equipo hasta la premiación presencial en FCMF · Universidad de Guayaquil."
                 className="mb-10"
@@ -407,7 +435,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-agenda-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon schedule --date 2027-01-23 --tz GMT-5' }}
+                code={{ lang: 'sql', line: "SELECT hora, sala, actividad FROM agenda WHERE fecha = '2027-01-23' ORDER BY hora;" }}
                 title="Agenda del Sábado Presencial"
                 subtitle="Sábado 23 de enero en la FCMF · UG (horario Ecuador GMT-5). Pulsa en 'Ver detalles' para conocer cada bloque."
                 className="mb-8"
@@ -479,7 +507,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-judges-heading"
                 as="h2"
-                code={{ lang: 'python', line: 'panel = list_hackathon_judges(edition=2027)' }}
+                code={{ lang: 'ts', line: 'const panel: Judge[] = await hackathon.getJudges({ edition: 2027 });' }}
                 title="Panel de Jurados"
                 subtitle="Especialistas en arquitectura AWS, ciencia de datos, inteligencia artificial y academia. (Perfiles referenciales sujetos a confirmación final.)"
               />
@@ -602,7 +630,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-prizes-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon prizes --top 3' }}
+                code={{ lang: 'json', line: '{ "1st": "AWS Voucher + Kit Pro", "2nd": "Créditos Cloud", "3rd": "Mentoría" }' }}
                 title="Premios y Reconocimientos"
                 subtitle="Reconocemos a los tres mejores proyectos evaluados por el jurado — y recuerda: cada línea desplegada en AWS y cada conexión también es un premio."
                 className="mb-10"
@@ -679,7 +707,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-sponsors-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon list-sponsors --community sbg-ug' }}
+                code={{ lang: 'go', line: 'allies := sponsors.ListByCommunity("aws-sbg-ug")' }}
                 title="Sponsors y Aliados"
                 subtitle="Instituciones académicas, aliados comunitarios y marcas tecnológicas que impulsan el talento cloud en Guayaquil."
                 className="mb-8"
@@ -729,7 +757,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <SectionHeader
                 id="hackathon-faq-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon faq --format interactive' }}
+                code={{ lang: 'bash', line: '$ claude -p "resuelve mis dudas sobre el Hackathon AWS SBG UG"' }}
                 title="Preguntas Frecuentes del Hackathon"
                 subtitle="Resuelve las dudas más comunes sobre equipos, despliegue exclusivo en AWS, entregas y evaluación."
                 className="mb-8"
@@ -740,6 +768,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               {HACKATHON_FAQS.map((item, idx) => (
                 <details
                   key={item.q}
+                  name="hackathon-faq"
                   open={idx === 0}
                   style={{ '--stagger-delay': `${60 + idx * 55}ms` }}
                   data-visible={isVisible ? 'true' : 'false'}

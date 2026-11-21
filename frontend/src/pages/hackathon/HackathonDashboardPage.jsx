@@ -91,7 +91,7 @@ export default function HackathonDashboardPage() {
       <SectionHeader
         id="hackathon-modules-heading"
         as="h2"
-        code={{ lang: 'bash', line: '$ aws hackathon open --workspace' }}
+        code={{ lang: 'rust', line: 'let workspace = HackathonPortal::open("sbg-ug")?;' }}
         title="Accesos del Portal del Hackathon"
         subtitle="Accede directamente a cada herramienta de participación, acreditación y gestión del evento."
         className="mb-8"
@@ -367,7 +367,7 @@ export default function HackathonDashboardPage() {
         <div className="hackathon-fade-up text-center space-y-6">
           <SectionHeader
             as="h1"
-            code={{ lang: 'bash', line: '$ aws hackathon describe-event --id sbg-2027' }}
+            code={{ lang: 'zsh', line: '$ agy "inicia sesión para el Hackathon AWS Data Science & IA 2027"' }}
             title={PUBLIC_TITLE}
             subtitle={<PublicTeaserText text={PUBLIC_TEASER} />}
             className="mb-0"

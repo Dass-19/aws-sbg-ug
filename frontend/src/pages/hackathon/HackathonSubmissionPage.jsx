@@ -390,7 +390,7 @@ export default function HackathonSubmissionPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-4">
             <SectionHeader
               as="h1"
-              code={{ lang: 'bash', line: '$ git push origin main && aws deploy --prod' }}
+              code={{ lang: 'bash', line: '$ git push origin main && agy "verifica el deploy en AWS"' }}
               title="Entrega de Solución & Arquitectura AWS"
               subtitle="Registra el repositorio en GitHub, video demo, servicios de AWS utilizados y tecnologías de tu solución para el Hackathon de Data Science & IA en AWS."
               align="text-center md:text-left"

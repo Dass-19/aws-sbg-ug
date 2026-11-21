@@ -448,7 +448,7 @@ export default function HackathonCheckinPage() {
         <div className="hackathon-fade-up">
           <SectionHeader
             as="h1"
-            code={{ lang: 'bash', line: '$ sbg-gate scan --mode qr-camera --verify-pitch' }}
+            code={{ lang: 'java', line: 'GateScanner.verifyPass(qrToken, Mode.PITCH_CHECKIN);' }}
             title="Control de Acceso & Acreditación QR"
             subtitle="Herramienta oficial para staff y organizadores en FCMF · UG: escanea los pases digitales QR de los participantes para el ingreso presencial al auditorio y validación previa a la ronda de pitch."
             className="mb-6"
