@@ -24,6 +24,7 @@ export const ROUTES = Object.freeze({
     CHALLENGE: '/hackathon/challenge',
     SUBMISSION: '/hackathon/submission',
     EVALUATION: '/hackathon/evaluation',
+    JUDGES: '/hackathon/judges',
     CHECKIN: '/hackathon/checkin',
     STAGE: '/hackathon/stage',
   }),
@@ -44,4 +45,5 @@ export const SPANISH_REDIRECTS = Object.freeze([
   { from: '/hackathon/reto', to: ROUTES.HACKATHON.CHALLENGE },
   { from: '/hackathon/entrega', to: ROUTES.HACKATHON.SUBMISSION },
   { from: '/hackathon/evaluacion', to: ROUTES.HACKATHON.EVALUATION },
+  { from: '/hackathon/jurados', to: ROUTES.HACKATHON.JUDGES },
 ]);

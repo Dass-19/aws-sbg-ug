@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useLocation, NavLink } from 'react-router-dom';
 import { LogIn, LogOut, User, QrCode } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { AuthModal, UserQrModal } from '@/components/auth';
+import { AuthModal, UserQrModal, hasRequiredRole } from '@/components/auth';
 import SidebarBrand from './SidebarBrand';
 import SidebarNavItems from './SidebarNavItems';
 import SidebarFlyout from './SidebarFlyout';
@@ -74,13 +74,28 @@ export default function Sidebar({
   // When effectively expanded (either pinned open or temporarily hovered open)
   const isEffectivelyExpanded = isMobile || !isCollapsed || isHovered;
 
+  // Filter module subitems based on the active user's role
+  const currentRole = userProfile?.role;
+  const visibleModules = useMemo(
+    () =>
+      modules
+        .map((mod) => ({
+          ...mod,
+          items: (mod.items || []).filter((item) =>
+            hasRequiredRole(currentRole, item.roleRequired)
+          ),
+        }))
+        .filter((mod) => mod.items.length > 0),
+    [modules, currentRole]
+  );
+
   // Auto-expand module only on route navigation if user hasn't explicitly set preferences
   const prevPathRef = useRef(currentPath);
   useEffect(() => {
     // Only auto-expand if the route has actually changed during user navigation
     if (prevPathRef.current !== currentPath) {
       prevPathRef.current = currentPath;
-      modules.forEach((mod) => {
+      visibleModules.forEach((mod) => {
         const hasActiveChild = mod.items.some((item) =>
           item.path === '/'
             ? currentPath === '/'
@@ -95,7 +110,7 @@ export default function Sidebar({
       });
     }
     setOpenFlyout(null);
-  }, [currentPath, modules]);
+  }, [currentPath, visibleModules]);
 
   // Close flyout on outside click or Escape
   useEffect(() => {
@@ -144,7 +159,7 @@ export default function Sidebar({
     setOpenFlyout((prev) => (prev === id ? null : id));
   };
 
-  const activeFlyoutModule = modules.find((m) => m.id === openFlyout);
+  const activeFlyoutModule = visibleModules.find((m) => m.id === openFlyout);
   const isUnpinnedHover = !isMobile && isCollapsed && isHovered;
 
   return (
@@ -192,7 +207,7 @@ export default function Sidebar({
             /* Expanded Mode: List with accordions */
             <SidebarNavItems
               standaloneItems={standaloneItems}
-              modules={modules}
+              modules={visibleModules}
               bottomItems={bottomItems}
               expandedModules={expandedModules}
               currentPath={currentPath}
@@ -260,7 +275,7 @@ export default function Sidebar({
               })}
 
               {/* Modules as Trigger Buttons with Flyout */}
-              {modules.map((mod) => {
+              {visibleModules.map((mod) => {
                 const ModIcon = mod.icon;
                 const isFlyoutOpen = openFlyout === mod.id;
                 const hasActiveChild = mod.items.some((item) =>
@@ -347,7 +362,9 @@ export default function Sidebar({
                       {userProfile?.full_name || user?.displayName || 'Participante'}
                     </p>
                     <span className="text-[10px] font-mono text-[#0F47AD] font-semibold uppercase">
-                      {userProfile?.role === 'organizer'
+                      {userProfile?.role === 'admin'
+                        ? 'Admin'
+                        : userProfile?.role === 'organizer'
                         ? 'Organizador'
                         : userProfile?.role === 'judge'
                         ? 'Jurado'

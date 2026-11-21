@@ -8,9 +8,12 @@ import {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   sendPasswordResetEmail,
+  updateProfile,
   signOut,
   onAuthStateChanged,
+  onIdTokenChanged,
 } from 'firebase/auth';
 
 const firebaseConfig = {
@@ -33,7 +36,10 @@ export {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   sendPasswordResetEmail,
+  updateProfile,
   signOut,
   onAuthStateChanged,
+  onIdTokenChanged,
 };

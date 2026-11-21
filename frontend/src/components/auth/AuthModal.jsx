@@ -63,7 +63,11 @@ export const AuthModal = ({ isOpen, onClose }) => {
       } else if (mode === 'register') {
         if (!fullName.trim()) throw new Error('Por favor ingresa tu nombre completo');
         await registerWithEmail(email, password, fullName);
-        onClose();
+        setPassword('');
+        setMode('login');
+        setSuccess(
+          'Cuenta creada. Revisa tu correo (o carpeta de spam) y verifica tu dirección antes de iniciar sesión.'
+        );
       } else if (mode === 'forgot') {
         await resetPassword(email);
         setSuccess('Enlace de recuperación enviado a tu correo electrónico.');
@@ -76,8 +80,17 @@ export const AuthModal = ({ isOpen, onClose }) => {
   };
 
   const handleDevRole = async (role) => {
-    await devLogin(role);
-    onClose();
+    setError('');
+    setSuccess('');
+    setIsSubmitting(true);
+    try {
+      await devLogin(role);
+      onClose();
+    } catch (err) {
+      setError(err.message || 'Error en el inicio de sesión Sandbox');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const modalContent = (
@@ -327,14 +340,16 @@ export const AuthModal = ({ isOpen, onClose }) => {
             <form onSubmit={handleSubmit} className="space-y-2.5">
               {mode === 'register' && (
                 <div>
-                  <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400 mb-1">
+                  <label htmlFor="auth-fullname" className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400 mb-1">
                     Nombre Completo
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input
+                      id="auth-fullname"
                       type="text"
                       required
+                      autoComplete="name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Ada Lovelace"
@@ -345,14 +360,16 @@ export const AuthModal = ({ isOpen, onClose }) => {
               )}
 
               <div>
-                <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400 mb-1">
+                <label htmlFor="auth-email" className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400 mb-1">
                   Correo Electrónico
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   <input
+                    id="auth-email"
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="usuario@ug.edu.ec"
@@ -364,7 +381,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
               {mode !== 'forgot' && (
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400">
+                    <label htmlFor="auth-password" className="block text-[11px] font-mono font-medium uppercase tracking-wider text-slate-400">
                       Contraseña
                     </label>
                     {mode === 'login' && (
@@ -384,9 +401,11 @@ export const AuthModal = ({ isOpen, onClose }) => {
                   <div className="relative">
                     <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input
+                      id="auth-password"
                       type={showPassword ? 'text' : 'password'}
                       required
                       minLength={6}
+                      autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"

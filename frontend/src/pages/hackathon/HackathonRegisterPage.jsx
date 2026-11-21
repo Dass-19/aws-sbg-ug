@@ -81,7 +81,7 @@ export default function HackathonRegisterPage() {
     setErrorMessage('');
     setSuccessMessage('');
     try {
-      const newTeam = await hackathonApi.createTeam(token, teamName.trim());
+      const newTeam = await hackathonApi.createTeam(teamName.trim(), token);
       setTeam(newTeam);
       setSuccessMessage(`¡Equipo "${newTeam.name}" creado con éxito! Comparte el código.`);
     } catch (err) {
@@ -98,7 +98,7 @@ export default function HackathonRegisterPage() {
     setErrorMessage('');
     setSuccessMessage('');
     try {
-      const joinedTeam = await hackathonApi.joinTeam(token, inviteCode.trim().toUpperCase());
+      const joinedTeam = await hackathonApi.joinTeam(inviteCode.trim().toUpperCase(), token);
       setTeam(joinedTeam);
       setSuccessMessage(`¡Te has unido exitosamente al equipo "${joinedTeam.name}"!`);
     } catch (err) {
@@ -132,9 +132,9 @@ export default function HackathonRegisterPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-4">
             <SectionHeader
               as="h1"
-              code={{ lang: 'bash', line: '$ sbg-teams register --multicloud --max-members 5' }}
+              code={{ lang: 'bash', line: '$ aws teams register --max-members 5' }}
               title="Inscripción y Gestión de Equipos"
-              subtitle="Arma tu escuadrón builder de 1 a 5 integrantes para el reto de [contenido retirado] [contenido retirado], con despliegue en arquitecturas Multi-Cloud habilitadas en AWS, Azure o GCP."
+              subtitle="Arma tu equipo de 1 a 5 integrantes para el Hackathon de Data Science & IA en AWS de la Universidad de Guayaquil."
               align="text-center md:text-left"
               maxWidth="max-w-2xl"
               className="mb-0"
@@ -288,14 +288,14 @@ export default function HackathonRegisterPage() {
 
                 <div className="space-y-3">
                   {team.members?.map((member, idx) => {
-                    const userData = member.user || member;
-                    const fullName = userData.full_name || userData.name || (userData.email ? userData.email.split('@')[0] : 'Participante');
-                    const email = userData.email || '';
+                    const userData = member.user;
+                    const fullName = userData?.full_name || 'Participante';
+                    const university = userData?.university || '';
                     const initial = (fullName || 'U')[0].toUpperCase();
                     const isLeader = team.leader_id
-                      ? userData.id === team.leader_id || member.id === team.leader_id || member.user_id === team.leader_id
+                      ? userData?.id === team.leader_id
                       : idx === 0;
-                    const isCheckedIn = Boolean(userData.checked_in ?? member.checked_in);
+                    const isCheckedIn = Boolean(userData?.checked_in);
 
                     return (
                       <div
@@ -318,11 +318,9 @@ export default function HackathonRegisterPage() {
                                 />
                               )}
                             </div>
-                            {email && (
-                              <span className="text-xs text-slate-500 font-mono block">
-                                {email}
-                              </span>
-                            )}
+                            <span className="text-xs text-slate-500 font-mono block">
+                              {university || (isLeader ? 'Líder de equipo' : 'Integrante')}
+                            </span>
                           </div>
                         </div>
 
@@ -486,7 +484,7 @@ export default function HackathonRegisterPage() {
                         maxLength={50}
                         value={teamName}
                         onChange={(e) => setTeamName(e.target.value)}
-                        placeholder="Ej: [contenido retirado] UG, [contenido retirado], Cloud Builders..."
+                        placeholder="Ej: Cloud Knights, Serverless UG, Data Builders..."
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0F47AD] focus:border-transparent text-sm placeholder:text-slate-400"
                         required
                       />
@@ -524,7 +522,7 @@ export default function HackathonRegisterPage() {
               <ul className="text-xs text-slate-600 space-y-2 list-disc list-inside">
                 <li>Los equipos deben estar compuestos por <strong>mínimo 1 y máximo 5 integrantes</strong>.</li>
                 <li>Cada participante solo puede pertenecer a un único equipo [contenido retirado]te el evento.</li>
-                <li>La arquitectura puede desplegarse en AWS, GCP, Azure o soluciones híbridas/locales con demo funcional.</li>
+                <li>La solución debe desplegarse exclusivamente en servicios de AWS, declarando en la entrega los servicios AWS y tecnologías empleadas.</li>
                 <li>El código de invitación es privado para tu equipo; compártelo solo con tus compañeros.</li>
               </ul>
             </div>

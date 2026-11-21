@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckSquare,
   Save,
   Send,
   Github,
   Video,
   Cloud,
+  Cpu,
   AlertCircle,
   CheckCircle2,
   Lock,
@@ -22,32 +22,14 @@ import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
+import {
+  AWS_SERVICES,
+  PROJECT_TECHNOLOGIES,
+  formatEventDateTime,
+  parseStackSelection,
+  serializeStackSelection,
+} from '@/data';
 
-const POPULAR_CLOUD_SERVICES = [
-  // AWS
-  'AWS Lambda',
-  'Amazon SageMaker',
-  'AWS Bedrock',
-  'Amazon DynamoDB',
-  'Amazon S3',
-  'AWS Location Service',
-  // GCP
-  'Google Vertex AI',
-  'BigQuery GIS',
-  'Google Cloud Run',
-  'Google Maps Platform',
-  // Azure
-  'Azure Machine Learning',
-  'Azure Functions',
-  'Azure Maps',
-  'Azure Cosmos DB',
-  // Open / Multi-Cloud
-  'Docker / K8s',
-  'PostGIS / GeoPandas',
-  'FastAPI Server',
-];
-
-// Validadores de formato de URLs
 const isValidUrl = (url) => {
   if (!url || typeof url !== 'string') return false;
   try {
@@ -78,14 +60,22 @@ const getVideoWarning = (url) => {
     if (parsed.hostname.includes('github.com')) {
       return 'Nota: Ingresaste un repo de GitHub. Se recomienda enlazar tu video en YouTube, Loom o Drive.';
     }
-  } catch {}
+  } catch {
+    // ignore invalid URL handled above
+  }
   return null;
 };
 
 export default function HackathonSubmissionPage() {
-  const { token, isAuthenticated } = useAuth();
+  const { userProfile, token, isAuthenticated } = useAuth();
+  const isOrganizer =
+    userProfile?.role === 'organizer' || userProfile?.role === 'admin';
 
   const [team, setTeam] = useState(null);
+  const [challenge, setChallenge] = useState(null);
+  const [challengeNotConfigured, setChallengeNotConfigured] = useState(false);
+  const [challengeLoadError, setChallengeLoadError] = useState('');
+  const [submissionLoadError, setSubmissionLoadError] = useState('');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -101,131 +91,209 @@ export default function HackathonSubmissionPage() {
   const [summary, setSummary] = useState('');
   const [repoUrl, setRepoUrl] = useState('');
   const [demoUrl, setDemoUrl] = useState('');
-  const [selectedServices, setSelectedServices] = useState([]);
-  const [customService, setCustomService] = useState('');
+  const [selectedAwsServices, setSelectedAwsServices] = useState([]);
+  const [customAwsService, setCustomAwsService] = useState('');
+  const [selectedTechnologies, setSelectedTechnologies] = useState([]);
+  const [customTechnology, setCustomTechnology] = useState('');
   const [submissionStatus, setSubmissionStatus] = useState('draft');
+  const [autoSubmitted, setAutoSubmitted] = useState(false);
   const [submittedAt, setSubmittedAt] = useState(null);
 
-  useEffect(() => {
-    async function loadData() {
-      if (!token) {
+  const loadData = useCallback(async () => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setChallengeNotConfigured(false);
+    setChallengeLoadError('');
+    setSubmissionLoadError('');
+
+    try {
+      const [teamResult, challengeResult] = await Promise.allSettled([
+        hackathonApi.getMyTeam(token),
+        hackathonApi.getChallenge(token),
+      ]);
+
+      if (challengeResult.status === 'fulfilled') {
+        setChallenge(challengeResult.value);
+      } else {
+        setChallenge(null);
+        const status = challengeResult.reason?.status;
+        if (status === 404) {
+          setChallengeNotConfigured(true);
+        } else {
+          setChallengeLoadError(
+            challengeResult.reason?.message || 'No se pudo verificar el estado y cierre del reto.'
+          );
+        }
+      }
+
+      if (teamResult.status !== 'fulfilled' || !teamResult.value) {
+        setTeam(null);
         setLoading(false);
         return;
       }
+      setTeam(teamResult.value);
+
       try {
-        try {
-          const teamData = await hackathonApi.getMyTeam(token);
-          setTeam(teamData);
-        } catch {
-          setTeam(null);
-          setLoading(false);
-          return;
-        }
+        const sub = await hackathonApi.getMySubmission(token);
+        if (sub) {
+          setProjectName(sub.project_name || '');
+          setSummary(sub.summary || '');
+          setRepoUrl(sub.repo_url || '');
+          setDemoUrl(sub.demo_url || '');
+          setSubmissionStatus(sub.status || 'draft');
+          setAutoSubmitted(Boolean(sub.auto_submitted));
+          setSubmittedAt(sub.submitted_at || null);
 
-        try {
-          const sub = await hackathonApi.getMySubmission(token);
-          if (sub) {
-            setProjectName(sub.project_name || '');
-            setSummary(sub.summary || '');
-            setRepoUrl(sub.repo_url || '');
-            setDemoUrl(sub.demo_url || '');
-            setSubmissionStatus(sub.status || 'draft');
-            setSubmittedAt(sub.submitted_at || null);
-
-            if (sub.cloud_services) {
-              const parsed = sub.cloud_services
-                .split(',')
-                .map((s) => s.trim())
-                .filter(Boolean);
-              setSelectedServices(parsed);
-            }
-          }
-        } catch {
-          // Estado inicial: sin entrega previa registrada
+          const { awsServices, technologies } = parseStackSelection(sub.cloud_services);
+          setSelectedAwsServices(awsServices);
+          setSelectedTechnologies(technologies);
         }
-      } catch (err) {
-        console.error('Error loading submission data:', err);
-      } finally {
-        setLoading(false);
+      } catch (subErr) {
+        if (subErr?.status !== 404) {
+          setSubmissionLoadError(
+            subErr?.message ||
+              'No se pudo cargar tu entrega actual. Recarga o reintenta para evitar sobrescribir datos.'
+          );
+        }
       }
+    } catch (err) {
+      console.error('Error loading submission data:', err);
+      setSubmissionLoadError('Error inesperado al cargar la entrega.');
+    } finally {
+      setLoading(false);
     }
-
-    loadData();
   }, [token]);
 
-  const toggleService = (srv) => {
-    setSelectedServices((prev) =>
-      prev.includes(srv) ? prev.filter((item) => item !== srv) : [...prev, srv]
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  useEffect(() => {
+    if (!confirmModalOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setConfirmModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [confirmModalOpen]);
+
+  const deadlineMs = challenge?.deadline_at
+    ? new Date(challenge.deadline_at).getTime()
+    : NaN;
+  const isPastDeadline = Number.isFinite(deadlineMs) && Date.now() > deadlineMs;
+  const isChallengeUnavailable =
+    challengeNotConfigured || Boolean(challengeLoadError) || !challenge;
+  const isReadOnly = (isPastDeadline && !isOrganizer) || isChallengeUnavailable;
+
+  const toggleItem = (setter, value) => {
+    if (isReadOnly) return;
+    setter((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
     );
   };
 
-  const addCustomService = (e) => {
-    e.preventDefault();
-    if (!customService.trim()) return;
-    if (!selectedServices.includes(customService.trim())) {
-      setSelectedServices((prev) => [...prev, customService.trim()]);
-    }
-    setCustomService('');
+  const addCustomItem = (value, setValue, setList) => {
+    if (isReadOnly) return;
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    setList((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    setValue('');
   };
 
-  const removeService = (srv) => {
-    setSelectedServices((prev) => prev.filter((item) => item !== srv));
+  const removeItem = (setter, value) => {
+    if (isReadOnly) return;
+    setter((prev) => prev.filter((item) => item !== value));
   };
 
-  // Validación de requerimientos obligatorios
+  // Validación de requerimientos obligatorios (5 requisitos)
   const isProjectNameValid = projectName.trim().length >= 3;
   const isSummaryValid = summary.trim().length >= 30;
   const isRepoValid = isValidGithubRepo(repoUrl);
-  const isServicesValid = selectedServices.length >= 1;
+  const isAwsValid = selectedAwsServices.length >= 1;
+  const isTechValid = selectedTechnologies.length >= 1;
   const isDemoValid = !demoUrl.trim() || isValidUrl(demoUrl);
 
   const requirementsMet = [
     isProjectNameValid,
     isSummaryValid,
     isRepoValid,
-    isServicesValid,
+    isAwsValid,
+    isTechValid,
   ].filter(Boolean).length;
-  const progressPercentage = Math.round((requirementsMet / 4) * 100);
+  const progressPercentage = Math.round((requirementsMet / 5) * 100);
 
   const demoWarning = getVideoWarning(demoUrl);
 
-  const handleSave = async (targetStatus = 'draft') => {
+  const getValidationError = (targetStatus) => {
+    if (targetStatus === 'draft') {
+      if (!projectName.trim()) {
+        return 'Para guardar un borrador, asigna al menos el Nombre del Proyecto.';
+      }
+      if (repoUrl.trim() && !isValidUrl(repoUrl)) {
+        return 'La URL del repositorio debe ser válida (ej: https://github.com/...)';
+      }
+      return null;
+    }
+
+    if (!isProjectNameValid) {
+      return 'El nombre del proyecto es obligatorio (mínimo 3 caracteres).';
+    }
+    if (!isSummaryValid) {
+      return 'El resumen ejecutivo debe explicar tu solución y arquitectura AWS (mínimo 30 caracteres).';
+    }
+    if (!isRepoValid) {
+      return 'Debes ingresar una URL válida de repositorio en GitHub (ej: https://github.com/usuario/proyecto).';
+    }
+    if (!isAwsValid) {
+      return 'Debes seleccionar al menos un servicio de AWS utilizado en tu despliegue.';
+    }
+    if (!isTechValid) {
+      return 'Debes seleccionar al menos una tecnología o librería utilizada en tu solución.';
+    }
+    if (!isDemoValid) {
+      return 'La URL del video o demo debe ser una URL válida.';
+    }
+    return null;
+  };
+
+  const handleOpenConfirmSubmit = () => {
+    if (isReadOnly) return;
+    setErrorMessage('');
+    setSuccessMessage('');
+    setSubmitAttempted(true);
+    const validationErr = getValidationError('submitted');
+    if (validationErr) {
+      setErrorMessage(validationErr);
+      return;
+    }
+    setConfirmModalOpen(true);
+  };
+
+  const handleSave = async (requestedStatus = 'draft') => {
+    if (isReadOnly) {
+      setConfirmModalOpen(false);
+      return;
+    }
+    const targetStatus =
+      submissionStatus === 'submitted' ? 'submitted' : requestedStatus;
+
     setErrorMessage('');
     setSuccessMessage('');
 
-    if (targetStatus === 'draft') {
-      if (!projectName.trim()) {
-        setErrorMessage('Para guardar un borrador, asigna al menos el Nombre del Proyecto.');
-        return;
-      }
-      if (repoUrl.trim() && !isValidUrl(repoUrl)) {
-        setErrorMessage('La URL del repositorio debe ser válida (ej: https://github.com/...)');
-        return;
-      }
-    } else {
-      // Envío de entrega definitiva
+    if (targetStatus !== 'draft') {
       setSubmitAttempted(true);
+    }
 
-      if (!isProjectNameValid) {
-        setErrorMessage('El nombre del proyecto es obligatorio (mínimo 3 caracteres).');
-        return;
-      }
-      if (!isSummaryValid) {
-        setErrorMessage('El resumen ejecutivo debe explicar tu modelo y arquitectura (mínimo 30 caracteres).');
-        return;
-      }
-      if (!isRepoValid) {
-        setErrorMessage('Debes ingresar una URL válida de repositorio en GitHub (ej: https://github.com/usuario/proyecto).');
-        return;
-      }
-      if (!isServicesValid) {
-        setErrorMessage('Debes seleccionar al menos un servicio Cloud utilizado en tu solución.');
-        return;
-      }
-      if (!isDemoValid) {
-        setErrorMessage('La URL del video o demo debe ser una URL válida.');
-        return;
-      }
+    const validationErr = getValidationError(targetStatus);
+    if (validationErr) {
+      setConfirmModalOpen(false);
+      setErrorMessage(validationErr);
+      return;
     }
 
     setSubmitting(true);
@@ -237,29 +305,61 @@ export default function HackathonSubmissionPage() {
         repo_url: repoUrl.trim(),
         demo_url: demoUrl.trim() || null,
         architecture_url: repoUrl.trim(),
-        cloud_services: selectedServices.join(', '),
+        cloud_services: serializeStackSelection(selectedAwsServices, selectedTechnologies),
         status: targetStatus,
       };
 
       const result = await hackathonApi.saveSubmission(payload, token);
       setSubmissionStatus(result.status);
+      setAutoSubmitted(Boolean(result.auto_submitted));
       setSubmittedAt(result.submitted_at);
       setConfirmModalOpen(false);
 
       if (targetStatus === 'submitted') {
-        setSuccessMessage('¡Proyecto enviado oficialmente! Los jurados evaluarán tu modelo de trayectorias X → Y.');
+        setSuccessMessage(
+          submissionStatus === 'submitted'
+            ? 'Entrega oficial actualizada correctamente.'
+            : '¡Proyecto enviado oficialmente! Los jurados evaluarán tu solución desplegada en AWS.'
+        );
       } else {
         setSuccessMessage('Borrador guardado correctamente. Puedes seguir editándolo antes del cierre.');
       }
     } catch (err) {
+      setConfirmModalOpen(false);
       setErrorMessage(err.message || 'Error al guardar la entrega.');
     } finally {
       setSubmitting(false);
     }
   };
 
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+        <div className="relative bg-white rounded-3xl border border-amber-200 p-8 shadow-sm space-y-4 overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
+          <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900] mx-auto">
+            <Lock className="w-6 h-6" />
+          </div>
+          <h1 className="text-xl font-bold text-slate-900">Inicia sesión para entregar tu proyecto</h1>
+          <p className="text-sm text-slate-600">
+            Debes autenticarte e integrar un equipo para registrar o actualizar la entrega oficial en AWS.
+          </p>
+          <Link
+            to={ROUTES.HACKATHON.REGISTER}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-semibold transition-all"
+          >
+            <span>Ir a Inscripción &amp; Equipos</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative bg-transparent text-slate-800 overflow-hidden pb-16">
+      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#42b4ff]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+
       {/* Header Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
         <div
@@ -271,15 +371,14 @@ export default function HackathonSubmissionPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-4">
             <SectionHeader
               as="h1"
-              code={{ lang: 'bash', line: '$ git push origin main && deploy --cloud=multicloud' }}
-              title="Entrega de Solución & Arquitectura"
-              subtitle="Registra el repositorio de código, video pitch y detalles de tu solución predictiva [contenido retirado] ([contenido retirado]), con despliegue en arquitecturas Multi-Cloud (AWS, Azure o GCP)."
+              code={{ lang: 'bash', line: '$ git push origin main && aws deploy --prod' }}
+              title="Entrega de Solución & Arquitectura AWS"
+              subtitle="Registra el repositorio en GitHub, video demo, servicios de AWS utilizados y tecnologías de tu solución para el Hackathon de Data Science & IA en AWS."
               align="text-center md:text-left"
               maxWidth="max-w-2xl"
               className="mb-0"
             />
 
-            {/* Team Info Card on the right */}
             {team && (
               <div className="shrink-0 w-full sm:w-auto min-w-[260px] bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
                 <div className="flex items-center gap-3">
@@ -297,9 +396,12 @@ export default function HackathonSubmissionPage() {
                 </div>
 
                 <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-xs">
-                  {submissionStatus === 'submitted' && submittedAt ? (
-                    <span className="font-mono text-slate-600">
-                      Enviado el: <span className="font-medium text-slate-800">{new Date(submittedAt).toLocaleString()}</span>
+                  {submissionStatus === 'submitted' ? (
+                    <span className="font-mono text-emerald-700 font-medium">
+                      {autoSubmitted ? 'Autoentregada al cierre' : 'Enviado el'}:{' '}
+                      <span className="text-slate-800">
+                        {formatEventDateTime(submittedAt) || '—'}
+                      </span>
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-amber-700 font-medium">
@@ -315,7 +417,6 @@ export default function HackathonSubmissionPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        {/* Loading */}
         {loading && (
           <div className="text-center py-16">
             <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
@@ -323,7 +424,6 @@ export default function HackathonSubmissionPage() {
           </div>
         )}
 
-        {/* No Team State */}
         {!loading && !team && (
           <div className="max-w-2xl mx-auto p-8 rounded-3xl bg-white border border-amber-200 text-center space-y-4 shadow-sm relative overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
@@ -344,7 +444,6 @@ export default function HackathonSubmissionPage() {
           </div>
         )}
 
-        {/* Formulario de entrega */}
         {!loading && team && (
           <div
             ref={contentRef}
@@ -352,21 +451,92 @@ export default function HackathonSubmissionPage() {
               contentInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            {/* Alerts */}
+            {/* Status banners */}
+            {submissionStatus === 'submitted' && (
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <span className="font-semibold">
+                    {autoSubmitted
+                      ? `Autoentregada al cierre (${formatEventDateTime(submittedAt) || 'cierre oficial'})`
+                      : `Entrega enviada el ${formatEventDateTime(submittedAt) || '—'}`}
+                  </span>
+                </div>
+                {!isReadOnly && (
+                  <span className="text-xs font-mono text-emerald-800">
+                    Editable hasta que inicie la calificación o cierre el plazo
+                  </span>
+                )}
+              </div>
+            )}
+
+            {submissionLoadError ? (
+              <div className="p-6 rounded-2xl bg-red-50 border border-red-200 text-red-900 space-y-3">
+                <div className="flex items-start gap-2.5 text-sm">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold">No se pudo cargar la entrega del equipo</p>
+                    <p className="text-xs text-red-800 mt-0.5">{submissionLoadError}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadData}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  Reintentar
+                </button>
+              </div>
+            ) : (
+              <>
+            {challengeNotConfigured && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-2">
+                <Lock className="w-5 h-5 text-[#ff9900] shrink-0" />
+                <span className="font-medium">
+                  Reto aún no configurado. Las entregas se habilitarán cuando la organización publique el evento oficial.
+                </span>
+              </div>
+            )}
+
+            {challengeLoadError && (
+              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                  <span className="font-medium">{challengeLoadError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadData}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-bold text-red-700 hover:bg-red-100 shrink-0 cursor-pointer"
+                >
+                  Reintentar
+                </button>
+              </div>
+            )}
+
+            {isPastDeadline && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-2">
+                <Lock className="w-5 h-5 text-[#ff9900] shrink-0" />
+                <span className="font-medium">
+                  El plazo de entregas cerró el {formatEventDateTime(challenge?.deadline_at)}. El formulario está en solo lectura.
+                </span>
+              </div>
+            )}
+
             {errorMessage && (
-              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center gap-2 animate-in fade-in">
+              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center gap-2">
                 <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
                 <span className="font-medium">{errorMessage}</span>
               </div>
             )}
             {successMessage && (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2 animate-in fade-in">
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span className="font-medium">{successMessage}</span>
               </div>
             )}
 
-            {/* Horizontal Progress Bar with N and /N */}
+            {/* Progress Bar (5 requirements) */}
             <div className="w-full pb-2">
               <div className="flex items-center gap-2.5 sm:gap-3 w-full">
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-700 uppercase tracking-wider shrink-0">
@@ -374,7 +544,7 @@ export default function HackathonSubmissionPage() {
                 </span>
                 <span
                   className={`text-xs sm:text-sm font-mono font-black shrink-0 ${
-                    requirementsMet === 4 ? 'text-emerald-600' : 'text-[#0F47AD]'
+                    requirementsMet === 5 ? 'text-emerald-600' : 'text-[#0F47AD]'
                   }`}
                 >
                   {requirementsMet}
@@ -385,17 +555,17 @@ export default function HackathonSubmissionPage() {
                   aria-valuenow={progressPercentage}
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  title={`Requisitos completados: ${requirementsMet} / 4 (${progressPercentage}%)`}
+                  title={`Requisitos completados: ${requirementsMet} / 5 (${progressPercentage}%)`}
                 >
                   <div
                     className={`h-full transition-all duration-500 rounded-full ${
-                      requirementsMet === 4 ? 'bg-emerald-500' : 'bg-[#0F47AD]'
+                      requirementsMet === 5 ? 'bg-emerald-500' : 'bg-[#0F47AD]'
                     }`}
                     style={{ width: `${progressPercentage}%` }}
                   />
                 </div>
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-400 shrink-0">
-                  / 4
+                  / 5
                 </span>
               </div>
             </div>
@@ -403,7 +573,6 @@ export default function HackathonSubmissionPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Columna Izquierda: Información del Proyecto */}
               <div className="space-y-6 flex flex-col">
-                {/* 1. Project Title */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
@@ -417,9 +586,10 @@ export default function HackathonSubmissionPage() {
                   <input
                     type="text"
                     value={projectName}
+                    disabled={isReadOnly || submitting}
                     onChange={(e) => setProjectName(e.target.value)}
-                    placeholder="Ej: [contenido retirado] AI — Modelo Predictivo de [contenido retirado]"
-                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none focus:ring-2 shadow-2xs ${
+                    placeholder="Ej: CloudML Predictor — Arquitectura Serverless en AWS"
+                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       submitAttempted && !isProjectNameValid
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
                         : 'border-slate-300 focus:ring-[#0F47AD]'
@@ -434,11 +604,10 @@ export default function HackathonSubmissionPage() {
                   )}
                 </div>
 
-                {/* 2. Summary / Pitch */}
                 <div className="flex-1 flex flex-col">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      2. Resumen Ejecutivo & Enfoque Predictivo *
+                      2. Resumen Ejecutivo &amp; Arquitectura *
                       {isSummaryValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                     </label>
                     <span
@@ -452,9 +621,10 @@ export default function HackathonSubmissionPage() {
                   <textarea
                     rows={6}
                     value={summary}
+                    disabled={isReadOnly || submitting}
                     onChange={(e) => setSummary(e.target.value)}
-                    placeholder="Explica cómo tu solución recibe las coordenadas X, qué análisis vial o de grafos realiza y cómo calcula la probabilidad del punto o cuadrante Y..."
-                    className={`w-full flex-1 min-h-[140px] px-4 py-3 rounded-xl border bg-white text-sm leading-relaxed transition-all focus:outline-none focus:ring-2 shadow-2xs ${
+                    placeholder="Describe el problema abordado, el modelo o flujo de datos construido y cómo se despliega exclusivamente sobre AWS..."
+                    className={`w-full flex-1 min-h-[140px] px-4 py-3 rounded-xl border bg-white text-sm leading-relaxed transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       submitAttempted && !isSummaryValid
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
                         : 'border-slate-300 focus:ring-[#0F47AD]'
@@ -464,7 +634,7 @@ export default function HackathonSubmissionPage() {
                   {submitAttempted && !isSummaryValid && (
                     <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1">
                       <AlertCircle className="w-3.5 h-3.5" />
-                      El resumen debe contener al menos 30 caracteres detallando el modelo.
+                      El resumen debe contener al menos 30 caracteres detallando la solución.
                     </p>
                   )}
                 </div>
@@ -472,7 +642,6 @@ export default function HackathonSubmissionPage() {
 
               {/* Columna Derecha: Repositorio y Video Demo */}
               <div className="space-y-6 flex flex-col">
-                {/* 3. GitHub Repo URL */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
@@ -495,9 +664,10 @@ export default function HackathonSubmissionPage() {
                   <input
                     type="url"
                     value={repoUrl}
+                    disabled={isReadOnly || submitting}
                     onChange={(e) => setRepoUrl(e.target.value)}
-                    placeholder="https://github.com/usuario/[contenido retirado]-hackathon"
-                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm font-mono transition-all focus:outline-none focus:ring-2 shadow-2xs ${
+                    placeholder="https://github.com/usuario/hackathon-aws-solution"
+                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm font-mono transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       submitAttempted && !isRepoValid
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
                         : repoUrl && !isRepoValid
@@ -520,7 +690,6 @@ export default function HackathonSubmissionPage() {
                   )}
                 </div>
 
-                {/* 4. Demo Video URL */}
                 <div className="flex-1 flex flex-col">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
@@ -543,9 +712,10 @@ export default function HackathonSubmissionPage() {
                   <input
                     type="url"
                     value={demoUrl}
+                    disabled={isReadOnly || submitting}
                     onChange={(e) => setDemoUrl(e.target.value)}
                     placeholder="https://youtu.be/... o https://www.loom.com/share/..."
-                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm font-mono transition-all focus:outline-none focus:ring-2 shadow-2xs ${
+                    className={`w-full px-4 py-3 rounded-xl border bg-white text-sm font-mono transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       demoWarning ? 'border-amber-300 focus:ring-amber-400' : 'border-slate-300 focus:ring-[#0F47AD]'
                     }`}
                   />
@@ -558,133 +728,273 @@ export default function HackathonSubmissionPage() {
                 </div>
               </div>
 
-              {/* 5. Cloud Services Chips (Fila Completa) */}
+              {/* 5. Servicios de AWS Utilizados (Despliegue Exclusivo en AWS) */}
               <div className="md:col-span-2 pt-6 border-t border-slate-200">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <Cloud className="w-4 h-4 text-[#0F47AD]" />
-                    5. Servicios Cloud & Tecnologías Utilizadas (AWS / GCP / Azure) *
-                    {isServicesValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                    <Cloud className="w-4 h-4 text-[#ff9900]" />
+                    5. Servicios de AWS Utilizados (Despliegue Exclusivo en AWS) *
+                    {isAwsValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                   </label>
                   <span
                     className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
-                      selectedServices.length > 0
-                        ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
+                      selectedAwsServices.length > 0
+                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
                         : 'bg-slate-100 text-slate-500'
                     }`}
                   >
-                    {selectedServices.length} seleccionados
+                    {selectedAwsServices.length} seleccionados
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 mb-3">
-                  Selecciona o agrega los servicios que conforman tu arquitectura predictiva multi-cloud:
+                  La solución debe desplegarse únicamente sobre servicios de AWS. Indica qué servicios de AWS componen tu arquitectura:
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {POPULAR_CLOUD_SERVICES.map((srv) => {
-                    const isSelected = selectedServices.includes(srv);
+                  {AWS_SERVICES.map((srv) => {
+                    const isSelected = selectedAwsServices.includes(srv);
                     return (
                       <button
                         type="button"
                         key={srv}
-                        onClick={() => toggleService(srv)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                        disabled={isReadOnly || submitting}
+                        onClick={() => toggleItem(setSelectedAwsServices, srv)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                           isSelected
-                            ? 'bg-[#0F47AD] text-white shadow-xs font-semibold ring-2 ring-[#0F47AD]/20'
+                            ? 'bg-[#08265E] text-white shadow-xs font-semibold ring-2 ring-[#08265E]/20'
                             : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
                         }`}
                       >
-                        {isSelected && <Check className="w-3.5 h-3.5" />}
-                        {!isSelected && <span className="text-slate-400">+</span>}
+                        {isSelected ? <Check className="w-3.5 h-3.5" /> : <span className="text-slate-400">+</span>}
                         {srv}
                       </button>
                     );
                   })}
 
-                  {/* Chips de servicios personalizados agregados por el usuario */}
-                  {selectedServices
-                    .filter((s) => !POPULAR_CLOUD_SERVICES.includes(s))
+                  {selectedAwsServices
+                    .filter((s) => !AWS_SERVICES.includes(s))
                     .map((customSrv) => (
                       <span
                         key={customSrv}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F47AD] text-white shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#08265E] text-white shadow-xs"
                       >
                         <Check className="w-3.5 h-3.5" />
                         {customSrv}
-                        <button
-                          type="button"
-                          onClick={() => removeService(customSrv)}
-                          className="ml-1 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
-                          title="Quitar servicio"
-                        >
-                          <X className="w-3 h-3" />
-                        </button>
+                        {!isReadOnly && (
+                          <button
+                            type="button"
+                            onClick={() => removeItem(setSelectedAwsServices, customSrv)}
+                            className="ml-1 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
+                            title="Quitar servicio AWS"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
                       </span>
                     ))}
                 </div>
 
-                {submitAttempted && !isServicesValid && (
+                {submitAttempted && !isAwsValid && (
                   <p className="text-xs text-red-600 mb-3 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5" />
-                    Debes seleccionar al menos un servicio Cloud utilizado en tu solución.
+                    Debes seleccionar al menos un servicio de AWS utilizado en tu despliegue.
                   </p>
                 )}
 
-                {/* Add Custom Service Input */}
-                <div className="flex gap-2 max-w-xl">
-                  <input
-                    type="text"
-                    value={customService}
-                    onChange={(e) => setCustomService(e.target.value)}
-                    placeholder="Otro servicio o librería (ej: Azure Maps, LangChain, GeoJSON...)"
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        addCustomService(e);
-                      }
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={addCustomService}
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95"
+                {!isReadOnly && (
+                  <div className="flex gap-2 max-w-xl">
+                    <input
+                      type="text"
+                      value={customAwsService}
+                      disabled={submitting}
+                      onChange={(e) => setCustomAwsService(e.target.value)}
+                      placeholder="Otro servicio de AWS (ej: Amazon Kinesis, AWS Step Functions...)"
+                      className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices);
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices)}
+                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95"
+                    >
+                      Agregar
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 6. Tecnologías y Librerías Utilizadas */}
+              <div className="md:col-span-2 pt-6 border-t border-slate-200">
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <Cpu className="w-4 h-4 text-[#0F47AD]" />
+                    6. Tecnologías y Librerías Utilizadas *
+                    {isTechValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                  </label>
+                  <span
+                    className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
+                      selectedTechnologies.length > 0
+                        ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
+                        : 'bg-slate-100 text-slate-500'
+                    }`}
                   >
-                    Agregar
-                  </button>
+                    {selectedTechnologies.length} seleccionadas
+                  </span>
                 </div>
+                <p className="text-xs text-slate-500 mb-3">
+                  Indica los lenguajes, frameworks, motores de ML y librerías usadas en el desarrollo del proyecto:
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {PROJECT_TECHNOLOGIES.map((tech) => {
+                    const isSelected = selectedTechnologies.includes(tech);
+                    return (
+                      <button
+                        type="button"
+                        key={tech}
+                        disabled={isReadOnly || submitting}
+                        onClick={() => toggleItem(setSelectedTechnologies, tech)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                          isSelected
+                            ? 'bg-[#0F47AD] text-white shadow-xs font-semibold ring-2 ring-[#0F47AD]/20'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
+                        }`}
+                      >
+                        {isSelected ? <Check className="w-3.5 h-3.5" /> : <span className="text-slate-400">+</span>}
+                        {tech}
+                      </button>
+                    );
+                  })}
+
+                  {selectedTechnologies
+                    .filter((t) => !PROJECT_TECHNOLOGIES.includes(t))
+                    .map((customTech) => (
+                      <span
+                        key={customTech}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F47AD] text-white shadow-xs"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {customTech}
+                        {!isReadOnly && (
+                          <button
+                            type="button"
+                            onClick={() => removeItem(setSelectedTechnologies, customTech)}
+                            className="ml-1 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
+                            title="Quitar tecnología"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                </div>
+
+                {submitAttempted && !isTechValid && (
+                  <p className="text-xs text-red-600 mb-3 flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5" />
+                    Debes seleccionar al menos una tecnología o librería utilizada.
+                  </p>
+                )}
+
+                {!isReadOnly && (
+                  <div className="flex gap-2 max-w-xl">
+                    <input
+                      type="text"
+                      value={customTechnology}
+                      disabled={submitting}
+                      onChange={(e) => setCustomTechnology(e.target.value)}
+                      placeholder="Otra tecnología o librería (ej: XGBoost, HuggingFace, Tailwind CSS...)"
+                      className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies);
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies)}
+                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95"
+                    >
+                      Agregar
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={() => handleSave('draft')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-xs transition-all cursor-pointer"
-              >
-                <Save className="w-4 h-4 text-slate-500" />
-                Guardar como Borrador
-              </button>
+            {/* Action Buttons + Error right beside action button */}
+            {!isReadOnly && (
+              <div className="pt-6 border-t border-slate-200 space-y-3">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  {submissionStatus !== 'submitted' ? (
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => handleSave('draft')}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-xs transition-all cursor-pointer"
+                    >
+                      <Save className="w-4 h-4 text-slate-500" />
+                      Guardar como Borrador
+                    </button>
+                  ) : (
+                    <span className="text-xs font-mono text-slate-500">
+                      Entrega oficial registrada (no puede volver a borrador).
+                    </span>
+                  )}
 
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={() => setConfirmModalOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                Enviar Entrega Final
-              </button>
-            </div>
+                  <div className="w-full sm:w-auto flex flex-col sm:items-end gap-2">
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() =>
+                        submissionStatus === 'submitted'
+                          ? handleSave('submitted')
+                          : handleOpenConfirmSubmit()
+                      }
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                    >
+                      <Send className="w-4 h-4" />
+                      {submissionStatus === 'submitted'
+                        ? 'Actualizar entrega'
+                        : 'Enviar Entrega Final'}
+                    </button>
+
+                    {errorMessage && (
+                      <p
+                        role="alert"
+                        className="text-xs text-red-700 font-medium flex items-center gap-1.5"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                        <span>{errorMessage}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+              </>
+            )}
           </div>
         )}
       </div>
 
-      {/* Confirmation Modal for Final Submit */}
-      {confirmModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+      {/* Confirmation Modal for Initial Final Submit */}
+      {confirmModalOpen && !isReadOnly && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-submit-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+        >
           <div className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-xl border border-slate-200 overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-1 bg-[#16a34a]" />
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0F47AD] border border-blue-200 flex items-center justify-center mx-auto">
@@ -692,9 +1002,9 @@ export default function HackathonSubmissionPage() {
             </div>
 
             <div className="text-center space-y-2">
-              <h3 className="text-xl font-bold text-slate-900">¿Confirmar Entrega Oficial?</h3>
+              <h3 id="confirm-submit-title" className="text-xl font-bold text-slate-900">¿Confirmar Entrega Oficial?</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Tu proyecto quedará disponible para la ronda de evaluación y el jurado podrá analizar tu repositorio y video pitch.
+                Tu entrega pasará a estado oficial y no podrá volver a borrador. Podrás actualizarla antes del cierre mientras ningún jurado la haya calificado.
               </p>
             </div>
 

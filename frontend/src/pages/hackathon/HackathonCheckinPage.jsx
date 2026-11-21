@@ -42,11 +42,26 @@ export default function HackathonCheckinPage() {
   const { ref: contentRef, isInView: contentInView } = useInView({ threshold: 0.1 });
 
   const html5QrCodeRef = useRef(null);
+  const processingRef = useRef(false);
+  const tokenRef = useRef(token);
+  const cooldownTimerRef = useRef(null);
   const scannerContainerId = 'qr-reader-container';
+
+  useEffect(() => {
+    tokenRef.current = token;
+  }, [token]);
+
+  const clearCooldownTimer = () => {
+    if (cooldownTimerRef.current) {
+      clearTimeout(cooldownTimerRef.current);
+      cooldownTimerRef.current = null;
+    }
+  };
 
   // Procesamiento de decodificación QR
   const handleScanSuccess = async (decodedText) => {
-    if (processing) return;
+    if (processingRef.current) return;
+    processingRef.current = true;
     setProcessing(true);
     setErrorMessage('');
 
@@ -56,7 +71,7 @@ export default function HackathonCheckinPage() {
     }
 
     try {
-      const result = await hackathonApi.scanCheckin(hash, token);
+      const result = await hackathonApi.scanCheckin(hash, tokenRef.current);
       setLastCheckinResult(result);
       if (result.success && !result.already_checked_in) {
         setRecentCheckins((prev) => [result, ...prev.slice(0, 9)]);
@@ -65,8 +80,11 @@ export default function HackathonCheckinPage() {
       setErrorMessage(err.message || 'Código QR no válido o participante no encontrado.');
       setLastCheckinResult(null);
     } finally {
-      setTimeout(() => {
+      clearCooldownTimer();
+      cooldownTimerRef.current = setTimeout(() => {
+        processingRef.current = false;
         setProcessing(false);
+        cooldownTimerRef.current = null;
       }, 2000);
     }
   };
@@ -94,6 +112,9 @@ export default function HackathonCheckinPage() {
   };
 
   const stopScanner = async () => {
+    clearCooldownTimer();
+    processingRef.current = false;
+    setProcessing(false);
     if (html5QrCodeRef.current && scannerActive) {
       try {
         await html5QrCodeRef.current.stop();
@@ -107,6 +128,7 @@ export default function HackathonCheckinPage() {
 
   useEffect(() => {
     return () => {
+      clearCooldownTimer();
       if (html5QrCodeRef.current && html5QrCodeRef.current.isScanning) {
         html5QrCodeRef.current.stop().catch(() => {});
       }
@@ -130,10 +152,12 @@ export default function HackathonCheckinPage() {
   };
 
   const handleManualCheckin = async (user) => {
+    if (processingRef.current) return;
+    processingRef.current = true;
     setProcessing(true);
     setErrorMessage('');
     try {
-      const result = await hackathonApi.scanCheckin(user.qr_code_hash, token);
+      const result = await hackathonApi.scanCheckin(user.qr_code_hash, tokenRef.current);
       setLastCheckinResult(result);
       if (result.success && !result.already_checked_in) {
         setRecentCheckins((prev) => [result, ...prev.slice(0, 9)]);
@@ -144,6 +168,7 @@ export default function HackathonCheckinPage() {
     } catch (err) {
       setErrorMessage(err.message || 'Error al acreditar participante.');
     } finally {
+      processingRef.current = false;
       setProcessing(false);
     }
   };

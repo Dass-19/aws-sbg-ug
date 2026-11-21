@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ShieldAlert, X } from 'lucide-react';
 import { Sidebar, MobileHeader } from './Sidebar';
 import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
@@ -11,6 +13,23 @@ import { useModal } from '@hooks/useModal';
 export default function AppLayout({ children }) {
   useDocumentTitle();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const incomingToast = location.state?.toast;
+    if (!incomingToast) return;
+
+    setToast(incomingToast);
+    navigate(location.pathname + location.search, { replace: true, state: {} });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(() => setToast(null), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   const handleCloseDrawer = () => {
     setMobileDrawerOpen(false);
@@ -33,6 +52,39 @@ export default function AppLayout({ children }) {
 
       {/* SkipLink for keyboard accessibility */}
       <SkipLink />
+
+      {/* Global Floating Toast */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="fixed top-5 right-5 z-[100] max-w-sm w-[calc(100vw-2.5rem)] rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-3 duration-200"
+        >
+          <div className="h-1 bg-[#ff9900]" />
+          <div className="p-4 flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
+              <ShieldAlert className="w-5 h-5" />
+            </div>
+            <div className="flex-1 min-w-0 text-xs sm:text-sm">
+              <p className="font-bold text-slate-900 leading-snug">
+                {toast.title || 'Acceso restringido'}
+              </p>
+              <p className="text-slate-600 mt-0.5 leading-relaxed">
+                {toast.message}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Cerrar notificación"
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Top Header */}
       <MobileHeader

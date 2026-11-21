@@ -20,16 +20,36 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
   useModal({ isOpen, onClose });
 
   useEffect(() => {
+    let active = true;
     if (propTeamName) {
       setTeamName(propTeamName);
-    } else if (isOpen && token) {
+      return () => {
+        active = false;
+      };
+    }
+
+    if (!token) {
+      setTeamName('');
+      return () => {
+        active = false;
+      };
+    }
+
+    if (isOpen) {
+      setTeamName('');
       hackathonApi.getMyTeam(token)
         .then((team) => {
-          if (team?.name) setTeamName(team.name);
+          if (active) setTeamName(team?.name || '');
         })
-        .catch(() => {});
+        .catch(() => {
+          if (active) setTeamName('');
+        });
     }
-  }, [isOpen, token, propTeamName]);
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, token, propTeamName, userProfile?.id]);
 
   if (!isOpen || !userProfile) return null;
 

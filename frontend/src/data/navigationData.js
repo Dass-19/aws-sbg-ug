@@ -14,6 +14,7 @@ import {
   HelpCircle,
   UserCheck,
   Mail,
+  ClipboardCheck,
 } from 'lucide-react';
 import { ROUTES } from '@constants';
 
@@ -139,6 +140,13 @@ export const NAV_MODULES = [
         path: ROUTES.HACKATHON.EVALUATION,
         icon: Award,
         roleRequired: 'judge',
+      },
+      {
+        id: 'nav-hackathon-judges',
+        label: 'Estado de Jurados',
+        path: ROUTES.HACKATHON.JUDGES,
+        icon: ClipboardCheck,
+        roleRequired: 'organizer',
       },
       {
         id: 'nav-hackathon-checkin',

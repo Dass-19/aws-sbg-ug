@@ -13,3 +13,4 @@ export * from './stepsData';
 export * from './teamData';
 export * from './awsIconsData';
 export * from './ecosystemData';
+export * from './hackathonData';

@@ -1,25 +1,55 @@
 /**
  * Hackathon API Client connecting to FastAPI backend.
  */
+import { auth } from './firebase';
+
 // En AWS la SPA y la API comparten origen (CloudFront enruta /api/* a la Lambda), asi que
 // el build de produccion usa rutas relativas si no se define VITE_API_BASE_URL.
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
-async function fetchWithAuth(endpoint, options = {}, token = null) {
+async function resolveBearerToken(token, forceRefresh = false) {
+  if (!token) return null;
+  if (typeof token === 'string' && token.startsWith('dev:')) return token;
+  if (auth?.currentUser) {
+    try {
+      return await auth.currentUser.getIdToken(forceRefresh);
+    } catch {
+      return token;
+    }
+  }
+  return token;
+}
+
+async function fetchWithAuth(endpoint, options = {}, token = null, retriedAuth = false) {
+  const { headers: customHeaders, ...fetchOptions } = options;
   const headers = {
     'Content-Type': 'application/json',
-    ...(options.headers || {}),
+    ...(customHeaders || {}),
   };
 
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+  const activeToken = await resolveBearerToken(token, false);
+  if (activeToken) {
+    headers['Authorization'] = `Bearer ${activeToken}`;
   }
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
+    ...fetchOptions,
     headers,
   });
+
+  if (
+    response.status === 401 &&
+    !retriedAuth &&
+    token &&
+    !String(token).startsWith('dev:') &&
+    auth?.currentUser
+  ) {
+    const refreshed = await resolveBearerToken(token, true);
+    if (refreshed && refreshed !== activeToken) {
+      return fetchWithAuth(endpoint, options, refreshed, true);
+    }
+  }
 
   if (!response.ok) {
     let errorDetail = 'Error en la petición al servidor';
@@ -29,7 +59,9 @@ async function fetchWithAuth(endpoint, options = {}, token = null) {
     } catch {
       // use default
     }
-    throw new Error(errorDetail);
+    const error = new Error(errorDetail);
+    error.status = response.status;
+    throw error;
   }
 
   return response.json();
@@ -58,9 +90,16 @@ export const hackathonApi = {
   scanCheckin: (qr_hash, token) => fetchWithAuth('/api/v1/checkin/scan', { method: 'POST', body: JSON.stringify({ qr_hash }) }, token),
   searchParticipants: (query, token) => fetchWithAuth(`/api/v1/checkin/search?q=${encodeURIComponent(query)}`, { method: 'GET' }, token),
 
-  // Evaluations (Judges)
+  // Evaluations (Judges & Organizers)
   getStats: (token) => fetchWithAuth('/api/v1/evaluations/stats', { method: 'GET' }, token),
-  getCriteria: () => fetchWithAuth('/api/v1/evaluations/criteria', { method: 'GET' }),
-  submitScore: (data, token) => fetchWithAuth('/api/v1/evaluations/score', { method: 'POST', body: JSON.stringify(data) }, token),
+  getCriteria: (token) => fetchWithAuth('/api/v1/evaluations/criteria', { method: 'GET' }, token),
+  submitScoresBatch: (submissionId, data, token) =>
+    fetchWithAuth(
+      `/api/v1/evaluations/submissions/${submissionId}/scores`,
+      { method: 'PUT', body: JSON.stringify(data) },
+      token
+    ),
   getPodium: (token) => fetchWithAuth('/api/v1/evaluations/podium', { method: 'GET' }, token),
+  getJudgesStatus: (token) =>
+    fetchWithAuth('/api/v1/evaluations/judges/status', { method: 'GET' }, token),
 };

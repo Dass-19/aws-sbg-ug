@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
+import { RoleRoute } from '@/components/auth';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/ui';
 import { ROUTES, SPANISH_REDIRECTS } from '@constants';
@@ -27,6 +28,7 @@ const HackathonRegisterPage = lazy(() => import('@/pages/hackathon/HackathonRegi
 const HackathonChallengePage = lazy(() => import('@/pages/hackathon/HackathonChallengePage'));
 const HackathonSubmissionPage = lazy(() => import('@/pages/hackathon/HackathonSubmissionPage'));
 const HackathonEvaluationPage = lazy(() => import('@/pages/hackathon/HackathonEvaluationPage'));
+const HackathonJudgesStatusPage = lazy(() => import('@/pages/hackathon/HackathonJudgesStatusPage'));
 const HackathonCheckinPage = lazy(() => import('@/pages/hackathon/HackathonCheckinPage'));
 const HackathonStagePage = lazy(() => import('@/pages/hackathon/HackathonStagePage'));
 
@@ -67,8 +69,30 @@ export default function App() {
                     <Route path={ROUTES.HACKATHON.REGISTER} element={<HackathonRegisterPage />} />
                     <Route path={ROUTES.HACKATHON.CHALLENGE} element={<HackathonChallengePage />} />
                     <Route path={ROUTES.HACKATHON.SUBMISSION} element={<HackathonSubmissionPage />} />
-                    <Route path={ROUTES.HACKATHON.EVALUATION} element={<HackathonEvaluationPage />} />
-                    <Route path={ROUTES.HACKATHON.CHECKIN} element={<HackathonCheckinPage />} />
+                    <Route
+                      path={ROUTES.HACKATHON.EVALUATION}
+                      element={
+                        <RoleRoute requiredRole="judge">
+                          <HackathonEvaluationPage />
+                        </RoleRoute>
+                      }
+                    />
+                    <Route
+                      path={ROUTES.HACKATHON.JUDGES}
+                      element={
+                        <RoleRoute requiredRole="organizer">
+                          <HackathonJudgesStatusPage />
+                        </RoleRoute>
+                      }
+                    />
+                    <Route
+                      path={ROUTES.HACKATHON.CHECKIN}
+                      element={
+                        <RoleRoute requiredRole="organizer">
+                          <HackathonCheckinPage />
+                        </RoleRoute>
+                      }
+                    />
 
                     {/* Redirecciones de rutas canónicas */}
                     {SPANISH_REDIRECTS.map(({ from, to }) => (
@@ -83,7 +107,14 @@ export default function App() {
             />
 
             {/* Modo proyección Stage Premiación */}
-            <Route path={ROUTES.HACKATHON.STAGE} element={<HackathonStagePage />} />
+            <Route
+              path={ROUTES.HACKATHON.STAGE}
+              element={
+                <RoleRoute requiredRole="organizer">
+                  <HackathonStagePage />
+                </RoleRoute>
+              }
+            />
 
             {/* Vista 404 independiente */}
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -10,6 +10,7 @@ import {
   Video,
   FileImage,
   Cloud,
+  Cpu,
   Users,
   ShieldAlert,
   ArrowRight,
@@ -19,11 +20,13 @@ import {
   X,
   FileCode,
   Clock,
+  ClipboardCheck,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { useInView } from '@/hooks/useInView';
+import { parseStackSelection } from '@/data';
 
 export default function HackathonEvaluationPage() {
   const { userProfile, token, isAuthenticated, devLogin } = useAuth();
@@ -33,6 +36,11 @@ export default function HackathonEvaluationPage() {
   const [podium, setPodium] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadErrors, setLoadErrors] = useState({
+    criteria: '',
+    submissions: '',
+    podium: '',
+  });
   const [activeTab, setActiveTab] = useState('submissions'); // 'submissions' | 'podium'
 
   const { ref: headerRef, isInView: headerInView } = useInView({ threshold: 0.1 });
@@ -46,104 +54,184 @@ export default function HackathonEvaluationPage() {
   const [evalSuccess, setEvalSuccess] = useState('');
   const [evalError, setEvalError] = useState('');
 
+  const closeTimerRef = useRef(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
   const isJudgeOrOrganizer =
     userProfile?.role === 'judge' ||
     userProfile?.role === 'organizer' ||
     userProfile?.role === 'admin';
+  const isOrganizer =
+    userProfile?.role === 'organizer' || userProfile?.role === 'admin';
 
-  useEffect(() => {
-    async function loadData() {
-      if (!token || !isJudgeOrOrganizer) {
-        setLoading(false);
-        return;
-      }
-      setLoading(true);
-      try {
-        const [critData, subsData, podData, statsData] = await Promise.allSettled([
-          hackathonApi.getCriteria(),
-          hackathonApi.listSubmissions(token),
-          hackathonApi.getPodium(token),
-          hackathonApi.getStats(token),
-        ]);
-        if (critData.status === 'fulfilled') setCriteria(critData.value);
-        if (subsData.status === 'fulfilled') setSubmissions(subsData.value);
-        if (podData.status === 'fulfilled') setPodium(podData.value);
-        if (statsData.status === 'fulfilled') setStats(statsData.value);
-      } catch (err) {
-        console.warn('Evaluation data load error:', err);
-      } finally {
-        setLoading(false);
-      }
+  const loadData = useCallback(async () => {
+    if (!token || !isJudgeOrOrganizer) {
+      setLoading(false);
+      return;
     }
-    loadData();
+    setLoading(true);
+    try {
+      const [critData, subsData, podData, statsData] = await Promise.allSettled([
+        hackathonApi.getCriteria(token),
+        hackathonApi.listSubmissions(token),
+        hackathonApi.getPodium(token),
+        hackathonApi.getStats(token),
+      ]);
+      if (!isMountedRef.current) return;
+
+      if (critData.status === 'fulfilled') setCriteria(critData.value);
+      if (subsData.status === 'fulfilled') setSubmissions(subsData.value);
+      if (podData.status === 'fulfilled') setPodium(podData.value);
+      if (statsData.status === 'fulfilled') setStats(statsData.value);
+
+      setLoadErrors({
+        criteria:
+          critData.status === 'rejected'
+            ? critData.reason?.message || 'No se pudo cargar la rúbrica de evaluación.'
+            : '',
+        submissions:
+          subsData.status === 'rejected'
+            ? subsData.reason?.message || 'No se pudieron cargar las entregas oficiales.'
+            : '',
+        podium:
+          podData.status === 'rejected'
+            ? podData.reason?.message || 'No se pudo cargar el podio.'
+            : '',
+      });
+    } catch (err) {
+      console.warn('Evaluation data load error:', err);
+      if (isMountedRef.current) {
+        setLoadErrors({
+          criteria: 'Error al cargar datos de evaluación.',
+          submissions: err?.message || 'Error al cargar entregas.',
+          podium: err?.message || 'Error al cargar el podio.',
+        });
+      }
+    } finally {
+      if (isMountedRef.current) setLoading(false);
+    }
   }, [token, isJudgeOrOrganizer]);
 
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const closeEvaluationModal = useCallback(() => {
+    clearCloseTimer();
+    setSelectedSubmission(null);
+  }, [clearCloseTimer]);
+
+  useEffect(() => {
+    if (!selectedSubmission) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeEvaluationModal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedSubmission, closeEvaluationModal]);
+
   const openEvaluationModal = (sub) => {
+    clearCloseTimer();
     setSelectedSubmission(sub);
     setEvalSuccess('');
     setEvalError('');
     setFeedback('');
-    const initialScores = {};
-    criteria.forEach((c) => {
-      initialScores[c.id] = 8.0;
-    });
-    setScores(initialScores);
+    setScores({});
   };
 
+  const scoredCount = criteria.filter(
+    (c) => Number.isInteger(scores[c.id]) && scores[c.id] >= 1 && scores[c.id] <= 10
+  ).length;
+  const allCriteriaScored = criteria.length > 0 && scoredCount === criteria.length;
+
   const calculateWeightedTotal = () => {
-    let total = 0;
+    const totalWeight = criteria.reduce((sum, c) => sum + Number(c.weight || 0), 0);
+    if (totalWeight <= 0) return '0.00';
+    let weightedSum = 0;
     criteria.forEach((c) => {
-      const s = scores[c.id] || 0;
-      total += s * c.weight;
+      const s = scores[c.id] ?? 0;
+      weightedSum += s * Number(c.weight || 0);
     });
-    return total.toFixed(2);
+    return (weightedSum / totalWeight).toFixed(2);
   };
 
   const handleScoreChange = (criterionId, val) => {
+    const parsed = parseInt(val, 10);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 10) return;
     setScores((prev) => ({
       ...prev,
-      [criterionId]: parseFloat(val),
+      [criterionId]: parsed,
     }));
   };
 
   const handleSaveEvaluation = async (e) => {
     e.preventDefault();
-    if (!selectedSubmission) return;
+    if (!selectedSubmission || !allCriteriaScored) return;
 
+    const savedSubmissionId = selectedSubmission.id;
+    clearCloseTimer();
     setEvalSaving(true);
     setEvalError('');
     setEvalSuccess('');
 
     try {
-      await Promise.all(
-        criteria.map((c) =>
-          hackathonApi.submitScore(
-            {
-              submission_id: selectedSubmission.id,
-              criterion_id: c.id,
-              score: scores[c.id] || 5.0,
-              feedback: feedback.trim() || undefined,
-            },
-            token
-          )
-        )
+      await hackathonApi.submitScoresBatch(
+        savedSubmissionId,
+        {
+          scores: criteria.map((c) => ({
+            criterion_id: c.id,
+            score: scores[c.id],
+            feedback: feedback.trim() || null,
+          })),
+        },
+        token
       );
 
-      setEvalSuccess('¡Calificación guardada exitosamente!');
+      if (!isMountedRef.current) return;
+      setEvalSuccess('¡Calificación completa guardada exitosamente!');
       const [updatedPodium, updatedStats] = await Promise.allSettled([
         hackathonApi.getPodium(token),
         hackathonApi.getStats(token),
       ]);
+      if (!isMountedRef.current) return;
       if (updatedPodium.status === 'fulfilled') setPodium(updatedPodium.value);
       if (updatedStats.status === 'fulfilled') setStats(updatedStats.value);
 
-      setTimeout(() => {
-        setSelectedSubmission(null);
+      closeTimerRef.current = setTimeout(() => {
+        closeTimerRef.current = null;
+        if (!isMountedRef.current) return;
+        setSelectedSubmission((curr) =>
+          curr?.id === savedSubmissionId ? null : curr
+        );
       }, 1200);
     } catch (err) {
-      setEvalError(err.message || 'Error al guardar la calificación');
+      if (isMountedRef.current) {
+        setEvalError(err.message || 'Error al guardar la calificación');
+      }
     } finally {
-      setEvalSaving(false);
+      if (isMountedRef.current) {
+        setEvalSaving(false);
+      }
     }
   };
 
@@ -167,18 +255,25 @@ export default function HackathonEvaluationPage() {
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-slate-500">
                 <span className="text-[#0F47AD] font-semibold">python</span>
-                <span>def evaluate_geospatial_model(submission: Project) -&gt; Score:</span>
+                <span>def evaluate_rubric(project: Submission) -&gt; Score:</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 Evaluación &amp; Rúbrica de Jurados
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Panel oficial para la calificación técnica y ponderada del reto de [contenido retirado] [contenido retirado]: evalúa precisión analítica, solidez en arquitectura Multi-Cloud (AWS, Azure o GCP) y pitch ante el jurado.
+                Panel oficial para la calificación técnica y ponderada del Hackathon de Data Science &amp; IA en AWS: evalúa innovación, arquitectura cloud, impacto y pitch ante el jurado.
               </p>
             </div>
 
-            {isJudgeOrOrganizer && (
-              <div className="flex flex-wrap items-center gap-3 shrink-0 md:pt-4">
+            {isOrganizer && (
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 md:pt-4">
+                <Link
+                  to={ROUTES.HACKATHON.JUDGES}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-[0.98]"
+                >
+                  <ClipboardCheck className="w-4 h-4 text-[#0F47AD]" />
+                  <span>Estado de Jurados</span>
+                </Link>
                 <Link
                   to={ROUTES.HACKATHON.STAGE}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#0F47AD]/25 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
@@ -351,13 +446,42 @@ export default function HackathonEvaluationPage() {
             {/* SUBMISSIONS TAB */}
             {!loading && activeTab === 'submissions' && (
               <div className="space-y-6">
-                {submissions.length === 0 ? (
+                {loadErrors.criteria && (
+                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <ShieldAlert className="w-4 h-4 text-[#ff9900] shrink-0" />
+                      <span>{loadErrors.criteria}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={loadData}
+                      className="px-3 py-1 rounded-lg bg-white border border-amber-200 font-bold text-amber-900 hover:bg-amber-100 shrink-0 cursor-pointer"
+                    >
+                      Reintentar
+                    </button>
+                  </div>
+                )}
+
+                {loadErrors.submissions ? (
+                  <div className="p-10 text-center rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm space-y-3 shadow-sm">
+                    <p className="font-semibold">{loadErrors.submissions}</p>
+                    <button
+                      type="button"
+                      onClick={loadData}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Reintentar
+                    </button>
+                  </div>
+                ) : submissions.length === 0 ? (
                   <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500 text-sm shadow-sm">
                     No hay entregas oficiales enviadas aún.
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {submissions.map((sub) => (
+                    {submissions.map((sub) => {
+                      const { awsServices, technologies } = parseStackSelection(sub.cloud_services);
+                      return (
                       <div
                         key={sub.id}
                         className="relative bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
@@ -365,9 +489,17 @@ export default function HackathonEvaluationPage() {
                         <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
                         <div className="space-y-3">
                           <div className="space-y-1">
-                            <span className="text-xs font-mono font-bold text-[#0F47AD] uppercase tracking-wider block">
-                              {sub.team?.name || 'Equipo'}
-                            </span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-mono font-bold text-[#0F47AD] uppercase tracking-wider truncate">
+                                {sub.team?.name || 'Equipo'}
+                              </span>
+                              {sub.auto_submitted && (
+                                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                  <Clock className="w-2.5 h-2.5" />
+                                  Autoentregada
+                                </span>
+                              )}
+                            </div>
                             <h3 className="text-lg font-bold text-slate-900 leading-snug">
                               {sub.project_name}
                             </h3>
@@ -377,21 +509,30 @@ export default function HackathonEvaluationPage() {
                             {sub.summary}
                           </p>
 
-                          {/* Cloud Services */}
-                          {sub.cloud_services && (
+                          {/* AWS Services & Technologies */}
+                          {(awsServices.length > 0 || technologies.length > 0) && (
                             <div className="flex flex-wrap gap-1.5 pt-1">
-                              {sub.cloud_services.split(',').slice(0, 3).map((srv, sIdx) => (
+                              {awsServices.slice(0, 3).map((srv, sIdx) => (
                                 <span
-                                  key={sIdx}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-100 font-medium"
+                                  key={`aws-${sIdx}`}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
                                 >
-                                  <Cloud className="w-2.5 h-2.5" />
-                                  {srv.trim()}
+                                  <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
+                                  {srv}
                                 </span>
                               ))}
-                              {sub.cloud_services.split(',').length > 3 && (
+                              {technologies.slice(0, 2).map((tech, tIdx) => (
+                                <span
+                                  key={`tech-${tIdx}`}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-100 font-medium"
+                                >
+                                  <Cpu className="w-2.5 h-2.5" />
+                                  {tech}
+                                </span>
+                              ))}
+                              {awsServices.length + technologies.length > 5 && (
                                 <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-500 font-medium">
-                                  +{sub.cloud_services.split(',').length - 3}
+                                  +{awsServices.length + technologies.length - 5}
                                 </span>
                               )}
                             </div>
@@ -446,7 +587,8 @@ export default function HackathonEvaluationPage() {
                           </button>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -455,7 +597,18 @@ export default function HackathonEvaluationPage() {
             {/* PODIUM TAB */}
             {!loading && activeTab === 'podium' && (
               <div className="space-y-4 max-w-4xl mx-auto">
-                {podium.length === 0 ? (
+                {loadErrors.podium ? (
+                  <div className="p-10 text-center rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm space-y-3 shadow-sm">
+                    <p className="font-semibold">{loadErrors.podium}</p>
+                    <button
+                      type="button"
+                      onClick={loadData}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Reintentar
+                    </button>
+                  </div>
+                ) : podium.length === 0 ? (
                   <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500 text-sm shadow-sm">
                     Aún no se han consolidado calificaciones para generar el podio.
                   </div>
@@ -489,7 +642,7 @@ export default function HackathonEvaluationPage() {
                             </span>
 
                             <div className="min-w-0">
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <h4 className="text-base font-bold text-slate-900 truncate">
                                   {rankItem.project_name}
                                 </h4>
@@ -501,6 +654,17 @@ export default function HackathonEvaluationPage() {
                                 )}
                                 {rankItem.rank === 3 && (
                                   <Star className="w-4 h-4 text-amber-700 shrink-0" />
+                                )}
+                                {rankItem.tied_with_previous && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-50 text-[#0F47AD] border border-blue-200">
+                                    Empate
+                                  </span>
+                                )}
+                                {rankItem.auto_submitted && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                    <Clock className="w-2.5 h-2.5" />
+                                    Autoentregada
+                                  </span>
                                 )}
                               </div>
                               <p className="text-xs text-slate-500">
@@ -514,8 +678,10 @@ export default function HackathonEvaluationPage() {
                               {rankItem.final_score.toFixed(2)}
                               <span className="text-xs font-normal text-slate-400"> / 10</span>
                             </span>
-                            <span className="text-[11px] font-mono text-slate-400">
-                              {rankItem.scores_count} {rankItem.scores_count === 1 ? 'evaluación' : 'evaluaciones'}
+                            <span className="text-[11px] font-mono text-slate-500">
+                              {rankItem.judges_complete}{' '}
+                              {rankItem.judges_complete === 1 ? 'jurado completo' : 'jurados completos'}
+                              {rankItem.judges_partial > 0 ? ` · ${rankItem.judges_partial} parcial` : ''}
                             </span>
                           </div>
                         </div>
@@ -531,7 +697,12 @@ export default function HackathonEvaluationPage() {
 
       {/* EVALUATION MODAL (COMPACT 2-COLUMN, NEVER OVERFLOWS SCREEN) */}
       {selectedSubmission && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="eval-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-hidden"
+        >
           <div className="relative bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Top gradient line */}
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0F47AD] via-[#0284c7] to-[#ff9900]" />
@@ -539,17 +710,23 @@ export default function HackathonEvaluationPage() {
             {/* Pinned Modal Header */}
             <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-4 bg-white shrink-0">
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] font-mono font-bold text-[#0F47AD] uppercase tracking-wider">
                     {selectedSubmission.team?.name || 'Equipo'}
                   </span>
                   {selectedSubmission.cloud_services && (
-                    <span className="hidden sm:inline-flex text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                      Multi-Cloud
+                    <span className="hidden sm:inline-flex text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                      AWS Cloud
+                    </span>
+                  )}
+                  {selectedSubmission.auto_submitted && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                      <Clock className="w-2.5 h-2.5" />
+                      Autoentregada
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">
+                <h3 id="eval-modal-title" className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">
                   {selectedSubmission.project_name}
                 </h3>
               </div>
@@ -563,7 +740,8 @@ export default function HackathonEvaluationPage() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedSubmission(null)}
+                  onClick={closeEvaluationModal}
+                  aria-label="Cerrar modal de evaluación"
                   className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
                   title="Cerrar modal"
                 >
@@ -575,12 +753,13 @@ export default function HackathonEvaluationPage() {
             {/* Scrollable Modal Content */}
             <form onSubmit={handleSaveEvaluation} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
               {/* Deliverables & Quick Summary Strip */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <div className="text-slate-600 line-clamp-1 max-w-xl">
-                  <strong className="text-slate-900 font-semibold">Resumen: </strong>
-                  {selectedSubmission.summary}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-slate-600 line-clamp-2 max-w-xl">
+                    <strong className="text-slate-900 font-semibold">Resumen: </strong>
+                    {selectedSubmission.summary}
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
                   {selectedSubmission.repo_url && (
                     <a
                       href={selectedSubmission.repo_url}
@@ -615,6 +794,32 @@ export default function HackathonEvaluationPage() {
                     </a>
                   )}
                 </div>
+                </div>
+                {selectedSubmission.cloud_services && (() => {
+                  const { awsServices, technologies } = parseStackSelection(selectedSubmission.cloud_services);
+                  return (awsServices.length > 0 || technologies.length > 0) ? (
+                    <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/70">
+                      {awsServices.map((srv, idx) => (
+                        <span
+                          key={`m-aws-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
+                        >
+                          <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
+                          {srv}
+                        </span>
+                      ))}
+                      {technologies.map((tech, idx) => (
+                        <span
+                          key={`m-tech-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-100 font-medium"
+                        >
+                          <Cpu className="w-2.5 h-2.5" />
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null;
+                })()}
               </div>
 
               {/* Alerts */}
@@ -643,13 +848,29 @@ export default function HackathonEvaluationPage() {
                   </span>
                 </div>
 
+                {criteria.length === 0 && (
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
+                    <span>{loadErrors.criteria || 'No hay criterios de rúbrica cargados para evaluar.'}</span>
+                    <button
+                      type="button"
+                      onClick={loadData}
+                      className="px-3 py-1 rounded-lg bg-white border border-amber-200 font-bold text-amber-900 hover:bg-amber-100 shrink-0 cursor-pointer"
+                    >
+                      Reintentar
+                    </button>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {criteria.map((c) => {
-                    const currentScore = scores[c.id] || 7.0;
+                    const currentScore = scores[c.id];
+                    const isScored = Number.isInteger(currentScore);
                     return (
                       <div
                         key={c.id}
-                        className="p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:border-blue-200 transition-all flex flex-col justify-between gap-2.5"
+                        className={`p-3 sm:p-3.5 rounded-xl bg-white border shadow-2xs transition-all flex flex-col justify-between gap-2.5 ${
+                          isScored ? 'border-blue-200' : 'border-slate-200/90'
+                        }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
@@ -660,8 +881,14 @@ export default function HackathonEvaluationPage() {
                               <span className="text-[10px] font-mono text-slate-400">
                                 Peso: {Math.round(c.weight * 100)}%
                               </span>
-                              <span className="px-2 py-0.5 rounded-md font-mono font-bold text-xs bg-[#0F47AD] text-white">
-                                {currentScore.toFixed(1)}
+                              <span
+                                className={`px-2 py-0.5 rounded-md font-mono font-bold text-xs ${
+                                  isScored
+                                    ? 'bg-[#0F47AD] text-white'
+                                    : 'bg-slate-100 text-slate-500 border border-slate-200'
+                                }`}
+                              >
+                                {isScored ? `${currentScore} / 10` : 'Pendiente'}
                               </span>
                             </div>
                           </div>
@@ -670,21 +897,25 @@ export default function HackathonEvaluationPage() {
                           </p>
                         </div>
 
-                        <div className="space-y-1">
-                          <input
-                            type="range"
-                            min="1"
-                            max="10"
-                            step="0.5"
-                            value={currentScore}
-                            onChange={(e) => handleScoreChange(c.id, e.target.value)}
-                            className="w-full accent-[#0F47AD] cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                          />
-                          <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                            <span>1.0</span>
-                            <span className="text-[#0F47AD] font-bold">{currentScore.toFixed(1)}</span>
-                            <span>10.0</span>
-                          </div>
+                        <div className="grid grid-cols-10 gap-1" role="group" aria-label={`Puntaje para ${c.name}`}>
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
+                            const selected = currentScore === num;
+                            return (
+                              <button
+                                key={num}
+                                type="button"
+                                onClick={() => handleScoreChange(c.id, num)}
+                                aria-pressed={selected}
+                                className={`h-7 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer border ${
+                                  selected
+                                    ? 'bg-[#0F47AD] border-[#0F47AD] text-white shadow-2xs scale-[1.03]'
+                                    : 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700 hover:border-blue-300'
+                                }`}
+                              >
+                                {num}
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
                     );
@@ -703,7 +934,7 @@ export default function HackathonEvaluationPage() {
                   rows={2}
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
-                  placeholder="Retroalimentación técnica sobre el modelo de predicción, fuentes de datos y escalabilidad..."
+                  placeholder="Retroalimentación técnica sobre el modelo, arquitectura AWS y escalabilidad..."
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] transition-all resize-none"
                 />
               </div>
@@ -711,22 +942,35 @@ export default function HackathonEvaluationPage() {
               {/* Pinned Modal Footer */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
                 <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-500">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>Total Ponderado: <strong className="text-slate-900 font-bold">{calculateWeightedTotal()} / 10.0</strong></span>
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      allCriteriaScored ? 'bg-emerald-500' : 'bg-amber-500'
+                    }`}
+                  />
+                  {allCriteriaScored ? (
+                    <span>
+                      Total Ponderado: <strong className="text-slate-900 font-bold">{calculateWeightedTotal()} / 10.0</strong>
+                    </span>
+                  ) : (
+                    <span>
+                      Progreso: <strong className="text-slate-900 font-bold">{scoredCount}/{criteria.length}</strong> criterios puntuados
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2.5 ml-auto">
                   <button
                     type="button"
-                    onClick={() => setSelectedSubmission(null)}
+                    onClick={closeEvaluationModal}
                     className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer transition-colors"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    disabled={evalSaving}
-                    className="px-5 py-2 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-2 active:scale-[0.98] disabled:opacity-50"
+                    disabled={evalSaving || !allCriteriaScored}
+                    title={!allCriteriaScored ? 'Califica todos los criterios (1-10) para guardar' : undefined}
+                    className="px-5 py-2 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {evalSaving ? (
                       <>
