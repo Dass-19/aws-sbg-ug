@@ -416,8 +416,8 @@ class PlatformStack(cdk.Stack):
             zone = route53.HostedZone.from_hosted_zone_attributes(
                 self, "Zone", hosted_zone_id=cfg.hosted_zone_id, zone_name=cfg.hosted_zone_name)
             target = route53.RecordTarget.from_alias(route53_targets.CloudFrontTarget(distribution))
-            route53.ARecord(self, "AliasA", zone=zone, record_name=cfg.domain_name, target=target)
-            route53.AaaaRecord(self, "AliasAAAA", zone=zone, record_name=cfg.domain_name, target=target)
+            route53.ARecord(self, "AliasA", zone=zone, record_name=cfg.domain_name, target=target, delete_existing=True)
+            route53.AaaaRecord(self, "AliasAAAA", zone=zone, record_name=cfg.domain_name, target=target, delete_existing=True)
 
         # ------------------------------------------------------------------ SPA -> S3
         # El stack compila el frontend y lo publica: sin esto el bucket queda vacio tras crear

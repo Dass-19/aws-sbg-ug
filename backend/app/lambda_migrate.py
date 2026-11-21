@@ -1,8 +1,12 @@
-"""Funcion Lambda de migraciones Alembic (ADR-009).
+"""Funcion Lambda de migraciones Alembic y tareas operativas en VPC (ADR-009).
 
-Se invoca desde el workflow de despliegue (aws lambda invoke) porque la base
-vive en subredes aisladas y el runner de GitHub no la alcanza.
-Evento: {"action": "upgrade" | "current" | "load_challenge", "revision": "head"}.
+Se invoca desde el workflow de despliegue o por CLI (aws lambda invoke) porque la base
+vive en subredes aisladas y no es accesible desde fuera de la VPC.
+Evento:
+  - {"action": "upgrade" | "current", "revision": "head"}
+  - {"action": "load_challenge", "dry_run": false}
+  - {"action": "set_role", "email": "...", "role": "participant|judge|organizer|admin"}
+  - {"action": "set_disabled", "email": "...", "disabled": true|false}
 """
 import json
 import os
@@ -12,9 +16,11 @@ from app import lambda_bootstrap  # noqa: F401  (define DATABASE_URL)
 from alembic import command
 from alembic.config import Config
 from pydantic import ValidationError
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, func
 from sqlalchemy.orm import sessionmaker
 
+from app.cli import VALID_ROLES
+from app.models.user import User
 from app.services.challenge_content import load_challenge_content
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -63,6 +69,60 @@ def handler(event, context):
             "sha256": result["sha256"],
             "lengths": result["lengths"],
         }
+
+    if action == "set_role":
+        email = str(event.get("email") or "").strip().lower()
+        role = str(event.get("role") or "").strip().lower()
+        if not email:
+            raise ValueError("Falta 'email' para action='set_role'.")
+        if role not in VALID_ROLES:
+            raise ValueError(f"Rol inválido '{role}'. Permitidos: {', '.join(VALID_ROLES)}.")
+
+        engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+        Session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+        try:
+            with Session() as db:
+                user = db.query(User).filter(func.lower(User.email) == email).first()
+                if not user:
+                    raise ValueError(f"Usuario '{email}' no encontrado en la base de datos.")
+                old_role = user.role
+                user.role = role
+                db.commit()
+                return {
+                    "status": "ok",
+                    "action": action,
+                    "user_id": str(user.id),
+                    "email": user.email,
+                    "old_role": old_role,
+                    "role": user.role,
+                }
+        finally:
+            engine.dispose()
+
+    if action == "set_disabled":
+        email = str(event.get("email") or "").strip().lower()
+        if not email or "disabled" not in event:
+            raise ValueError("Se requieren 'email' y 'disabled' (bool) para action='set_disabled'.")
+        disabled = bool(event["disabled"])
+
+        engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+        Session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+        try:
+            with Session() as db:
+                user = db.query(User).filter(func.lower(User.email) == email).first()
+                if not user:
+                    raise ValueError(f"Usuario '{email}' no encontrado en la base de datos.")
+                user.disabled = disabled
+                db.commit()
+                return {
+                    "status": "ok",
+                    "action": action,
+                    "user_id": str(user.id),
+                    "email": user.email,
+                    "disabled": user.disabled,
+                }
+        finally:
+            engine.dispose()
 
     cfg = Config(str(_ROOT / "alembic.ini"))
     cfg.set_main_option("script_location", str(_ROOT / "alembic"))
