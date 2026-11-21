@@ -182,7 +182,7 @@ class PlatformStack(cdk.Stack):
                 file="Dockerfile.lambda",
                 platform=ecr_assets.Platform.LINUX_AMD64,
                 cmd=cmd,
-                exclude=["tests", "**/__pycache__", ".env", ".env.*", ".pytest_cache"],
+                exclude=["tests", "**/__pycache__", ".env", ".env.*", ".pytest_cache", "content/*.local.*"],
             )
 
         # Mismo origen que la SPA => CORS solo para origenes extra (Vercel en transicion, localhost).
@@ -227,6 +227,11 @@ class PlatformStack(cdk.Stack):
             provisioned_concurrent_executions=cfg.provisioned_concurrency or None,
         )
 
+        challenge_content_secret_name = f"{PREFIX}/challenge-content"
+        challenge_content = secretsmanager.Secret.from_secret_name_v2(
+            self, "ChallengeContent", challenge_content_secret_name
+        )
+
         migrate_fn = lambda_.DockerImageFunction(
             self,
             "MigrateFunction",
@@ -238,11 +243,12 @@ class PlatformStack(cdk.Stack):
             timeout=cdk.Duration.minutes(5),
             vpc=vpc,
             vpc_subnets=app_subnets,
-            environment=common_env,
+            environment={**common_env, "CHALLENGE_SECRET_NAME": challenge_content_secret_name},
             log_group=logs.LogGroup(self, "MigrateLogs", log_group_name=f"/aws/lambda/{MIGRATE_FUNCTION_NAME}",
                                     retention=logs.RetentionDays.THREE_MONTHS,
                                     removal_policy=cdk.RemovalPolicy.DESTROY),
         )
+        challenge_content.grant_read(migrate_fn)
 
         for fn in (api_fn, migrate_fn):
             db_secret.grant_read(fn)
