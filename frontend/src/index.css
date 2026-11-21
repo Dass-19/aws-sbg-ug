@@ -541,3 +541,109 @@
     animation: none !important;
   }
 }
+
+/* =========================================
+   HACKATHON DISCOVER MOTION & UI PRIMITIVES
+   ========================================= */
+@keyframes hackathonFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hackathonDashFlow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hackathon-fade-up {
+    animation: hackathonFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--stagger-delay, 0ms);
+  }
+
+  .hackathon-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--stagger-delay, 0ms);
+  }
+
+  .hackathon-reveal[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hackathon-roadmap-line {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 153, 0, 0.78) 0 8px,
+      transparent 8px 16px
+    );
+    background-size: 32px 2px;
+    animation: hackathonDashFlow 2.6s linear infinite;
+  }
+}
+
+.hackathon-roadmap-line {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 153, 0, 0.78) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+/* Native snap carousel track */
+.hackathon-carousel-track {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+.hackathon-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hackathon-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Native <details> FAQ accordion with progressive height animation */
+.hackathon-faq-summary {
+  list-style: none;
+}
+.hackathon-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.hackathon-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.hackathon-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hackathon-faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+    transition-behavior: allow-discrete;
+  }
+}
