@@ -3,6 +3,8 @@
 # ☁️ AWS Student Builder Group — Universidad de Guayaquil
 ### Portal Comunitario & Plataforma de Gestión de Hackathon
 
+[![Live](https://img.shields.io/badge/Producción-aws--sbg--ug.tech-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](https://aws-sbg-ug.tech)
+[![DASS-AOS](https://img.shields.io/badge/Desarrollado_con-DASS--AOS-537195?style=flat-square)](https://github.com/Dass-19/dass-aos)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16--Alpine-336791?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -13,9 +15,11 @@
 
 </div>
 
-Portal web oficial y plataforma integral del **AWS Student Builder Group at Universidad de Guayaquil** (Facultad de Ciencias Matemáticas y Físicas). 
+Portal web oficial y plataforma integral del **AWS Student Builder Group at Universidad de Guayaquil** (Facultad de Ciencias Matemáticas y Físicas) — en producción en **[aws-sbg-ug.tech](https://aws-sbg-ug.tech)**.
 
-Esta plataforma centraliza la presencia comunitaria (beneficios estudiantiles de AWS Educate y GitHub Student Pack, eventos, certificaciones y badges) y provee el sistema integral de gestión para el **Hackathon Universitario 2027**: registro individual/equipos (hasta 5 miembros con código de invitación único de 6 caracteres), reto técnico con desbloqueo sincronizado, entrega de proyectos con guardado automático, acreditación presencial por escáner de cámara QR, rúbrica ponderada para jurados y pantalla de proyección en auditorio (*Stage Mode*) con podio y fuegos artificiales interactivos.
+Esta plataforma centraliza la presencia comunitaria (beneficios estudiantiles de AWS Educate y GitHub Student Pack, eventos, certificaciones y badges) y provee el sistema integral de gestión para el **Hackathon de Data Science & IA en AWS 2027** (abierto a estudiantes y profesionales):
+- **Cronograma**: inscripciones de equipos del **18 dic al 17 ene**, revelación del reto el **martes 19 ene**, **3 días de desarrollo virtual** en AWS hasta el **jueves 21 ene**, y jornada presencial el **sábado 23 ene** (`08:00 – 16:30 GMT-5`) en la FCMF · UG con check-in QR, inauguración, charlas simultáneas (2 tracks), ronda oficial de pitches y premiación.
+- **Módulos**: registro individual/equipos (1 a 5 miembros con código de invitación único de 6 caracteres), reto técnico con desbloqueo sincronizado (enunciado secreto protegido en BD / Secrets Manager), entrega de proyectos AWS-only con 6 requisitos, solo lectura tras cierre/calificación y auto-submit, acreditación presencial por escáner de cámara QR + búsqueda manual + listado de registrados paginado, rúbrica ponderada de 4 criterios para jurados, panel de estado de jurados paginado y pantalla de proyección en auditorio (*Stage Mode*) con podio interactivo.
 
 ---
 
@@ -43,8 +47,8 @@ clubUG/
 └── frontend/                  # SPA en React 18 + Vite 5 + Tailwind CSS
     ├── src/
     │   ├── components/        # Componentes UI semánticos (Sidebar acordeón, AuthModal, Layout)
-    │   ├── context/           # AuthContext con soporte Firebase y simulador de roles Dev
-    │   ├── data/              # Datos estáticos y estructura de navegación
+    │   ├── context/           # AuthContext (Firebase + simulador Dev) y ToastContext (toasts globales)
+    │   ├── data/              # Datos estáticos, agenda, rúbrica y navegación filtrada por rol
     │   ├── pages/             # Vistas de Comunidad, Rewards y Hackathon (/hackathon/*)
     │   └── services/          # Cliente API (hackathonApi) y SDK Firebase
     └── package.json           # Dependencias frontend (lucide-react, html5-qrcode, canvas-confetti)
@@ -61,8 +65,8 @@ clubUG/
 | **Backend API** | FastAPI, Uvicorn, Pydantic v2 | API REST de alto rendimiento con lifespan automático y documentación OpenAPI |
 | **Persistencia** | PostgreSQL 16 Alpine, SQLAlchemy 2.0 | Base de datos relacional con claves primarias **UUIDv7** ordenables cronológicamente |
 | **Migraciones** | Alembic | Versionamiento y control de cambios en el esquema de base de datos |
-| **Autenticación** | Firebase Auth (cliente) + `google-auth` (backend) | Login Google / Email; el backend verifica el ID token con las claves públicas de Google (solo requiere `FIREBASE_PROJECT_ID`) |
-| **Cloud** | AWS CDK, Lambda, Aurora Serverless v2, CloudFront, S3 | Despliegue serverless en `us-east-1` (ver *Despliegue en AWS*) |
+| **Autenticación** | Firebase Auth (Google, GitHub, Email/Password) + `google-auth` (backend) | Verificación de ID token con claves públicas de Google (`FIREBASE_PROJECT_ID`), allowlist fail-closed de proveedores, vinculación segura de GitHub y roles aislados en BD (`participant`, `judge`, `organizer`, `admin`) |
+| **Cloud** | AWS CDK, Lambda, Aurora Serverless v2, CloudFront, S3, Route 53, ACM | Despliegue serverless en `us-east-1` bajo dominio propio `aws-sbg-ug.tech` (ver *Despliegue en AWS*) |
 | **Hardware & Cámara** | `html5-qrcode` | Escáner de gafetes digitales QR para acreditación presencial por parte del staff |
 | **Interactividad** | `canvas-confetti` | Efectos visuales de podio olímpico y feedback al completar metas |
 | **Contenedores** | Docker & Docker Compose | Entorno de ejecución reproducible con healthcheck de servicios |
@@ -141,7 +145,8 @@ npm run dev
 | **Reto Oficial** | [http://localhost:5173/hackathon/challenge](http://localhost:5173/hackathon/challenge) | Enunciado técnico y catálogo de servicios cloud recomendados |
 | **Entrega de Proyecto** | [http://localhost:5173/hackathon/submission](http://localhost:5173/hackathon/submission) | Enlaces de GitHub, Loom/YouTube, Figma/Drive y servicios AWS |
 | **Panel de Jurados** | [http://localhost:5173/hackathon/evaluation](http://localhost:5173/hackathon/evaluation) | Rúbrica con sliders 1-10 por criterio ponderado y podio en vivo |
-| **Acreditación Check-in QR** | [http://localhost:5173/hackathon/checkin](http://localhost:5173/hackathon/checkin) | Escáner con cámara para organizadores + búsqueda manual |
+| **Estado de Jurados** | [http://localhost:5173/hackathon/judges](http://localhost:5173/hackathon/judges) | Monitoreo por organizadores en tabs (Avance por Jurado y Estado por Entrega paginado 10/pág) |
+| **Acreditación Check-in QR** | [http://localhost:5173/hackathon/checkin](http://localhost:5173/hackathon/checkin) | 3 tabs: Escáner QR con cámara, Búsqueda Manual y Registrados (paginado 10/pág) |
 | **Stage Podio Ceremonia** | [http://localhost:5173/hackathon/stage](http://localhost:5173/hackathon/stage) | Vista de auditorio a pantalla completa con revelación secuencial |
 | **Documentación API (Swagger)** | [http://localhost:8000/docs](http://localhost:8000/docs) | Explorador interactivo OpenAPI de todos los endpoints |
 | **Healthcheck Backend** | [http://localhost:8000/health](http://localhost:8000/health) | Estado del servicio y versión activa |
@@ -170,9 +175,10 @@ Para probar la plataforma sin necesidad de configurar credenciales de Google Clo
 | Auth | El navegador obtiene el ID token de Firebase; la Lambda lo verifica con los certificados de Google (salida por la NAT instance). |
 | Secretos | Credenciales de Aurora en Secrets Manager, leídas por la Lambda al arrancar. |
 
-- SPA y API comparten el dominio de CloudFront; el frontend llama a `/api/...` con rutas relativas.
-- Aurora escala a 0 ACU fuera del evento; *modo evento*: 0.5–4 ACU + WAF.
-- `cdk deploy`: imagen de la Lambda → ECR, build de la SPA → S3, invalidación de CloudFront. Migraciones: Lambda `sbg-ug-migrate`. Comandos en [`infra/README.md`](infra/README.md).
+- SPA y API comparten el dominio propio **`https://aws-sbg-ug.tech`** (Route 53 Alias `A`/`AAAA` → CloudFront con certificado ACM en `us-east-1`); el frontend llama a `/api/...` con rutas relativas.
+- Aurora Serverless v2 escala a 0 ACU fuera del evento; *modo evento*: 0.5–4 ACU + WAF.
+- Despliegue automatizado por GitHub Actions manual (`.github/workflows/deploy-aws.yml`) autenticado vía OIDC (`SbgUgGithubOidc`, compatible con el claim `sub` inmutable `repo:owner@id/repo@id:environment:aws-prod`).
+- La Lambda `sbg-ug-migrate` ejecuta tareas dentro de la VPC aislada: migraciones Alembic (`upgrade`, `current`), carga del reto secreto (`load_challenge`) y gestión de roles/acceso (`set_role`, `set_disabled`). Comandos completos en [`infra/README.md`](infra/README.md).
 
 ---
 
@@ -199,3 +205,48 @@ cd frontend && npm run build
 - 📅 **Meetup**: [AWS User Group Guayaquil](https://www.meetup.com/aws-user-group-guayaquil/)
 - 💼 **LinkedIn**: [AWS Student Builder Group UG](https://www.linkedin.com/company/aws-sbg-ug/)
 - 📸 **Instagram / TikTok**: `@aws.sbg.ug`
+
+---
+
+<div align="center">
+
+<a href="https://github.com/Dass-19/dass-aos">
+  <img src="docs/assets/dass-aos-logo.svg" width="340" alt="DASS-AOS — Agent Operating System" />
+</a>
+
+### Construido y llevado a producción con [DASS-AOS](https://github.com/Dass-19/dass-aos)
+
+<p>
+  Este portal completo —SPA en React, API FastAPI, autenticación Firebase/GitHub, infraestructura serverless en AWS CDK y despliegue OIDC— fue diseñado, implementado y auditado bajo <a href="https://github.com/Dass-19/dass-aos"><strong>DASS-AOS (Agent Operating System)</strong></a>: el sistema operativo que le da a los agentes de IA <strong>memoria persistente, contratos estrictos y verificación real</strong> para entregar software en producción sin perder el control.
+</p>
+
+<img src="docs/assets/dass-accent-bar.svg" width="480" alt="" />
+
+<br /><br />
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img src="https://img.shields.io/badge/01-MEMORIA-b89146?style=flat-square" alt="Memoria"><br />
+      <sub>Decisiones en <code>.aos/decisions/</code> (10 ADRs), trampas documentadas y <a href=".aos/knowledge/lessons/LEDGER.md"><code>LEDGER.md</code></a> con evidencia real entre sesiones.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://img.shields.io/badge/02-CONTRATOS-537195?style=flat-square" alt="Contratos"><br />
+      <sub>Flujo PRD → TRD → <a href=".aos/contracts/http/hackathon.openapi.yaml">OpenAPI verificado</a> contra el código (<code>test_contract_drift.py</code>): cero endpoints inventados.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://img.shields.io/badge/03-AUDITORÍA_4R-844747?style=flat-square" alt="Auditoría 4R"><br />
+      <sub>Revisión adversarial en 4 lentes + verificadores independientes que detectaron y cerraron fallos críticos antes de salir a producción.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://img.shields.io/badge/04-VERIFICACIÓN-5b635d?style=flat-square" alt="Verificación"><br />
+      <sub>Gates obligatorios con <code>aos verify</code> (118 tests + build), <code>aos scan</code> (Semgrep/Checkov) y evidencia visual en vivo.</sub>
+    </td>
+  </tr>
+</table>
+
+<p>
+  <a href="https://github.com/Dass-19/dass-aos"><strong>Explorar DASS-AOS en GitHub →</strong></a>
+</p>
+
+</div>

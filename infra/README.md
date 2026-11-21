@@ -18,20 +18,40 @@ pip install -r requirements.txt
 
 ## Comandos
 ```bash
+npx aws-cdk@2 bootstrap               # una sola vez por cuenta/región
+npx aws-cdk@2 deploy SbgUgGithubOidc  # una sola vez: crea proveedor OIDC + rol sbg-ug-github-deploy
 npx aws-cdk@2 diff  SbgUgPlatform     # qué cambiaría (solo lectura; compila la SPA)
 npx aws-cdk@2 deploy SbgUgPlatform    # aplica: imagen Lambda → ECR, SPA → S3, invalida CloudFront
 
-# Migraciones (la base está en subred aislada: se ejecutan dentro de la VPC)
+# Migraciones Alembic (la base está en subred aislada: se ejecutan dentro de la VPC)
 aws lambda invoke --function-name sbg-ug-migrate \
   --cli-binary-format raw-in-base64-out --cli-read-timeout 310 \
   --payload '{"action":"upgrade","revision":"head"}' migrate-out.json
+
+# Asignar rol a un usuario en producción (participant | judge | organizer | admin)
+aws lambda invoke --function-name sbg-ug-migrate \
+  --cli-binary-format raw-in-base64-out \
+  --payload '{"action":"set_role","email":"usuario@ejemplo.com","role":"organizer"}' role-out.json
+
+# Habilitar / deshabilitar acceso de un usuario
+aws lambda invoke --function-name sbg-ug-migrate \
+  --cli-binary-format raw-in-base64-out \
+  --payload '{"action":"set_disabled","email":"usuario@ejemplo.com","disabled":true}' disabled-out.json
+
+# Cargar contenido secreto del reto desde Secrets Manager (sbg-ug/challenge-content)
+aws lambda invoke --function-name sbg-ug-migrate \
+  --cli-binary-format raw-in-base64-out \
+  --payload '{"action":"load_challenge","dry_run":false}' challenge-out.json
 ```
 
 ## Configuración
 - **Contexto CDK** (`-c sbg:<clave>=<valor>`, valores por defecto en `cdk.json`): `githubRepo`, `githubEnvironment`, `firebaseProjectId`, `domainName`, `certificateArn` (ACM en us-east-1), `hostedZoneId`, `hostedZoneName`, `extraCorsOrigins`, `alarmEmail`, `monthlyBudgetUsd`, `eventMode`, `reservedConcurrency`, `provisionedConcurrency`, `existingOidcProviderArn`.
-- **Frontend**: la config web pública de Firebase está en `frontend/.env.production` (no es secreta). `VITE_API_BASE_URL` no se define: la SPA usa rutas relativas.
+- **Dominio propio (`aws-sbg-ug.tech`)**: usar **Route 53** (Public Hosted Zone con registros `A`/`AAAA` Alias apuntando a CloudFront) y delegar los 4 NS en el registrador (Namify). En GitHub → *Settings → Environments → `aws-prod`*, definir `DOMAIN_NAME`, `CERTIFICATE_ARN`, `HOSTED_ZONE_ID` y `HOSTED_ZONE_NAME` (`delete_existing=True` adopta registros existentes sin conflicto).
+- **Frontend & Firebase**: la config web pública de Firebase vive en `frontend/.env.production` (no es secreta). `VITE_API_BASE_URL` no se define: la SPA usa rutas relativas. Agregar `aws-sbg-ug.tech` (y el dominio CloudFront si se prueba directo) en **Firebase Console → Authentication → Settings → Authorized domains**.
 
 ## Notas
+- **GitHub OIDC `sub` inmutable**: GitHub emite `repo:<owner>@<owner_id>/<repo>@<repo_id>:environment:<env>`. `SbgUgGithubOidc` acepta ambos formatos (`repo:owner/repo:environment:env` y `repo:owner@*/repo@*:environment:env`) manteniendo `aud == sts.amazonaws.com`.
+- **SQLAlchemy & `psycopg2-binary`**: `backend/requirements.txt` fija `sqlalchemy>=2.0.30,<2.1.0` para evitar que SQLAlchemy 2.1 intente importar `psycopg` (v3) en CI o Lambda.
 - **NAT instance `t4g.micro`**: con `t4g.nano` (512 MB) `dnf` muere por OOM y el NAT queda sin configurar (las Lambdas agotan el timeout en el init). User data como `cloud-boothook`: se ejecuta en cada arranque.
 - **SPA** (`BucketDeployment`): `assets/` immutable, `images/` 1 día, raíz 1 h, `index.html` no-cache y al final. `prune=false`. Sin `.gz`/`.br` (CloudFront comprime).
 - Stack en `ROLLBACK_COMPLETE` tras un primer deploy fallido: borrarlo antes de reintentar.
