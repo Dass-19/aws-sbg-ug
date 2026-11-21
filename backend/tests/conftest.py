@@ -6,6 +6,7 @@ import sys
 
 # Settings falla cerrado (producción por defecto); los tests usan tokens "dev:".
 os.environ.setdefault("ENVIRONMENT", "development")
+os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
 backend_dir = Path(__file__).resolve().parent.parent
 if str(backend_dir) not in sys.path:

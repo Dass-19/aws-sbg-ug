@@ -59,7 +59,7 @@ jobs:
 
       - name: Instalar dependencias de backend y pruebas
         run: |
-          pip install -r backend/requirements.txt pytest pyyaml
+          pip install -r backend/requirements-prod.txt pytest pyyaml
 
       - name: Ejecutar suite pytest de backend
         run: |
