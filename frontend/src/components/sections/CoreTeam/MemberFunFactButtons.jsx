@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { X } from 'lucide-react';
 
 /**
- * 4 Zonas [contenido retirado]es totalmente independientes y bien distanciadas
+ * 4 Zonas Perimetrales totalmente independientes y bien distanciadas
  * (1 por cada lado/cuadrante de la card) para garantizar máxima separación.
  */
 const ZONE_OPTIONS = [
@@ -157,7 +157,7 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
 
   return (
     <div ref={containerRef}>
-      {/* Botones flotantes ? en zonas [contenido retirado]es totalmente distanciadas */}
+      {/* Botones flotantes ? en zonas perimetrales totalmente distanciadas */}
       {positionedFacts.map((fact) => {
         const isActive = fact.id === activeFactId;
         const { animClass, ...posStyle } = fact.posConfig;

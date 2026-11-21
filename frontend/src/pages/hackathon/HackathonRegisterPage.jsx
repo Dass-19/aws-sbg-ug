@@ -521,7 +521,7 @@ export default function HackathonRegisterPage() {
               </h4>
               <ul className="text-xs text-slate-600 space-y-2 list-disc list-inside">
                 <li>Los equipos deben estar compuestos por <strong>mínimo 1 y máximo 5 integrantes</strong>.</li>
-                <li>Cada participante solo puede pertenecer a un único equipo [contenido retirado]te el evento.</li>
+                <li>Cada participante solo puede pertenecer a un único equipo durante el evento.</li>
                 <li>La solución debe desplegarse exclusivamente en servicios de AWS, declarando en la entrega los servicios AWS y tecnologías empleadas.</li>
                 <li>El código de invitación es privado para tu equipo; compártelo solo con tus compañeros.</li>
               </ul>

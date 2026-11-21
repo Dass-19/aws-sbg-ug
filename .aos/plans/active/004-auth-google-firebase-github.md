@@ -97,7 +97,7 @@ Severidad estimada. Cada uno indica archivo:línea, escenario y corrección prop
 - **Causas en el código**:
   - El SDK no recibe un evento al cerrarse la ventana: lo detecta comprobando periódicamente `popup.closed` y espera un margen antes de rechazar la promesa con `auth/popup-closed-by-user`. Mientras tanto la interfaz no puede saber que se canceló. (Duración exacta por navegador: se mide en la Fase 0; en Brave/Chrome la política COOP de `accounts.google.com` puede alargarla.)
   - `AuthModal.jsx:34` usa un único `isSubmitting` para Google y para el formulario de email (líneas 290 y 410-416), así que el clic en Google bloquea también el formulario y muestra "Procesando…" en el botón equivocado.
-  - `AuthContext.loginWithGoogle` (líneas 80-90) pone el `loading` global en `true` [contenido retirado]te toda la espera.
+  - `AuthContext.loginWithGoogle` (líneas 80-90) pone el `loading` global en `true` durante toda la espera.
   - `AuthModal.jsx:47` muestra `err.message` tal cual (S8).
 - **Corrección propuesta**:
   - Estado de carga **separado** por método (`googlePending`, `emailPending`); el formulario de email sigue usable mientras la ventana de Google está abierta.

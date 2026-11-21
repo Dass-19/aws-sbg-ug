@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }) => {
           const idToken = await firebaseUser.getIdToken();
           if (!active) return;
           tokenRef.current = idToken;
-          // Evita re-disparar useEffect([token]) en paginas [contenido retirado]te rotaciones de 60 min
+          // Evita re-disparar useEffect([token]) en paginas durante rotaciones de 60 min
           if (syncedUidRef.current !== firebaseUser.uid) {
             syncedUidRef.current = firebaseUser.uid;
             setUser(firebaseUser);

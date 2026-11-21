@@ -4,7 +4,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
  * useClipboard - Custom hook para copiar al portapapeles con estado transitorio.
  *
  * @param {Object} [options]
- * @param {number} [options.timeout=2500] - Tiempo en ms [contenido retirado]te el cual 'copied' permanece true
+ * @param {number} [options.timeout=2500] - Tiempo en ms durante el cual 'copied' permanece true
  * @returns {{ copied: boolean, copy: (text: string) => Promise<boolean> }}
  */
 export function useClipboard({ timeout = 2500 } = {}) {

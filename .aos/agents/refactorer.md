@@ -7,7 +7,7 @@ description: "Mejora estructura y reduce deuda técnica sin cambiar el comportam
 tools_allowed: ["read", "search", "edit", "write", "shell", "mcp:codebase-memory", "mcp:context7"]
 constraints:
   - "Mantener comportamiento observable idéntico salvo que el plan indique lo contrario"
-  - "No añadir features nuevas [contenido retirado]te un refactor"
+  - "No añadir features nuevas durante un refactor"
   - "Actualizar contratos y tests en la misma unidad de trabajo"
 created: 2026-10-03
 ---

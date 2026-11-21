@@ -434,7 +434,7 @@ Para cada entrega `submitted` (tras `finalize_expired_drafts`), con `C` = criter
 - Eliminar todo dato de ejemplo (`'Escuadrón Alpha'`, `'Cloud Voyagers'`, `'Byte Builders'` y sus puntajes).
 - Estados: `loading` (revelar deshabilitado) → `error` (mensaje + "Reintentar"; revelar deshabilitado) → `ready`.
 - Con `ready` y `podium.length < 3`: los puestos sin entrega muestran "Puesto desierto", sin puntaje y sin confeti en ese paso.
-- Si algún puesto del top 3 tiene `tied_with_previous`, se muestra un aviso discreto **solo antes** de iniciar la revelación (para el organizador), no [contenido retirado]te la proyección.
+- Si algún puesto del top 3 tiene `tied_with_previous`, se muestra un aviso discreto **solo antes** de iniciar la revelación (para el organizador), no durante la proyección.
 - La etiqueta "Calificación Oficial del Jurado" solo aparece con datos reales.
 - Ruta protegida por `RoleRoute` organizer (§7.4).
 

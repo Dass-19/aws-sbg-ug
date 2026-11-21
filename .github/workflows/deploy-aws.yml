@@ -7,7 +7,7 @@
 #   vars.FIREBASE_PROJECT_ID      (opcional; por defecto "clubug")
 #   La config web publica de Firebase (VITE_FIREBASE_*) vive en frontend/.env.production.
 #   vars.DOMAIN_NAME, CERTIFICATE_ARN, HOSTED_ZONE_ID, HOSTED_ZONE_NAME  (opcionales)
-#   vars.EXTRA_CORS_ORIGINS (opcional, p. ej. dominio de Vercel [contenido retirado]te la transicion)
+#   vars.EXTRA_CORS_ORIGINS (opcional, p. ej. dominio de Vercel durante la transicion)
 #   vars.ALARM_EMAIL, MONTHLY_BUDGET_USD, RESERVED_CONCURRENCY (opcionales)
 name: Deploy AWS (manual)
 

@@ -26,7 +26,7 @@ La gestión operativa de un hackathon universitario de alta convocatoria (100+ p
   - Consultan el reto técnico bloqueado por temporizador, suben su entrega técnica (repositorio, video demo, servicios de nube, enlaces a arquitectura) con autoguardado en borrador y autoentrega al cierre del límite de tiempo.
   - Obtienen su credencial digital con código QR para el check-in presencial.
 - **Jurado / Evaluador**:
-  - Expertos técnicos e invitados especiales que evalúan los proyectos entregados [contenido retirado]te la ronda de pitch.
+  - Expertos técnicos e invitados especiales que evalúan los proyectos entregados durante la ronda de pitch.
   - Califican mediante rúbrica interactiva (escala 1-10) con criterios ponderados y visualizan el podio consolidado.
 - **Organizador / Staff**:
   - Escanean el QR de los participantes desde su smartphone o laptop para marcar asistencia presencial instantánea (con buscador manual de respaldo).

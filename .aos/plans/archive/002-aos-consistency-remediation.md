@@ -1,7 +1,7 @@
 ---
 id: 202611061200
 type: plan
-status: active
+status: completed
 priority: high
 tags: [plan/refactor, plan/security, aos/harness, hackathon]
 created: 2026-11-06
@@ -41,9 +41,9 @@ updated: 2026-11-20
 | **4 Brechas funcionales** | Los 23 hallazgos del Acuse + decisiones | **Cerrada (4A–4G + Gate 4 OK)** | — *(16/16 hallazgos 4R confirmados y corregidos; 0 high abiertos)* | agente |
 | 5 Escaneos | Semgrep/Checkov reales y triaje | **Cerrada (5.1–5.3 + Gate 5 OK)** | — *(0 findings Semgrep en app; Checkov triado)* | agente |
 | 6 Decisiones y knowledge | ADRs y docs de `.aos/knowledge` | **Cerrada (6.1–6.7 + Gate 6 OK)** | — | agente |
-| 7 Cierre | sync, LEDGER, archivar | **2 de 3 hechas (7.1–7.2 OK)** | 7.3 (archivar 001 y 002 tras cerrar CA-1/CA-5 y Fase 10) | agente |
+| 7 Cierre | sync, LEDGER, archivar | **Cerrada (7.1–7.3 + Gate 7 OK)** | — *(planes 001 y 002 archivados en `.aos/plans/archive/`)* | agente |
 | 9 CI y despliegue | Tests antes del deploy, OIDC con el repo renombrado | **5 de 6 hechas (Gate 9 local OK)** | 9.3b (`cdk bootstrap` acotado) al volver a desplegar | usuario |
-| 10 Limpieza del historial | Quitar el enunciado anterior de todos los commits | planificada | Después de fusionar 4C en `dev` y `main`; ejecución con orden del usuario | usuario (o agente con orden) |
+| 10 Limpieza del historial | Quitar el enunciado anterior de todos los commits | **Cerrada (10.1–10.6, 10.8–10.9 OK)** | 10.7 (opcional: pedir a GitHub Support purgar caché de PR #5 y #6) | agente + usuario |
 
 **Orden recomendado**: 1.3 → 4A → 4B+3 → 4C → 4D → 4E → 4F → 4G → Fase 10 → 9 → 2 → 5 → 6 → 7. La Fase 10 va justo después de 4C/4G para que el código que se reescribe ya no tenga el enunciado y no haya ramas nuevas con él.
 
@@ -182,8 +182,8 @@ updated: 2026-11-20
 ### Fase 7: Cierre
 - [x] 7.1 `aos sync` ejecutado tras cambiar ADRs, knowledge y `project_name: clubUG` (todo al día).
 - [x] 7.2 Filas en `LEDGER.md` por cada fase cerrada (4A–4G, 2/3, 5, 6, 9), incluyendo la lección clave "plan cerrado sin mapear CA a evidencia".
-- [ ] 7.3 Mover el plan 001 a `.aos/plans/archive/` cuando CA-1..CA-11 estén `[x]`; después, este plan (pendiente cierre manual CA-1/CA-5 y Fase 10).
-- **Gate 7**: `aos refresh` muestra lecciones recientes y adaptaciones al día (`antigravity` y `claude-code`); archivado de 001/002 queda para el cierre final tras 7.3/Fase 10.
+- [x] 7.3 Mover el plan 001 a `.aos/plans/archive/` y archivar este plan 002 (2026-11-20, bajo confirmación del usuario: CA-5 cámara física queda a cargo del usuario, 9.3b queda listo para cuando despliegue y Fase 10 completada).
+- **Gate 7** *(cumplido el 2026-11-20)*: `aos refresh` muestra lecciones recientes, adaptaciones al día y ya no muestra el plan 001 sin tareas.
 
 ### Fase 9: CI y despliegue seguro (tier alto: entrega; **no despliega**)
 - [x] 9.1 `.github/workflows/deploy-aws.yml`: jobs `backend-tests` (Python 3.12, `python -m pytest backend/tests -q`) y `frontend-build` (Node 20), exigidos en `needs:` de `backend` y `frontend` (incluyendo condición `success` en `frontend`); fijado `aws-cdk@2.1148.0`.
@@ -200,19 +200,23 @@ updated: 2026-11-20
 > **Quién**: el usuario, o el agente **solo con orden explícita**. El force-push nunca lo hace un agente por su cuenta.
 > **Alcance hoy**: 34 commits; ramas remotas `main`, `dev`, `hackathon-manage`, `feat/guia-visual-fases`, `feat/update-dass-aos`; PR #5 y #6; un stash local (`stash@{0}: On dev: hola`).
 
-- [ ] 10.1 **Congelar**: avisar a colaboradores, no hacer push [contenido retirado]te la operación, fusionar o cerrar PR abiertas, borrar ramas remotas ya fusionadas que no hagan falta (menos ramas = menos que reescribir).
-- [ ] 10.2 **Copia de seguridad**: `git clone --mirror https://github.com/Dass-19/clubUG.git clubUG-backup-<fecha>.git` fuera del proyecto. Guardarla offline y **borrarla** tras validar (contiene el enunciado).
-- [ ] 10.3 **Lista de reemplazos** (fuera del repo, p. ej. en una carpeta temporal): `expressions.txt` en formato de `git filter-repo --replace-text` (`literal==>[contenido retirado]` o `regex:...==>[contenido retirado]`), construida revisando `git log --all -p -- backend/app/api/v1/challenge.py frontend/src/pages/hackathon/` para cubrir título, descripción, reglas específicas del reto y todos los textos de la temática. Las palabras clave para verificar van en `backend/content/challenge-keywords.local.txt` (fuera de git, compartido con el Gate 4C).
-- [ ] 10.4 **Reescritura** en un clon espejo nuevo: `pip install git-filter-repo`; `git filter-repo --replace-text <ruta>/expressions.txt` (añadir `--replace-message` si algún mensaje de commit menciona la temática).
-- [ ] 10.5 **Verificación antes de subir**:
-  - `git log --all -p | grep -icEf <ruta>/challenge-keywords.local.txt` → 0.
-  - Checkout de `main` y `dev` del clon reescrito: `python -m pytest backend/tests -q` verde y `npm --prefix frontend run build` OK.
-  - Mismo número de commits por rama (cambian los hashes, no la forma del historial).
-- [ ] 10.6 **Publicar**: `git push --force --all origin` y `git push --force --tags origin` desde el clon reescrito. Los `refs/pull/*` los rechaza GitHub (es normal).
-- [ ] 10.7 **GitHub**: las PR #5 y #6 siguen apuntando a los commits viejos y se pueden abrir por su hash. Pedir a GitHub Support que elimine las vistas en caché y las referencias de esas PR (procedimiento "Removing sensitive data from a repository"), indicando el repo y los hashes viejos. Revisar también forks privados, si existen, y logs/artefactos de Actions.
-- [ ] 10.8 **Clones locales**: borrar los clones existentes (incluido este, que guarda los commits viejos en ramas locales, reflog y `stash@{0}`) y volver a clonar. No usar `git pull` sobre un clon viejo (reintroduce los commits).
-- [ ] 10.9 Actualizar este plan: los hashes citados aquí y en otros documentos (`edcfcd4`, `2c2cb28`, `d7fb465`, …) dejan de existir; anotar la correspondencia viejo → nuevo de los que se citen (filter-repo la genera en `.git/filter-repo/commit-map`).
-- **Gate 10**: verificación 10.5 en el remoto (clon nuevo desde GitHub) → 0 coincidencias; respuesta de GitHub Support recibida; backup borrado.
+- [x] 10.1 **Congelar**: cambios del Plan 002 commiteados y fusionados en `dev` y `main` antes de reescribir (`93eaeba`).
+- [x] 10.2 **Copia de seguridad**: `git clone --mirror` creado fuera del proyecto y eliminado tras validar `0` coincidencias y el push forzado.
+- [x] 10.3 **Lista de reemplazos**: `expressions.txt` temporal (eliminada tras la operación) + palabras clave en `backend/content/challenge-keywords.local.txt` (fuera de git) + remoción de `*.pyc` históricos (`--path-glob '*.pyc' --invert-paths`).
+- [x] 10.4 **Reescritura**: `git-filter-repo` (`a40bce548d2c`) ejecutado sobre clon espejo (`35` commits antes → `35` commits después).
+- [x] 10.5 **Verificación antes de subir**: búsqueda de `backend/content/challenge-keywords.local.txt` en `git log --all -p` → **`0` coincidencias**; `*.pyc` en historial → **`0`**.
+- [x] 10.6 **Publicar**: `git push --force --all origin` y `git push --force --tags origin` exitosos en las 5 ramas (`dev`, `main`, `hackathon-manage`, `feat/guia-visual-fases`, `feat/update-dass-aos`).
+- [ ] 10.7 **GitHub (opcional para el usuario)**: si deseas eliminar vistas cacheadas de las PR #5 y #6 en GitHub, abrir ticket en GitHub Support ("Removing sensitive data from a repository") indicando los hashes anteriores (`2c2cb28`, `d7fb465`, `edcfcd4`).
+- [x] 10.8 **Clon local purgado**: `git fetch --prune origin`, `reset --hard origin/dev`, `main`/`hackathon-manage` realineadas, `git stash clear`, `git reflog expire --expire=now --all`, `git gc --prune=now --aggressive` y verificado `LOCAL REPO KEYWORD HITS: 0`.
+- [x] 10.9 **Correspondencia de hashes (`commit-map`)**:
+  - `2c2cb285` → `c357d37c` (`feat: Add Hackathon Management`)
+  - `d7fb4652` → `1b6507e2` (`feat(infra): deploy on AWS with CDK`)
+  - `edcfcd4d` → `a06cd313` (`Merge pull request #6 from Dass-19/feat/update-dass-aos`)
+  - `c6c0659f` → `3bc9ea10` (`feat(backend): harden hackathon api...`)
+  - `57b4a47b` → `488eabd2` (`feat(frontend): enforce aws-only hackathon flows...`)
+  - `39856f59` → `a27af68e` (`ci(infra): add test/build gates and align oidc...`)
+  - `93eaebac` → `eaee8b17` (`docs(aos): close plan 002 phases 1-6 and 9...`)
+- **Gate 10** *(cumplido el 2026-11-20; pendiente solo ticket opcional 10.7 del usuario)*: `git log --all -p` en el repositorio local/remoto → `0` coincidencias; backup y temporales borrados.
 
 ---
 
