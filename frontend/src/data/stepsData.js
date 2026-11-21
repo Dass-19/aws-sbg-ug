@@ -1,23 +1,26 @@
 import { UserCheck, ShieldCheck, UserCog, Award, Trophy } from 'lucide-react';
 
+export const SBG_LEADER_INVITE_URL =
+  'https://builder.aws.com?inviteId=fe0f1d1a-0f66-4fc4-905f-8c1749bfdcf1';
+
 export const INITIAL_VERIFICATION_STEPS = [
   {
     step: '01',
     title: 'Inicia sesión con tu Builder ID',
     bullets: [
-      'Ingresa a AWS Builder Center (builder.aws.com).',
+      'Escanea el código QR oficial de invitación del SBG Leader o entra mediante el enlace directo para registrarte en AWS Builder Center.',
       'Inicia sesión con tu cuenta existente o crea tu AWS Builder ID.',
       'Te recomendamos usar tu correo personal: así no pierdes el acceso ni tus recompensas cuando te gradúes.',
     ],
     icon: UserCheck,
-    actionText: 'Ir a Builder Center',
-    actionUrl: 'https://builder.aws.com/',
-    images: [
-      {
-        src: '/images/verification/step1_login.webp',
-        alt: 'Ventana de inicio de sesión de AWS Builder Center con Builder ID, Google, Apple, GitHub o Amazon',
-      },
-    ],
+    inviteQr: {
+      src: '/images/verification/sbg_leader_invite_qr.webp',
+      alt: 'Código QR oficial de invitación del SBG Leader para registrarse en AWS Builder Center',
+      label: 'QR oficial · Invitación SBG Leader',
+      hint: 'Escanéalo con tu celular al momento de registrarte en AWS Builder Center. Si el QR no funciona, usa el enlace directo.',
+      url: SBG_LEADER_INVITE_URL,
+      ctaLabel: 'Ir con enlace de invitación',
+    },
   },
   {
     step: '02',
