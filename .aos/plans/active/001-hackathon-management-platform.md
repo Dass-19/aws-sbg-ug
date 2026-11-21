@@ -90,6 +90,7 @@ Desarrollar y desplegar el módulo integral de gestión de Hackathon para la com
 - [x] **6.2 Pantalla de Proyección / Stage (`HackathonStagePage.jsx`)**: Modo presentador para pantalla completa con animación progresiva del Top 3 (3º ➔ 2º ➔ 1º) y activación de `canvas-confetti`.
 - [x] **6.3 Auto-submit al vencimiento**: Validaciones de deadline en backend y frontend para entregas oficiales.
 - **Gate 6 (Live Verify & Cierre)**: Validación de suite completa (`aos verify` con 0 errores), build de producción con compresión dual gzip + brotli y suite pytest (11/11 tests pasando).
+  - *Nota de auditoría (2026-11-20, plan 002 Fase 2.4)*: 21 tests al 2026-11-20 (no 11/11); CA-4 sin auto-submit hasta plan 002 Fase 4; ver `.aos/plans/active/002-aos-consistency-remediation.md` (111 tests en PostgreSQL 16 tras remediación).
 
 ---
 

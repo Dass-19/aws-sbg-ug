@@ -28,7 +28,7 @@ tags: [perf, lighthouse, sidebar, react-router, 404, floating-icons]
 4. Corregir `fetchpriority="high"`, retirar el preload global de `index.html`, y añadir compresión dual Gzip + Brotli con cabeceras `Cache-Control: public, max-age=31536000, immutable`.
 5. Extraer la ruta `/404` fuera de `AppLayout`, formatear el badge de error en sintaxis Python (`raise Http404(...)`), y reducir espaciados para ajuste perfecto sin scroll.
 6. Añadir botón flotante `ScrollToTopButton` en la esquina inferior derecha activado pasivamente tras 380px de scroll.
-7. Implementar animación multi-direccional en [FloatingAwsIcons.jsx](file:///c:/Users/H%20P/Desktop/Dass/projects/builderCenterAWS/frontend/src/components/ui/FloatingAwsIcons.jsx) (diagonal, vertical y horizontal) acotada estrictamente a los límites del viewport visible.
+7. Implementar animación multi-direccional en `frontend/src/components/ui/FloatingAwsIcons.jsx` (diagonal, vertical y horizontal) acotada estrictamente a los límites del viewport visible.
 
 # Prevención
 - No usar `lazy()` en la página de aterrizaje principal si se busca un FCP/LCP instantáneo.

@@ -2,12 +2,19 @@ openapi: 3.1.0
 info:
   title: AWS SBG UG Hackathon Management API
   version: 1.0.0
-  description: Endpoints REST para autenticación, gestión de equipos, retos, entregas, check-in por QR y evaluación de jurados.
+  description: >-
+    Contrato HTTP normativo para autenticación, gestión de equipos, reto técnico,
+    entregas con auto-submit, check-in por QR, evaluación por lote y podio del
+    Hackathon AWS SBG UG (TRD §4 y §7).
 
 paths:
   /api/v1/auth/sync:
     post:
-      summary: Sincroniza el usuario de Firebase con la BD interna y retorna su rol y perfil.
+      summary: Sincroniza el usuario autenticado de Firebase con la BD y retorna su perfil y rol.
+      tags: [Authentication & Profile]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       responses:
         '200':
           description: Perfil sincronizado con éxito.
@@ -15,10 +22,78 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Correo sin verificar o proveedor no permitido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '409':
+          description: El correo ya está registrado con otra cuenta sin verificar.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /api/v1/auth/me:
+    get:
+      summary: Retorna el perfil propio del usuario autenticado (incluye su qr_code_hash).
+      tags: [Authentication & Profile]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
+      responses:
+        '200':
+          description: Perfil del usuario autenticado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+    patch:
+      summary: Actualiza nombre completo o universidad del usuario autenticado.
+      tags: [Authentication & Profile]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          description: Perfil actualizado con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/teams/my:
     get:
-      summary: Obtiene el equipo actual del usuario autenticado.
+      summary: Obtiene el equipo del usuario autenticado con vista pública de sus integrantes (TRD §7.9).
+      tags: [Teams]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       responses:
         '200':
           description: Detalles del equipo.
@@ -26,70 +101,163 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TeamDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
         '404':
           description: El usuario no pertenece a ningún equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/teams:
     post:
-      summary: Crea un nuevo equipo y genera su código de invitación.
+      summary: Crea un nuevo equipo y genera su código único de invitación.
+      tags: [Teams]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [name]
-              properties:
-                name:
-                  type: string
+              $ref: '#/components/schemas/TeamCreate'
       responses:
         '201':
-          description: Equipo creado.
+          description: Equipo creado con éxito.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/TeamDetail'
+        '400':
+          description: Solicitud inválida (ya pertenece a un equipo o datos incorrectos).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '409':
+          description: Nombre de equipo duplicado o colisión al crear el equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/teams/join:
     post:
-      summary: Unirse a un equipo existente con código de 6 caracteres.
+      summary: Une al usuario a un equipo por código de invitación con bloqueo atómico (máx. 5, TRD §7.10).
+      tags: [Teams]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [invite_code]
-              properties:
-                invite_code:
-                  type: string
+              $ref: '#/components/schemas/TeamJoin'
       responses:
         '200':
           description: Unido al equipo con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamDetail'
+        '400':
+          description: El equipo alcanzó el máximo de 5 participantes o el usuario ya tiene equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '404':
+          description: Código de invitación no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '409':
+          description: Conflicto de concurrencia o membresía duplicada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/challenge:
     get:
-      summary: Retorna el reto del hackathon si la hora límite de apertura ya inició.
+      summary: Retorna el reto del evento (enmascarado antes de release_at salvo organizer/admin, TRD §7.2).
+      tags: [Challenge]
+      security:
+        - {}
+        - bearer: []
+      x-roles: [public]
       responses:
         '200':
-          description: Información del reto.
+          description: Información del reto (pública/enmascarada o completa según horario y rol).
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ChallengeDetail'
+        '404':
+          description: Reto del evento no configurado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/submissions/my:
     get:
-      summary: Obtiene la entrega actual (borrador o final) del equipo del usuario.
+      summary: Obtiene la entrega del equipo tras ejecutar finalize_expired_drafts (TRD §7.3).
+      tags: [Submissions]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       responses:
         '200':
-          description: Detalles de la entrega.
+          description: Detalles de la entrega del equipo.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubmissionDetail'
+        '400':
+          description: El usuario no pertenece a ningún equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '404':
+          description: El equipo aún no tiene borrador ni entrega.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
     put:
-      summary: Crea o actualiza la entrega del equipo (en estado draft o submitted).
+      summary: Crea o actualiza la entrega del equipo respetando la máquina de estados y cierre (TRD §7.3).
+      tags: [Submissions]
+      security:
+        - bearer: []
+      x-roles: [participant, judge, organizer, admin]
       requestBody:
         required: true
         content:
@@ -98,110 +266,723 @@ paths:
               $ref: '#/components/schemas/SubmissionInput'
       responses:
         '200':
-          description: Entrega actualizada.
+          description: Entrega guardada o enviada con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionDetail'
+        '400':
+          description: El usuario no pertenece a ningún equipo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Tiempo límite de entregas finalizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '409':
+          description: Transición prohibida (submitted->draft, entrega ya calificada) o evento no configurado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /api/v1/submissions/all:
+    get:
+      summary: Lista entregas enviadas (incluye auto_submitted) tras ejecutar finalize_expired_drafts.
+      tags: [Submissions]
+      security:
+        - bearer: []
+      x-roles: [judge, organizer, admin]
+      responses:
+        '200':
+          description: Listado de entregas enviadas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubmissionDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere judge, organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/checkin/scan:
     post:
-      summary: Escaneo y acreditación de participante vía código QR (Rol Organizador).
+      summary: Marca asistencia presencial idempotente mediante código QR (TRD §7.10).
+      tags: [Check-in & QR Accreditation]
+      security:
+        - bearer: []
+      x-roles: [organizer, admin]
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [qr_hash]
-              properties:
-                qr_hash:
-                  type: string
+              $ref: '#/components/schemas/CheckinInput'
       responses:
         '200':
-          description: Check-in completado.
+          description: Resultado del escaneo de check-in.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CheckinResult'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '404':
+          description: Código QR no reconocido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /api/v1/checkin/search:
+    get:
+      summary: Búsqueda manual de participantes para acreditación en mesa de check-in.
+      tags: [Check-in & QR Accreditation]
+      security:
+        - bearer: []
+      x-roles: [organizer, admin]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Término de búsqueda (nombre, correo o universidad; mínimo 2 caracteres).
+          schema:
+            type: string
+            minLength: 2
+      responses:
+        '200':
+          description: Lista de hasta 20 participantes coincidentes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/evaluations/criteria:
     get:
-      summary: Lista los criterios ponderados de evaluación configurados.
+      summary: Lista los criterios ponderados de la rúbrica de evaluación (TRD §7.4–§7.5).
+      tags: [Evaluations & Live Podium]
+      security:
+        - bearer: []
+      x-roles: [judge, organizer, admin]
       responses:
         '200':
-          description: Lista de criterios.
+          description: Lista ordenada de criterios de evaluación.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CriteriaDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere judge, organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
-  /api/v1/evaluations/score:
-    post:
-      summary: Califica una entrega con la rúbrica (Rol Jurado).
+  /api/v1/evaluations/submissions/{submission_id}/scores:
+    put:
+      summary: Guarda la rúbrica completa de un jurado sobre una entrega en una transacción atómica (TRD §7.6).
+      tags: [Evaluations & Live Podium]
+      security:
+        - bearer: []
+      x-roles: [judge, organizer, admin]
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          description: Identificador UUID de la entrega a calificar.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchScoreInput'
       responses:
         '200':
-          description: Calificación registrada.
+          description: Evaluación completa registrada con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchScoreResult'
+        '400':
+          description: La entrega aún está en borrador y no puede calificarse.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere judge, organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '404':
+          description: Entrega de proyecto no encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '422':
+          description: Criterios faltantes, sobrantes, repetidos o puntaje fuera de rango 1..10.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /api/v1/evaluations/stats:
+    get:
+      summary: Retorna KPIs agregados de entregas y evaluaciones (TRD §7.4).
+      tags: [Evaluations & Live Podium]
+      security:
+        - bearer: []
+      x-roles: [judge, organizer, admin]
+      responses:
+        '200':
+          description: KPIs de evaluación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvaluationStats'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere judge, organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
   /api/v1/evaluations/podium:
     get:
-      summary: Obtiene el podio en vivo y puntajes consolidados (Acceso Jurados / Organizadores / Stage).
+      summary: Calcula y retorna el ranking consolidado determinista (solo evaluaciones completas, TRD §7.7).
+      tags: [Evaluations & Live Podium]
+      security:
+        - bearer: []
+      x-roles: [judge, organizer, admin]
       responses:
         '200':
-          description: Ranking y resultados.
+          description: Ranking consolidado ordenado.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TeamRank'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere judge, organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /api/v1/evaluations/judges/status:
+    get:
+      summary: Retorna el avance de calificación por jurado y por entrega sin caché (TRD §7.8).
+      tags: [Evaluations & Live Podium]
+      security:
+        - bearer: []
+      x-roles: [organizer, admin]
+      responses:
+        '200':
+          description: Estado actual por jurado y por entrega.
+          headers:
+            Cache-Control:
+              description: Desactiva almacenamiento en caché para reflejar calificaciones recientes.
+              schema:
+                type: string
+                enum: [no-store]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JudgesStatus'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
 
 components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
+    Role:
+      type: string
+      enum: [participant, judge, organizer, admin]
+
+    ErrorDetail:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+
     UserProfile:
       type: object
+      required: [id, email, full_name, role, qr_code_hash, checked_in, created_at]
       properties:
-        id: { type: string, format: uuid }
-        email: { type: string }
-        full_name: { type: string }
-        role: { type: string, enum: [participant, judge, organizer] }
-        qr_code_hash: { type: string }
-        checked_in: { type: boolean }
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        university:
+          type: [string, 'null']
+        role:
+          $ref: '#/components/schemas/Role'
+        qr_code_hash:
+          type: string
+        checked_in:
+          type: boolean
+        checked_in_at:
+          type: [string, 'null']
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    UserUpdate:
+      type: object
+      properties:
+        full_name:
+          type: [string, 'null']
+        university:
+          type: [string, 'null']
+
+    TeamCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+
+    TeamJoin:
+      type: object
+      required: [invite_code]
+      properties:
+        invite_code:
+          type: string
+
+    TeamMemberPublic:
+      type: object
+      required: [id, full_name, role, checked_in]
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        university:
+          type: [string, 'null']
+        role:
+          $ref: '#/components/schemas/Role'
+        checked_in:
+          type: boolean
+
+    TeamMemberDetail:
+      type: object
+      required: [id, user, joined_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        user:
+          $ref: '#/components/schemas/TeamMemberPublic'
+        joined_at:
+          type: string
+          format: date-time
 
     TeamDetail:
       type: object
+      required: [id, name, invite_code, leader_id, created_at, members]
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        invite_code: { type: string }
-        leader_id: { type: string }
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        invite_code:
+          type: string
+        leader_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
         members:
           type: array
           items:
-            $ref: '#/components/schemas/UserProfile'
+            $ref: '#/components/schemas/TeamMemberDetail'
+
+    TeamBasic:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
 
     ChallengeDetail:
       type: object
+      required: [id, title, slug, description, release_at, deadline_at, is_unlocked]
       properties:
-        id: { type: string }
-        title: { type: string }
-        description: { type: string }
-        release_at: { type: string, format: date-time }
-        deadline_at: { type: string, format: date-time }
-        is_unlocked: { type: boolean }
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        rules:
+          type: [string, 'null']
+        release_at:
+          type: string
+          format: date-time
+        deadline_at:
+          type: string
+          format: date-time
+        is_unlocked:
+          type: boolean
 
     SubmissionInput:
       type: object
-      required: [project_name, summary, repo_url, cloud_services, architecture_url, status]
+      required: [project_name, summary, repo_url, cloud_services, status]
       properties:
-        project_name: { type: string }
-        summary: { type: string }
-        repo_url: { type: string }
-        demo_url: { type: string }
-        cloud_services: { type: string }
-        architecture_url: { type: string }
-        status: { type: string, enum: [draft, submitted] }
+        project_name:
+          type: string
+        summary:
+          type: string
+        repo_url:
+          type: string
+        demo_url:
+          type: [string, 'null']
+        cloud_services:
+          type: string
+        architecture_url:
+          type: [string, 'null']
+        status:
+          type: string
+          enum: [draft, submitted]
 
     SubmissionDetail:
       allOf:
         - $ref: '#/components/schemas/SubmissionInput'
         - type: object
+          required: [id, team_id, auto_submitted, created_at, updated_at]
           properties:
-            id: { type: string, format: uuid }
-            team_id: { type: string, format: uuid }
-            submitted_at: { type: string, format: date-time }
+            id:
+              type: string
+              format: uuid
+            team_id:
+              type: string
+              format: uuid
+            team:
+              oneOf:
+                - $ref: '#/components/schemas/TeamBasic'
+                - type: 'null'
+            auto_submitted:
+              type: boolean
+            submitted_at:
+              type: [string, 'null']
+              format: date-time
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+
+    CheckinInput:
+      type: object
+      required: [qr_hash]
+      properties:
+        qr_hash:
+          type: string
 
     CheckinResult:
       type: object
+      required: [success, already_checked_in, user, timestamp]
       properties:
-        success: { type: boolean }
-        already_checked_in: { type: boolean }
-        user: { $ref: '#/components/schemas/UserProfile' }
-        team_name: { type: string }
-        timestamp: { type: string, format: date-time }
+        success:
+          type: boolean
+        already_checked_in:
+          type: boolean
+        user:
+          $ref: '#/components/schemas/UserProfile'
+        team_name:
+          type: [string, 'null']
+        timestamp:
+          type: string
+          format: date-time
+
+    CriteriaDetail:
+      type: object
+      required: [id, name, weight, max_score, display_order]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: [string, 'null']
+        weight:
+          type: number
+        max_score:
+          type: integer
+        display_order:
+          type: integer
+
+    BatchScoreItem:
+      type: object
+      required: [criterion_id, score]
+      properties:
+        criterion_id:
+          type: string
+          format: uuid
+        score:
+          type: integer
+          minimum: 1
+          maximum: 10
+        feedback:
+          type: [string, 'null']
+
+    BatchScoreInput:
+      type: object
+      required: [scores]
+      properties:
+        scores:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchScoreItem'
+
+    ScoreDetail:
+      type: object
+      required: [criterion_id, score]
+      properties:
+        criterion_id:
+          type: string
+          format: uuid
+        score:
+          type: integer
+        feedback:
+          type: [string, 'null']
+
+    BatchScoreResult:
+      type: object
+      required: [submission_id, judge_id, judge_score, scores]
+      properties:
+        submission_id:
+          type: string
+          format: uuid
+        judge_id:
+          type: string
+          format: uuid
+        judge_score:
+          type: number
+        scores:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScoreDetail'
+
+    EvaluationStats:
+      type: object
+      required: [total_teams, submitted_projects, evaluated_projects, pending_projects]
+      properties:
+        total_teams:
+          type: integer
+        submitted_projects:
+          type: integer
+        evaluated_projects:
+          type: integer
+        pending_projects:
+          type: integer
+
+    TeamRank:
+      type: object
+      required:
+        - rank
+        - team_id
+        - team_name
+        - project_name
+        - final_score
+        - judges_complete
+        - judges_partial
+        - auto_submitted
+        - tied_with_previous
+      properties:
+        rank:
+          type: integer
+        team_id:
+          type: string
+          format: uuid
+        team_name:
+          type: string
+        project_name:
+          type: string
+        final_score:
+          type: number
+        judges_complete:
+          type: integer
+        judges_partial:
+          type: integer
+        auto_submitted:
+          type: boolean
+        tied_with_previous:
+          type: boolean
+
+    JudgeStatusItem:
+      type: object
+      required: [judge_id, full_name, completed, partial, pending]
+      properties:
+        judge_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        completed:
+          type: integer
+        partial:
+          type: integer
+        pending:
+          type: integer
+
+    SubmissionStatusItem:
+      type: object
+      required:
+        - submission_id
+        - team_name
+        - project_name
+        - auto_submitted
+        - judges_complete
+        - judges_partial
+      properties:
+        submission_id:
+          type: string
+          format: uuid
+        team_name:
+          type: string
+        project_name:
+          type: string
+        auto_submitted:
+          type: boolean
+        judges_complete:
+          type: integer
+        judges_partial:
+          type: integer
+
+    JudgesStatus:
+      type: object
+      required:
+        - generated_at
+        - deadline_at
+        - criteria_count
+        - submissions_total
+        - judges
+        - submissions
+      properties:
+        generated_at:
+          type: string
+          format: date-time
+        deadline_at:
+          type: string
+          format: date-time
+        criteria_count:
+          type: integer
+        submissions_total:
+          type: integer
+        judges:
+          type: array
+          items:
+            $ref: '#/components/schemas/JudgeStatusItem'
+        submissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubmissionStatusItem'
