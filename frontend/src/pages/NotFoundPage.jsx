@@ -12,8 +12,10 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import { usePageSeo } from '@hooks/usePageSeo';
 
 export default function NotFoundPage() {
+  usePageSeo('/404');
   const location = useLocation();
 
   const QUICK_LINKS = [

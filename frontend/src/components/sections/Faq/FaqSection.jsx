@@ -19,6 +19,7 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SectionHeader
+          as="h1"
           badge="Preguntas Frecuentes"
           code={{ lang: 'python', line: "if tienes_dudas: preguntar()" }}
           title="FAQ"

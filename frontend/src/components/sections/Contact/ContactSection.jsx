@@ -48,6 +48,7 @@ export default function ContactSection() {
       <div className="absolute bottom-1/3 -right-20 w-[450px] h-[350px] bg-emerald-500/5 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
+        as="h1"
         badge="Canales de Comunicación"
         code={{ lang: 'js', line: "fetch('/contacto', { method: 'POST' })" }}
         title="Canales de Comunicación"

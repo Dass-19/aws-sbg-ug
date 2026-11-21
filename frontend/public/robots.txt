@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /404
+Disallow: /hackathon/challenge
+Disallow: /hackathon/submission
+Disallow: /hackathon/evaluation
+Disallow: /hackathon/judges
+Disallow: /hackathon/checkin
+Disallow: /hackathon/stage
 
-Sitemap: https://cloud-community-ug.vercel.app/sitemap.xml
+Sitemap: https://aws-sbg-ug.tech/sitemap.xml

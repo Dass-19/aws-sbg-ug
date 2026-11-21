@@ -13,6 +13,7 @@ export default function Benefits() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <SectionHeader
+          as="h1"
           badge="Beneficios SBG UG"
           code={{ lang: 'js', line: "const rewards = await builderCenter.unlock();" }}
           title="¿Qué recompensas te ayudamos a desbloquear?"

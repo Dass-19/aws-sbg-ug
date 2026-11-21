@@ -16,6 +16,7 @@ export default function BadgesSection() {
       <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#0F47AD]/5 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
+        as="h1"
         code={{ lang: 'python', line: "credly.get_badges(issuer='AWS Community', status='verified')" }}
         title="Badges obtenidas en la Comunidad"
         subtitle="Insignias oficiales de liderazgo comunitario otorgadas por Amazon Web Services a los líderes y capitanes de nuestra universidad."

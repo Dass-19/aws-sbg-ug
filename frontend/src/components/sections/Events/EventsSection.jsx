@@ -37,6 +37,7 @@ export default function EventsSection() {
       {/* Header + Tabs Navigation in 2 columns (same layout pattern as Core Team) */}
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-8">
         <SectionHeader
+          as="h1"
           code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
           title="Eventos de la Comunidad"
           subtitle="Explora nuestros encuentros virtuales/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."

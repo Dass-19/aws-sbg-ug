@@ -1,23 +1,17 @@
 {
   "name": "AWS Student Builder Group | Universidad de Guayaquil",
   "short_name": "AWS SBG UG",
-  "description": "Guía oficial para estudiantes de la UG: activa tu perfil en AWS Builder Center, desbloquea 12 meses de Skill Builder Premium ($449 USD), créditos y vouchers de certificación.",
+  "description": "Portal oficial de la comunidad AWS Student Builder Group en la Universidad de Guayaquil: eventos cloud, Hackathon de Data Science & IA en AWS, Student Rewards, cursos y certificaciones.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "background_color": "#ffffff",
+  "theme_color": "#08265E",
   "orientation": "portrait-primary",
   "lang": "es-EC",
   "icons": [
     {
       "src": "/images/aws_ug_chip.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/images/aws_ug_chip.png",
-      "sizes": "512x512",
+      "sizes": "400x400",
       "type": "image/png",
       "purpose": "any maskable"
     },

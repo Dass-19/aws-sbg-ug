@@ -459,10 +459,11 @@ class PlatformStack(cdk.Stack):
             include=["images/*"], exclude=["*"])
         deploy_root = site_deployment(
             "SiteRootFiles", "public, max-age=3600",
-            exclude=["assets/*", "images/*", "index.html"])
-        # index.html al final y sin cache, para que apunte a assets ya publicados; invalida CloudFront.
+            exclude=["assets/*", "images/*", "*.html"])
+        # Todos los *.html (index.html raiz y subrutas SEO pre-generadas) al final y sin cache,
+        # para que apunten a assets ya publicados; invalida CloudFront.
         deploy_index = site_deployment(
-            "SiteIndex", "no-cache", include=["index.html"], exclude=["*"],
+            "SiteIndex", "no-cache", include=["*.html"], exclude=["*"],
             distribution=distribution, distribution_paths=["/*"])
         deploy_index.node.add_dependency(deploy_assets, deploy_images, deploy_root)
 

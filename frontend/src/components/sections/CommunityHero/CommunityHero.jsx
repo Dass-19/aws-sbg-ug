@@ -36,18 +36,14 @@ export default function CommunityHero({ onExploreBenefits }) {
           
           <div className="aspect-[16/9] sm:aspect-[21/9] w-full relative overflow-hidden">
             <img
-              src="/images/community_day_ug.webp"
-              srcSet="
-                /images/community_day_ug-640.webp 640w,
-                /images/community_day_ug-1024.webp 1024w,
-                /images/community_day_ug-1400.webp 1400w
-              "
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
+              src="/images/community_day_ug-1024.webp"
+              srcSet="/images/community_day_ug-640.webp 640w, /images/community_day_ug-768.webp 768w, /images/community_day_ug-1024.webp 1024w, /images/community_day_ug-1400.webp 1400w"
+              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 1216px"
               width="1400"
-              height="600"
+              height="1050"
               alt="Comunidad AWS SBG Universidad de Guayaquil frente a la facultad"
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform"
-              fetchpriority="high"
+              fetchPriority="high"
               decoding="async"
             />
             <div className="absolute bg-gradient-to-t from-slate-900/40 via-transparent to-transparent inset-0 pointer-events-none" />

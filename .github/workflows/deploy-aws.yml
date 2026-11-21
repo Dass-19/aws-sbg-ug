@@ -220,10 +220,12 @@ jobs:
             --cache-control "public, max-age=86400, stale-while-revalidate=604800"
           # 3) resto de archivos raiz (manifest, robots, sitemap...)
           aws s3 sync . "s3://$BUCKET" --exclude "*.gz" --exclude "*.br" \
-            --exclude "assets/*" --exclude "images/*" --exclude "index.html" \
+            --exclude "assets/*" --exclude "images/*" --exclude "*.html" \
             --cache-control "public, max-age=3600"
-          # 4) index.html al final y sin cache, para que apunte a assets ya publicados
-          aws s3 cp index.html "s3://$BUCKET/index.html" --cache-control "no-cache"
+          # 4) todos los HTML (index.html raiz y subrutas SEO) al final y sin cache,
+          #    para que apunten a assets ya publicados
+          aws s3 sync . "s3://$BUCKET" --exclude "*" --include "*.html" \
+            --cache-control "no-cache" --content-type "text/html; charset=utf-8"
 
       - name: Invalidar CloudFront
         run: |

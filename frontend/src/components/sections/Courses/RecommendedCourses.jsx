@@ -20,6 +20,7 @@ export default function RecommendedCourses() {
         
         {/* Header */}
         <SectionHeader
+          as="h1"
           badge="Ruta Recomendada"
           code={{ lang: 'python', line: "lazy import skill_builder as sb" }}
           title="Cursos que te recomendamos como comunidad"

@@ -6,12 +6,12 @@ import ScrollToTop from './ScrollToTop';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@data/navigationData';
-import { useDocumentTitle } from '@hooks/useDocumentTitle';
+import { usePageSeo } from '@hooks/usePageSeo';
 import { useModal } from '@hooks/useModal';
 import { useToast } from '@/context/ToastContext';
 
 export default function AppLayout({ children }) {
-  useDocumentTitle();
+  usePageSeo();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { showToast } = useToast();
   const location = useLocation();

@@ -48,6 +48,7 @@ export default function CoreTeamSection() {
       {/* Header + Mención de Honor Trigger en 2 columnas, centrado y no muy separado */}
       <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-12 mb-6 sm:mb-8">
         <SectionHeader
+          as="h1"
           code={{ lang: 'bash', line: "$ aws iam list-users --group core-team" }}
           title="AWS SBG Core Team"
           subtitle="Conoce a nuestro mentor académico y a los estudiantes líderes que impulsan las iniciativas Cloud en la Universidad de Guayaquil."

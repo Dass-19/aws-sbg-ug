@@ -25,6 +25,7 @@ export default function AboutSection() {
         }`}
       >
         <SectionHeader
+          as="h1"
           badge="Nuestra Identidad"
           code={{ lang: 'python', line: "class ComunidadUG(AWSStudentBuilderGroup):" }}
           title="¿Quiénes Somos en AWS SBG UG?"
@@ -137,7 +138,7 @@ export default function AboutSection() {
           </p>
         </div>
         <Link
-          to="/team"
+          to="/aws/team"
           className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] text-white font-extrabold text-xs hover:bg-[#0c398a] active:scale-95 transition-all shadow-md group-hover:shadow-lg group-hover:shadow-[#0F47AD]/20"
         >
           <span>Ver Todo el Core Team</span>

@@ -3,11 +3,11 @@
  */
 export const ROUTES = Object.freeze({
   HOME: '/',
-  ABOUT: '/about',
-  TEAM: '/team',
-  LEGACY: '/legacy',
-  EVENTS: '/events',
-  BADGES: '/badges',
+  ABOUT: '/aws/about',
+  TEAM: '/aws/team',
+  LEGACY: '/aws/legacy',
+  EVENTS: '/aws/events',
+  BADGES: '/aws/badges',
   CONTACT: '/contact',
 
   REWARDS: Object.freeze({
@@ -36,8 +36,14 @@ export const ROUTES = Object.freeze({
  * Redirecciones a rutas canónicas.
  */
 export const SPANISH_REDIRECTS = Object.freeze([
+  { from: '/about', to: ROUTES.ABOUT },
+  { from: '/team', to: ROUTES.TEAM },
+  { from: '/legacy', to: ROUTES.LEGACY },
+  { from: '/events', to: ROUTES.EVENTS },
+  { from: '/badges', to: ROUTES.BADGES },
   { from: '/equipo', to: ROUTES.TEAM },
   { from: '/beneficios', to: ROUTES.REWARDS.ROOT },
+  { from: '/cursos', to: ROUTES.REWARDS.COURSES },
   { from: '/eventos', to: ROUTES.EVENTS },
   { from: '/contacto', to: ROUTES.CONTACT },
   { from: '/comunidad', to: ROUTES.ABOUT },

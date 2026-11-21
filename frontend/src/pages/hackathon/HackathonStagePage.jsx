@@ -20,13 +20,11 @@ import { useAuth } from '@/context/AuthContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import { usePageSeo } from '@hooks/usePageSeo';
 
 export default function HackathonStagePage() {
+  usePageSeo('/hackathon/stage');
   const { token } = useAuth();
-
-  useEffect(() => {
-    document.title = 'Stage Podio | Hackathon 2027 | AWS SBG UG';
-  }, []);
 
   const [podium, setPodium] = useState([]);
   const [loadState, setLoadState] = useState('loading'); // 'loading' | 'error' | 'ready'

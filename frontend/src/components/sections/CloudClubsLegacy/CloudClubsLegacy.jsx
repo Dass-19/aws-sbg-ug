@@ -15,6 +15,7 @@ export default function CloudClubsLegacy() {
       <div className="absolute bottom-1/3 -right-20 w-[300px] h-[250px] bg-sbg-blue/8 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       <SectionHeader
+        as="h1"
         badge="Historia & Raíces"
         code={{ lang: 'bash', line: "$ git log --oneline cloud-club-ug" }}
         title={sectionSubtitle}
