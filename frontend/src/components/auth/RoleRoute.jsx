@@ -5,6 +5,7 @@ import { PageLoader } from '@/components/ui';
 import { ROUTES } from '@constants';
 
 const ALLOWED_ROLES = {
+  authenticated: ['participant', 'judge', 'organizer', 'admin'],
   judge: ['judge', 'organizer', 'admin'],
   organizer: ['organizer', 'admin'],
   admin: ['admin'],

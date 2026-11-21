@@ -67,8 +67,22 @@ export default function App() {
                     <Route path={ROUTES.HACKATHON.ROOT} element={<HackathonDashboardPage />} />
                     <Route path="/hackathon/dashboard" element={<Navigate to={ROUTES.HACKATHON.ROOT} replace />} />
                     <Route path={ROUTES.HACKATHON.REGISTER} element={<HackathonRegisterPage />} />
-                    <Route path={ROUTES.HACKATHON.CHALLENGE} element={<HackathonChallengePage />} />
-                    <Route path={ROUTES.HACKATHON.SUBMISSION} element={<HackathonSubmissionPage />} />
+                    <Route
+                      path={ROUTES.HACKATHON.CHALLENGE}
+                      element={
+                        <RoleRoute requiredRole="authenticated">
+                          <HackathonChallengePage />
+                        </RoleRoute>
+                      }
+                    />
+                    <Route
+                      path={ROUTES.HACKATHON.SUBMISSION}
+                      element={
+                        <RoleRoute requiredRole="authenticated">
+                          <HackathonSubmissionPage />
+                        </RoleRoute>
+                      }
+                    />
                     <Route
                       path={ROUTES.HACKATHON.EVALUATION}
                       element={

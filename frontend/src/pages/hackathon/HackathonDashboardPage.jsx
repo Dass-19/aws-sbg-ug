@@ -16,6 +16,7 @@ import { useAuth } from '@/context/AuthContext';
 import { hackathonApi } from '@/services/hackathonApi';
 import { AuthModal, UserQrModal } from '@/components/auth';
 import { PublicTeaserText, SectionHeader } from '@/components/ui';
+import HackathonDiscoverSections from '@/components/sections/Hackathon/HackathonDiscoverSections';
 import { useCountdown, useInView } from '@/hooks';
 import {
   PUBLIC_TEASER,
@@ -430,6 +431,9 @@ export default function HackathonDashboardPage() {
           )}
         </div>
       </div>
+
+      {/* Secciones públicas: Guía 01-05, Agenda, Carrusel de Jurados, Premios, Sponsors y FAQ */}
+      <HackathonDiscoverSections />
 
       {/* QR Code Ticket Modal */}
       <UserQrModal

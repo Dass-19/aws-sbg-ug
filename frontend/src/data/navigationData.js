@@ -127,12 +127,14 @@ export const NAV_MODULES = [
         label: 'Reto',
         path: ROUTES.HACKATHON.CHALLENGE,
         icon: ShieldCheck,
+        roleRequired: 'authenticated',
       },
       {
         id: 'nav-hackathon-submission',
         label: 'Entrega',
         path: ROUTES.HACKATHON.SUBMISSION,
         icon: CheckSquare,
+        roleRequired: 'authenticated',
       },
       {
         id: 'nav-hackathon-evaluation',
