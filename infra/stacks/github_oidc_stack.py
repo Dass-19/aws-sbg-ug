@@ -35,13 +35,22 @@ class GithubOidcStack(cdk.Stack):
 
         # Solo jobs que declaren `environment: <github_environment>` en este repo
         # pueden asumir el rol (el environment permite exigir aprobacion manual).
+        # Soporta tanto el formato clásico (`repo:owner/repo:environment:env`) como
+        # el formato con IDs inmutables de GitHub (`repo:owner@id/repo@id:environment:env`).
+        owner, repo_name = cfg.github_repo.split("/", 1)
+        allowed_subs = [
+            f"repo:{owner}/{repo_name}:environment:{cfg.github_environment}",
+            f"repo:{owner}@*/{repo_name}@*:environment:{cfg.github_environment}",
+        ]
         principal = iam.FederatedPrincipal(
             provider_arn,
             conditions={
                 "StringEquals": {
                     f"{GITHUB_OIDC_HOST}:aud": "sts.amazonaws.com",
-                    f"{GITHUB_OIDC_HOST}:sub": f"repo:{cfg.github_repo}:environment:{cfg.github_environment}",
-                }
+                },
+                "StringLike": {
+                    f"{GITHUB_OIDC_HOST}:sub": allowed_subs,
+                },
             },
             assume_role_action="sts:AssumeRoleWithWebIdentity",
         )
