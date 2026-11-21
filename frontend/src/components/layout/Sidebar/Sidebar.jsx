@@ -81,8 +81,10 @@ export default function Sidebar({
       modules
         .map((mod) => ({
           ...mod,
-          items: (mod.items || []).filter((item) =>
-            hasRequiredRole(currentRole, item.roleRequired)
+          items: (mod.items || []).filter(
+            (item) =>
+              hasRequiredRole(currentRole, item.roleRequired) &&
+              !(item.hideForRoles && currentRole && item.hideForRoles.includes(currentRole))
           ),
         }))
         .filter((mod) => mod.items.length > 0),
@@ -164,24 +166,24 @@ export default function Sidebar({
 
   return (
     <div
-      className={`relative h-screen flex-shrink-0 transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+      className={`relative flex-shrink-0 transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
         isMobile
-          ? 'w-full'
+          ? 'w-full h-full'
           : isCollapsed
-          ? 'w-[74px]'
-          : 'w-[272px]'
+          ? 'w-[74px] h-screen'
+          : 'w-[272px] h-screen'
       }`}
     >
       <aside
         ref={sidebarRef}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`bg-white flex flex-col h-screen select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+        className={`bg-white flex flex-col select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isMobile
-            ? 'w-full h-full overflow-hidden'
+            ? 'w-full h-full max-h-[100dvh] overflow-hidden pb-[env(safe-area-inset-bottom)]'
             : isUnpinnedHover
             ? 'absolute top-0 left-0 w-[272px] h-screen border-r border-slate-200 shadow-2xl shadow-slate-900/15 z-50 rounded-r-2xl'
-            : `border-r border-slate-200 ${
+            : `h-screen border-r border-slate-200 ${
                 isEffectivelyExpanded
                   ? 'w-[272px] shadow-xs'
                   : 'w-[74px] shadow-xs'

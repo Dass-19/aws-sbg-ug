@@ -1,5 +1,5 @@
 """Check-in Pydantic schemas."""
-from typing import Optional
+from typing import List, Optional
 from pydantic import BaseModel
 from app.schemas._types import UtcDateTime
 from app.schemas.user import UserProfile
@@ -15,3 +15,11 @@ class CheckinResult(BaseModel):
     user: UserProfile
     team_name: Optional[str] = None
     timestamp: UtcDateTime
+
+
+class RegisteredParticipantsPage(BaseModel):
+    items: List[CheckinResult]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int

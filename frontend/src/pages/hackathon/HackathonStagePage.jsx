@@ -446,7 +446,7 @@ export default function HackathonStagePage() {
             <span>sbg-ceremony --reveal-podium</span>
           </p>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-950">
-            Gran Podio Builder 2027
+            Gran podio Hackathon 2027
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
             Hackathon de Data Science &amp; IA en AWS • FCMF • Universidad de Guayaquil

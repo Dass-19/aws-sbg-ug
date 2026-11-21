@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/context/ToastContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { SectionHeader } from '@/components/ui';
@@ -68,6 +69,7 @@ const getVideoWarning = (url) => {
 
 export default function HackathonSubmissionPage() {
   const { userProfile, token, isAuthenticated } = useAuth();
+  const { showToast } = useToast();
   const isOrganizer =
     userProfile?.role === 'organizer' || userProfile?.role === 'admin';
 
@@ -97,6 +99,7 @@ export default function HackathonSubmissionPage() {
   const [customTechnology, setCustomTechnology] = useState('');
   const [submissionStatus, setSubmissionStatus] = useState('draft');
   const [autoSubmitted, setAutoSubmitted] = useState(false);
+  const [isEvaluatedLocked, setIsEvaluatedLocked] = useState(false);
   const [submittedAt, setSubmittedAt] = useState(null);
 
   const loadData = useCallback(async () => {
@@ -145,6 +148,7 @@ export default function HackathonSubmissionPage() {
           setDemoUrl(sub.demo_url || '');
           setSubmissionStatus(sub.status || 'draft');
           setAutoSubmitted(Boolean(sub.auto_submitted));
+          setIsEvaluatedLocked(Boolean(sub.is_locked));
           setSubmittedAt(sub.submitted_at || null);
 
           const { awsServices, technologies } = parseStackSelection(sub.cloud_services);
@@ -188,7 +192,8 @@ export default function HackathonSubmissionPage() {
   const isPastDeadline = Number.isFinite(deadlineMs) && Date.now() > deadlineMs;
   const isChallengeUnavailable =
     challengeNotConfigured || Boolean(challengeLoadError) || !challenge;
-  const isReadOnly = (isPastDeadline && !isOrganizer) || isChallengeUnavailable;
+  const isReadOnly =
+    (isPastDeadline && !isOrganizer) || isEvaluatedLocked || isChallengeUnavailable;
 
   const toggleItem = (setter, value) => {
     if (isReadOnly) return;
@@ -210,22 +215,24 @@ export default function HackathonSubmissionPage() {
     setter((prev) => prev.filter((item) => item !== value));
   };
 
-  // Validación de requerimientos obligatorios (5 requisitos)
+  // Validación de requerimientos (6 campos del formulario)
   const isProjectNameValid = projectName.trim().length >= 3;
   const isSummaryValid = summary.trim().length >= 30;
   const isRepoValid = isValidGithubRepo(repoUrl);
   const isAwsValid = selectedAwsServices.length >= 1;
   const isTechValid = selectedTechnologies.length >= 1;
   const isDemoValid = !demoUrl.trim() || isValidUrl(demoUrl);
+  const isDemoProvided = Boolean(demoUrl.trim()) && isValidUrl(demoUrl);
 
   const requirementsMet = [
     isProjectNameValid,
     isSummaryValid,
     isRepoValid,
+    isDemoProvided,
     isAwsValid,
     isTechValid,
   ].filter(Boolean).length;
-  const progressPercentage = Math.round((requirementsMet / 5) * 100);
+  const progressPercentage = Math.round((requirementsMet / 6) * 100);
 
   const demoWarning = getVideoWarning(demoUrl);
 
@@ -316,17 +323,29 @@ export default function HackathonSubmissionPage() {
       setConfirmModalOpen(false);
 
       if (targetStatus === 'submitted') {
-        setSuccessMessage(
-          submissionStatus === 'submitted'
-            ? 'Entrega oficial actualizada correctamente.'
-            : '¡Proyecto enviado oficialmente! Los jurados evaluarán tu solución desplegada en AWS.'
-        );
+        showToast({
+          type: 'success',
+          title: submissionStatus === 'submitted' ? 'Entrega actualizada' : '¡Entrega enviada!',
+          message:
+            submissionStatus === 'submitted'
+              ? 'Entrega oficial actualizada correctamente.'
+              : 'Proyecto enviado oficialmente. Los jurados evaluarán tu solución desplegada en AWS.',
+        });
       } else {
-        setSuccessMessage('Borrador guardado correctamente. Puedes seguir editándolo antes del cierre.');
+        showToast({
+          type: 'info',
+          title: 'Borrador guardado',
+          message: 'Puedes seguir editando tu entrega antes del cierre oficial.',
+        });
       }
     } catch (err) {
       setConfirmModalOpen(false);
-      setErrorMessage(err.message || 'Error al guardar la entrega.');
+      if (err?.status === 409 && String(err?.message || '').toLowerCase().includes('calificada')) {
+        setIsEvaluatedLocked(true);
+      }
+      const msg = err.message || 'Error al guardar la entrega.';
+      setErrorMessage(msg);
+      showToast({ type: 'error', title: 'Error al guardar', message: msg });
     } finally {
       setSubmitting(false);
     }
@@ -395,18 +414,33 @@ export default function HackathonSubmissionPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-xs">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    Estado
+                  </span>
                   {submissionStatus === 'submitted' ? (
-                    <span className="font-mono text-emerald-700 font-medium">
-                      {autoSubmitted ? 'Autoentregada al cierre' : 'Enviado el'}:{' '}
-                      <span className="text-slate-800">
-                        {formatEventDateTime(submittedAt) || '—'}
-                      </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${
+                        isReadOnly
+                          ? 'bg-slate-100 text-slate-700 border-slate-200'
+                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      }`}
+                    >
+                      {isReadOnly ? (
+                        <Lock className="w-3 h-3 text-slate-500" />
+                      ) : (
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      )}
+                      {isEvaluatedLocked
+                        ? 'En evaluación'
+                        : autoSubmitted
+                          ? 'Autoentregada'
+                          : 'Enviada'}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-amber-700 font-medium">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
-                      Borrador pendiente de envío
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      Borrador
                     </span>
                   )}
                 </div>
@@ -451,22 +485,69 @@ export default function HackathonSubmissionPage() {
               contentInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            {/* Status banners */}
+            {/* Unified Submission Status Card */}
             {submissionStatus === 'submitted' && (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span className="font-semibold">
-                    {autoSubmitted
-                      ? `Autoentregada al cierre (${formatEventDateTime(submittedAt) || 'cierre oficial'})`
-                      : `Entrega enviada el ${formatEventDateTime(submittedAt) || '—'}`}
-                  </span>
+              <div
+                className={`relative rounded-2xl border p-4 sm:p-5 shadow-2xs overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  isReadOnly
+                    ? 'bg-slate-50/95 border-slate-200 text-slate-800'
+                    : 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+                }`}
+              >
+                <div
+                  className={`absolute inset-y-0 left-0 w-1.5 ${
+                    isReadOnly ? 'bg-slate-400' : 'bg-emerald-500'
+                  }`}
+                />
+                <div className="flex items-start sm:items-center gap-3.5 pl-2 min-w-0">
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
+                      isReadOnly
+                        ? 'bg-white text-slate-600 border-slate-200'
+                        : 'bg-white text-emerald-600 border-emerald-200'
+                    }`}
+                  >
+                    {isReadOnly ? (
+                      <Lock className="w-5 h-5" />
+                    ) : (
+                      <CheckCircle2 className="w-5 h-5" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-sm sm:text-base font-extrabold leading-snug">
+                      {autoSubmitted
+                        ? 'Entrega autoenviada al cierre oficial'
+                        : isEvaluatedLocked
+                          ? 'Entrega oficial registrada · En evaluación'
+                          : 'Entrega oficial registrada'}
+                    </h2>
+                    <p className="text-xs font-mono text-slate-600 mt-0.5">
+                      Enviada el {formatEventDateTime(submittedAt) || '—'}
+                      {isEvaluatedLocked
+                        ? ' · Ya recibió calificación del jurado y quedó en solo lectura.'
+                        : isPastDeadline
+                          ? ' · El plazo de entregas ya cerró.'
+                          : ''}
+                    </p>
+                  </div>
                 </div>
-                {!isReadOnly && (
-                  <span className="text-xs font-mono text-emerald-800">
-                    Editable hasta que inicie la calificación o cierre el plazo
-                  </span>
-                )}
+
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold shrink-0 self-start sm:self-center border ${
+                    isReadOnly
+                      ? 'bg-white text-slate-600 border-slate-200'
+                      : 'bg-white text-emerald-700 border-emerald-200'
+                  }`}
+                >
+                  {isReadOnly ? (
+                    <>
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>Solo lectura</span>
+                    </>
+                  ) : (
+                    <span>Editable hasta el cierre o calificación</span>
+                  )}
+                </span>
               </div>
             )}
 
@@ -536,7 +617,7 @@ export default function HackathonSubmissionPage() {
               </div>
             )}
 
-            {/* Progress Bar (5 requirements) */}
+            {/* Progress Bar (6 requirements) */}
             <div className="w-full pb-2">
               <div className="flex items-center gap-2.5 sm:gap-3 w-full">
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-700 uppercase tracking-wider shrink-0">
@@ -544,7 +625,7 @@ export default function HackathonSubmissionPage() {
                 </span>
                 <span
                   className={`text-xs sm:text-sm font-mono font-black shrink-0 ${
-                    requirementsMet === 5 ? 'text-emerald-600' : 'text-[#0F47AD]'
+                    requirementsMet === 6 ? 'text-emerald-600' : 'text-[#0F47AD]'
                   }`}
                 >
                   {requirementsMet}
@@ -555,17 +636,17 @@ export default function HackathonSubmissionPage() {
                   aria-valuenow={progressPercentage}
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  title={`Requisitos completados: ${requirementsMet} / 5 (${progressPercentage}%)`}
+                  title={`Requisitos completados: ${requirementsMet} / 6 (${progressPercentage}%)`}
                 >
                   <div
                     className={`h-full transition-all duration-500 rounded-full ${
-                      requirementsMet === 5 ? 'bg-emerald-500' : 'bg-[#0F47AD]'
+                      requirementsMet === 6 ? 'bg-emerald-500' : 'bg-[#0F47AD]'
                     }`}
                     style={{ width: `${progressPercentage}%` }}
                   />
                 </div>
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-slate-400 shrink-0">
-                  / 5
+                  / 6
                 </span>
               </div>
             </div>
@@ -728,230 +809,257 @@ export default function HackathonSubmissionPage() {
                 </div>
               </div>
 
-              {/* 5. Servicios de AWS Utilizados (Despliegue Exclusivo en AWS) */}
-              <div className="md:col-span-2 pt-6 border-t border-slate-200">
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <Cloud className="w-4 h-4 text-[#ff9900]" />
-                    5. Servicios de AWS Utilizados (Despliegue Exclusivo en AWS) *
-                    {isAwsValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
-                  </label>
-                  <span
-                    className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
-                      selectedAwsServices.length > 0
-                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                        : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    {selectedAwsServices.length} seleccionados
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 mb-3">
-                  La solución debe desplegarse únicamente sobre servicios de AWS. Indica qué servicios de AWS componen tu arquitectura:
-                </p>
+              {/* 5 & 6: Servicios de AWS + Tecnologías en 2 columnas */}
+              <div className="md:col-span-2 pt-2 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                {/* 5. Servicios de AWS Utilizados */}
+                <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                      <Cloud className="w-4 h-4 text-[#ff9900] shrink-0" />
+                      <span>5. Servicios AWS *</span>
+                      {isAwsValid && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                    </label>
+                    <span
+                      className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 ${
+                        selectedAwsServices.length > 0
+                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {selectedAwsServices.length}{' '}
+                      {selectedAwsServices.length === 1 ? 'seleccionado' : 'seleccionados'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Despliegue exclusivo en AWS. Selecciona los servicios que componen tu arquitectura:
+                  </p>
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {AWS_SERVICES.map((srv) => {
-                    const isSelected = selectedAwsServices.includes(srv);
-                    return (
+                  <div className="flex flex-wrap gap-1.5">
+                    {AWS_SERVICES.map((srv) => {
+                      const isSelected = selectedAwsServices.includes(srv);
+                      return (
+                        <button
+                          type="button"
+                          key={srv}
+                          disabled={isReadOnly || submitting}
+                          onClick={() => toggleItem(setSelectedAwsServices, srv)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed ${
+                            isSelected
+                              ? 'bg-[#08265E] text-white shadow-xs font-semibold ring-2 ring-[#08265E]/15'
+                              : 'bg-slate-50/70 hover:bg-slate-100 text-slate-700 border border-slate-200'
+                          }`}
+                        >
+                          {isSelected ? <Check className="w-3 h-3" /> : <span className="text-slate-400">+</span>}
+                          {srv}
+                        </button>
+                      );
+                    })}
+
+                    {selectedAwsServices
+                      .filter((s) => !AWS_SERVICES.includes(s))
+                      .map((customSrv) => (
+                        <span
+                          key={customSrv}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#08265E] text-white shadow-xs"
+                        >
+                          <Check className="w-3 h-3" />
+                          {customSrv}
+                          {!isReadOnly && (
+                            <button
+                              type="button"
+                              onClick={() => removeItem(setSelectedAwsServices, customSrv)}
+                              className="ml-0.5 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
+                              title="Quitar servicio AWS"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          )}
+                        </span>
+                      ))}
+                  </div>
+
+                  {submitAttempted && !isAwsValid && (
+                    <p className="text-xs text-red-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      Debes seleccionar al menos un servicio de AWS.
+                    </p>
+                  )}
+
+                  {!isReadOnly && (
+                    <div className="flex gap-2 pt-1">
+                      <input
+                        type="text"
+                        value={customAwsService}
+                        disabled={submitting}
+                        onChange={(e) => setCustomAwsService(e.target.value)}
+                        placeholder="Otro servicio AWS (ej: Amazon Kinesis...)"
+                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices);
+                          }
+                        }}
+                      />
                       <button
                         type="button"
-                        key={srv}
-                        disabled={isReadOnly || submitting}
-                        onClick={() => toggleItem(setSelectedAwsServices, srv)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                          isSelected
-                            ? 'bg-[#08265E] text-white shadow-xs font-semibold ring-2 ring-[#08265E]/20'
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
-                        }`}
+                        disabled={submitting}
+                        onClick={() => addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices)}
+                        className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95 shrink-0"
                       >
-                        {isSelected ? <Check className="w-3.5 h-3.5" /> : <span className="text-slate-400">+</span>}
-                        {srv}
+                        Agregar
                       </button>
-                    );
-                  })}
-
-                  {selectedAwsServices
-                    .filter((s) => !AWS_SERVICES.includes(s))
-                    .map((customSrv) => (
-                      <span
-                        key={customSrv}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#08265E] text-white shadow-xs"
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                        {customSrv}
-                        {!isReadOnly && (
-                          <button
-                            type="button"
-                            onClick={() => removeItem(setSelectedAwsServices, customSrv)}
-                            className="ml-1 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
-                            title="Quitar servicio AWS"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        )}
-                      </span>
-                    ))}
+                    </div>
+                  )}
                 </div>
 
-                {submitAttempted && !isAwsValid && (
-                  <p className="text-xs text-red-600 mb-3 flex items-center gap-1">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    Debes seleccionar al menos un servicio de AWS utilizado en tu despliegue.
-                  </p>
-                )}
-
-                {!isReadOnly && (
-                  <div className="flex gap-2 max-w-xl">
-                    <input
-                      type="text"
-                      value={customAwsService}
-                      disabled={submitting}
-                      onChange={(e) => setCustomAwsService(e.target.value)}
-                      placeholder="Otro servicio de AWS (ej: Amazon Kinesis, AWS Step Functions...)"
-                      className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices);
-                        }
-                      }}
-                    />
-                    <button
-                      type="button"
-                      disabled={submitting}
-                      onClick={() => addCustomItem(customAwsService, setCustomAwsService, setSelectedAwsServices)}
-                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95"
+                {/* 6. Tecnologías y Librerías Utilizadas */}
+                <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                      <Cpu className="w-4 h-4 text-[#0F47AD] shrink-0" />
+                      <span>6. Tecnologías *</span>
+                      {isTechValid && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                    </label>
+                    <span
+                      className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 ${
+                        selectedTechnologies.length > 0
+                          ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
                     >
-                      Agregar
-                    </button>
+                      {selectedTechnologies.length}{' '}
+                      {selectedTechnologies.length === 1 ? 'seleccionada' : 'seleccionadas'}
+                    </span>
                   </div>
-                )}
-              </div>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Lenguajes, frameworks, motores de ML y librerías usadas en el desarrollo:
+                  </p>
 
-              {/* 6. Tecnologías y Librerías Utilizadas */}
-              <div className="md:col-span-2 pt-6 border-t border-slate-200">
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <Cpu className="w-4 h-4 text-[#0F47AD]" />
-                    6. Tecnologías y Librerías Utilizadas *
-                    {isTechValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
-                  </label>
-                  <span
-                    className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
-                      selectedTechnologies.length > 0
-                        ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
-                        : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    {selectedTechnologies.length} seleccionadas
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 mb-3">
-                  Indica los lenguajes, frameworks, motores de ML y librerías usadas en el desarrollo del proyecto:
-                </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PROJECT_TECHNOLOGIES.map((tech) => {
+                      const isSelected = selectedTechnologies.includes(tech);
+                      return (
+                        <button
+                          type="button"
+                          key={tech}
+                          disabled={isReadOnly || submitting}
+                          onClick={() => toggleItem(setSelectedTechnologies, tech)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed ${
+                            isSelected
+                              ? 'bg-[#0F47AD] text-white shadow-xs font-semibold ring-2 ring-[#0F47AD]/15'
+                              : 'bg-slate-50/70 hover:bg-slate-100 text-slate-700 border border-slate-200'
+                          }`}
+                        >
+                          {isSelected ? <Check className="w-3 h-3" /> : <span className="text-slate-400">+</span>}
+                          {tech}
+                        </button>
+                      );
+                    })}
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {PROJECT_TECHNOLOGIES.map((tech) => {
-                    const isSelected = selectedTechnologies.includes(tech);
-                    return (
+                    {selectedTechnologies
+                      .filter((t) => !PROJECT_TECHNOLOGIES.includes(t))
+                      .map((customTech) => (
+                        <span
+                          key={customTech}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0F47AD] text-white shadow-xs"
+                        >
+                          <Check className="w-3 h-3" />
+                          {customTech}
+                          {!isReadOnly && (
+                            <button
+                              type="button"
+                              onClick={() => removeItem(setSelectedTechnologies, customTech)}
+                              className="ml-0.5 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
+                              title="Quitar tecnología"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          )}
+                        </span>
+                      ))}
+                  </div>
+
+                  {submitAttempted && !isTechValid && (
+                    <p className="text-xs text-red-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      Debes seleccionar al menos una tecnología o librería.
+                    </p>
+                  )}
+
+                  {!isReadOnly && (
+                    <div className="flex gap-2 pt-1">
+                      <input
+                        type="text"
+                        value={customTechnology}
+                        disabled={submitting}
+                        onChange={(e) => setCustomTechnology(e.target.value)}
+                        placeholder="Otra tecnología (ej: XGBoost, Tailwind...)"
+                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies);
+                          }
+                        }}
+                      />
                       <button
                         type="button"
-                        key={tech}
-                        disabled={isReadOnly || submitting}
-                        onClick={() => toggleItem(setSelectedTechnologies, tech)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                          isSelected
-                            ? 'bg-[#0F47AD] text-white shadow-xs font-semibold ring-2 ring-[#0F47AD]/20'
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
-                        }`}
+                        disabled={submitting}
+                        onClick={() => addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies)}
+                        className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95 shrink-0"
                       >
-                        {isSelected ? <Check className="w-3.5 h-3.5" /> : <span className="text-slate-400">+</span>}
-                        {tech}
+                        Agregar
                       </button>
-                    );
-                  })}
-
-                  {selectedTechnologies
-                    .filter((t) => !PROJECT_TECHNOLOGIES.includes(t))
-                    .map((customTech) => (
-                      <span
-                        key={customTech}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F47AD] text-white shadow-xs"
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                        {customTech}
-                        {!isReadOnly && (
-                          <button
-                            type="button"
-                            onClick={() => removeItem(setSelectedTechnologies, customTech)}
-                            className="ml-1 hover:bg-white/20 rounded-full p-0.5 cursor-pointer"
-                            title="Quitar tecnología"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        )}
-                      </span>
-                    ))}
+                    </div>
+                  )}
                 </div>
-
-                {submitAttempted && !isTechValid && (
-                  <p className="text-xs text-red-600 mb-3 flex items-center gap-1">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    Debes seleccionar al menos una tecnología o librería utilizada.
-                  </p>
-                )}
-
-                {!isReadOnly && (
-                  <div className="flex gap-2 max-w-xl">
-                    <input
-                      type="text"
-                      value={customTechnology}
-                      disabled={submitting}
-                      onChange={(e) => setCustomTechnology(e.target.value)}
-                      placeholder="Otra tecnología o librería (ej: XGBoost, HuggingFace, Tailwind CSS...)"
-                      className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies);
-                        }
-                      }}
-                    />
-                    <button
-                      type="button"
-                      disabled={submitting}
-                      onClick={() => addCustomItem(customTechnology, setCustomTechnology, setSelectedTechnologies)}
-                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer transition-colors active:scale-95"
-                    >
-                      Agregar
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 
-            {/* Action Buttons + Error right beside action button */}
-            {!isReadOnly && (
-              <div className="pt-6 border-t border-slate-200 space-y-3">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                  {submissionStatus !== 'submitted' ? (
+            {/* Action Buttons (siempre visible; gris y deshabilitado cuando está en solo lectura) */}
+            <div className="pt-6 border-t border-slate-200 space-y-3">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                {isReadOnly ? (
+                  <span className="text-xs font-mono text-slate-500 inline-flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    {isEvaluatedLocked
+                      ? 'La entrega ya fue evaluada por el jurado y no admite modificaciones.'
+                      : isPastDeadline
+                        ? 'El plazo de entregas cerró. Esta vista es de solo lectura.'
+                        : 'Las entregas no están habilitadas en este momento.'}
+                  </span>
+                ) : submissionStatus !== 'submitted' ? (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleSave('draft')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <Save className="w-4 h-4 text-slate-500" />
+                    Guardar como Borrador
+                  </button>
+                ) : (
+                  <span className="text-xs font-mono text-slate-500">
+                    Entrega oficial registrada (no puede volver a borrador).
+                  </span>
+                )}
+
+                <div className="w-full sm:w-auto flex flex-col sm:items-end gap-2">
+                  {isReadOnly ? (
                     <button
                       type="button"
-                      disabled={submitting}
-                      onClick={() => handleSave('draft')}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-xs transition-all cursor-pointer"
+                      disabled
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-slate-200 text-slate-500 border border-slate-300 text-sm font-bold cursor-not-allowed select-none"
                     >
-                      <Save className="w-4 h-4 text-slate-500" />
-                      Guardar como Borrador
+                      <Lock className="w-4 h-4" />
+                      {isEvaluatedLocked
+                        ? 'Entrega bloqueada'
+                        : isPastDeadline
+                          ? 'Plazo cerrado'
+                          : 'Envío restringido'}
                     </button>
                   ) : (
-                    <span className="text-xs font-mono text-slate-500">
-                      Entrega oficial registrada (no puede volver a borrador).
-                    </span>
-                  )}
-
-                  <div className="w-full sm:w-auto flex flex-col sm:items-end gap-2">
                     <button
                       type="button"
                       disabled={submitting}
@@ -967,20 +1075,20 @@ export default function HackathonSubmissionPage() {
                         ? 'Actualizar entrega'
                         : 'Enviar Entrega Final'}
                     </button>
+                  )}
 
-                    {errorMessage && (
-                      <p
-                        role="alert"
-                        className="text-xs text-red-700 font-medium flex items-center gap-1.5"
-                      >
-                        <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
-                        <span>{errorMessage}</span>
-                      </p>
-                    )}
-                  </div>
+                  {errorMessage && !isEvaluatedLocked && (
+                    <p
+                      role="alert"
+                      className="text-xs text-red-700 font-medium flex items-center gap-1.5"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </p>
+                  )}
                 </div>
               </div>
-            )}
+            </div>
               </>
             )}
           </div>

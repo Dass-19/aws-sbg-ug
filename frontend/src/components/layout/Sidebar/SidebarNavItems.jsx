@@ -95,8 +95,9 @@ export default function SidebarNavItems({
               id={`module-menu-${mod.id}`}
               role="region"
               aria-label={mod.title}
-              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+              aria-hidden={!isExpanded}
+              className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                isExpanded ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
               }`}
             >
               <div className="overflow-hidden">
@@ -109,6 +110,7 @@ export default function SidebarNavItems({
                         key={item.id}
                         to={item.path}
                         end={item.path === '/rewards' || item.path === '/hackathon'}
+                        tabIndex={isExpanded ? 0 : -1}
                         onClick={onItemClick}
                         style={{
                           transitionDelay: isExpanded ? `${itemIdx * 30}ms` : '0ms',

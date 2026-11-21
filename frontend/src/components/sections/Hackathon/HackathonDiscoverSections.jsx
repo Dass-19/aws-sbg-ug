@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Award,
   Building2,
@@ -6,9 +7,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Cloud,
   HelpCircle,
+  MapPin,
+  Sliders,
   Sparkles,
   Trophy,
+  X,
 } from 'lucide-react';
 import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks';
@@ -18,32 +23,26 @@ import {
   HACKATHON_GUIDE_STEPS,
   HACKATHON_JUDGES,
   HACKATHON_PRIZES,
+  HACKATHON_RUBRIC_CRITERIA,
   HACKATHON_SPONSORS,
 } from '@/data';
+import { AWS_ICONS } from '@/data/awsIconsData';
 
-const AGENDA_ACCENT_STYLES = {
-  orange: {
-    pill: 'bg-amber-50 text-amber-900 border-amber-200',
-    bar: 'bg-[#ff9900]',
-  },
-  blue: {
-    pill: 'bg-blue-50 text-[#0F47AD] border-blue-200',
-    bar: 'bg-[#0F47AD]',
-  },
-  navy: {
-    pill: 'bg-slate-100 text-[#08265E] border-slate-200',
-    bar: 'bg-[#08265E]',
-  },
-  emerald: {
-    pill: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    bar: 'bg-emerald-600',
-  },
+const LAMBDA_ICON = AWS_ICONS.find((i) => i.id === 'lambda');
+const DYNAMO_ICON = AWS_ICONS.find((i) => i.id === 'dynamodb');
+const S3_ICON = AWS_ICONS.find((i) => i.id === 's3');
+
+const AGENDA_DOT_COLORS = {
+  orange: '#ff9900',
+  blue: '#0F47AD',
+  navy: '#08265E',
+  emerald: '#16a34a',
 };
 
 function RevealSection({ children, className = '', ariaLabelledBy, ariaRoledescription, ariaLabel }) {
   const { ref, isInView } = useInView({
     threshold: 0.01,
-    rootMargin: '120px 0px 80px 0px',
+    rootMargin: '140px 0px 100px 0px',
   });
 
   return (
@@ -59,7 +58,7 @@ function RevealSection({ children, className = '', ariaLabelledBy, ariaRoledescr
   );
 }
 
-export default function HackathonDiscoverSections() {
+export default function HackathonDiscoverSections({ quickAccessSection = null }) {
   const carouselRef = useRef(null);
   const pendingPageRef = useRef(null);
   const settledPageRef = useRef(0);
@@ -69,6 +68,16 @@ export default function HackathonDiscoverSections() {
   const [pageCount, setPageCount] = useState(1);
   const [activePage, setActivePage] = useState(0);
   const [carouselStatus, setCarouselStatus] = useState('');
+  const [selectedAgendaItem, setSelectedAgendaItem] = useState(null);
+
+  useEffect(() => {
+    if (!selectedAgendaItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedAgendaItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedAgendaItem]);
 
   const computePageMetrics = useCallback(() => {
     const track = carouselRef.current;
@@ -76,7 +85,6 @@ export default function HackathonDiscoverSections() {
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     if (maxScroll <= 4) return { totalPages: 1, maxScroll: 0 };
 
-    // Número real de pasos alcanzables según cuántas tarjetas caben en el viewport
     const totalPages = Math.max(2, Math.ceil((track.scrollWidth - 4) / track.clientWidth));
     return { totalPages, maxScroll };
   }, []);
@@ -182,152 +190,281 @@ export default function HackathonDiscoverSections() {
     };
   }, [computePageMetrics, getPageFromScroll]);
 
+  // Modal de detalles de actividad de la agenda (con grid + iconos AWS flotantes)
+  const agendaDetailModal = selectedAgendaItem
+    ? createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAgendaItem.title}
+          onClick={() => setSelectedAgendaItem(null)}
+          className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs cursor-pointer overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="hackathon-fade-up relative w-full max-w-md my-auto rounded-3xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden cursor-default"
+            style={{
+              borderTopWidth: '4px',
+              borderTopStyle: 'solid',
+              borderTopColor: AGENDA_DOT_COLORS[selectedAgendaItem.accent] || '#0F47AD',
+            }}
+          >
+            <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+            <div className="absolute inset-0 bg-pixel-dots opacity-20 pointer-events-none" />
+
+            {LAMBDA_ICON && (
+              <div className="absolute top-6 right-12 opacity-15 pointer-events-none text-[#ff9900] animate-float-left">
+                <svg className="w-8 h-8" viewBox={LAMBDA_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={LAMBDA_ICON.path} />
+                </svg>
+              </div>
+            )}
+            {DYNAMO_ICON && (
+              <div className="absolute bottom-14 left-5 opacity-14 pointer-events-none text-[#42b4ff] animate-float-right">
+                <svg className="w-7 h-7" viewBox={DYNAMO_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={DYNAMO_ICON.path} />
+                </svg>
+              </div>
+            )}
+            {S3_ICON && (
+              <div className="absolute bottom-8 right-6 opacity-12 pointer-events-none text-[#16a34a] animate-float-left">
+                <svg className="w-7 h-7" viewBox={S3_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={S3_ICON.path} />
+                </svg>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setSelectedAgendaItem(null)}
+              aria-label="Cerrar detalles de actividad"
+              className="absolute top-4 right-4 z-10 p-1.5 rounded-xl bg-white/85 hover:bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="relative z-10 p-6 sm:p-7 space-y-4">
+              <div className="space-y-1.5 pr-8">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F47AD]">
+                  <Clock className="w-3.5 h-3.5 text-[#ff9900]" />
+                  {selectedAgendaItem.time} (GMT-5)
+                </span>
+                <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
+                  {selectedAgendaItem.title}
+                </h3>
+                <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500">
+                  <MapPin className="w-3.5 h-3.5 text-[#0F47AD] shrink-0" />
+                  <span>{selectedAgendaItem.room}</span>
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white/90 border border-slate-200/80 p-4 text-sm text-slate-700 leading-relaxed">
+                {selectedAgendaItem.detail}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedAgendaItem(null)}
+                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )
+    : null;
+
   return (
     <div className="space-y-20 pt-10">
-      {/* 1. Guía del Hackathon — Roadmap 01..05 */}
+      {agendaDetailModal}
+
+      {/* 1. Guía del Hackathon — Timeline estilo CloudClubsLegacy */}
       <RevealSection
         ariaLabelledBy="hackathon-guide-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         {(isVisible) => (
           <>
-            <div
-              className="hackathon-reveal"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
               <SectionHeader
                 id="hackathon-guide-heading"
                 as="h2"
                 code={{ lang: 'bash', line: '$ aws hackathon guide --steps 5 --venue fcmf-ug' }}
-                title="Tu ruta hacia el pitch final"
-                subtitle="Cinco hitos clave para recordar, desde el registro de tu equipo hasta la premiación presencial en FCMF · Universidad de Guayaquil."
+                title="Tu ruta para salir de tu zona de confort"
+                subtitle="Cinco hitos clave desde la conformación de tu equipo hasta la premiación presencial en FCMF · Universidad de Guayaquil."
                 className="mb-10"
               />
             </div>
 
-            <div
-              style={{ '--stagger-delay': '80ms' }}
-              className="hackathon-reveal relative rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm overflow-hidden"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#08265E] via-[#0F47AD] to-[#ff9900]" />
+            <div className="relative max-w-4xl mx-auto">
+              {/* Línea vertical de circuito estilo CloudClubsLegacy */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-32 pointer-events-none"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at top, rgba(15, 71, 173, 0.06), transparent 70%)',
-                }}
+                className="hidden sm:block absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#08265E]/40 via-[#0F47AD]/45 to-[#ff9900]/60 rounded-full"
               />
 
-              {/* Línea punteada animada en desktop */}
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="hidden lg:block absolute top-6 left-[10%] right-[10%] hackathon-roadmap-line z-0"
-                />
+              <ol className="space-y-4">
+                {HACKATHON_GUIDE_STEPS.map((step, idx) => (
+                  <li
+                    key={step.number}
+                    style={{ '--stagger-delay': `${60 + idx * 70}ms` }}
+                    data-visible={isVisible ? 'true' : 'false'}
+                    className="hackathon-reveal group relative flex items-start gap-4 sm:gap-6"
+                  >
+                    <div className="relative z-10 w-12 h-12 rounded-xl bg-[#08265E] group-hover:bg-[#0F47AD] text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm ring-4 ring-white transition-all duration-300 group-hover:scale-105 shrink-0">
+                      {step.number}
+                    </div>
 
-                <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 relative z-10">
-                  {HACKATHON_GUIDE_STEPS.map((step, idx) => (
-                    <li
-                      key={step.number}
-                      style={{ '--stagger-delay': `${120 + idx * 80}ms` }}
-                      data-visible={isVisible ? 'true' : 'false'}
-                      className="hackathon-reveal group flex flex-col items-start lg:items-center lg:text-center space-y-3 p-4 lg:p-3 rounded-2xl bg-slate-50/70 lg:bg-transparent hover:bg-blue-50/40 border border-slate-100 lg:border-transparent hover:border-blue-200/70 transition-all duration-300 ease-out hover:-translate-y-1.5"
-                    >
-                      <div className="w-12 h-12 rounded-xl bg-[#08265E] group-hover:bg-[#0F47AD] text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm border-2 border-[#0F47AD]/30 ring-4 ring-white group-hover:ring-[#ff9900]/25 transition-all duration-300 group-hover:scale-110">
-                        {step.number}
+                    <div className="flex-1 bg-white rounded-2xl border border-slate-200 group-hover:border-[#0F47AD]/40 p-4 sm:p-5 shadow-2xs group-hover:shadow-md transition-all duration-300">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#08265E] transition-colors">
+                          {step.title}
+                        </h3>
+                        <span className="text-xs font-mono font-semibold text-[#ff9900]">
+                          {step.dateLabel}
+                        </span>
                       </div>
-
-                      <span className="text-xs font-mono font-semibold text-[#ff9900]">
-                        {step.dateLabel}
-                      </span>
-
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md border border-[#0F47AD]/25 bg-blue-50/90 text-[#08265E] text-[10px] font-mono font-bold uppercase tracking-wider group-hover:border-[#0F47AD]/50 transition-colors">
-                        {step.badge}
-                      </span>
-
-                      <h3 className="text-base font-extrabold text-slate-900 leading-snug group-hover:text-[#08265E] transition-colors">
-                        {step.title}
-                      </h3>
-
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         {step.description}
                       </p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </>
         )}
       </RevealSection>
 
-      {/* 2. Agenda del día */}
+      {/* 2. Cómo se va a evaluar (Rúbrica ponderada) */}
       <RevealSection
-        ariaLabelledBy="hackathon-agenda-heading"
+        ariaLabelledBy="hackathon-rubric-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         {(isVisible) => (
           <>
-            <div
-              className="hackathon-reveal"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
               <SectionHeader
-                id="hackathon-agenda-heading"
+                id="hackathon-rubric-heading"
                 as="h2"
-                code={{ lang: 'bash', line: '$ aws hackathon schedule --date 2027-01-23 --tz GMT-5' }}
-                title="Agenda de Actividades del Día"
-                subtitle="Cronograma oficial de la jornada presencial (horario de Ecuador GMT-5) en la Facultad de Ciencias Matemáticas y Físicas · UG."
+                code={{ lang: 'python', line: 'evaluate_solution(aws_architecture=0.35, innovation=0.25, impact=0.20, pitch=0.20)' }}
+                title="¿Cómo se evaluará tu proyecto?"
+                subtitle="El jurado califica cada entrega oficial en una escala de 1 a 10 sobre cuatro criterios ponderados."
                 className="mb-8"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {HACKATHON_AGENDA.map((item, idx) => {
-                const accentStyle = AGENDA_ACCENT_STYLES[item.accent] || AGENDA_ACCENT_STYLES.blue;
-                return (
-                  <div
-                    key={item.time}
-                    style={{ '--stagger-delay': `${60 + idx * 55}ms` }}
-                    data-visible={isVisible ? 'true' : 'false'}
-                    className="hackathon-reveal group relative bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/40 pl-6 pr-5 py-5 shadow-2xs hover:shadow-md transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col sm:flex-row sm:items-start gap-4 overflow-hidden"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className={`absolute left-0 top-0 bottom-0 w-1.5 ${accentStyle.bar} opacity-75 group-hover:opacity-100 transition-opacity`}
-                    />
-
-                    <div className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 group-hover:bg-blue-50/70 border border-slate-200 group-hover:border-blue-200 font-mono text-xs font-bold text-[#08265E] self-start transition-colors">
-                      <Clock className="w-3.5 h-3.5 text-[#ff9900]" />
-                      <span>{item.time}</span>
-                    </div>
-
-                    <div className="space-y-1.5 min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#08265E] transition-colors">
-                          {item.title}
-                        </h3>
-                        <span
-                          className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-bold uppercase tracking-wider ${accentStyle.pill}`}
-                        >
-                          {item.tag}
-                        </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {HACKATHON_RUBRIC_CRITERIA.map((crit, idx) => (
+                <div
+                  key={crit.title}
+                  data-visible={isVisible ? 'true' : 'false'}
+                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/40 p-5 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-3"
+                  style={{
+                    '--stagger-delay': `${60 + idx * 70}ms`,
+                    borderTopWidth: '3px',
+                    borderTopStyle: 'solid',
+                    borderTopColor: crit.accent,
+                  }}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#08265E]">
+                        {idx === 0 ? (
+                          <Cloud className="w-4 h-4 text-[#ff9900]" />
+                        ) : (
+                          <Sliders className="w-4 h-4 text-[#0F47AD]" />
+                        )}
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {item.detail}
-                      </p>
+                      <span className="font-mono text-lg font-black text-[#08265E]">
+                        {crit.weight}
+                      </span>
                     </div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                      {crit.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {crit.description}
+                    </p>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </>
         )}
       </RevealSection>
 
-      {/* 3. Carrusel de Jurados */}
+      {/* 3. Agenda del día — Timeline vertical compacta con modal "Ver detalles" */}
+      <RevealSection
+        ariaLabelledBy="hackathon-agenda-heading"
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        {(isVisible) => (
+          <>
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
+              <SectionHeader
+                id="hackathon-agenda-heading"
+                as="h2"
+                code={{ lang: 'bash', line: '$ aws hackathon schedule --date 2027-01-23 --tz GMT-5' }}
+                title="Agenda del Sábado Presencial"
+                subtitle="Sábado 23 de enero en la FCMF · UG (horario Ecuador GMT-5). Pulsa en 'Ver detalles' para conocer cada bloque."
+                className="mb-8"
+              />
+            </div>
+
+            <div className="relative pl-6 sm:pl-8">
+              {/* Línea vertical minimalista */}
+              <div
+                aria-hidden="true"
+                className="absolute left-2 sm:left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#0F47AD]/40 via-slate-200 to-[#ff9900]/50 rounded-full"
+              />
+
+              <ol className="divide-y divide-slate-100 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                {HACKATHON_AGENDA.map((item, idx) => (
+                  <li
+                    key={item.time}
+                    style={{ '--stagger-delay': `${40 + idx * 40}ms` }}
+                    data-visible={isVisible ? 'true' : 'false'}
+                    className="hackathon-reveal relative px-4 sm:px-5 py-3.5 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                  >
+                    <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 sm:mt-0"
+                        style={{ backgroundColor: AGENDA_DOT_COLORS[item.accent] || '#0F47AD' }}
+                      />
+                      <span className="font-mono text-xs font-bold text-[#08265E] whitespace-nowrap shrink-0 w-[104px]">
+                        {item.time}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-slate-900 leading-snug truncate">
+                          {item.title}
+                        </h3>
+                        <p className="text-[11.5px] font-mono text-slate-500 inline-flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 text-[#0F47AD] shrink-0" />
+                          <span className="truncate">{item.room}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedAgendaItem(item)}
+                      className="self-start sm:self-center ml-6 sm:ml-0 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#0F47AD]/40 text-xs font-bold text-[#0F47AD] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                    >
+                      Ver detalles
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </>
+        )}
+      </RevealSection>
+
+      {/* 4. Panel de Jurados — Centrado y sin badge JURADO INVITADO */}
       <RevealSection
         ariaLabelledBy="hackathon-judges-heading"
         ariaRoledescription="carousel"
@@ -378,50 +515,38 @@ export default function HackathonDiscoverSections() {
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${idx + 1} de ${HACKATHON_JUDGES.length}`}
-                  style={{ '--stagger-delay': `${60 + idx * 60}ms` }}
+                  style={{
+                    '--stagger-delay': `${60 + idx * 60}ms`,
+                    borderTopWidth: '3px',
+                    borderTopStyle: 'solid',
+                    borderTopColor: judge.accent,
+                  }}
                   data-visible={isVisible ? 'true' : 'false'}
-                  className="hackathon-reveal group snap-start shrink-0 w-[280px] sm:w-[315px] relative bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-6 shadow-2xs hover:shadow-lg transition-all duration-300 ease-out hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden"
+                  className="hackathon-reveal group snap-start shrink-0 w-[275px] sm:w-[305px] relative bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-6 shadow-2xs hover:shadow-lg transition-all duration-300 ease-out hover:-translate-y-1.5 flex flex-col items-center text-center justify-between overflow-hidden"
                 >
-                  <div
-                    className="absolute inset-x-0 top-0 h-1.5 transition-all duration-300"
-                    style={{ backgroundColor: judge.accent }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-24 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `radial-gradient(ellipse at top, ${judge.accent}18, transparent 70%)`,
-                    }}
-                  />
-
-                  <div className="space-y-4 relative z-10">
-                    <div className="flex items-center justify-between gap-3">
-                      <div
-                        className="w-14 h-14 rounded-2xl text-white font-mono font-black text-lg flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 ring-4 ring-slate-50"
-                        style={{ backgroundColor: judge.accent }}
-                      >
-                        {judge.initials}
-                      </div>
-                      <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-mono font-bold uppercase tracking-wider">
-                        {judge.badge}
-                      </span>
+                  <div className="space-y-3.5 flex flex-col items-center">
+                    <div
+                      className="w-16 h-16 rounded-full text-white font-mono font-black text-lg flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 ring-4 ring-slate-50"
+                      style={{ backgroundColor: judge.accent }}
+                    >
+                      {judge.initials}
                     </div>
 
-                    <div>
+                    <div className="space-y-0.5">
                       <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#08265E] transition-colors">
                         {judge.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#0F47AD] mt-0.5">
+                      <p className="text-xs font-semibold text-[#0F47AD]">
                         {judge.role}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500">
                         {judge.organization}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-slate-100 relative z-10">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-600">
+                  <div className="w-full pt-3.5 mt-4 border-t border-slate-100 flex justify-center">
+                    <span className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-slate-600">
                       <Sparkles className="w-3.5 h-3.5 text-[#ff9900] shrink-0" />
                       <span>{judge.specialty}</span>
                     </span>
@@ -430,7 +555,6 @@ export default function HackathonDiscoverSections() {
               ))}
             </div>
 
-            {/* Indicadores interactivos por página real desplazable (WCAG 2.5.8 target >= 24px + affordance por ancho) */}
             {pageCount > 1 && (
               <nav
                 aria-label="Seleccionar grupo de jurados"
@@ -467,23 +591,20 @@ export default function HackathonDiscoverSections() {
         )}
       </RevealSection>
 
-      {/* 4. Premios */}
+      {/* 5. Premios — Iconografía coherente con el portal */}
       <RevealSection
         ariaLabelledBy="hackathon-prizes-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         {(isVisible) => (
           <>
-            <div
-              className="hackathon-reveal"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
               <SectionHeader
                 id="hackathon-prizes-heading"
                 as="h2"
                 code={{ lang: 'bash', line: '$ aws hackathon prizes --top 3' }}
                 title="Premios y Reconocimientos"
-                subtitle="Reconocemos a los tres mejores proyectos evaluados por el jurado y a todos los builders que completen el desafío."
+                subtitle="Reconocemos a los tres mejores proyectos evaluados por el jurado — y recuerda: cada línea desplegada en AWS y cada conexión también es un premio."
                 className="mb-10"
               />
             </div>
@@ -492,48 +613,46 @@ export default function HackathonDiscoverSections() {
               {HACKATHON_PRIZES.map((prize, idx) => (
                 <div
                   key={prize.rank}
-                  style={{ '--stagger-delay': `${80 + idx * 90}ms` }}
+                  style={{
+                    '--stagger-delay': `${80 + idx * 90}ms`,
+                    borderTopWidth: '4px',
+                    borderTopStyle: 'solid',
+                    borderTopColor: prize.accent,
+                  }}
                   data-visible={isVisible ? 'true' : 'false'}
                   className={`hackathon-reveal group relative bg-white rounded-2xl border p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 ${
                     prize.highlight
-                      ? 'border-[#ff9900]/65 shadow-md hover:shadow-xl ring-1 ring-[#ff9900]/25 md:-translate-y-2 md:hover:-translate-y-3'
+                      ? 'border-amber-200 shadow-md hover:shadow-xl md:-translate-y-2 md:hover:-translate-y-3'
                       : 'border-slate-200 shadow-2xs hover:shadow-md hover:border-[#0F47AD]/40'
                   }`}
                 >
-                  <div
-                    className="absolute inset-x-0 top-0 h-1.5"
-                    style={{ backgroundColor: prize.accent }}
-                  />
-                  {prize.highlight && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-28 pointer-events-none"
-                      style={{
-                        background:
-                          'radial-gradient(ellipse at top, rgba(255, 153, 0, 0.14), transparent 72%)',
-                      }}
-                    />
-                  )}
-
-                  <div className="space-y-4 relative z-10">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider text-white shadow-2xs"
-                        style={{ backgroundColor: prize.accent }}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs"
+                        style={{
+                          backgroundColor: `${prize.accent}14`,
+                          borderColor: `${prize.accent}40`,
+                          color: prize.accent,
+                        }}
                       >
-                        <Trophy className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
-                        <span>{prize.tier}</span>
-                      </span>
-                      <span className="font-mono text-sm font-black text-slate-900">
-                        {prize.rank}
-                      </span>
+                        <Trophy className="w-5 h-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+                      </div>
+                      <div>
+                        <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                          {prize.tier}
+                        </span>
+                        <span className="font-mono text-base font-black text-slate-900">
+                          {prize.rank}
+                        </span>
+                      </div>
                     </div>
 
-                    <h3 className="text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#08265E] transition-colors">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#08265E] transition-colors">
                       {prize.headline}
                     </h3>
 
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 pt-1">
                       {prize.perks.map((perk) => (
                         <li key={perk} className="flex items-start gap-2">
                           <Award className="w-4 h-4 text-[#ff9900] shrink-0 mt-0.5" />
@@ -549,65 +668,45 @@ export default function HackathonDiscoverSections() {
         )}
       </RevealSection>
 
-      {/* 5. Sponsors y Aliados */}
+      {/* 6. Sponsors y Aliados — Lista unificada */}
       <RevealSection
         ariaLabelledBy="hackathon-sponsors-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         {(isVisible) => (
           <>
-            <div
-              className="hackathon-reveal"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
               <SectionHeader
                 id="hackathon-sponsors-heading"
                 as="h2"
                 code={{ lang: 'bash', line: '$ aws hackathon list-sponsors --community sbg-ug' }}
                 title="Sponsors y Aliados"
-                subtitle="Instituciones, aliados académicos y marcas tecnológicas que impulsan el talento cloud en la Universidad de Guayaquil."
+                subtitle="Instituciones académicas, aliados comunitarios y marcas tecnológicas que impulsan el talento cloud en Guayaquil."
                 className="mb-8"
               />
             </div>
 
-            <div className="space-y-8">
-              {HACKATHON_SPONSORS.map((group, groupIdx) => (
-                <div key={group.tier} className="space-y-3.5">
-                  <div
-                    style={{ '--stagger-delay': `${groupIdx * 80}ms` }}
-                    data-visible={isVisible ? 'true' : 'false'}
-                    className="hackathon-reveal flex items-center gap-3"
-                  >
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 shrink-0">
-                      {group.tier}
-                    </h3>
-                    <div aria-hidden="true" className="h-px flex-1 bg-slate-200/80" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {HACKATHON_SPONSORS.map((sponsor, idx) => (
+                <div
+                  key={sponsor.name}
+                  style={{ '--stagger-delay': `${60 + idx * 65}ms` }}
+                  data-visible={isVisible ? 'true' : 'false'}
+                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-5 shadow-2xs hover:shadow-md transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col items-center text-center space-y-3"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-[#08265E] border border-blue-200 group-hover:border-[#08265E] text-[#08265E] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105">
+                    <Building2 className="w-5 h-5" />
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {group.items.map((sponsor, itemIdx) => (
-                      <div
-                        key={sponsor.name}
-                        style={{ '--stagger-delay': `${80 + (groupIdx * 2 + itemIdx) * 65}ms` }}
-                        data-visible={isVisible ? 'true' : 'false'}
-                        className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-5 shadow-2xs hover:shadow-md transition-all duration-300 ease-out hover:-translate-y-1 flex items-start gap-4"
-                      >
-                        <div className="w-11 h-11 rounded-xl bg-blue-50 group-hover:bg-[#08265E] border border-blue-200 group-hover:border-[#08265E] text-[#08265E] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105">
-                          <Building2 className="w-5 h-5" />
-                        </div>
-                        <div className="space-y-1 min-w-0">
-                          <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F47AD]">
-                            {sponsor.tag}
-                          </span>
-                          <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#08265E] transition-colors">
-                            {sponsor.name}
-                          </h4>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            {sponsor.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="space-y-1">
+                    <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F47AD]">
+                      {sponsor.tag}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#08265E] transition-colors">
+                      {sponsor.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {sponsor.description}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -616,17 +715,17 @@ export default function HackathonDiscoverSections() {
         )}
       </RevealSection>
 
-      {/* 6. FAQ del Hackathon — Acordeón nativo <details> con animación progresiva */}
+      {/* 7. Redirecciones a las demás páginas del Hackathon (justo antes del FAQ) */}
+      {quickAccessSection}
+
+      {/* 8. FAQ del Hackathon — Acordeón nativo <details> */}
       <RevealSection
         ariaLabelledBy="hackathon-faq-heading"
         className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         {(isVisible) => (
           <>
-            <div
-              className="hackathon-reveal"
-              data-visible={isVisible ? 'true' : 'false'}
-            >
+            <div className="hackathon-reveal" data-visible={isVisible ? 'true' : 'false'}>
               <SectionHeader
                 id="hackathon-faq-heading"
                 as="h2"

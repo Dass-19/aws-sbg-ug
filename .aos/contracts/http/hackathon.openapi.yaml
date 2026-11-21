@@ -29,7 +29,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorDetail'
         '403':
-          description: Correo sin verificar o proveedor no permitido.
+          description: Correo sin verificar, proveedor no permitido o cuenta deshabilitada.
           content:
             application/json:
               schema:
@@ -61,8 +61,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Cuenta deshabilitada, correo sin verificar o proveedor no permitido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
     patch:
-      summary: Actualiza nombre completo o universidad del usuario autenticado.
+      summary: Actualiza nombre completo, universidad o github_login del usuario autenticado.
       tags: [Authentication & Profile]
       security:
         - bearer: []
@@ -82,6 +88,12 @@ paths:
                 $ref: '#/components/schemas/UserProfile'
         '401':
           description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Cuenta deshabilitada, correo sin verificar o proveedor no permitido.
           content:
             application/json:
               schema:
@@ -401,6 +413,54 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorDetail'
 
+  /api/v1/checkin/registered:
+    get:
+      summary: Lista paginada (10 por página) de participantes acreditados ordenados por fecha de check-in descendente.
+      tags: [Check-in & QR Accreditation]
+      security:
+        - bearer: []
+      x-roles: [organizer, admin]
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Página de participantes acreditados con metadatos de paginación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisteredParticipantsPage'
+        '401':
+          description: Token faltante, inválido o expirado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+        '403':
+          description: Rol insuficiente (requiere organizer o admin).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
   /api/v1/evaluations/criteria:
     get:
       summary: Lista los criterios ponderados de la rúbrica de evaluación (TRD §7.4–§7.5).
@@ -547,11 +607,27 @@ paths:
 
   /api/v1/evaluations/judges/status:
     get:
-      summary: Retorna el avance de calificación por jurado y por entrega sin caché (TRD §7.8).
+      summary: Retorna el avance de calificación por jurado y por entrega (paginado 10 en 10) sin caché (TRD §7.8).
       tags: [Evaluations & Live Podium]
       security:
         - bearer: []
       x-roles: [organizer, admin]
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
       responses:
         '200':
           description: Estado actual por jurado y por entrega.
@@ -775,6 +851,9 @@ components:
                 - type: 'null'
             auto_submitted:
               type: boolean
+            is_locked:
+              type: boolean
+              description: True cuando la entrega ya recibió al menos una calificación de jurado y quedó en solo lectura.
             submitted_at:
               type: [string, 'null']
               format: date-time
@@ -924,6 +1003,23 @@ components:
         tied_with_previous:
           type: boolean
 
+    RegisteredParticipantsPage:
+      type: object
+      required: [items, total, page, page_size, total_pages]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckinResult'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total_pages:
+          type: integer
+
     JudgeStatusItem:
       type: object
       required: [judge_id, full_name, completed, partial, pending]
@@ -971,6 +1067,9 @@ components:
         - deadline_at
         - criteria_count
         - submissions_total
+        - submissions_page
+        - submissions_page_size
+        - submissions_total_pages
         - judges
         - submissions
       properties:
@@ -983,6 +1082,12 @@ components:
         criteria_count:
           type: integer
         submissions_total:
+          type: integer
+        submissions_page:
+          type: integer
+        submissions_page_size:
+          type: integer
+        submissions_total_pages:
           type: integer
         judges:
           type: array

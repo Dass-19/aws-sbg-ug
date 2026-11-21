@@ -80,5 +80,8 @@ class JudgesStatus(BaseModel):
     deadline_at: UtcDateTime
     criteria_count: int
     submissions_total: int
+    submissions_page: int = 1
+    submissions_page_size: int = 10
+    submissions_total_pages: int = 1
     judges: List[JudgeStatusItem]
     submissions: List[SubmissionStatusItem]

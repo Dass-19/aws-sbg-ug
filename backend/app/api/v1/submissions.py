@@ -83,6 +83,10 @@ def get_my_submission(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Tu equipo no ha creado ningún borrador de entrega todavía.",
         )
+    has_scores = (
+        db.query(Score.id).filter(Score.submission_id == submission.id).first() is not None
+    )
+    submission.is_locked = has_scores
     return submission
 
 

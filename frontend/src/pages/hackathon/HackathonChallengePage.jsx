@@ -11,15 +11,18 @@ import {
   Lock,
   RefreshCw,
   ShieldAlert,
+  Sliders,
   Unlock,
+  Waves,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { PublicTeaserText, SectionHeader } from '@/components/ui';
-import { useCountdown, useInView } from '@/hooks';
+import { useCountdown } from '@/hooks';
 import {
   GENERAL_EVENT_RULES,
+  HACKATHON_RUBRIC_CRITERIA,
   PUBLIC_TEASER,
   PUBLIC_TITLE,
   formatEventDateLong,
@@ -34,9 +37,7 @@ export default function HackathonChallengePage() {
   const [notConfigured, setNotConfigured] = useState(false);
   const [fetchError, setFetchError] = useState(false);
   const [devHideChallenge, setDevHideChallenge] = useState(false);
-
-  const { ref: headerRef, isInView: headerInView } = useInView({ threshold: 0.1 });
-  const { ref: contentRef, isInView: contentInView } = useInView({ threshold: 0.1 });
+  const [activeTab, setActiveTab] = useState('theme'); // 'theme' | 'rules' | 'rubric'
 
   const loadChallenge = useCallback(async () => {
     setLoading(true);
@@ -84,12 +85,7 @@ export default function HackathonChallengePage() {
 
       {/* Header Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
-        <div
-          ref={headerRef}
-          className={`transition-all duration-700 ease-out ${
-            headerInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
-        >
+        <div className="hackathon-fade-up">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-4">
             <div className="space-y-3 max-w-2xl">
               <SectionHeader
@@ -222,154 +218,251 @@ export default function HackathonChallengePage() {
         )}
 
         {!loading && challenge && (
-          <div
-            ref={contentRef}
-            className={`space-y-8 transition-all duration-700 ease-out ${
-              contentInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-            }`}
-          >
-            {!showFullChallenge ? (
-              <div className="relative bg-white rounded-3xl border border-amber-200 p-6 sm:p-8 shadow-sm overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900] shrink-0">
-                      <Lock className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-mono font-bold uppercase">
-                        Protegido hasta la apertura
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
-                        {PUBLIC_TITLE}
-                      </h2>
-                    </div>
-                  </div>
-                </div>
+          <div className="hackathon-fade-up space-y-6">
+            {/* Tabs del Reto */}
+            <div className="flex border-b border-slate-200 bg-white/80 backdrop-blur-xs rounded-t-2xl overflow-x-auto">
+              <button
+                type="button"
+                onClick={() => setActiveTab('theme')}
+                className={`flex-1 min-w-[165px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
+                  activeTab === 'theme'
+                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
+                }`}
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>Temática &amp; Enunciado</span>
+              </button>
 
-                <div className="pt-6 space-y-6">
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-5">
-                    <PublicTeaserText text={PUBLIC_TEASER} />
-                  </p>
+              <button
+                type="button"
+                onClick={() => setActiveTab('rules')}
+                className={`flex-1 min-w-[165px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
+                  activeTab === 'rules'
+                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
+                }`}
+              >
+                <ListChecks className="w-4 h-4 shrink-0" />
+                <span>Lineamientos &amp; Reglas</span>
+              </button>
 
-                  <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-mono text-slate-600">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#ff9900]" />
-                      <span>{dateLabel || 'Horario no disponible'}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#0F47AD]" />
-                      <span>{timeRangeLabel || 'Horario no disponible'}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveTab('rubric')}
+                className={`flex-1 min-w-[165px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
+                  activeTab === 'rubric'
+                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
+                }`}
+              >
+                <Sliders className="w-4 h-4 shrink-0" />
+                <span>Criterios de Evaluación</span>
+              </button>
+            </div>
+
+            {/* TAB 1: TEMÁTICA & ENUNCIADO */}
+            {activeTab === 'theme' && (
               <div className="space-y-6">
-                {isOrganizer && !challenge.is_unlocked && (
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3 text-xs sm:text-sm text-amber-900 font-medium">
-                    <Eye className="w-4 h-4 text-[#ff9900] shrink-0" />
-                    <span>Vista previa de organizador: los participantes aún no lo ven</span>
-                  </div>
-                )}
-
+                {/* Enfoque temático del evento */}
                 <div className="relative bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden">
-                  <div className="absolute inset-x-0 top-0 h-1 bg-[#16a34a]" />
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
-                        {challenge.is_unlocked ? (
-                          <Unlock className="w-5 h-5" />
-                        ) : (
-                          <FileText className="w-5 h-5" />
-                        )}
-                      </div>
-                      <div>
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-mono font-bold uppercase">
-                          {challenge.is_unlocked ? 'Reto Desbloqueado' : 'Vista Previa'}
-                        </span>
-                        <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
-                          {challenge.title}
-                        </h2>
+                  <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0F47AD] shrink-0">
+                      <Waves className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-2">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F47AD]">
+                        Eje Temático · Ciencia de Datos en la Nube de AWS
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                        Zanjas y Drenaje en Zonas Afectadas por el Fenómeno de El Niño
+                      </h2>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        El reto gira en torno al análisis de datos, detección de riesgo y prevención sobre <strong>zanjas de drenaje en zonas vulnerables al Fenómeno de El Niño</strong>, diseñando y desplegando una solución funcional de Ciencia de Datos e IA íntegramente sobre servicios de AWS.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {!showFullChallenge ? (
+                  <div className="relative bg-white rounded-3xl border border-amber-200 p-6 sm:p-8 shadow-sm overflow-hidden">
+                    <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900] shrink-0">
+                          <Lock className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-mono font-bold uppercase">
+                            Enunciado detallado protegido hasta la apertura
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
+                            {PUBLIC_TITLE}
+                          </h3>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="text-xs font-mono text-slate-500 space-y-1">
-                      <div>
-                        Apertura:{' '}
-                        <span className="text-slate-800 font-semibold">
-                          {formatEventDateTime(challenge.release_at) || 'Horario no disponible'}
-                        </span>
-                      </div>
-                      <div>
-                        Cierre:{' '}
-                        <span className="text-slate-800 font-semibold">
-                          {formatEventDateTime(challenge.deadline_at) || 'Horario no disponible'}
-                        </span>
+                    <div className="pt-5 space-y-5">
+                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-5">
+                        Los datasets oficiales, métricas objetivo y requerimientos técnicos específicos se desbloquearán automáticamente para todos los equipos al iniciar la jornada.
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-mono text-slate-600">
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-[#ff9900]" />
+                          <span>{dateLabel || 'Horario no disponible'}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-[#0F47AD]" />
+                          <span>{timeRangeLabel || 'Horario no disponible'}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-
-                  <div className="pt-6 space-y-6">
-                    <div className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
-                      {challenge.description}
-                    </div>
-
-                    {challenge.rules && (
-                      <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                          <ListChecks className="w-4 h-4 text-[#0F47AD]" />
-                          <span>Reglas Específicas del Reto</span>
-                        </h3>
-                        <div className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-                          {challenge.rules}
-                        </div>
+                ) : (
+                  <div className="space-y-4">
+                    {isOrganizer && !challenge.is_unlocked && (
+                      <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3 text-xs sm:text-sm text-amber-900 font-medium">
+                        <Eye className="w-4 h-4 text-[#ff9900] shrink-0" />
+                        <span>Vista previa de organizador: los participantes aún no lo ven</span>
                       </div>
                     )}
 
-                    <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
-                      <Link
-                        to={ROUTES.HACKATHON.SUBMISSION}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95"
-                      >
-                        <span>Ir a Entrega de Solución</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
+                    <div className="relative bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden">
+                      <div className="absolute inset-x-0 top-0 h-1 bg-[#16a34a]" />
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+                            {challenge.is_unlocked ? (
+                              <Unlock className="w-5 h-5" />
+                            ) : (
+                              <FileText className="w-5 h-5" />
+                            )}
+                          </div>
+                          <div>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-mono font-bold uppercase">
+                              {challenge.is_unlocked ? 'Reto Desbloqueado' : 'Vista Previa'}
+                            </span>
+                            <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
+                              {challenge.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <div className="text-xs font-mono text-slate-500 space-y-1">
+                          <div>
+                            Apertura:{' '}
+                            <span className="text-slate-800 font-semibold">
+                              {formatEventDateTime(challenge.release_at) || 'Horario no disponible'}
+                            </span>
+                          </div>
+                          <div>
+                            Cierre:{' '}
+                            <span className="text-slate-800 font-semibold">
+                              {formatEventDateTime(challenge.deadline_at) || 'Horario no disponible'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pt-6 space-y-6">
+                        <div className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+                          {challenge.description}
+                        </div>
+
+                        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
+                          <Link
+                            to={ROUTES.HACKATHON.SUBMISSION}
+                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95"
+                          >
+                            <span>Ir a Entrega de Solución</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             )}
 
-            {/* Reglas Generales del Evento (no secretas, siempre visibles) */}
-            <div className="relative bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden">
-              <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
-              <div className="pb-5 border-b border-slate-100">
-                <span className="font-mono text-xs font-semibold text-slate-400">
-                  # rules: general-event-guidelines
-                </span>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
-                  Lineamientos Generales del Evento
-                </h3>
-              </div>
+            {/* TAB 2: LINEAMIENTOS & REGLAS */}
+            {activeTab === 'rules' && (
+              <div className="relative bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden space-y-6">
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                <div className="pb-4 border-b border-slate-100">
+                  <span className="font-mono text-xs font-semibold text-slate-400">
+                    # rules: general-event-guidelines
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
+                    Lineamientos Generales del Evento
+                  </h3>
+                </div>
 
-              <div className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {GENERAL_EVENT_RULES.map((rule) => (
-                  <div
-                    key={rule.num}
-                    className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-[#08265E] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                        {rule.num}
-                      </span>
-                      <h4 className="font-bold text-slate-900 text-sm">{rule.title}</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {GENERAL_EVENT_RULES.map((rule) => (
+                    <div
+                      key={rule.num}
+                      className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-lg bg-[#08265E] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                          {rule.num}
+                        </span>
+                        <h4 className="font-bold text-slate-900 text-sm">{rule.title}</h4>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{rule.description}</p>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">{rule.description}</p>
+                  ))}
+                </div>
+
+                {showFullChallenge && challenge.rules && (
+                  <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200/80 space-y-2">
+                    <h4 className="text-sm font-bold text-[#08265E] flex items-center gap-2">
+                      <ListChecks className="w-4 h-4 text-[#0F47AD]" />
+                      <span>Reglas Específicas del Reto</span>
+                    </h4>
+                    <div className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                      {challenge.rules}
+                    </div>
                   </div>
-                ))}
+                )}
               </div>
-            </div>
+            )}
+
+            {/* TAB 3: CRITERIOS DE EVALUACIÓN */}
+            {activeTab === 'rubric' && (
+              <div className="relative bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-hidden space-y-6">
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                <div className="pb-4 border-b border-slate-100">
+                  <span className="font-mono text-xs font-semibold text-slate-400">
+                    # rubric: weighted-evaluation-criteria
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
+                    Rúbrica Oficial de Evaluación (Escala 1 a 10)
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {HACKATHON_RUBRIC_CRITERIA.map((crit) => (
+                    <div
+                      key={crit.title}
+                      className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="font-bold text-slate-900 text-sm">{crit.title}</h4>
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-[#0F47AD] border border-blue-200">
+                          {crit.weight}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{crit.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
 import { RoleRoute } from '@/components/auth';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/ui';
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <ToastProvider>
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Rutas con Menú y Navegación Global (AppLayout) */}
@@ -70,7 +72,7 @@ export default function App() {
                     <Route
                       path={ROUTES.HACKATHON.CHALLENGE}
                       element={
-                        <RoleRoute requiredRole="authenticated">
+                        <RoleRoute requiredRole="competitor">
                           <HackathonChallengePage />
                         </RoleRoute>
                       }
@@ -78,7 +80,7 @@ export default function App() {
                     <Route
                       path={ROUTES.HACKATHON.SUBMISSION}
                       element={
-                        <RoleRoute requiredRole="authenticated">
+                        <RoleRoute requiredRole="competitor">
                           <HackathonSubmissionPage />
                         </RoleRoute>
                       }
@@ -134,6 +136,7 @@ export default function App() {
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
           </Routes>
         </Suspense>
+        </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
   );

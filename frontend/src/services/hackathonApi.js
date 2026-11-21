@@ -5,8 +5,13 @@ import { auth } from './firebase';
 
 // En AWS la SPA y la API comparten origen (CloudFront enruta /api/* a la Lambda), asi que
 // el build de produccion usa rutas relativas si no se define VITE_API_BASE_URL.
+const DEV_API_BASE =
+  typeof window !== 'undefined' && window.location?.hostname
+    ? `http://${window.location.hostname}:8000`
+    : 'http://localhost:8000';
+
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : 'http://localhost:8000');
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : DEV_API_BASE);
 
 async function resolveBearerToken(token, forceRefresh = false) {
   if (!token) return null;
@@ -15,7 +20,7 @@ async function resolveBearerToken(token, forceRefresh = false) {
     try {
       return await auth.currentUser.getIdToken(forceRefresh);
     } catch {
-      return token;
+      return forceRefresh ? null : token;
     }
   }
   return token;
@@ -89,6 +94,14 @@ export const hackathonApi = {
   // Check-in (Organizers)
   scanCheckin: (qr_hash, token) => fetchWithAuth('/api/v1/checkin/scan', { method: 'POST', body: JSON.stringify({ qr_hash }) }, token),
   searchParticipants: (query, token) => fetchWithAuth(`/api/v1/checkin/search?q=${encodeURIComponent(query)}`, { method: 'GET' }, token),
+  getRegisteredParticipants: (token, { page = 1, pageSize = 10, q = '' } = {}) => {
+    const params = new URLSearchParams({
+      page: String(page),
+      page_size: String(pageSize),
+    });
+    if (q && q.trim()) params.set('q', q.trim());
+    return fetchWithAuth(`/api/v1/checkin/registered?${params.toString()}`, { method: 'GET' }, token);
+  },
 
   // Evaluations (Judges & Organizers)
   getStats: (token) => fetchWithAuth('/api/v1/evaluations/stats', { method: 'GET' }, token),
@@ -100,6 +113,10 @@ export const hackathonApi = {
       token
     ),
   getPodium: (token) => fetchWithAuth('/api/v1/evaluations/podium', { method: 'GET' }, token),
-  getJudgesStatus: (token) =>
-    fetchWithAuth('/api/v1/evaluations/judges/status', { method: 'GET' }, token),
+  getJudgesStatus: (token, { page = 1, pageSize = 10 } = {}) =>
+    fetchWithAuth(
+      `/api/v1/evaluations/judges/status?page=${encodeURIComponent(page)}&page_size=${encodeURIComponent(pageSize)}`,
+      { method: 'GET' },
+      token
+    ),
 };

@@ -16,6 +16,7 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/context/ToastContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { AuthModal, UserQrModal } from '@/components/auth';
@@ -24,6 +25,7 @@ import { useInView } from '@/hooks/useInView';
 
 export default function HackathonRegisterPage() {
   const { user, userProfile, token, isAuthenticated } = useAuth();
+  const { showToast } = useToast();
   const [searchParams] = useSearchParams();
 
   const [team, setTeam] = useState(null);
@@ -83,9 +85,15 @@ export default function HackathonRegisterPage() {
     try {
       const newTeam = await hackathonApi.createTeam(teamName.trim(), token);
       setTeam(newTeam);
-      setSuccessMessage(`¡Equipo "${newTeam.name}" creado con éxito! Comparte el código.`);
+      showToast({
+        type: 'success',
+        title: '¡Equipo creado!',
+        message: `Equipo "${newTeam.name}" creado con éxito. Comparte el código con tu escuadrón.`,
+      });
     } catch (err) {
-      setErrorMessage(err.message || 'Error al crear equipo');
+      const msg = err.message || 'Error al crear equipo';
+      setErrorMessage(msg);
+      showToast({ type: 'error', title: 'No se pudo crear el equipo', message: msg });
     } finally {
       setFormLoading(false);
     }
@@ -100,9 +108,15 @@ export default function HackathonRegisterPage() {
     try {
       const joinedTeam = await hackathonApi.joinTeam(inviteCode.trim().toUpperCase(), token);
       setTeam(joinedTeam);
-      setSuccessMessage(`¡Te has unido exitosamente al equipo "${joinedTeam.name}"!`);
+      showToast({
+        type: 'success',
+        title: '¡Te uniste al equipo!',
+        message: `Ahora formas parte de "${joinedTeam.name}".`,
+      });
     } catch (err) {
-      setErrorMessage(err.message || 'Código de invitación no válido');
+      const msg = err.message || 'Código de invitación no válido';
+      setErrorMessage(msg);
+      showToast({ type: 'error', title: 'No se pudo unir al equipo', message: msg });
     } finally {
       setFormLoading(false);
     }
@@ -129,13 +143,17 @@ export default function HackathonRegisterPage() {
             headerInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-4">
+          <div
+            className={`flex flex-col md:flex-row items-center gap-6 md:gap-8 lg:gap-12 mb-4 ${
+              isAuthenticated && team ? 'justify-between' : 'justify-center'
+            }`}
+          >
             <SectionHeader
               as="h1"
               code={{ lang: 'bash', line: '$ aws teams register --max-members 5' }}
               title="Inscripción y Gestión de Equipos"
               subtitle="Arma tu equipo de 1 a 5 integrantes para el Hackathon de Data Science & IA en AWS de la Universidad de Guayaquil."
-              align="text-center md:text-left"
+              align={isAuthenticated && team ? 'text-center md:text-left' : 'text-center'}
               maxWidth="max-w-2xl"
               className="mb-0"
             />
@@ -209,14 +227,6 @@ export default function HackathonRegisterPage() {
               contentInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            {/* Status alerts */}
-            {successMessage && (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
-                <Check className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>{successMessage}</span>
-              </div>
-            )}
-
             {/* 2-Column Grid: Team Info & Invite (Left) | Members (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
               {/* Columna Izquierda: Info del Equipo y Código de Invitación */}

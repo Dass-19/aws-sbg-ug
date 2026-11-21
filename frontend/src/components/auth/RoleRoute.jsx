@@ -6,6 +6,7 @@ import { ROUTES } from '@constants';
 
 const ALLOWED_ROLES = {
   authenticated: ['participant', 'judge', 'organizer', 'admin'],
+  competitor: ['participant', 'organizer', 'admin'],
   judge: ['judge', 'organizer', 'admin'],
   organizer: ['organizer', 'admin'],
   admin: ['admin'],

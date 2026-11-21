@@ -23,13 +23,20 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/context/ToastContext';
 import { ROUTES } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { useInView } from '@/hooks/useInView';
 import { parseStackSelection } from '@/data';
+import { AWS_ICONS } from '@/data/awsIconsData';
+
+const LAMBDA_ICON = AWS_ICONS.find((i) => i.id === 'lambda');
+const DYNAMO_ICON = AWS_ICONS.find((i) => i.id === 'dynamodb');
+const S3_ICON = AWS_ICONS.find((i) => i.id === 's3');
 
 export default function HackathonEvaluationPage() {
   const { userProfile, token, isAuthenticated, devLogin } = useAuth();
+  const { showToast } = useToast();
 
   const [criteria, setCriteria] = useState([]);
   const [submissions, setSubmissions] = useState([]);
@@ -208,7 +215,11 @@ export default function HackathonEvaluationPage() {
       );
 
       if (!isMountedRef.current) return;
-      setEvalSuccess('¡Calificación completa guardada exitosamente!');
+      showToast({
+        type: 'success',
+        title: 'Calificación guardada',
+        message: `Rúbrica registrada para "${selectedSubmission.project_name}".`,
+      });
       const [updatedPodium, updatedStats] = await Promise.allSettled([
         hackathonApi.getPodium(token),
         hackathonApi.getStats(token),
@@ -223,10 +234,12 @@ export default function HackathonEvaluationPage() {
         setSelectedSubmission((curr) =>
           curr?.id === savedSubmissionId ? null : curr
         );
-      }, 1200);
+      }, 450);
     } catch (err) {
       if (isMountedRef.current) {
-        setEvalError(err.message || 'Error al guardar la calificación');
+        const msg = err.message || 'Error al guardar la calificación';
+        setEvalError(msg);
+        showToast({ type: 'error', title: 'Error al calificar', message: msg });
       }
     } finally {
       if (isMountedRef.current) {
@@ -695,28 +708,63 @@ export default function HackathonEvaluationPage() {
         )}
       </div>
 
-      {/* EVALUATION MODAL (COMPACT 2-COLUMN, NEVER OVERFLOWS SCREEN) */}
+      {/* EVALUATION MODAL (COMPACT 2-COLUMN, PORTAL GRID + FLOATING AWS ICONS) */}
       {selectedSubmission && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="eval-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-hidden"
+          onClick={closeEvaluationModal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-hidden cursor-pointer"
         >
-          <div className="relative bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            {/* Top gradient line */}
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0F47AD] via-[#0284c7] to-[#ff9900]" />
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200/90 overflow-hidden animate-in fade-in zoom-in-95 duration-150 cursor-default"
+            style={{
+              borderTopWidth: '4px',
+              borderTopStyle: 'solid',
+              borderTopColor: '#0F47AD',
+            }}
+          >
+            {/* Fondo cuadriculado + puntos del portal */}
+            <div className="absolute inset-0 bg-grid-pattern opacity-55 pointer-events-none" />
+            <div className="absolute inset-0 bg-pixel-dots opacity-20 pointer-events-none" />
+
+            {/* Iconos flotantes AWS */}
+            {LAMBDA_ICON && (
+              <div className="absolute top-16 right-8 opacity-15 pointer-events-none text-[#ff9900] animate-float-left">
+                <svg className="w-10 h-10" viewBox={LAMBDA_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={LAMBDA_ICON.path} />
+                </svg>
+              </div>
+            )}
+            {DYNAMO_ICON && (
+              <div className="absolute bottom-20 left-6 opacity-14 pointer-events-none text-[#42b4ff] animate-float-right">
+                <svg className="w-9 h-9" viewBox={DYNAMO_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={DYNAMO_ICON.path} />
+                </svg>
+              </div>
+            )}
+            {S3_ICON && (
+              <div className="absolute bottom-14 right-10 opacity-12 pointer-events-none text-[#16a34a] animate-float-left">
+                <svg className="w-8 h-8" viewBox={S3_ICON.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={S3_ICON.path} />
+                </svg>
+              </div>
+            )}
 
             {/* Pinned Modal Header */}
-            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-4 bg-white shrink-0">
+            <div className="relative z-10 px-5 py-4 sm:px-6 border-b border-slate-200/80 flex items-center justify-between gap-4 bg-white/85 backdrop-blur-xs shrink-0">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-mono font-bold text-[#0F47AD] uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#0F47AD] uppercase tracking-wider">
+                    <Users className="w-3.5 h-3.5" />
                     {selectedSubmission.team?.name || 'Equipo'}
                   </span>
-                  {selectedSubmission.cloud_services && (
-                    <span className="hidden sm:inline-flex text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                      AWS Cloud
+                  {selectedSubmission.team?.members?.length > 0 && (
+                    <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                      {selectedSubmission.team.members.length}{' '}
+                      {selectedSubmission.team.members.length === 1 ? 'integrante' : 'integrantes'}
                     </span>
                   )}
                   {selectedSubmission.auto_submitted && (
@@ -726,13 +774,13 @@ export default function HackathonEvaluationPage() {
                     </span>
                   )}
                 </div>
-                <h3 id="eval-modal-title" className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">
+                <h3 id="eval-modal-title" className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate mt-0.5">
                   {selectedSubmission.project_name}
                 </h3>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200 font-mono text-xs">
+                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/90 border border-blue-200 font-mono text-xs shadow-2xs">
                   <span className="text-slate-500 font-medium">Total:</span>
                   <span className="font-black text-[#0F47AD] text-sm">{calculateWeightedTotal()}</span>
                   <span className="text-slate-400">/ 10.0</span>
@@ -742,7 +790,7 @@ export default function HackathonEvaluationPage() {
                   type="button"
                   onClick={closeEvaluationModal}
                   aria-label="Cerrar modal de evaluación"
-                  className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
                   title="Cerrar modal"
                 >
                   <X className="w-4 h-4" />
@@ -751,72 +799,110 @@ export default function HackathonEvaluationPage() {
             </div>
 
             {/* Scrollable Modal Content */}
-            <form onSubmit={handleSaveEvaluation} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-              {/* Deliverables & Quick Summary Strip */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="text-slate-600 line-clamp-2 max-w-xl">
-                    <strong className="text-slate-900 font-semibold">Resumen: </strong>
-                    {selectedSubmission.summary}
+            <form onSubmit={handleSaveEvaluation} className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+              {/* Deliverables, Team & Stack Details Card */}
+              <div className="p-4 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/90 shadow-2xs space-y-3 text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="text-slate-600 leading-relaxed break-words min-w-0 flex-1">
+                    <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      Resumen del proyecto
+                    </span>
+                    <p className="text-slate-700">{selectedSubmission.summary || 'Sin resumen registrado.'}</p>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                  {selectedSubmission.repo_url && (
-                    <a
-                      href={selectedSubmission.repo_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-[#0F47AD] hover:border-blue-200 font-semibold transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Repo</span>
-                    </a>
-                  )}
-                  {selectedSubmission.architecture_url && (
-                    <a
-                      href={selectedSubmission.architecture_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#0F47AD] hover:border-blue-200 font-semibold transition-colors"
-                    >
-                      <FileImage className="w-3.5 h-3.5" />
-                      <span>Arquitectura</span>
-                    </a>
-                  )}
-                  {selectedSubmission.demo_url && (
-                    <a
-                      href={selectedSubmission.demo_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-red-600 hover:border-red-200 font-semibold transition-colors"
-                    >
-                      <Video className="w-3.5 h-3.5" />
-                      <span>Demo</span>
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {selectedSubmission.repo_url && (
+                      <a
+                        href={selectedSubmission.repo_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-slate-700 hover:text-[#0F47AD] font-semibold transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>Repo</span>
+                      </a>
+                    )}
+                    {selectedSubmission.architecture_url && (
+                      <a
+                        href={selectedSubmission.architecture_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/70 hover:bg-blue-50 border border-blue-200 text-[#0F47AD] font-semibold transition-colors"
+                      >
+                        <FileImage className="w-3.5 h-3.5" />
+                        <span>Arquitectura</span>
+                      </a>
+                    )}
+                    {selectedSubmission.demo_url && (
+                      <a
+                        href={selectedSubmission.demo_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50/70 hover:bg-red-50 border border-red-200 text-red-600 font-semibold transition-colors"
+                      >
+                        <Video className="w-3.5 h-3.5" />
+                        <span>Demo</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                </div>
+
+                {/* Integrantes del equipo (si vienen en la entrega) */}
+                {selectedSubmission.team?.members?.length > 0 && (
+                  <div className="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1">
+                      Integrantes:
+                    </span>
+                    {selectedSubmission.team.members.map((m, idx) => (
+                      <span
+                        key={m.id || idx}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] font-medium"
+                      >
+                        <span>{m.user?.full_name || 'Participante'}</span>
+                        {m.user?.github_login && (
+                          <span className="font-mono text-[10px] text-[#0F47AD]">@{m.user.github_login}</span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Servicios AWS y Tecnologías separadas y etiquetadas */}
                 {selectedSubmission.cloud_services && (() => {
                   const { awsServices, technologies } = parseStackSelection(selectedSubmission.cloud_services);
                   return (awsServices.length > 0 || technologies.length > 0) ? (
-                    <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/70">
-                      {awsServices.map((srv, idx) => (
-                        <span
-                          key={`m-aws-${idx}`}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
-                        >
-                          <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
-                          {srv}
-                        </span>
-                      ))}
-                      {technologies.map((tech, idx) => (
-                        <span
-                          key={`m-tech-${idx}`}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-100 font-medium"
-                        >
-                          <Cpu className="w-2.5 h-2.5" />
-                          {tech}
-                        </span>
-                      ))}
+                    <div className="pt-2.5 border-t border-slate-200/70 space-y-2">
+                      {awsServices.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1">
+                            Servicios AWS:
+                          </span>
+                          {awsServices.map((srv, idx) => (
+                            <span
+                              key={`m-aws-${idx}`}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
+                            >
+                              <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
+                              {srv}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {technologies.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1">
+                            Tecnologías:
+                          </span>
+                          {technologies.map((tech, idx) => (
+                            <span
+                              key={`m-tech-${idx}`}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-200/80 font-medium"
+                            >
+                              <Cpu className="w-2.5 h-2.5" />
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   ) : null;
                 })()}

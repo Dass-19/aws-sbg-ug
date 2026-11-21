@@ -2,10 +2,11 @@
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal
+import math
 from typing import Dict, List
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
@@ -363,6 +364,8 @@ def get_live_podium(
 @router.get("/judges/status", response_model=JudgesStatus)
 def get_judges_status(
     response: Response,
+    page: int = Query(1, ge=1, description="Página de entregas (1-indexed)"),
+    page_size: int = Query(10, ge=1, le=100, description="Entregas por página"),
     current_organizer: User = Depends(require_organizer),
     db: Session = Depends(get_db),
 ):
@@ -455,6 +458,11 @@ def get_judges_status(
             )
         )
 
+    total_pages = max(1, math.ceil(submissions_total / page_size)) if submissions_total > 0 else 1
+    safe_page = min(page, total_pages)
+    start_idx = (safe_page - 1) * page_size
+    paged_submissions = submissions[start_idx : start_idx + page_size]
+
     submission_items = [
         SubmissionStatusItem(
             submission_id=sub.id,
@@ -464,7 +472,7 @@ def get_judges_status(
             judges_complete=sub_complete[sub.id],
             judges_partial=sub_partial[sub.id],
         )
-        for sub in submissions
+        for sub in paged_submissions
     ]
 
     return JudgesStatus(
@@ -472,6 +480,9 @@ def get_judges_status(
         deadline_at=deadline_at,
         criteria_count=criteria_count,
         submissions_total=submissions_total,
+        submissions_page=safe_page,
+        submissions_page_size=page_size,
+        submissions_total_pages=total_pages,
         judges=judge_items,
         submissions=submission_items,
     )

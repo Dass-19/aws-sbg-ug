@@ -28,6 +28,7 @@ class SubmissionDetail(SubmissionInput):
     team: Optional[TeamBasic] = None
     architecture_url: Optional[str] = ""
     auto_submitted: bool = False
+    is_locked: bool = False
     submitted_at: Optional[UtcDateTime] = None
     created_at: UtcDateTime
     updated_at: UtcDateTime

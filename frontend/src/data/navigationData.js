@@ -121,20 +121,21 @@ export const NAV_MODULES = [
         label: 'Inscripción',
         path: ROUTES.HACKATHON.REGISTER,
         icon: Users,
+        hideForRoles: ['judge'],
       },
       {
         id: 'nav-hackathon-challenge',
         label: 'Reto',
         path: ROUTES.HACKATHON.CHALLENGE,
         icon: ShieldCheck,
-        roleRequired: 'authenticated',
+        roleRequired: 'competitor',
       },
       {
         id: 'nav-hackathon-submission',
         label: 'Entrega',
         path: ROUTES.HACKATHON.SUBMISSION,
         icon: CheckSquare,
-        roleRequired: 'authenticated',
+        roleRequired: 'competitor',
       },
       {
         id: 'nav-hackathon-evaluation',

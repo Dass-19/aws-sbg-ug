@@ -62,14 +62,14 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 cursor-pointer"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto cursor-pointer"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Ticket QR del Participante"
     >
       <div
-        className="relative w-full max-w-sm bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-7 text-center space-y-4 overflow-hidden cursor-default"
+        className="relative w-full max-w-sm my-auto max-h-[92vh] overflow-y-auto overscroll-contain bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-7 text-center space-y-4 cursor-default"
         style={{ borderTopWidth: '4px', borderTopColor: '#0F47AD', borderTopStyle: 'solid' }}
         onClick={(e) => e.stopPropagation()}
       >

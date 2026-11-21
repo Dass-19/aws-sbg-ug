@@ -226,100 +226,167 @@ export function computeTimeLeft(targetIso) {
 export const HACKATHON_GUIDE_STEPS = [
   {
     number: '01',
-    dateLabel: 'Hasta 22 ene · 23:59',
+    dateLabel: '18 dic – 17 ene',
     badge: 'EQUIPOS 1–5',
     title: 'Registro de equipos',
     description:
-      'Crea tu cuenta en el portal, forma un equipo de 1 a 5 integrantes y genera tu pase QR oficial.',
+      'Inscripciones abiertas del 18 de diciembre al 17 de enero: crea tu cuenta, arma tu equipo de 1 a 5 integrantes y genera tu pase QR oficial.',
   },
   {
     number: '02',
-    dateLabel: 'Sáb 23 ene · 08:15',
-    badge: 'PRESENCIAL FCMF',
-    title: 'Acreditación QR',
-    description:
-      'Presenta tu pase QR en el ingreso del auditorio FCMF · UG y acomódate con tu equipo.',
-  },
-  {
-    number: '03',
-    dateLabel: 'Sáb 23 ene · 09:00',
+    dateLabel: 'Mar 19 ene · Virtual',
     badge: 'APERTURA OFICIAL',
     title: 'Revelación del reto',
     description:
-      'El enunciado oficial de Data Science & IA en AWS se desbloquea en simultáneo para todos.',
+      'El martes 19 se desbloquea el enunciado oficial de Data Science & IA en AWS en simultáneo para todos los equipos.',
+  },
+  {
+    number: '03',
+    dateLabel: 'Mar 19 – Jue 21 ene',
+    badge: '3 DÍAS VIRTUALES',
+    title: 'Desarrollo virtual en AWS',
+    description:
+      'Tienes 3 días completos de desarrollo virtual para explorar datos, entrenar tu solución y desplegarla exclusivamente en servicios de AWS.',
   },
   {
     number: '04',
-    dateLabel: 'Sáb 23 ene · 18:00',
+    dateLabel: 'Jue 21 ene · Máx. 23:59',
     badge: 'CIERRE DE ENTREGAS',
-    title: 'Entrega en AWS',
+    title: 'Entrega oficial del proyecto',
     description:
-      'Sube tu repositorio público, servicios de AWS desplegados y demo opcional antes de las 18:00 GMT-5.',
+      'Registra tu repositorio público en GitHub, servicios de AWS utilizados y demo hasta el jueves antes del cierre oficial.',
   },
   {
     number: '05',
-    dateLabel: 'Sáb 23 ene · 18:30',
-    badge: 'PITCH & PODIO',
-    title: 'Pitch presencial y premios',
+    dateLabel: 'Sáb 23 ene · 08:00 – 16:30',
+    badge: 'PRESENCIAL FCMF',
+    title: 'Charlas, pitch presencial y premiación',
     description:
-      'Presenta tu solución ante el jurado en 3 minutos y conoce al Top 3 en vivo en el Stage Podio.',
+      'Asiste el sábado a la FCMF · UG para el check-in QR, charlas simultáneas en la mañana, ronda de pitches desde las 13:00 y premiación.',
+  },
+];
+
+export const HACKATHON_VENUE = {
+  name: 'Facultad de Ciencias Matemáticas y Físicas · Universidad de Guayaquil',
+  shortName: 'FCMF · Universidad de Guayaquil',
+  city: 'Guayaquil, Ecuador',
+  mapsUrl: 'https://maps.app.goo.gl/LMpV75EVqsmWouZq8',
+};
+
+export const HACKATHON_HOOKS = [
+  {
+    id: 'data-aws',
+    title: 'Ciencia de Datos en la nube de AWS',
+    description:
+      'La base del reto combina análisis de datos, IA y despliegue real sobre servicios de AWS: pasa del notebook a producción.',
+  },
+  {
+    id: 'open-all',
+    title: 'Abierto a estudiantes y profesionales',
+    description:
+      'Participan tanto estudiantes universitarios como profesionales interesados en construir, experimentar y compartir con la comunidad.',
+  },
+  {
+    id: 'learning-prize',
+    title: 'El aprendizaje también es un premio',
+    description:
+      'Más allá del podio, te llevas experiencia real desplegando en AWS, mentoría técnica, portafolio y nuevas conexiones.',
+  },
+];
+
+export const HACKATHON_RUBRIC_CRITERIA = [
+  {
+    title: 'Arquitectura Cloud AWS',
+    weight: '35%',
+    accent: '#ff9900',
+    description:
+      'Uso efectivo de servicios Serverless, Data Science, IA o infraestructura AWS bien diseñada y desplegada.',
+  },
+  {
+    title: 'Innovación y Originalidad',
+    weight: '25%',
+    accent: '#0F47AD',
+    description:
+      'Propuesta de valor única, creatividad técnica y enfoque diferencial frente al problema planteado.',
+  },
+  {
+    title: 'Viabilidad e Impacto',
+    weight: '20%',
+    accent: '#16a34a',
+    description:
+      'Aplicabilidad en el mundo real, sostenibilidad de la solución y resolución concreta del reto.',
+  },
+  {
+    title: 'Pitch y Demostración',
+    weight: '20%',
+    accent: '#08265E',
+    description:
+      'Claridad al comunicar la solución, evidencia funcional en vivo y respuestas ante el jurado.',
   },
 ];
 
 export const HACKATHON_AGENDA = [
   {
-    time: '08:15 – 08:50',
-    title: 'Registro presencial & Check-in QR',
-    detail: 'Validación de pases digitales, entrega de credenciales y asignación de mesas en FCMF · UG.',
+    time: '08:00 – 08:30',
+    room: 'Hall Principal · FCMF',
+    title: 'Check-in QR & Acreditación',
+    detail: 'Validación de pases digitales QR al ingreso de la facultad, entrega de credenciales y confirmación de asistencia de los equipos.',
     tag: 'ACREDITACIÓN',
     accent: 'blue',
   },
   {
-    time: '09:00 – 09:30',
-    title: 'Kickoff y revelación oficial del reto',
-    detail: 'Bienvenida del AWS Student Builder Group UG, reglas del día y desbloqueo del reto en el portal.',
-    tag: 'KICKOFF',
+    time: '08:30 – 09:00',
+    room: 'Auditorio Principal · FCMF',
+    title: 'Inauguración Oficial',
+    detail: 'Bienvenida del AWS Student Builder Group UG, autoridades de la FCMF y apertura formal de la jornada presencial del Hackathon.',
+    tag: 'INAUGURACIÓN',
     accent: 'orange',
   },
   {
-    time: '09:30 – 12:30',
-    title: 'Sprint de arquitectura & mentorías AWS',
-    detail: 'Diseño de la solución, preparación de datos y acompañamiento técnico con mentores cloud.',
-    tag: 'CONSTRUCCIÓN',
+    time: '09:00 – 10:00',
+    room: 'Auditorio Principal & Sala AWS · FCMF',
+    title: 'Charlas Simultáneas — Bloque 1 (2 tracks)',
+    detail: 'Dos charlas técnicas en paralelo (1 hora de duración cada una) sobre arquitectura cloud en AWS, ciencia de datos y experiencias reales de despliegue.',
+    tag: 'CHARLAS',
     accent: 'navy',
   },
   {
-    time: '12:30 – 13:30',
-    title: 'Almuerzo & Networking Builder',
-    detail: 'Pausa comunitaria, fotos grupales e intercambio con invitados y aliados.',
+    time: '10:00 – 11:00',
+    room: 'Auditorio Principal & Sala AWS · FCMF',
+    title: 'Charlas Simultáneas — Bloque 2 (2 tracks)',
+    detail: 'Dos sesiones técnicas simultáneas (1 hora cada una) enfocadas en analítica, inteligencia artificial en AWS y buenas prácticas de ingeniería.',
+    tag: 'CHARLAS',
+    accent: 'navy',
+  },
+  {
+    time: '11:00 – 12:00',
+    room: 'Auditorio Principal & Sala AWS · FCMF',
+    title: 'Charlas Simultáneas — Bloque 3 (2 tracks)',
+    detail: 'Dos sesiones técnicas en paralelo (1 hora cada una) de comunidad, certificaciones cloud y casos aplicados en la nube de AWS.',
+    tag: 'CHARLAS',
+    accent: 'navy',
+  },
+  {
+    time: '12:00 – 13:00',
+    room: 'Zona de Networking · FCMF',
+    title: 'Receso, Almuerzo & Networking',
+    detail: 'Pausa comunitaria, foto oficial del evento, intercambio con speakers y jurados, y preparación final antes del inicio de los pitches.',
     tag: 'COMUNIDAD',
     accent: 'emerald',
   },
   {
-    time: '13:30 – 17:15',
-    title: 'Despliegue exclusivo en AWS y pruebas',
-    detail: 'Integración de servicios AWS, pruebas de extremo a extremo y preparación de la demo.',
-    tag: 'DESPLIEGUE AWS',
+    time: '13:00 – 15:30',
+    room: 'Auditorio Principal · FCMF',
+    title: 'Ronda Oficial de Pitches & Demos en Vivo',
+    detail: 'Presentación presencial de cada equipo frente al jurado calificador demostrando su solución desplegada en AWS y respondiendo preguntas técnicas.',
+    tag: 'PITCHES',
     accent: 'orange',
   },
   {
-    time: '17:15 – 18:00',
-    title: 'Ventana final de envío (auto-submit 18:00)',
-    detail: 'Verificación de repositorio GitHub, arquitectura AWS y envío oficial en el portal.',
-    tag: 'CIERRE',
-    accent: 'blue',
-  },
-  {
-    time: '18:30 – 19:40',
-    title: 'Ronda de Pitches ante el jurado',
-    detail: 'Exposiciones de 3 minutos + preguntas técnicas evaluadas con rúbrica ponderada.',
-    tag: 'EVALUACIÓN',
-    accent: 'navy',
-  },
-  {
-    time: '19:45 – 20:15',
-    title: 'Ceremonia Stage Podio & Premiación',
-    detail: 'Revelación en vivo del 3.°, 2.° y 1.° lugar, entrega de premios y cierre del evento.',
+    time: '15:30 – 16:30',
+    room: 'Auditorio Principal · FCMF',
+    title: 'Anuncio de Ganadores, Premiación & Cierre',
+    detail: 'Consolidación de puntajes, revelación en vivo del podio en el Stage, entrega de premios y certificados, y clausura oficial del Hackathon.',
     tag: 'PREMIACIÓN',
     accent: 'orange',
   },
@@ -430,39 +497,24 @@ export const HACKATHON_PRIZES = [
 
 export const HACKATHON_SPONSORS = [
   {
-    tier: 'Organiza & Sede Académica',
-    items: [
-      {
-        name: 'AWS Student Builder Group UG',
-        tag: 'ORGANIZADOR',
-        description: 'Comunidad estudiantil oficial de aprendizaje cloud en la Universidad de Guayaquil.',
-      },
-      {
-        name: 'FCMF · Universidad de Guayaquil',
-        tag: 'SEDE OFICIAL',
-        description: 'Facultad de Ciencias Matemáticas y Físicas — auditorio y laboratorios presenciales.',
-      },
-    ],
+    name: 'Universidad de Guayaquil · FCMF',
+    tag: 'ALIADO ACADÉMICO',
+    description: 'Facultad de Ciencias Matemáticas y Físicas — impulso académico y espacio presencial del evento.',
   },
   {
-    tier: 'Sponsors & Aliados (Próximamente)',
-    items: [
-      {
-        name: 'AWS Cloud Clubs & Partners',
-        tag: 'CLOUD PARTNER',
-        description: 'Apoyo con créditos, mentoría de arquitectura y recursos educativos.',
-      },
-      {
-        name: 'Sponsor Tecnológico #1',
-        tag: 'GOLD SPONSOR',
-        description: 'Espacio reservado para empresa aliada del ecosistema tecnológico de Guayaquil.',
-      },
-      {
-        name: 'Sponsor Comunitario #2',
-        tag: 'COMMUNITY PARTNER',
-        description: 'Espacio reservado para aliados de innovación, talento y difusión estudiantil.',
-      },
-    ],
+    name: 'AWS Cloud Clubs & Partners',
+    tag: 'CLOUD PARTNER',
+    description: 'Apoyo con créditos AWS, mentoría de arquitectura y recursos educativos para builders.',
+  },
+  {
+    name: 'Sponsor Tecnológico #1',
+    tag: 'SPONSOR',
+    description: 'Espacio reservado para empresa aliada del ecosistema tecnológico y cloud de Guayaquil.',
+  },
+  {
+    name: 'Sponsor Comunitario #2',
+    tag: 'COMUNIDAD',
+    description: 'Espacio reservado para aliados de innovación, talento y difusión estudiantil.',
   },
 ];
 
@@ -476,12 +528,12 @@ export const HACKATHON_FAQS = [
     a: 'Todas las soluciones deben desplegarse exclusivamente sobre servicios de AWS (por ejemplo Lambda, API Gateway, S3, Bedrock, SageMaker, DynamoDB, Aurora/RDS, ECS/Fargate o Amplify). En tu entrega deberás declarar los servicios AWS y tecnologías usadas.',
   },
   {
-    q: '¿Cuándo se revela el enunciado oficial del reto?',
-    a: 'El enunciado completo se desbloquea automáticamente el sábado 23 de enero de 2027 a las 09:00 (GMT-5) para todos los participantes registrados en la plataforma.',
+    q: '¿Cuándo se revela el reto y cuánto tiempo hay para desarrollar?',
+    a: 'El reto oficial se revela el martes 19 de enero. Los equipos cuentan con 3 días de desarrollo virtual (martes 19, miércoles 20 y jueves 21) para construir y desplegar su solución en AWS, teniendo como plazo máximo de entrega el jueves 21 antes del pitch presencial del sábado 23.',
   },
   {
-    q: '¿Qué pasa si guardo un borrador y llega la hora de cierre (18:00)?',
-    a: 'A las 18:00 (GMT-5), cualquier borrador guardado se envía automáticamente (auto-submit) para que tu equipo no pierda su trabajo. Aun así, te recomendamos completar y enviar tu entrega oficial antes de las 17:45.',
+    q: '¿Qué pasa si guardo un borrador y llega la hora de cierre de entregas del jueves?',
+    a: 'Al llegar la hora oficial de cierre, cualquier borrador guardado se envía automáticamente (auto-submit) para que tu equipo no pierda su trabajo. Aun así, te recomendamos completar y enviar tu entrega oficial con anticipación el jueves.',
   },
   {
     q: '¿Cómo evalúa el jurado los proyectos?',
