@@ -1,8 +1,8 @@
 """User and Member models."""
-from datetime import datetime, timezone
 import secrets
 from sqlalchemy import Column, String, Boolean, DateTime
 from sqlalchemy.orm import relationship
+from app.core import event
 from app.core.database import Base
 from app.models.guid import GUID, generate_uuid7
 
@@ -24,7 +24,7 @@ class User(Base):
     qr_code_hash = Column(String(64), unique=True, nullable=False, default=generate_qr_hash, index=True)
     checked_in = Column(Boolean, nullable=False, default=False)
     checked_in_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: event.utcnow())
 
     # Relationships
     team_membership = relationship("TeamMember", back_populates="user", uselist=False)

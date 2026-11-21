@@ -1,8 +1,8 @@
 """User Pydantic schemas."""
-from datetime import datetime
 from typing import Optional
 from uuid import UUID
 from pydantic import BaseModel, EmailStr, ConfigDict
+from app.schemas._types import UtcDateTime
 
 
 class UserBase(BaseModel):
@@ -25,7 +25,7 @@ class UserProfile(UserBase):
     role: str
     qr_code_hash: str
     checked_in: bool
-    checked_in_at: Optional[datetime] = None
-    created_at: datetime
+    checked_in_at: Optional[UtcDateTime] = None
+    created_at: UtcDateTime
 
     model_config = ConfigDict(from_attributes=True)

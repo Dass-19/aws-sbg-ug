@@ -1,0 +1,5 @@
+{
+  "title": "Ejemplo de Título del Reto Técnico",
+  "description": "Descripción de ejemplo para validar el formato del archivo local. Reemplaza este contenido en challenge.local.json antes de cargar el reto real.",
+  "rules": "1. Equipos de 1 a 5 integrantes.\n2. Repositorio público en GitHub.\n3. Pitch de 3 minutos ante el jurado."
+}

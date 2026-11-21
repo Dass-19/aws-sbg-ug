@@ -1,28 +1,11 @@
 import uuid
-from datetime import datetime, timezone, timedelta
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from datetime import datetime, timedelta, timezone
 
-from app.core.database import Base
 from app.models.user import User
 from app.models.team import Team, TeamMember
 from app.models.challenge import Challenge
 from app.models.submission import Submission
 from app.models.evaluation import EvaluationCriteria, Score
-
-
-@pytest.fixture
-def db_session():
-    """In-memory SQLite database session fixture."""
-    test_engine = create_engine("sqlite:///:memory:")
-    Base.metadata.create_all(test_engine)
-    TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
-    session = TestingSessionLocal()
-    try:
-        yield session
-    finally:
-        session.close()
 
 
 def test_user_creation_with_uuid7(db_session):
@@ -76,8 +59,8 @@ def test_team_and_member_relationship(db_session):
     assert team.members[0].user_id == leader.id
 
 
-def test_challenge_unlock_logic(db_session):
-    now = datetime.now(timezone.utc)
+def test_challenge_unlock_logic(db_session, frozen_now):
+    now = frozen_now(datetime(2027, 1, 23, 12, 0, tzinfo=timezone.utc))
     future_challenge = Challenge(
         title="AWS Serverless Challenge",
         slug="aws-serverless-challenge",

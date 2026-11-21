@@ -1,13 +1,18 @@
 """Team management endpoints."""
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.auth import get_current_user
 from app.models.user import User
-from app.models.team import Team, TeamMember
+from app.models.team import Team, TeamMember, generate_invite_code
 from app.schemas.team import TeamCreate, TeamJoin, TeamDetail
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/teams", tags=["Teams"])
+
+MAX_INVITE_CODE_RETRIES = 3
 
 
 @router.get("/my", response_model=TeamDetail)
@@ -32,7 +37,13 @@ def create_team(
     db: Session = Depends(get_db),
 ):
     """Create a new team. Creator becomes leader and first member."""
-    # Check if user is already in a team
+    clean_name = team_data.name.strip()
+    if not clean_name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="El nombre del equipo no puede estar vacío.",
+        )
+
     existing_membership = db.query(TeamMember).filter(TeamMember.user_id == current_user.id).first()
     if existing_membership:
         raise HTTPException(
@@ -40,28 +51,51 @@ def create_team(
             detail=f"Ya perteneces al equipo '{existing_membership.team.name}'. Debes salir antes de crear uno nuevo.",
         )
 
-    # Check unique team name
-    if db.query(Team).filter(Team.name == team_data.name.strip()).first():
+    if db.query(Team).filter(Team.name == clean_name).first():
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_409_CONFLICT,
             detail="Ese nombre de equipo ya está en uso. Por favor elige otro.",
         )
 
-    new_team = Team(
-        name=team_data.name.strip(),
-        leader_id=current_user.id,
-    )
-    db.add(new_team)
-    db.flush()
+    for attempt in range(MAX_INVITE_CODE_RETRIES):
+        new_team = Team(
+            name=clean_name,
+            invite_code=generate_invite_code(),
+            leader_id=current_user.id,
+        )
+        db.add(new_team)
+        try:
+            db.flush()
+            member = TeamMember(
+                team_id=new_team.id,
+                user_id=current_user.id,
+            )
+            db.add(member)
+            db.commit()
+            db.refresh(new_team)
+            return new_team
+        except IntegrityError:
+            db.rollback()
+            if db.query(TeamMember).filter(TeamMember.user_id == current_user.id).first():
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Ya perteneces a un equipo registrado.",
+                )
+            if db.query(Team).filter(Team.name == clean_name).first():
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Ese nombre de equipo ya está en uso. Por favor elige otro.",
+                )
+            logger.warning(
+                "Colisión de invite_code al crear equipo (intento %d/%d)",
+                attempt + 1,
+                MAX_INVITE_CODE_RETRIES,
+            )
 
-    member = TeamMember(
-        team_id=new_team.id,
-        user_id=current_user.id,
+    raise HTTPException(
+        status_code=status.HTTP_409_CONFLICT,
+        detail="No se pudo generar un código de invitación único. Intenta nuevamente.",
     )
-    db.add(member)
-    db.commit()
-    db.refresh(new_team)
-    return new_team
 
 
 @router.post("/join", response_model=TeamDetail)
@@ -70,8 +104,7 @@ def join_team(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Join an existing team using its 6-character invite code (Max 5 members)."""
-    # Check if user is already in a team
+    """Join an existing team using its 6-character invite code (Max 5 members, row-locked)."""
     existing_membership = db.query(TeamMember).filter(TeamMember.user_id == current_user.id).first()
     if existing_membership:
         raise HTTPException(
@@ -80,14 +113,13 @@ def join_team(
         )
 
     code = join_data.invite_code.strip().upper()
-    team = db.query(Team).filter(Team.invite_code == code).first()
+    team = db.query(Team).filter(Team.invite_code == code).with_for_update().first()
     if not team:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Código de equipo no encontrado o inválido.",
         )
 
-    # Check max 5 members
     member_count = db.query(TeamMember).filter(TeamMember.team_id == team.id).count()
     if member_count >= 5:
         raise HTTPException(
@@ -100,6 +132,13 @@ def join_team(
         user_id=current_user.id,
     )
     db.add(new_member)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="No se pudo completar la unión al equipo por conflicto concurrente o membresía existente.",
+        )
     db.refresh(team)
     return team

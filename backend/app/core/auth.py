@@ -54,7 +54,7 @@ def verify_firebase_token(token: str) -> Dict[str, Any]:
         claims["uid"] = claims["sub"]
         return claims
     except Exception as exc:
-        logger.info("Token de Firebase rechazado: %s", exc)
+        logger.warning("Validacion de identidad Firebase rechazada: %s", type(exc).__name__)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token de autenticación inválido o expirado",
@@ -120,7 +120,19 @@ def get_current_user(
             db.commit()
             db.refresh(user)
 
-    # 3. If still not found, create new user safely
+    # 3. Block unverified email accounts before persisting any row (D8 / TRD §7.13)
+    if not user and not email_verified:
+        if email and db.query(User.id).filter(User.email == email).first():
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Ese correo ya está registrado; verifica tu correo para vincular la cuenta",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Verifica tu correo para continuar.",
+        )
+
+    # 4. If still not found, create new user safely
     if not user:
         try:
             user = User(

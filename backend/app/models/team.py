@@ -1,9 +1,9 @@
 """Team and TeamMember models."""
-from datetime import datetime, timezone
 import secrets
 import string
 from sqlalchemy import Column, String, DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
+from app.core import event
 from app.core.database import Base
 from app.models.guid import GUID, generate_uuid7
 
@@ -21,7 +21,7 @@ class Team(Base):
     name = Column(String(120), unique=True, nullable=False, index=True)
     invite_code = Column(String(8), unique=True, nullable=False, default=generate_invite_code, index=True)
     leader_id = Column(GUID, ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: event.utcnow())
 
     # Relationships
     leader = relationship("User", foreign_keys=[leader_id])
@@ -35,7 +35,7 @@ class TeamMember(Base):
     id = Column(GUID, primary_key=True, default=generate_uuid7)
     team_id = Column(GUID, ForeignKey("teams.id", ondelete="CASCADE"), nullable=False, index=True)
     user_id = Column(GUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
-    joined_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    joined_at = Column(DateTime(timezone=True), default=lambda: event.utcnow())
 
     # Relationships
     team = relationship("Team", back_populates="members")

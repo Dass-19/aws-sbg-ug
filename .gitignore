@@ -19,6 +19,7 @@ dist-ssr
 .env.local
 .env.production.local
 .env.development.local
+backend/content/*.local.*
 
 # Python
 __pycache__/

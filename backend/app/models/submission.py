@@ -1,7 +1,7 @@
 """Project Submission model."""
-from datetime import datetime, timezone
-from sqlalchemy import Column, String, Text, DateTime, ForeignKey
+from sqlalchemy import Boolean, CheckConstraint, Column, DateTime, ForeignKey, String, Text, text
 from sqlalchemy.orm import relationship
+from app.core import event
 from app.core.database import Base
 from app.models.guid import GUID, generate_uuid7
 
@@ -18,10 +18,15 @@ class Submission(Base):
     cloud_services = Column(Text, nullable=False)  # JSON or comma-separated AWS services
     architecture_url = Column(String(512), nullable=False)  # External link: Figma, Drive, GitHub
     status = Column(String(32), nullable=False, default="draft")  # 'draft' | 'submitted'
+    auto_submitted = Column(Boolean, nullable=False, default=False, server_default=text("false"))
     submitted_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: event.utcnow())
+    updated_at = Column(DateTime(timezone=True), default=lambda: event.utcnow(), onupdate=lambda: event.utcnow())
 
     # Relationships
     team = relationship("Team", back_populates="submission")
     scores = relationship("Score", back_populates="submission", cascade="all, delete-orphan")
+
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'submitted')", name="chk_submission_status"),
+    )

@@ -1,6 +1,7 @@
 """Challenge model."""
-from datetime import datetime, timezone
+from datetime import timezone
 from sqlalchemy import Column, String, Text, Boolean, DateTime
+from app.core import event
 from app.core.database import Base
 from app.models.guid import GUID, generate_uuid7
 
@@ -25,5 +26,7 @@ class Challenge(Base):
         release = self.release_at
         if release.tzinfo is None:
             release = release.replace(tzinfo=timezone.utc)
-        now = datetime.now(timezone.utc)
+        now = event.utcnow()
+        if now.tzinfo is None:
+            now = now.replace(tzinfo=timezone.utc)
         return now >= release

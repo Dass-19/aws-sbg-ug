@@ -1,7 +1,7 @@
 """Evaluation Criteria and Score models."""
-from datetime import datetime, timezone
 from sqlalchemy import Column, String, Text, Integer, Numeric, DateTime, ForeignKey, UniqueConstraint, CheckConstraint
 from sqlalchemy.orm import relationship
+from app.core import event
 from app.core.database import Base
 from app.models.guid import GUID, generate_uuid7
 
@@ -19,6 +19,10 @@ class EvaluationCriteria(Base):
     # Relationships
     scores = relationship("Score", back_populates="criterion")
 
+    __table_args__ = (
+        UniqueConstraint("name", name="uq_evaluation_criteria_name"),
+    )
+
 
 class Score(Base):
     __tablename__ = "scores"
@@ -29,8 +33,8 @@ class Score(Base):
     criterion_id = Column(GUID, ForeignKey("evaluation_criteria.id", ondelete="CASCADE"), nullable=False, index=True)
     score = Column(Integer, nullable=False)
     feedback = Column(Text, nullable=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: event.utcnow())
+    updated_at = Column(DateTime(timezone=True), default=lambda: event.utcnow(), onupdate=lambda: event.utcnow())
 
     # Relationships
     submission = relationship("Submission", back_populates="scores")

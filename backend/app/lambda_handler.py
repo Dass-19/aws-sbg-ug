@@ -8,9 +8,12 @@
 """
 import hmac
 import json
+import logging
 import os
 
-from app import lambda_bootstrap  # noqa: F401  (debe ir antes de importar la app)
+logging.getLogger().setLevel(os.getenv("LOG_LEVEL", "INFO"))
+
+from app import lambda_bootstrap  # noqa: F401, E402  (debe ir antes de importar la app)
 from mangum import Mangum
 
 from app.main import app

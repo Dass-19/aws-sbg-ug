@@ -1,8 +1,8 @@
 """Submission Pydantic schemas."""
-from datetime import datetime
 from typing import Optional, Literal
 from uuid import UUID
 from pydantic import BaseModel, HttpUrl, ConfigDict
+from app.schemas._types import UtcDateTime
 
 
 class TeamBasic(BaseModel):
@@ -27,8 +27,9 @@ class SubmissionDetail(SubmissionInput):
     team_id: UUID
     team: Optional[TeamBasic] = None
     architecture_url: Optional[str] = ""
-    submitted_at: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
+    auto_submitted: bool = False
+    submitted_at: Optional[UtcDateTime] = None
+    created_at: UtcDateTime
+    updated_at: UtcDateTime
 
     model_config = ConfigDict(from_attributes=True)

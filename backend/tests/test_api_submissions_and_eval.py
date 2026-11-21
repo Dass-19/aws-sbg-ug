@@ -1,55 +1,27 @@
-from datetime import datetime, timezone, timedelta
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
-
-from app.main import app
-from app.core.database import Base, get_db
-from app.models.challenge import Challenge
-from app.models.evaluation import EvaluationCriteria
-
-test_engine = create_engine(
-    "sqlite:///:memory:",
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
-)
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
-Base.metadata.create_all(test_engine)
+"""API tests for project submissions, judge scoring, podium, and QR check-in."""
+from datetime import datetime, timedelta, timezone
 
 
-def override_get_db():
-    db = TestingSessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-app.dependency_overrides[get_db] = override_get_db
-client = TestClient(app)
-
-
-def test_submissions_flow_and_evaluations():
-    # Setup Challenge
-    now = datetime.now(timezone.utc)
-    with TestingSessionLocal() as session:
-        ch = Challenge(
-            title="AWS Cloud Architecture Hack",
-            slug="aws-cloud-hack",
-            description="Build scalable serverless systems",
-            release_at=now - timedelta(hours=1),
-            deadline_at=now + timedelta(hours=12),
-            is_active=True,
-        )
-        session.add(ch)
-        session.commit()
+def test_submissions_flow_and_evaluations(
+    client, event_challenge, seeded_criteria, frozen_now, auth_headers
+):
+    now = frozen_now(datetime(2027, 1, 23, 15, 0, tzinfo=timezone.utc))
+    event_challenge(
+        release_at=now - timedelta(hours=1),
+        deadline_at=now + timedelta(hours=8),
+    )
+    assert len(seeded_criteria) == 4
 
     # User creates team
-    hacker_token = "dev:uid_hacker_sub:dev1@test.com:Dev One:participant"
-    hacker_headers = {"Authorization": f"Bearer {hacker_token}"}
-    team_res = client.post("/api/v1/teams", json={"name": "Cloud Knights"}, headers=hacker_headers)
+    hacker_headers = auth_headers(
+        "participant",
+        uid="uid_hacker_sub",
+        email="dev1@test.com",
+        name="Dev One",
+    )
+    team_res = client.post(
+        "/api/v1/teams", json={"name": "Cloud Knights"}, headers=hacker_headers
+    )
     assert team_res.status_code == 201
 
     # Save Draft Submission
@@ -73,28 +45,35 @@ def test_submissions_flow_and_evaluations():
     assert final_res.json()["status"] == "submitted"
     submission_id = final_res.json()["id"]
 
-    # Judge queries criteria
-    crit_res = client.get("/api/v1/evaluations/criteria")
+    # Judge queries criteria and scores submission in one atomic batch
+    judge_headers = auth_headers(
+        "judge",
+        uid="uid_judge_1",
+        email="judge@aws.com",
+        name="AWS Senior SA",
+    )
+
+    crit_res = client.get("/api/v1/evaluations/criteria", headers=judge_headers)
     assert crit_res.status_code == 200
     criteria = crit_res.json()
     assert len(criteria) >= 4
 
-    # Judge scores submission
-    judge_token = "dev:uid_judge_1:judge@aws.com:AWS Senior SA:judge"
-    judge_headers = {"Authorization": f"Bearer {judge_token}"}
-
-    for c in criteria:
-        score_res = client.post(
-            "/api/v1/evaluations/score",
-            json={
-                "submission_id": submission_id,
-                "criterion_id": c["id"],
-                "score": 9,
-                "feedback": "Excelente uso de arquitecturas de referencia AWS.",
-            },
-            headers=judge_headers,
-        )
-        assert score_res.status_code == 200
+    score_res = client.put(
+        f"/api/v1/evaluations/submissions/{submission_id}/scores",
+        json={
+            "scores": [
+                {
+                    "criterion_id": c["id"],
+                    "score": 9,
+                    "feedback": "Excelente uso de arquitecturas de referencia AWS.",
+                }
+                for c in criteria
+            ]
+        },
+        headers=judge_headers,
+    )
+    assert score_res.status_code == 200
+    assert score_res.json()["judge_score"] == 9.0
 
     # Check podium
     podium_res = client.get("/api/v1/evaluations/podium", headers=judge_headers)
@@ -104,19 +83,31 @@ def test_submissions_flow_and_evaluations():
     assert podium[0]["team_name"] == "Cloud Knights"
     assert podium[0]["rank"] == 1
     assert podium[0]["final_score"] == 9.0
+    assert podium[0]["judges_complete"] == 1
+    assert podium[0]["judges_partial"] == 0
+    assert podium[0]["auto_submitted"] is False
+    assert podium[0]["tied_with_previous"] is False
 
 
-def test_checkin_qr_flow():
+def test_checkin_qr_flow(client, auth_headers):
     # 1. Participant registers & gets QR hash
-    participant_token = "dev:uid_p_checkin:part@ug.edu.ec:Estudiante UG:participant"
-    part_headers = {"Authorization": f"Bearer {participant_token}"}
+    part_headers = auth_headers(
+        "participant",
+        uid="uid_p_checkin",
+        email="part@ug.edu.ec",
+        name="Estudiante UG",
+    )
     me = client.get("/api/v1/auth/me", headers=part_headers).json()
     qr_hash = me["qr_code_hash"]
     assert qr_hash is not None
 
     # 2. Organizer scans participant's QR
-    organizer_token = "dev:uid_staff:staff@ug.edu.ec:Staff UG:organizer"
-    org_headers = {"Authorization": f"Bearer {organizer_token}"}
+    org_headers = auth_headers(
+        "organizer",
+        uid="uid_staff",
+        email="staff@ug.edu.ec",
+        name="Staff UG",
+    )
 
     scan_res = client.post("/api/v1/checkin/scan", json={"qr_hash": qr_hash}, headers=org_headers)
     assert scan_res.status_code == 200

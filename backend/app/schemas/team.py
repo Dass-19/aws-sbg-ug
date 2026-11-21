@@ -1,9 +1,8 @@
 """Team Pydantic schemas."""
-from datetime import datetime
 from typing import List, Optional
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict
-from app.schemas.user import UserProfile
+from app.schemas._types import UtcDateTime
 
 
 class TeamCreate(BaseModel):
@@ -14,10 +13,20 @@ class TeamJoin(BaseModel):
     invite_code: str
 
 
+class TeamMemberPublic(BaseModel):
+    id: UUID
+    full_name: str
+    university: Optional[str] = None
+    role: str
+    checked_in: bool
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class TeamMemberDetail(BaseModel):
     id: UUID
-    user: UserProfile
-    joined_at: datetime
+    user: TeamMemberPublic
+    joined_at: UtcDateTime
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -27,7 +36,7 @@ class TeamDetail(BaseModel):
     name: str
     invite_code: str
     leader_id: UUID
-    created_at: datetime
+    created_at: UtcDateTime
     members: List[TeamMemberDetail] = []
 
     model_config = ConfigDict(from_attributes=True)
