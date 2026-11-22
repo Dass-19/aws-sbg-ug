@@ -24,15 +24,21 @@ def _sub_payload(name: str = "Proyecto AWS", status: str = "draft") -> dict:
     }
 
 
+def _register_team(client, frozen_now, complete_profile, headers, team_name: str, restore_time: datetime):
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
+    complete_profile(headers)
+    assert client.post("/api/v1/teams", json={"name": team_name}, headers=headers).status_code == 201
+    frozen_now(restore_time)
+
+
 def test_drafts_auto_submitted_after_deadline(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=2))
 
     part_headers = auth_headers("participant", uid="uid_auto_1", email="auto1@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Auto Team 1"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Auto Team 1", deadline - timedelta(hours=2))
     res = client.put("/api/v1/submissions/my", json=_sub_payload("Draft Pendiente", "draft"), headers=part_headers)
     assert res.status_code == 200
     assert res.json()["status"] == "draft"
@@ -49,14 +55,13 @@ def test_drafts_auto_submitted_after_deadline(
 
 
 def test_auto_submit_idempotent(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=1))
 
     part_headers = auth_headers("participant", uid="uid_auto_2", email="auto2@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Auto Team 2"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Auto Team 2", deadline - timedelta(hours=1))
     assert client.put("/api/v1/submissions/my", json=_sub_payload("Draft Idem", "draft"), headers=part_headers).status_code == 200
 
     frozen_now(deadline + timedelta(seconds=5))
@@ -81,15 +86,14 @@ def test_auto_submit_idempotent(
 
 
 def test_submitted_before_deadline_untouched_by_auto_submit(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
     submit_time = deadline - timedelta(hours=1)
-    frozen_now(submit_time)
 
     part_headers = auth_headers("participant", uid="uid_manual_1", email="man1@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Manual Team"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Manual Team", submit_time)
     res = client.put("/api/v1/submissions/my", json=_sub_payload("Manual OK", "submitted"), headers=part_headers)
     assert res.status_code == 200
     assert res.json()["auto_submitted"] is False
@@ -105,14 +109,13 @@ def test_submitted_before_deadline_untouched_by_auto_submit(
 
 
 def test_submitted_cannot_return_to_draft(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=3))
 
     org_headers = auth_headers("organizer", uid="uid_org_team", email="orgteam@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "No Draft Back"}, headers=org_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, org_headers, "No Draft Back", deadline - timedelta(hours=3))
     assert client.put("/api/v1/submissions/my", json=_sub_payload("Enviado", "submitted"), headers=org_headers).status_code == 200
 
     # Intento antes del cierre
@@ -132,14 +135,13 @@ def test_submitted_cannot_return_to_draft(
 
 
 def test_submitted_edit_blocked_after_first_score(
-    client, event_challenge, seeded_criteria, frozen_now, auth_headers
+    client, event_challenge, seeded_criteria, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=3))
 
     part_headers = auth_headers("participant", uid="uid_scored_p", email="scoredp@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Scored Team"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Scored Team", deadline - timedelta(hours=3))
     sub_res = client.put("/api/v1/submissions/my", json=_sub_payload("Original Scored", "submitted"), headers=part_headers)
     assert sub_res.status_code == 200
     sub_id = sub_res.json()["id"]
@@ -170,15 +172,14 @@ def test_submitted_edit_blocked_after_first_score(
 
 
 def test_submitted_edit_allowed_before_scores_keeps_submitted_at(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
     first_submit = deadline - timedelta(hours=2)
-    frozen_now(first_submit)
 
     part_headers = auth_headers("participant", uid="uid_edit_ok", email="editok@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Editable Team"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Editable Team", first_submit)
     res1 = client.put("/api/v1/submissions/my", json=_sub_payload("Version 1", "submitted"), headers=part_headers)
     assert res1.status_code == 200
     original_submitted_at = _as_utc(res1.json()["submitted_at"])
@@ -193,14 +194,13 @@ def test_submitted_edit_allowed_before_scores_keeps_submitted_at(
 
 
 def test_participant_put_after_deadline_403(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=1))
 
     part_headers = auth_headers("participant", uid="uid_late_p", email="latep@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Late Team"}, headers=part_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, part_headers, "Late Team", deadline - timedelta(hours=1))
     assert client.put("/api/v1/submissions/my", json=_sub_payload("Draft Tarde", "draft"), headers=part_headers).status_code == 200
 
     frozen_now(deadline + timedelta(seconds=1))
@@ -215,17 +215,30 @@ def test_participant_put_after_deadline_403(
 
 
 def test_organizer_can_update_after_deadline_if_unscored(
-    client, event_challenge, frozen_now, auth_headers
+    client, event_challenge, frozen_now, auth_headers, complete_profile
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=1))
 
     org_headers = auth_headers("organizer", uid="uid_org_late", email="orglate@ug.edu.ec")
-    assert client.post("/api/v1/teams", json={"name": "Org Late Team"}, headers=org_headers).status_code == 201
+    _register_team(client, frozen_now, complete_profile, org_headers, "Org Late Team", deadline - timedelta(hours=1))
     assert client.put("/api/v1/submissions/my", json=_sub_payload("Org v1", "submitted"), headers=org_headers).status_code == 200
 
     frozen_now(deadline + timedelta(minutes=30))
     res = client.put("/api/v1/submissions/my", json=_sub_payload("Org v2", "submitted"), headers=org_headers)
     assert res.status_code == 200
     assert res.json()["project_name"] == "Org v2"
+
+
+def test_participant_put_before_release_403(
+    client, event_challenge, frozen_now, auth_headers, complete_profile
+):
+    ch = event_challenge()
+    release = _as_utc(ch.release_at)
+
+    part_headers = auth_headers("participant", uid="uid_early_sub", email="earlysub@ug.edu.ec")
+    _register_team(client, frozen_now, complete_profile, part_headers, "Early Sub Team", release - timedelta(hours=2))
+
+    early_res = client.put("/api/v1/submissions/my", json=_sub_payload("Demasiado Pronto", "draft"), headers=part_headers)
+    assert early_res.status_code == 403
+    assert "revelarse el reto" in early_res.json()["detail"].lower()

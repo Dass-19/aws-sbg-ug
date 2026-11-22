@@ -45,10 +45,22 @@ def _create_team_submission(
     project_name: str,
     status: str = "submitted",
 ) -> str:
-    frozen_now(at_time)
     headers = auth_headers("participant", uid=uid, email=f"{uid}@ug.edu.ec", name=f"Lead {team_name}")
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
+    prof_res = client.patch(
+        "/api/v1/auth/me",
+        json={
+            "participant_type": "student",
+            "university": "Universidad de Guayaquil",
+            "phone": "+593 99 000 0001",
+            "social_url": "https://linkedin.com/in/aws-ug-team",
+        },
+        headers=headers,
+    )
+    assert prof_res.status_code == 200
     team_res = client.post("/api/v1/teams", json={"name": team_name}, headers=headers)
     assert team_res.status_code == 201
+    frozen_now(at_time)
     sub_res = client.put(
         "/api/v1/submissions/my",
         json=_submission_payload(project_name, status=status),
@@ -130,21 +142,23 @@ def test_rbac_matrix(
     seeded_criteria,
     frozen_now,
     auth_headers,
+    complete_profile,
     endpoint_key,
     role,
     expected_status,
 ):
     ch = event_challenge()
     deadline = _as_utc(ch.deadline_at)
-    frozen_now(deadline - timedelta(hours=2))
 
     # Create a submitted project and participant QR target for parametrized requests
     part_headers = auth_headers("participant", uid="uid_rbac_owner", email="owner@ug.edu.ec", name="Part Owner")
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     me_res = client.get("/api/v1/auth/me", headers=part_headers)
     assert me_res.status_code == 200
     target_qr = me_res.json()["qr_code_hash"]
-
+    complete_profile(part_headers)
     assert client.post("/api/v1/teams", json={"name": "RBAC Team"}, headers=part_headers).status_code == 201
+    frozen_now(deadline - timedelta(hours=2))
     sub_res = client.put("/api/v1/submissions/my", json=_submission_payload("RBAC App", "submitted"), headers=part_headers)
     assert sub_res.status_code == 200
     submission_id = sub_res.json()["id"]

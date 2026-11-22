@@ -120,6 +120,18 @@ def upsert_my_submission(
 
     event.finalize_expired_drafts(db, now=now)
 
+    release = challenge.release_at
+    if release.tzinfo is None:
+        release = release.replace(tzinfo=timezone.utc)
+    else:
+        release = release.astimezone(timezone.utc)
+
+    if now < release and current_user.role not in ("organizer", "admin"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Las entregas de proyectos se habilitan al revelarse el reto (23 de enero de 2027, 09:00 GMT-5).",
+        )
+
     deadline = challenge.deadline_at
     if deadline.tzinfo is None:
         deadline = deadline.replace(tzinfo=timezone.utc)

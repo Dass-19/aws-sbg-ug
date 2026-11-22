@@ -24,7 +24,8 @@ def _as_utc(raw) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def test_team_members_do_not_expose_qr_or_email(client, auth_headers):
+def test_team_members_do_not_expose_qr_or_email(client, auth_headers, frozen_now, complete_profile):
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     leader_headers = auth_headers(
         "participant",
         uid="uid_priv_1",
@@ -37,6 +38,8 @@ def test_team_members_do_not_expose_qr_or_email(client, auth_headers):
         email="member.secret@ug.edu.ec",
         name="Member Dos",
     )
+    complete_profile(leader_headers, phone="+593 99 111 2222")
+    complete_profile(member_headers, phone="+593 99 333 4444")
 
     create_res = client.post("/api/v1/teams", json={"name": "Privacy Team"}, headers=leader_headers)
     assert create_res.status_code == 201
@@ -54,29 +57,36 @@ def test_team_members_do_not_expose_qr_or_email(client, auth_headers):
         for member in payload["members"]:
             user_obj = member["user"]
             assert "email" not in user_obj
+            assert "phone" not in user_obj
             assert "qr_code_hash" not in user_obj
             assert {"id", "full_name", "university", "role", "checked_in"} <= set(user_obj.keys())
 
-    # Full payload dump must never leak private emails or qr_code_hash
+    # Full payload dump must never leak private emails, phones, or qr_code_hash
     for payload in (leader_team_res.text, member_team_res.text):
         assert "leader.secret@ug.edu.ec" not in payload
         assert "member.secret@ug.edu.ec" not in payload
+        assert "111 2222" not in payload
+        assert "333 4444" not in payload
         assert "qr_code_hash" not in payload
 
 
-def test_sixth_member_rejected(client, auth_headers):
+def test_sixth_member_rejected(client, auth_headers, frozen_now, complete_profile):
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     leader_headers = auth_headers("participant", uid="uid_m1", email="m1@ug.edu.ec", name="Member 1")
+    complete_profile(leader_headers)
     create_res = client.post("/api/v1/teams", json={"name": "Five Max Team"}, headers=leader_headers)
     assert create_res.status_code == 201
     code = create_res.json()["invite_code"]
 
     for idx in range(2, 6):
         h = auth_headers("participant", uid=f"uid_m{idx}", email=f"m{idx}@ug.edu.ec", name=f"Member {idx}")
+        complete_profile(h)
         res = client.post("/api/v1/teams/join", json={"invite_code": code}, headers=h)
         assert res.status_code == 200
         assert len(res.json()["members"]) == idx
 
     sixth_headers = auth_headers("participant", uid="uid_m6", email="m6@ug.edu.ec", name="Member 6")
+    complete_profile(sixth_headers)
     sixth_res = client.post("/api/v1/teams/join", json={"invite_code": code}, headers=sixth_headers)
     assert sixth_res.status_code == 400
 
@@ -88,8 +98,10 @@ def test_sixth_member_rejected(client, auth_headers):
     not os.getenv("TEST_DATABASE_URL", "").strip(),
     reason="Concurrencia real con SELECT ... FOR UPDATE requiere TEST_DATABASE_URL (PostgreSQL)",
 )
-def test_concurrent_join_never_exceeds_five(client, db_session, auth_headers):
+def test_concurrent_join_never_exceeds_five(client, db_session, auth_headers, frozen_now, complete_profile):
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     leader_headers = auth_headers("participant", uid="uid_conc_1", email="c1@ug.edu.ec", name="Conc 1")
+    complete_profile(leader_headers)
     create_res = client.post("/api/v1/teams", json={"name": "Concurrent Team"}, headers=leader_headers)
     assert create_res.status_code == 201
     team_id = create_res.json()["id"]
@@ -97,13 +109,14 @@ def test_concurrent_join_never_exceeds_five(client, db_session, auth_headers):
 
     for idx in range(2, 5):
         h = auth_headers("participant", uid=f"uid_conc_{idx}", email=f"c{idx}@ug.edu.ec", name=f"Conc {idx}")
+        complete_profile(h)
         assert client.post("/api/v1/teams/join", json={"invite_code": code}, headers=h).status_code == 200
 
     # Pre-sync candidates 5 & 6 so concurrency strictly exercises team join locking
     h5 = auth_headers("participant", uid="uid_conc_5", email="c5@ug.edu.ec", name="Conc 5")
     h6 = auth_headers("participant", uid="uid_conc_6", email="c6@ug.edu.ec", name="Conc 6")
-    assert client.get("/api/v1/auth/me", headers=h5).status_code == 200
-    assert client.get("/api/v1/auth/me", headers=h6).status_code == 200
+    complete_profile(h5)
+    complete_profile(h6)
 
     barrier = threading.Barrier(2)
 
@@ -156,9 +169,12 @@ def test_checkin_second_scan_keeps_first_timestamp(client, frozen_now, auth_head
     assert missing_res.status_code == 404
 
 
-def test_create_team_duplicate_name_409(client, auth_headers):
+def test_create_team_duplicate_name_409(client, auth_headers, frozen_now, complete_profile):
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     h1 = auth_headers("participant", uid="uid_dup_1", email="dup1@ug.edu.ec", name="Dup 1")
     h2 = auth_headers("participant", uid="uid_dup_2", email="dup2@ug.edu.ec", name="Dup 2")
+    complete_profile(h1)
+    complete_profile(h2)
 
     res1 = client.post("/api/v1/teams", json={"name": "AWS Builders UG"}, headers=h1)
     assert res1.status_code == 201
@@ -167,10 +183,12 @@ def test_create_team_duplicate_name_409(client, auth_headers):
     assert res2.status_code == 409
 
 
-def test_create_team_retries_invite_code_collision(client, db_session, auth_headers, monkeypatch):
+def test_create_team_retries_invite_code_collision(client, db_session, auth_headers, frozen_now, complete_profile, monkeypatch):
     from app.api.v1 import teams as teams_router
 
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
     h1 = auth_headers("participant", uid="uid_col_1", email="col1@ug.edu.ec", name="Col 1")
+    complete_profile(h1)
     res1 = client.post("/api/v1/teams", json={"name": "First Code Team"}, headers=h1)
     assert res1.status_code == 201
     existing_code = res1.json()["invite_code"]
@@ -179,6 +197,7 @@ def test_create_team_retries_invite_code_collision(client, db_session, auth_head
     monkeypatch.setattr(teams_router, "generate_invite_code", lambda: next(codes))
 
     h2 = auth_headers("participant", uid="uid_col_2", email="col2@ug.edu.ec", name="Col 2")
+    complete_profile(h2)
     res2 = client.post("/api/v1/teams", json={"name": "Second Retry Team"}, headers=h2)
     assert res2.status_code == 201
     assert res2.json()["invite_code"] == "NEWC02"

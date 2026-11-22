@@ -28,7 +28,7 @@ def test_challenge_locked_before_release_and_unlocked_after(
 
 
 def test_put_submission_without_event_challenge_returns_409(
-    client, db_session, frozen_now, auth_headers
+    client, db_session, frozen_now, auth_headers, complete_profile
 ):
     from app.models.challenge import Challenge
 
@@ -36,11 +36,13 @@ def test_put_submission_without_event_challenge_returns_409(
     db_session.query(Challenge).delete()
     db_session.commit()
 
-    frozen_now(datetime(2027, 1, 23, 15, 0, 0, tzinfo=timezone.utc))
     headers = auth_headers("participant", uid="uid_no_ch", email="noch@ug.edu.ec")
-
+    frozen_now(datetime(2026, 12, 20, 15, 0, 0, tzinfo=timezone.utc))
+    complete_profile(headers)
     team_res = client.post("/api/v1/teams", json={"name": "Equipo Sin Reto"}, headers=headers)
     assert team_res.status_code == 201
+
+    frozen_now(datetime(2027, 1, 23, 15, 0, 0, tzinfo=timezone.utc))
 
     sub_res = client.put(
         "/api/v1/submissions/my",

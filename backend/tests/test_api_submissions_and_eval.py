@@ -3,26 +3,30 @@ from datetime import datetime, timedelta, timezone
 
 
 def test_submissions_flow_and_evaluations(
-    client, event_challenge, seeded_criteria, frozen_now, auth_headers
+    client, event_challenge, seeded_criteria, frozen_now, auth_headers, complete_profile
 ):
-    now = frozen_now(datetime(2027, 1, 23, 15, 0, tzinfo=timezone.utc))
+    now = datetime(2027, 1, 23, 15, 0, tzinfo=timezone.utc)
     event_challenge(
         release_at=now - timedelta(hours=1),
         deadline_at=now + timedelta(hours=8),
     )
     assert len(seeded_criteria) == 4
 
-    # User creates team
+    # User registers team during open registration window
     hacker_headers = auth_headers(
         "participant",
         uid="uid_hacker_sub",
         email="dev1@test.com",
         name="Dev One",
     )
+    frozen_now(datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
+    complete_profile(hacker_headers)
     team_res = client.post(
         "/api/v1/teams", json={"name": "Cloud Knights"}, headers=hacker_headers
     )
     assert team_res.status_code == 201
+
+    frozen_now(now)
 
     # Save Draft Submission
     sub_payload = {

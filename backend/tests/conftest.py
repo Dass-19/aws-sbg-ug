@@ -204,3 +204,25 @@ def auth_headers():
         return {"Authorization": f"Bearer {token}"}
 
     return _make
+
+
+REGISTRATION_OPEN_UTC = datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc)
+
+
+@pytest.fixture
+def complete_profile(client):
+    """Complete a user's registration profile via PATCH /api/v1/auth/me."""
+    def _complete(headers: dict[str, str], **overrides):
+        payload = {
+            "participant_type": "student",
+            "university": "Universidad de Guayaquil",
+            "career": "Ingeniería en Software",
+            "phone": "+593 99 123 4567",
+            "social_url": "https://linkedin.com/in/aws-builder-ug",
+            **overrides,
+        }
+        res = client.patch("/api/v1/auth/me", json=payload, headers=headers)
+        assert res.status_code == 200, res.text
+        return res.json()
+
+    return _complete

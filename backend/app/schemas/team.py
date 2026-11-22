@@ -1,8 +1,16 @@
 """Team Pydantic schemas."""
-from typing import List, Optional
+from typing import List, Literal, Optional
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict
 from app.schemas._types import UtcDateTime
+
+
+class RegistrationStatusResponse(BaseModel):
+    status: Literal["upcoming", "open", "closed"]
+    is_open: bool
+    opens_at: UtcDateTime
+    closes_at: UtcDateTime
+    server_time: UtcDateTime
 
 
 class TeamCreate(BaseModel):
@@ -16,7 +24,12 @@ class TeamJoin(BaseModel):
 class TeamMemberPublic(BaseModel):
     id: UUID
     full_name: str
+    participant_type: Optional[str] = None
     university: Optional[str] = None
+    career: Optional[str] = None
+    job_role: Optional[str] = None
+    company: Optional[str] = None
+    social_url: Optional[str] = None
     github_login: Optional[str] = None
     role: str
     checked_in: bool

@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 
 EVENT_TZ = timezone(timedelta(hours=-5), name="ECT")
 EVENT_SLUG = "hackathon-aws-ug-2027"
+REGISTRATION_OPENS_AT = datetime(2026, 12, 18, 10, 0, tzinfo=EVENT_TZ)
+REGISTRATION_CLOSES_AT = datetime(2027, 1, 17, 10, 0, tzinfo=EVENT_TZ)
+REGISTRATION_BYPASS_ROLES = frozenset({"admin", "organizer"})
 EVENT_RELEASE_AT = datetime(2027, 1, 23, 9, 0, tzinfo=EVENT_TZ)
 EVENT_DEADLINE_AT = datetime(2027, 1, 23, 18, 0, tzinfo=EVENT_TZ)
 
@@ -58,6 +61,33 @@ DEFAULT_CRITERIA = [
 def utcnow() -> datetime:
     """Single source of current UTC time across the backend."""
     return datetime.now(timezone.utc)
+
+
+def get_registration_status(now: Optional[datetime] = None) -> dict:
+    """Return current team registration window status in UTC."""
+    current = now or utcnow()
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    else:
+        current = current.astimezone(timezone.utc)
+
+    opens_utc = REGISTRATION_OPENS_AT.astimezone(timezone.utc)
+    closes_utc = REGISTRATION_CLOSES_AT.astimezone(timezone.utc)
+
+    if current < opens_utc:
+        window_status = "upcoming"
+    elif current >= closes_utc:
+        window_status = "closed"
+    else:
+        window_status = "open"
+
+    return {
+        "status": window_status,
+        "is_open": window_status == "open",
+        "opens_at": opens_utc,
+        "closes_at": closes_utc,
+        "server_time": current,
+    }
 
 
 def get_event_challenge(db: Session) -> Optional["Challenge"]:

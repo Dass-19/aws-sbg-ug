@@ -99,6 +99,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorDetail'
 
+  /api/v1/teams/registration-status:
+    get:
+      summary: Devuelve el estado actual y ventana horaria de inscripciones de equipos (GMT-5 en UTC).
+      tags: [Teams]
+      x-roles: [public]
+      responses:
+        '200':
+          description: Estado actual de la ventana de inscripciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationStatusResponse'
+
   /api/v1/teams/my:
     get:
       summary: Obtiene el equipo del usuario autenticado con vista pública de sus integrantes (TRD §7.9).
@@ -685,7 +698,20 @@ components:
           format: email
         full_name:
           type: string
+        participant_type:
+          type: [string, 'null']
+          enum: [student, professional, both, null]
         university:
+          type: [string, 'null']
+        career:
+          type: [string, 'null']
+        job_role:
+          type: [string, 'null']
+        company:
+          type: [string, 'null']
+        phone:
+          type: [string, 'null']
+        social_url:
           type: [string, 'null']
         github_login:
           type: [string, 'null']
@@ -701,16 +727,50 @@ components:
         created_at:
           type: string
           format: date-time
+        profile_completed:
+          type: boolean
 
     UserUpdate:
       type: object
       properties:
         full_name:
           type: [string, 'null']
+        participant_type:
+          type: [string, 'null']
+          enum: [student, professional, both, null]
         university:
+          type: [string, 'null']
+        career:
+          type: [string, 'null']
+        job_role:
+          type: [string, 'null']
+        company:
+          type: [string, 'null']
+        phone:
+          type: [string, 'null']
+        social_url:
           type: [string, 'null']
         github_login:
           type: [string, 'null']
+
+    RegistrationStatusResponse:
+      type: object
+      required: [status, is_open, opens_at, closes_at, server_time]
+      properties:
+        status:
+          type: string
+          enum: [upcoming, open, closed]
+        is_open:
+          type: boolean
+        opens_at:
+          type: string
+          format: date-time
+        closes_at:
+          type: string
+          format: date-time
+        server_time:
+          type: string
+          format: date-time
 
     TeamCreate:
       type: object
@@ -735,7 +795,17 @@ components:
           format: uuid
         full_name:
           type: string
+        participant_type:
+          type: [string, 'null']
         university:
+          type: [string, 'null']
+        career:
+          type: [string, 'null']
+        job_role:
+          type: [string, 'null']
+        company:
+          type: [string, 'null']
+        social_url:
           type: [string, 'null']
         github_login:
           type: [string, 'null']
