@@ -94,6 +94,24 @@ export const ORGANIZED_EVENTS = [
 
       },
 
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_07.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_08.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/deep_dive_building_on_aws/photo_09.webp',
+
+      },
+
     ],
 
   },

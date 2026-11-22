@@ -64,7 +64,8 @@ docker compose -f docker/docker-compose.yml up -d db
 cd backend
 python -m venv .venv && .venv\Scripts\activate   # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+alembic upgrade head
+$env:ENVIRONMENT="development"; uvicorn app.main:app --reload --port 8000  # Linux/macOS: ENVIRONMENT=development uvicorn ...
 
 # 3. Frontend (terminal 2)
 cd frontend
@@ -79,7 +80,7 @@ npm install && npm run dev
 | **API Docs (Swagger)** | [http://localhost:8000/docs](http://localhost:8000/docs) |
 | **Healthcheck** | [http://localhost:8000/health](http://localhost:8000/health) |
 
-> **Simulador de roles (solo desarrollo):** al abrir *"Iniciar Sesión"* en modo `npm run dev`, puedes entrar sin configurar Firebase como **Participante**, **Jurado** u **Organizador**. No se incluye en builds de producción y el backend rechaza tokens `dev:` en `ENVIRONMENT=production`.
+> **Simulador de roles (solo desarrollo):** en `npm run dev`, el modal *"Iniciar Sesión"* permite entrar sin Firebase como **Participante**, **Jurado** u **Organizador**. Para que el backend acepte estas cuentas sandbox debes definir `ENVIRONMENT=development` (en `backend/.env` o en la terminal; `docker-compose.yml` ya lo incluye). Por defecto el backend arranca en modo `production` (fail-closed) y rechaza tokens `dev:`.
 
 ---
 
@@ -107,10 +108,12 @@ cd frontend && npm run build   # Solo build de producción frontend
 
 ## 👥 Comunidad
 
-- 💬 **WhatsApp**: [Comunidad Oficial AWS SBG UG](https://chat.whatsapp.com/G4YlE4Y7O7A9Zg8m0v1r2s)
-- 📅 **Meetup**: [AWS User Group Guayaquil](https://www.meetup.com/aws-user-group-guayaquil/)
-- 💼 **LinkedIn**: [AWS Student Builder Group UG](https://www.linkedin.com/company/aws-sbg-ug/)
-- 📸 **Instagram / TikTok**: `@aws.sbg.ug`
+- 💬 **WhatsApp**: [Comunidad Oficial AWS SBG UG](https://chat.whatsapp.com/GrMcGMJhDJcBSusbNg9PbF)
+- 📅 **Meetup**: [AWS SBG at UG](https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/)
+- 💼 **LinkedIn**: [AWS SBG at Universidad de Guayaquil](https://www.linkedin.com/company/aws-sbg-at-universidad-de-guayaquil)
+- 📸 **Instagram**: [@aws_sbg_ug](https://www.instagram.com/aws_sbg_ug/)
+- 🎵 **TikTok**: [@aws_sbg_ug](https://www.tiktok.com/@aws_sbg_ug)
+- ▶️ **YouTube**: [Canal Oficial](https://www.youtube.com/channel/UCz-N7kMrHQcx3Wp7l5YMX2Q)
 
 ---
 

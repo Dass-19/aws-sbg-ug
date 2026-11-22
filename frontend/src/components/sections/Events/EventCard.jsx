@@ -7,7 +7,8 @@ import {
   CheckCircle2, 
   Maximize2, 
   Users,
-  ArrowUpRight
+  ArrowUpRight,
+  Ticket
 } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import { getAccentStyle } from '@/utils/styleUtils';
@@ -21,6 +22,11 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
   const gallery = event.gallery || [];
   const hasGallery = gallery.length > 0;
   const isUpcoming = Boolean(event.isUpcoming);
+  const isMeetupLink = Boolean(event.link && /meetup\.com/i.test(event.link));
+  const isTicketInLink = Boolean(event.link && /ticketin\.ec/i.test(event.link));
+  const linkLabel =
+    event.actionLabel ||
+    (isMeetupLink ? 'Ver en Meetup' : isTicketInLink ? 'Ver en TicketIn' : 'Ver evento');
 
   const accent = isUpcoming
     ? '#ff9900'
@@ -87,14 +93,30 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-slate-100/80 transition-all group/link hover:scale-110 active:scale-95 shrink-0 -mt-0.5"
-                title={event.actionLabel || 'Ver en Meetup'}
-                aria-label="Ver en Meetup"
+                title={linkLabel}
+                aria-label={linkLabel}
               >
-                <img 
-                  src="/images/meetup_logo.png" 
-                  alt="Meetup" 
-                  className="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform select-none" 
-                />
+                {isMeetupLink ? (
+                  <img 
+                    src="/images/meetup_logo.png" 
+                    alt="Meetup" 
+                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform select-none" 
+                  />
+                ) : isTicketInLink ? (
+                  <span
+                    className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#0d1321] text-[#d4f233] shadow-sm"
+                    aria-hidden="true"
+                  >
+                    <Ticket className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                  </span>
+                ) : (
+                  <span
+                    className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 text-sbg-blue"
+                    aria-hidden="true"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                )}
               </a>
             )}
           </div>
@@ -180,7 +202,7 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueHover text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
               >
-                <span>{event.actionLabel || 'Registrarse en Meetup'}</span>
+                <span>{event.actionLabel || (isMeetupLink ? 'Registrarse en Meetup' : 'Registrarse en el evento')}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
