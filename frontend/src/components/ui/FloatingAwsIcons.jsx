@@ -17,112 +17,160 @@ const SERVICE_POOL = [
 ];
 
 /**
- * 12 defined streams divided between 3 movement archetypes:
- * - 4 DIAGONAL (subiendo en diagonal)
- * - 4 VERTICAL (subiendo recto)
- * - 4 HORIZONTAL (cruzando suavemente de izquierda a derecha)
+ * 18 defined streams divided between 3 movement archetypes:
+ * - 6 DIAGONAL (subiendo en diagonal)
+ * - 6 VERTICAL (subiendo recto)
+ * - 6 HORIZONTAL (cruzando suavemente de izquierda a derecha)
  *
  * Cada grupo tiene posiciones base separadas considerablemente para que nunca se amontonen.
  */
 const STREAM_DEFINITIONS = [
-  // --- GRUPO 1: DIAGONAL (4 streams bien distanciados) ---
+  // --- GRUPO 1: DIAGONAL (6 streams bien distanciados) ---
   {
     type: 'diagonal',
-    left: 8,
+    left: 6,
     top: 0,
-    progress: 0.22, // ~78vh (zona inferior izquierda)
+    progress: 0.22,
     driftX: 14,
     wide: false,
   },
   {
     type: 'diagonal',
-    left: 36,
+    left: 22,
     top: 0,
-    progress: 0.58, // ~38vh (zona media centro)
-    driftX: 12,
+    progress: 0.74,
+    driftX: 10,
     wide: true,
   },
   {
     type: 'diagonal',
-    left: 64,
+    left: 38,
     top: 0,
-    progress: 0.32, // ~66vh (zona media derecha)
-    driftX: 13,
+    progress: 0.54,
+    driftX: 12,
     wide: false,
   },
   {
     type: 'diagonal',
-    left: 84,
+    left: 56,
     top: 0,
-    progress: 0.72, // ~18vh (zona superior derecha)
+    progress: 0.28,
+    driftX: 11,
+    wide: true,
+  },
+  {
+    type: 'diagonal',
+    left: 72,
+    top: 0,
+    progress: 0.64,
+    driftX: 10,
+    wide: false,
+  },
+  {
+    type: 'diagonal',
+    left: 86,
+    top: 0,
+    progress: 0.36,
     driftX: 8,
     wide: true,
   },
 
-  // --- GRUPO 2: VERTICAL (4 streams bien distanciados) ---
+  // --- GRUPO 2: VERTICAL (6 streams bien distanciados) ---
   {
     type: 'vertical',
-    left: 20,
+    left: 14,
     top: 0,
-    progress: 0.65, // ~28vh (zona superior izquierda)
+    progress: 0.65,
     driftX: 0,
     wide: false,
   },
   {
     type: 'vertical',
-    left: 48,
+    left: 30,
     top: 0,
-    progress: 0.25, // ~75vh (zona inferior centro)
+    progress: 0.24,
     driftX: 0,
     wide: true,
   },
   {
     type: 'vertical',
-    left: 74,
+    left: 46,
     top: 0,
-    progress: 0.52, // ~45vh (zona centro derecha)
+    progress: 0.78,
     driftX: 0,
     wide: false,
   },
   {
     type: 'vertical',
-    left: 92,
+    left: 62,
     top: 0,
-    progress: 0.30, // ~70vh (zona inferior derecha)
+    progress: 0.44,
+    driftX: 0,
+    wide: true,
+  },
+  {
+    type: 'vertical',
+    left: 78,
+    top: 0,
+    progress: 0.22,
+    driftX: 0,
+    wide: false,
+  },
+  {
+    type: 'vertical',
+    left: 93,
+    top: 0,
+    progress: 0.58,
     driftX: 0,
     wide: true,
   },
 
-  // --- GRUPO 3: HORIZONTAL (4 streams cruzando en alturas separadas) ---
+  // --- GRUPO 3: HORIZONTAL (6 streams cruzando en alturas separadas) ---
   {
     type: 'horizontal',
     left: 0,
-    top: 14, // franja superior (14vh)
-    progress: 0.40, // ~42vw a lo ancho
+    top: 10,
+    progress: 0.35,
     driftX: 0,
     wide: false,
   },
   {
     type: 'horizontal',
     left: 0,
-    top: 38, // franja media alta (38vh)
-    progress: 0.72, // ~78vw a lo ancho
+    top: 24,
+    progress: 0.72,
     driftX: 0,
     wide: true,
   },
   {
     type: 'horizontal',
     left: 0,
-    top: 62, // franja media baja (62vh)
-    progress: 0.25, // ~24vw a lo ancho
+    top: 40,
+    progress: 0.22,
     driftX: 0,
     wide: false,
   },
   {
     type: 'horizontal',
     left: 0,
-    top: 84, // franja inferior (84vh)
-    progress: 0.58, // ~62vw a lo ancho
+    top: 56,
+    progress: 0.60,
+    driftX: 0,
+    wide: true,
+  },
+  {
+    type: 'horizontal',
+    left: 0,
+    top: 72,
+    progress: 0.32,
+    driftX: 0,
+    wide: false,
+  },
+  {
+    type: 'horizontal',
+    left: 0,
+    top: 88,
+    progress: 0.76,
     driftX: 0,
     wide: true,
   },
@@ -149,8 +197,8 @@ function generateRandomizedStreams() {
     // Rotación orgánica sutil (-12° a +14°)
     const rot = Math.floor(-10 + Math.random() * 22);
 
-    // Opacidad sutil (0.055 a 0.075) para no competir con el contenido
-    const opacity = (0.055 + Math.random() * 0.02).toFixed(3);
+    // Opacidad sutil (0.075 a 0.105) para notarse sin competir con el contenido
+    const opacity = (0.075 + Math.random() * 0.03).toFixed(3);
 
     return {
       id: serviceId,
