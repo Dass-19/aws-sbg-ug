@@ -79,6 +79,7 @@ export const hackathonApi = {
   updateProfile: (data, token) => fetchWithAuth('/api/v1/auth/me', { method: 'PATCH', body: JSON.stringify(data) }, token),
 
   // Teams
+  getRegistrationStatus: () => fetchWithAuth('/api/v1/teams/registration-status', { method: 'GET' }),
   getMyTeam: (token) => fetchWithAuth('/api/v1/teams/my', { method: 'GET' }, token),
   createTeam: (name, token) => fetchWithAuth('/api/v1/teams', { method: 'POST', body: JSON.stringify({ name }) }, token),
   joinTeam: (invite_code, token) => fetchWithAuth('/api/v1/teams/join', { method: 'POST', body: JSON.stringify({ invite_code }) }, token),

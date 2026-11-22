@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { PageLoader } from '@/components/ui';
 import { ROUTES } from '@constants';
+import { isHackathonRouteUnlocked } from '@data/hackathonData';
 
 const ALLOWED_ROLES = {
   authenticated: ['participant', 'judge', 'organizer', 'admin'],
@@ -23,7 +24,7 @@ export function hasRequiredRole(role, requiredRole) {
  * Frontend UX guard for role-restricted Hackathon routes.
  * Authorization is enforced by the backend RBAC dependencies.
  */
-export function RoleRoute({ requiredRole, children }) {
+export function RoleRoute({ requiredRole, availableFrom, lockedToast, children }) {
   const { loading, isAuthenticated, userProfile } = useAuth();
 
   if (loading) {
@@ -31,6 +32,22 @@ export function RoleRoute({ requiredRole, children }) {
   }
 
   const role = userProfile?.role;
+  if (availableFrom && !isHackathonRouteUnlocked(availableFrom, role)) {
+    return (
+      <Navigate
+        to={ROUTES.HACKATHON.ROOT}
+        replace
+        state={{
+          toast: lockedToast || {
+            type: 'info',
+            title: 'Sección aún no habilitada',
+            message: 'Esta sección estará disponible en la fecha oficial del cronograma.',
+          },
+        }}
+      />
+    );
+  }
+
   if (!isAuthenticated || !hasRequiredRole(role, requiredRole)) {
     const roleLabel =
       requiredRole === 'judge' ? 'jurado o staff' : 'organizador / staff';

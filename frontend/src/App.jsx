@@ -6,6 +6,7 @@ import { RoleRoute } from '@/components/auth';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/ui';
 import { ROUTES, SPANISH_REDIRECTS } from '@constants';
+import { HACKATHON_CHALLENGE_RELEASE_AT } from '@data/hackathonData';
 
 // Main Community Pages
 import HomePage from '@/pages/HomePage';
@@ -84,7 +85,16 @@ export default function App() {
                     <Route
                       path={ROUTES.HACKATHON.SUBMISSION}
                       element={
-                        <RoleRoute requiredRole="competitor">
+                        <RoleRoute
+                          requiredRole="competitor"
+                          availableFrom={HACKATHON_CHALLENGE_RELEASE_AT}
+                          lockedToast={{
+                            type: 'info',
+                            title: 'Entrega aún no habilitada',
+                            message:
+                              'La entrega de soluciones se habilita el 23 de enero de 2027 a las 09:00 AM (GMT-5), con la revelación del reto.',
+                          }}
+                        >
                           <HackathonSubmissionPage />
                         </RoleRoute>
                       }

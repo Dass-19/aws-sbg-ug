@@ -22,12 +22,15 @@ import { PublicTeaserText, SectionHeader } from '@/components/ui';
 import { useCountdown } from '@/hooks';
 import {
   GENERAL_EVENT_RULES,
+  HACKATHON_CHALLENGE_RELEASE_AT,
+  HACKATHON_REGISTRATION_OPENS_AT,
   HACKATHON_RUBRIC_CRITERIA,
   PUBLIC_TEASER,
   PUBLIC_TITLE,
   formatEventDateLong,
   formatEventDateTime,
   formatEventTimeRange,
+  isHackathonRouteUnlocked,
 } from '@/data';
 
 export default function HackathonChallengePage() {
@@ -134,21 +137,28 @@ export default function HackathonChallengePage() {
                 )}
               </div>
 
-              <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
-                <Link
-                  to={ROUTES.HACKATHON.REGISTER}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-xs transition-all active:scale-[0.98]"
-                >
-                  <span>Mi Equipo</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  to={ROUTES.HACKATHON.SUBMISSION}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all"
-                >
-                  <span>Ir a Entrega</span>
-                </Link>
-              </div>
+              {(isHackathonRouteUnlocked(HACKATHON_REGISTRATION_OPENS_AT, userProfile?.role) ||
+                isHackathonRouteUnlocked(HACKATHON_CHALLENGE_RELEASE_AT, userProfile?.role)) && (
+                <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
+                  {isHackathonRouteUnlocked(HACKATHON_REGISTRATION_OPENS_AT, userProfile?.role) && (
+                    <Link
+                      to={ROUTES.HACKATHON.REGISTER}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-xs transition-all active:scale-[0.98]"
+                    >
+                      <span>Mi Equipo</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                  {isHackathonRouteUnlocked(HACKATHON_CHALLENGE_RELEASE_AT, userProfile?.role) && (
+                    <Link
+                      to={ROUTES.HACKATHON.SUBMISSION}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all"
+                    >
+                      <span>Ir a Entrega</span>
+                    </Link>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

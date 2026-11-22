@@ -11,6 +11,23 @@ export const PUBLIC_TEASER =
 export const EVENT_TIMEZONE = 'America/Guayaquil';
 export const EVENT_TIMEZONE_LABEL = '(GMT-5)';
 
+export const HACKATHON_REGISTRATION_OPENS_AT = '2026-12-18T10:00:00-05:00';
+export const HACKATHON_REGISTRATION_CLOSES_AT = '2027-01-17T10:00:00-05:00';
+export const HACKATHON_CHALLENGE_RELEASE_AT = '2027-01-23T09:00:00-05:00';
+export const HACKATHON_STAFF_BYPASS_ROLES = new Set(['admin', 'organizer']);
+
+export function isHackathonStaff(role) {
+  return Boolean(role && HACKATHON_STAFF_BYPASS_ROLES.has(role));
+}
+
+export function isHackathonRouteUnlocked(availableFrom, role, now = new Date()) {
+  if (!availableFrom) return true;
+  if (isHackathonStaff(role)) return true;
+  const openMs = new Date(availableFrom).getTime();
+  if (Number.isNaN(openMs)) return true;
+  return now.getTime() >= openMs;
+}
+
 export const AWS_SERVICES = [
   'AWS Lambda',
   'Amazon SageMaker',

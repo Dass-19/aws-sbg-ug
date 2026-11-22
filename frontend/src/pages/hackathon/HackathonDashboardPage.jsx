@@ -24,12 +24,15 @@ import { PublicTeaserText, SectionHeader } from '@/components/ui';
 import HackathonDiscoverSections from '@/components/sections/Hackathon/HackathonDiscoverSections';
 import { useCountdown } from '@/hooks';
 import {
+  HACKATHON_CHALLENGE_RELEASE_AT,
   HACKATHON_HOOKS,
+  HACKATHON_REGISTRATION_OPENS_AT,
   HACKATHON_VENUE,
   PUBLIC_TEASER,
   PUBLIC_TITLE,
   formatEventDateLong,
   formatEventTimeRange,
+  isHackathonRouteUnlocked,
 } from '@/data';
 import { ROUTES } from '@constants';
 
@@ -120,13 +123,19 @@ export default function HackathonDashboardPage() {
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-slate-100 flex justify-end">
-              <Link
-                to={ROUTES.HACKATHON.REGISTER}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
-              >
-                <span>{team ? 'Ver Equipo' : 'Inscribirme'}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </Link>
+              {isHackathonRouteUnlocked(HACKATHON_REGISTRATION_OPENS_AT, userProfile?.role) ? (
+                <Link
+                  to={ROUTES.HACKATHON.REGISTER}
+                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                >
+                  <span>{team ? 'Ver Equipo' : 'Inscribirme'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              ) : (
+                <span className="text-xs font-mono font-semibold text-slate-400">
+                  Abre 18 dic · 10:00 AM
+                </span>
+              )}
             </div>
           </div>
         )}
@@ -200,7 +209,11 @@ export default function HackathonDashboardPage() {
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-slate-100 flex justify-end">
-              {isAuthenticated ? (
+              {!isHackathonRouteUnlocked(HACKATHON_CHALLENGE_RELEASE_AT, userProfile?.role) ? (
+                <span className="text-xs font-mono font-semibold text-slate-400">
+                  Disponible 23 ene · 09:00 AM
+                </span>
+              ) : isAuthenticated ? (
                 <Link
                   to={ROUTES.HACKATHON.SUBMISSION}
                   className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"

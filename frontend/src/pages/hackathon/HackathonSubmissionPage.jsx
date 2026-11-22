@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import {
   Save,
   Send,
@@ -25,8 +25,10 @@ import { SectionHeader } from '@/components/ui';
 import { useInView } from '@/hooks/useInView';
 import {
   AWS_SERVICES,
+  HACKATHON_CHALLENGE_RELEASE_AT,
   PROJECT_TECHNOLOGIES,
   formatEventDateTime,
+  isHackathonRouteUnlocked,
   parseStackSelection,
   serializeStackSelection,
 } from '@/data';
@@ -68,10 +70,14 @@ const getVideoWarning = (url) => {
 };
 
 export default function HackathonSubmissionPage() {
-  const { userProfile, token, isAuthenticated } = useAuth();
+  const { userProfile, token, isAuthenticated, loading: authLoading } = useAuth();
   const { showToast } = useToast();
   const isOrganizer =
     userProfile?.role === 'organizer' || userProfile?.role === 'admin';
+  const isSubmissionUnlocked = isHackathonRouteUnlocked(
+    HACKATHON_CHALLENGE_RELEASE_AT,
+    userProfile?.role
+  );
 
   const [team, setTeam] = useState(null);
   const [challenge, setChallenge] = useState(null);
@@ -350,6 +356,32 @@ export default function HackathonSubmissionPage() {
       setSubmitting(false);
     }
   };
+
+  if (authLoading) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+        <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <p className="text-sm text-slate-500 font-mono">Verificando acceso...</p>
+      </div>
+    );
+  }
+
+  if (!isOrganizer && (!isSubmissionUnlocked || (challenge && !challenge.is_unlocked))) {
+    return (
+      <Navigate
+        to={ROUTES.HACKATHON.ROOT}
+        replace
+        state={{
+          toast: {
+            type: 'info',
+            title: 'Entrega aún no habilitada',
+            message:
+              'La entrega de soluciones se habilita el 23 de enero de 2027 a las 09:00 AM (GMT-5), con la revelación del reto.',
+          },
+        }}
+      />
+    );
+  }
 
   if (!isAuthenticated) {
     return (

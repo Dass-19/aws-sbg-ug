@@ -18,6 +18,10 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { ROUTES } from '@constants';
+import {
+  HACKATHON_CHALLENGE_RELEASE_AT,
+  HACKATHON_REGISTRATION_OPENS_AT,
+} from './hackathonData';
 
 export const STANDALONE_NAV_ITEMS = [
   {
@@ -135,6 +139,7 @@ export const NAV_MODULES = [
         path: ROUTES.HACKATHON.REGISTER,
         icon: Users,
         hideForRoles: ['judge'],
+        availableFrom: HACKATHON_REGISTRATION_OPENS_AT,
       },
       {
         id: 'nav-hackathon-challenge',
@@ -149,6 +154,7 @@ export const NAV_MODULES = [
         path: ROUTES.HACKATHON.SUBMISSION,
         icon: CheckSquare,
         roleRequired: 'competitor',
+        availableFrom: HACKATHON_CHALLENGE_RELEASE_AT,
       },
       {
         id: 'nav-hackathon-evaluation',

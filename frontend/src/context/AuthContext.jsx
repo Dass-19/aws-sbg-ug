@@ -365,6 +365,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         userProfile,
+        setUserProfile,
         token,
         loading,
         isAuthenticated: Boolean(token && userProfile),

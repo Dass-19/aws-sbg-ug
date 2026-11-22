@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useLocation, NavLink } from 'react-router-dom';
 import { LogIn, LogOut, User, QrCode } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { isHackathonRouteUnlocked } from '@data/hackathonData';
 import { AuthModal, UserQrModal, hasRequiredRole } from '@/components/auth';
 import SidebarBrand from './SidebarBrand';
 import SidebarNavItems from './SidebarNavItems';
@@ -84,7 +85,8 @@ export default function Sidebar({
           items: (mod.items || []).filter(
             (item) =>
               hasRequiredRole(currentRole, item.roleRequired) &&
-              !(item.hideForRoles && currentRole && item.hideForRoles.includes(currentRole))
+              !(item.hideForRoles && currentRole && item.hideForRoles.includes(currentRole)) &&
+              isHackathonRouteUnlocked(item.availableFrom, currentRole)
           ),
         }))
         .filter((mod) => mod.items.length > 0),
