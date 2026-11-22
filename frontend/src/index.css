@@ -665,3 +665,54 @@
 #qr-reader-container #qr-shaded-region {
   inset: 0 !important;
 }
+
+/* =========================================
+   CERTIFICATIONS INTERACTIVE ANIMATIONS
+   ========================================= */
+@keyframes certFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes certStepPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes certBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cert-fade-slide {
+    animation: certFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .cert-step-enter {
+    animation: certStepPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--step-idx, 0) * 55ms);
+  }
+
+  .cert-bar-grow {
+    transform-origin: left center;
+    animation: certBarGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--bar-idx, 0) * 80ms);
+  }
+}

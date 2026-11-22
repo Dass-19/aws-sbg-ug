@@ -21,6 +21,8 @@ const RewardsOverviewPage = lazy(() => import('@/pages/rewards/RewardsOverviewPa
 const GuidePage = lazy(() => import('@/pages/rewards/GuidePage'));
 const ChecklistPage = lazy(() => import('@/pages/rewards/ChecklistPage'));
 const CoursesPage = lazy(() => import('@/pages/rewards/CoursesPage'));
+const MicrocredentialsPage = lazy(() => import('@/pages/rewards/MicrocredentialsPage'));
+const CertificationsPage = lazy(() => import('@/pages/rewards/CertificationsPage'));
 const FaqPage = lazy(() => import('@/pages/rewards/FaqPage'));
 
 // Hackathon 2027 Management Platform Pages
@@ -63,6 +65,8 @@ export default function App() {
                     <Route path={ROUTES.REWARDS.GUIDE} element={<GuidePage />} />
                     <Route path={ROUTES.REWARDS.CHECKLIST} element={<ChecklistPage />} />
                     <Route path={ROUTES.REWARDS.COURSES} element={<CoursesPage />} />
+                    <Route path={ROUTES.REWARDS.MICROCREDENTIALS} element={<MicrocredentialsPage />} />
+                    <Route path={ROUTES.REWARDS.CERTIFICATIONS} element={<CertificationsPage />} />
                     <Route path={ROUTES.REWARDS.FAQ} element={<FaqPage />} />
 
                     {/* Rutas del módulo Hackathon */}

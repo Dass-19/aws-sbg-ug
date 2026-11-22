@@ -26,7 +26,7 @@ export default function RecommendedCourses() {
           title="Cursos que te recomendamos como comunidad"
           subtitle={
             <>
-              Entre los más de 900 cursos disponibles en Skill Builder, desde el grupo seleccionamos estas <strong className="text-slate-900">4 joyas formativas</strong> para que arranques desde las bases hasta lo más demandado hoy en día.
+              Entre los más de 900 cursos disponibles en Skill Builder, desde el grupo seleccionamos estos <strong className="text-slate-900">cursos esenciales</strong> para que arranques con bases sólidas en la nube y práctica real en consola.
             </>
           }
         />

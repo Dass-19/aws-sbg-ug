@@ -1,10 +1,9 @@
-import { BookOpen, Terminal, Bot, GitBranch } from 'lucide-react';
+import { BookOpen, Terminal } from 'lucide-react';
 
 export const COURSE_CATEGORIES = [
   { id: 'all', label: 'Todos' },
   { id: 'fundamentals', label: 'Fundamentos Cloud' },
   { id: 'labs', label: 'Laboratorios Prácticos' },
-  { id: 'ai', label: 'IA & MLOps' },
 ];
 
 export const RECOMMENDED_COURSES = [
@@ -39,37 +38,5 @@ export const RECOMMENDED_COURSES = [
     description: 'Prácticas guiadas paso a paso en una consola de AWS real. Aprende desplegando instancias, configurando permisos de seguridad y levantando infraestructura sin costos.',
     myRecommendation: 'Te lo recomendamos porque la teoría no basta para destacar. En este lab accedes a una cuenta sandbox oficial de AWS para practicar y aprender haciendo sin costos.',
     badgeText: 'Práctica con Consola Real',
-  },
-  {
-    id: 'agentic-ai',
-    category: 'ai',
-    title: 'AWS Agentic AI Demonstrated',
-    subtitle: 'Agentes Inteligentes y Modelos Fundacionales',
-    url: 'https://skillbuilder.aws/learn/GTGKXBWUGU/aws-agentic-ai-demonstrated/SJK9ZKVCYU',
-    icon: Bot,
-    accent: '#00e582',
-    level: 'Intermedio / Avanzado',
-    duration: 'Técnico Especializado',
-    language: 'Inglés técnico',
-    tags: ['Generative AI', 'Amazon Bedrock', 'AI Agents', 'Automation'],
-    description: 'Aprende a concebir y construir agentes autónomos impulsados por IA que pueden razonar, invocar herramientas externas y ejecutar flujos de trabajo complejos en la nube.',
-    myRecommendation: 'La Inteligencia Artificial con agentes es la tendencia líder en tecnología. Te sugerimos tomarlo para que aprendas a implementar agentes en Amazon Bedrock antes que la mayoría.',
-    badgeText: 'Top Innovación en IA',
-  },
-  {
-    id: 'mlops',
-    category: 'ai',
-    title: 'AWS MLOps Demonstrated',
-    subtitle: 'Operaciones de Machine Learning en Producción',
-    url: 'https://skillbuilder.aws/learn/JWNE2TPE6J/aws-mlops-demonstrated/FV55WQPV8G',
-    icon: GitBranch,
-    accent: '#ad5cff',
-    level: 'Intermedio / Avanzado',
-    duration: 'Arquitectura & CI/CD',
-    language: 'Inglés técnico',
-    tags: ['SageMaker', 'ML Pipelines', 'Model Drift', 'DevOps + ML'],
-    description: 'Domina el ciclo de vida completo de modelos de machine learning: desde entrenamiento, versionado, pruebas automatizadas hasta despliegue continuo y monitoreo en producción.',
-    myRecommendation: 'Te recomendamos este curso para que lleves tus conocimientos a nivel profesional. Pasar de notebooks experimentales a flujos productivos en AWS potenciará enormemente tu perfil.',
-    badgeText: 'Alta Demanda Laboral',
   },
 ];

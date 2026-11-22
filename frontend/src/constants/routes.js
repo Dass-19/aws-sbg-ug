@@ -15,6 +15,8 @@ export const ROUTES = Object.freeze({
     GUIDE: '/rewards/guide',
     CHECKLIST: '/rewards/checklist',
     COURSES: '/rewards/courses',
+    MICROCREDENTIALS: '/rewards/microcredentials',
+    CERTIFICATIONS: '/rewards/certifications',
     FAQ: '/rewards/faq',
   }),
 
@@ -44,6 +46,8 @@ export const SPANISH_REDIRECTS = Object.freeze([
   { from: '/equipo', to: ROUTES.TEAM },
   { from: '/beneficios', to: ROUTES.REWARDS.ROOT },
   { from: '/cursos', to: ROUTES.REWARDS.COURSES },
+  { from: '/microcredenciales', to: ROUTES.REWARDS.MICROCREDENTIALS },
+  { from: '/certificaciones', to: ROUTES.REWARDS.CERTIFICATIONS },
   { from: '/eventos', to: ROUTES.EVENTS },
   { from: '/contacto', to: ROUTES.CONTACT },
   { from: '/comunidad', to: ROUTES.ABOUT },

@@ -15,6 +15,7 @@ import {
   UserCheck,
   Mail,
   ClipboardCheck,
+  GraduationCap,
 } from 'lucide-react';
 import { ROUTES } from '@constants';
 
@@ -95,6 +96,18 @@ export const NAV_MODULES = [
         label: 'Cursos Recomendados',
         path: ROUTES.REWARDS.COURSES,
         icon: BookOpen,
+      },
+      {
+        id: 'nav-microcredentials',
+        label: 'Microcredenciales',
+        path: ROUTES.REWARDS.MICROCREDENTIALS,
+        icon: Award,
+      },
+      {
+        id: 'nav-certifications',
+        label: 'Certificaciones',
+        path: ROUTES.REWARDS.CERTIFICATIONS,
+        icon: GraduationCap,
       },
       {
         id: 'nav-faq',

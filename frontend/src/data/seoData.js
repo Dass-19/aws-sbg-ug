@@ -8,7 +8,7 @@
 
 export const SITE_URL = 'https://aws-sbg-ug.tech';
 export const SITE_NAME = 'AWS SBG UG';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/og-default.webp`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/og-emblem.webp`;
 export const DEFAULT_OG_IMAGE_ALT = 'AWS Student Builder Group at Universidad de Guayaquil';
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
@@ -260,6 +260,38 @@ export const PUBLIC_SEO_ROUTES = {
       ]),
     ],
   },
+  '/rewards/microcredentials': {
+    title: 'Guía y Ranking de AWS Microcredentials | AWS SBG UG',
+    description:
+      'Ranking de las 10 AWS Microcredentials gratuitas en Skill Builder (de más fácil a más difícil), servicios AWS obligatorios, reglas del cooldown de 25 días y consejos tácticos para aprobar.',
+    ogType: 'article',
+    robots: 'index, follow',
+    changefreq: 'monthly',
+    priority: '0.85',
+    jsonLd: [
+      buildBreadcrumb([
+        { name: 'Inicio', path: '/' },
+        { name: 'Student Rewards', path: '/rewards' },
+        { name: 'Microcredenciales', path: '/rewards/microcredentials' },
+      ]),
+    ],
+  },
+  '/rewards/certifications': {
+    title: 'Certificaciones AWS: Rutas, Guías y Pósters | AWS SBG UG',
+    description:
+      'Rutas oficiales de AWS Certification por rol, pósters descargables de Cloud Practitioner (CLF-C02), AI Practitioner (AIF-C01) y ML Engineer Associate (MLA-C01), más recursos gratuitos.',
+    ogType: 'article',
+    robots: 'index, follow',
+    changefreq: 'monthly',
+    priority: '0.9',
+    jsonLd: [
+      buildBreadcrumb([
+        { name: 'Inicio', path: '/' },
+        { name: 'Student Rewards', path: '/rewards' },
+        { name: 'Certificaciones', path: '/rewards/certifications' },
+      ]),
+    ],
+  },
   '/rewards/faq': {
     title: 'Preguntas Frecuentes — Student Rewards | AWS SBG UG',
     description:
@@ -364,6 +396,8 @@ export const SEO_REDIRECTS = {
   '/equipo': '/aws/team',
   '/beneficios': '/rewards',
   '/cursos': '/rewards/courses',
+  '/microcredenciales': '/rewards/microcredentials',
+  '/certificaciones': '/rewards/certifications',
   '/eventos': '/aws/events',
   '/contacto': '/contact',
   '/comunidad': '/aws/about',
