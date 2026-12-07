@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useLocation, NavLink } from 'react-router-dom';
-import { LogIn, LogOut, User, QrCode } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
-import { isHackathonRouteUnlocked } from '@data/hackathonData';
-import { AuthModal, UserQrModal, hasRequiredRole } from '@/components/auth';
+// [DESACTIVADO TEMPORALMENTE — Login y Hackathon fuera de deploy]
+// import { LogIn, LogOut, User, QrCode } from 'lucide-react';
+// import { useAuth } from '@/context/AuthContext';
+// import { isHackathonRouteUnlocked } from '@data/hackathonData';
+// import { AuthModal, UserQrModal, hasRequiredRole } from '@/components/auth';
 import SidebarBrand from './SidebarBrand';
 import SidebarNavItems from './SidebarNavItems';
 import SidebarFlyout from './SidebarFlyout';
@@ -16,9 +17,10 @@ export default function Sidebar({
   isMobile = false,
   onClose,
 }) {
-  const { user, userProfile, isAuthenticated, logout } = useAuth();
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [showQrModal, setShowQrModal] = useState(false);
+  // [DESACTIVADO TEMPORALMENTE — Auth]
+  // const { user, userProfile, isAuthenticated, logout } = useAuth();
+  // const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  // const [showQrModal, setShowQrModal] = useState(false);
 
   const [expandedModules, setExpandedModules] = useState(() => {
     try {
@@ -75,22 +77,23 @@ export default function Sidebar({
   // When effectively expanded (either pinned open or temporarily hovered open)
   const isEffectivelyExpanded = isMobile || !isCollapsed || isHovered;
 
-  // Filter module subitems based on the active user's role
-  const currentRole = userProfile?.role;
+  // Filter module subitems based on the active user's role [DESACTIVADO TEMPORALMENTE — sin Auth/Hackathon]
+  // const currentRole = userProfile?.role;
   const visibleModules = useMemo(
     () =>
       modules
         .map((mod) => ({
           ...mod,
-          items: (mod.items || []).filter(
-            (item) =>
-              hasRequiredRole(currentRole, item.roleRequired) &&
-              !(item.hideForRoles && currentRole && item.hideForRoles.includes(currentRole)) &&
-              isHackathonRouteUnlocked(item.availableFrom, currentRole)
-          ),
+          items: mod.items || [],
+          // items: (mod.items || []).filter(
+          //   (item) =>
+          //     hasRequiredRole(currentRole, item.roleRequired) &&
+          //     !(item.hideForRoles && currentRole && item.hideForRoles.includes(currentRole)) &&
+          //     isHackathonRouteUnlocked(item.availableFrom, currentRole)
+          // ),
         }))
         .filter((mod) => mod.items.length > 0),
-    [modules, currentRole]
+    [modules]
   );
 
   // Auto-expand module only on route navigation if user hasn't explicitly set preferences
@@ -347,7 +350,7 @@ export default function Sidebar({
           )}
         </nav>
 
-        {/* User Auth Profile Footer */}
+        {/* User Auth Profile Footer [DESACTIVADO TEMPORALMENTE — Login fuera de deploy]
         <div className="p-2.5 border-t border-slate-200 bg-slate-50/70 shrink-0">
           {isEffectivelyExpanded ? (
             isAuthenticated ? (
@@ -408,7 +411,6 @@ export default function Sidebar({
               </button>
             )
           ) : (
-            /* Collapsed mode */
             isAuthenticated ? (
               <div className="flex flex-col items-center gap-1">
                 <button
@@ -435,9 +437,9 @@ export default function Sidebar({
           )}
         </div>
 
-        {/* Modals */}
         <UserQrModal isOpen={showQrModal} onClose={() => setShowQrModal(false)} />
         <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+        */}
       </aside>
     </div>
   );

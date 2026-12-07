@@ -2,7 +2,7 @@ import CloudHomeIcon from '@/components/icons/CloudHomeIcon';
 import BuildingCommunityIcon from '@/components/icons/BuildingCommunityIcon';
 import GraduationCapIcon from '@/components/icons/GraduationCapIcon';
 import {
-  Compass,
+  // Compass,
   Users,
   Calendar,
   Award,
@@ -14,14 +14,15 @@ import {
   HelpCircle,
   UserCheck,
   Mail,
-  ClipboardCheck,
+  // ClipboardCheck,
   GraduationCap,
 } from 'lucide-react';
 import { ROUTES } from '@constants';
-import {
-  HACKATHON_CHALLENGE_RELEASE_AT,
-  HACKATHON_REGISTRATION_OPENS_AT,
-} from './hackathonData';
+// [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+// import {
+//   HACKATHON_CHALLENGE_RELEASE_AT,
+//   HACKATHON_REGISTRATION_OPENS_AT,
+// } from './hackathonData';
 
 export const STANDALONE_NAV_ITEMS = [
   {
@@ -121,6 +122,7 @@ export const NAV_MODULES = [
       },
     ],
   },
+  /* [DESACTIVADO TEMPORALMENTE — Módulo Hackathon fuera de deploy]
   {
     id: 'modulo-hackathon',
     title: 'Hackathon 2027',
@@ -186,6 +188,7 @@ export const NAV_MODULES = [
       },
     ],
   },
+  */
 ];
 
 export const BOTTOM_NAV_ITEMS = [

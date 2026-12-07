@@ -1,12 +1,13 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from '@/context/AuthContext';
+// [DESACTIVADO TEMPORALMENTE — Login y Hackathon fuera de deploy]
+// import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
-import { RoleRoute } from '@/components/auth';
+// import { RoleRoute } from '@/components/auth';
 import { AppLayout } from '@/components/layout';
 import { PageLoader } from '@/components/ui';
 import { ROUTES, SPANISH_REDIRECTS } from '@constants';
-import { HACKATHON_CHALLENGE_RELEASE_AT } from '@data/hackathonData';
+// import { HACKATHON_CHALLENGE_RELEASE_AT } from '@data/hackathonData';
 
 // Main Community Pages
 import HomePage from '@/pages/HomePage';
@@ -26,15 +27,15 @@ const MicrocredentialsPage = lazy(() => import('@/pages/rewards/Microcredentials
 const CertificationsPage = lazy(() => import('@/pages/rewards/CertificationsPage'));
 const FaqPage = lazy(() => import('@/pages/rewards/FaqPage'));
 
-// Hackathon 2027 Management Platform Pages
-const HackathonDashboardPage = lazy(() => import('@/pages/hackathon/HackathonDashboardPage'));
-const HackathonRegisterPage = lazy(() => import('@/pages/hackathon/HackathonRegisterPage'));
-const HackathonChallengePage = lazy(() => import('@/pages/hackathon/HackathonChallengePage'));
-const HackathonSubmissionPage = lazy(() => import('@/pages/hackathon/HackathonSubmissionPage'));
-const HackathonEvaluationPage = lazy(() => import('@/pages/hackathon/HackathonEvaluationPage'));
-const HackathonJudgesStatusPage = lazy(() => import('@/pages/hackathon/HackathonJudgesStatusPage'));
-const HackathonCheckinPage = lazy(() => import('@/pages/hackathon/HackathonCheckinPage'));
-const HackathonStagePage = lazy(() => import('@/pages/hackathon/HackathonStagePage'));
+// Hackathon 2027 Management Platform Pages [DESACTIVADO TEMPORALMENTE — fuera de deploy]
+// const HackathonDashboardPage = lazy(() => import('@/pages/hackathon/HackathonDashboardPage'));
+// const HackathonRegisterPage = lazy(() => import('@/pages/hackathon/HackathonRegisterPage'));
+// const HackathonChallengePage = lazy(() => import('@/pages/hackathon/HackathonChallengePage'));
+// const HackathonSubmissionPage = lazy(() => import('@/pages/hackathon/HackathonSubmissionPage'));
+// const HackathonEvaluationPage = lazy(() => import('@/pages/hackathon/HackathonEvaluationPage'));
+// const HackathonJudgesStatusPage = lazy(() => import('@/pages/hackathon/HackathonJudgesStatusPage'));
+// const HackathonCheckinPage = lazy(() => import('@/pages/hackathon/HackathonCheckinPage'));
+// const HackathonStagePage = lazy(() => import('@/pages/hackathon/HackathonStagePage'));
 
 // 404 Not Found Page
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
@@ -42,7 +43,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
+      {/* [DESACTIVADO TEMPORALMENTE — AuthProvider] <AuthProvider> */}
         <ToastProvider>
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -70,7 +71,7 @@ export default function App() {
                     <Route path={ROUTES.REWARDS.CERTIFICATIONS} element={<CertificationsPage />} />
                     <Route path={ROUTES.REWARDS.FAQ} element={<FaqPage />} />
 
-                    {/* Rutas del módulo Hackathon */}
+                    {/* Rutas del módulo Hackathon [DESACTIVADO TEMPORALMENTE — fuera de deploy]
                     <Route path={ROUTES.HACKATHON.ROOT} element={<HackathonDashboardPage />} />
                     <Route path="/hackathon/dashboard" element={<Navigate to={ROUTES.HACKATHON.ROOT} replace />} />
                     <Route path={ROUTES.HACKATHON.REGISTER} element={<HackathonRegisterPage />} />
@@ -123,6 +124,7 @@ export default function App() {
                         </RoleRoute>
                       }
                     />
+                    */}
 
                     {/* Redirecciones de rutas canónicas */}
                     {SPANISH_REDIRECTS.map(({ from, to }) => (
@@ -136,7 +138,7 @@ export default function App() {
               }
             />
 
-            {/* Modo proyección Stage Premiación */}
+            {/* Modo proyección Stage Premiación [DESACTIVADO TEMPORALMENTE — fuera de deploy]
             <Route
               path={ROUTES.HACKATHON.STAGE}
               element={
@@ -145,13 +147,14 @@ export default function App() {
                 </RoleRoute>
               }
             />
+            */}
 
             {/* Vista 404 independiente */}
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
           </Routes>
         </Suspense>
         </ToastProvider>
-      </AuthProvider>
+      {/* </AuthProvider> */}
     </BrowserRouter>
   );
 }

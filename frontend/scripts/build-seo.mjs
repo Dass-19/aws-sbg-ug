@@ -21,7 +21,8 @@ import {
   SITE_NAME,
   SITE_URL,
 } from '../src/data/seoData.js';
-import { HACKATHON_FAQS } from '../src/data/hackathonData.js';
+// [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+// import { HACKATHON_FAQS } from '../src/data/hackathonData.js';
 import { FAQS } from '../src/data/faqData.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -236,9 +237,11 @@ function main() {
 
   for (const [routePath, meta] of Object.entries(PUBLIC_SEO_ROUTES)) {
     const extraSchemas = [];
-    if (routePath === '/hackathon') {
-      extraSchemas.push(buildFaqSchema(HACKATHON_FAQS));
-    } else if (routePath === '/rewards/faq') {
+    // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+    // if (routePath === '/hackathon') {
+    //   extraSchemas.push(buildFaqSchema(HACKATHON_FAQS));
+    // } else
+    if (routePath === '/rewards/faq') {
       extraSchemas.push(buildFaqSchema(FAQS));
     }
 

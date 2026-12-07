@@ -47,7 +47,8 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-icons': ['lucide-react'],
-          'vendor-firebase': ['firebase/app', 'firebase/auth'],
+          // [DESACTIVADO TEMPORALMENTE — Login fuera de deploy]
+          // 'vendor-firebase': ['firebase/app', 'firebase/auth'],
         },
       },
     },

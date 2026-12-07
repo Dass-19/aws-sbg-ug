@@ -19,17 +19,19 @@ const PUBLIC_ROUTES = {
   '/rewards/microcredentials': true,
   '/rewards/certifications': true,
   '/rewards/faq': true,
-  '/hackathon': true,
-  '/hackathon/register': true,
+  // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+  // '/hackathon': true,
+  // '/hackathon/register': true,
 };
 
 const PRIVATE_ROUTES = {
-  '/hackathon/challenge': true,
-  '/hackathon/submission': true,
-  '/hackathon/evaluation': true,
-  '/hackathon/judges': true,
-  '/hackathon/checkin': true,
-  '/hackathon/stage': true,
+  // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+  // '/hackathon/challenge': true,
+  // '/hackathon/submission': true,
+  // '/hackathon/evaluation': true,
+  // '/hackathon/judges': true,
+  // '/hackathon/checkin': true,
+  // '/hackathon/stage': true,
 };
 
 const REDIRECTS = {
@@ -46,12 +48,13 @@ const REDIRECTS = {
   '/eventos': '/aws/events',
   '/contacto': '/contact',
   '/comunidad': '/aws/about',
-  '/hackathon/dashboard': '/hackathon',
-  '/hackathon/registro': '/hackathon/register',
-  '/hackathon/reto': '/hackathon/challenge',
-  '/hackathon/entrega': '/hackathon/submission',
-  '/hackathon/evaluacion': '/hackathon/evaluation',
-  '/hackathon/jurados': '/hackathon/judges',
+  // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+  // '/hackathon/dashboard': '/hackathon',
+  // '/hackathon/registro': '/hackathon/register',
+  // '/hackathon/reto': '/hackathon/challenge',
+  // '/hackathon/entrega': '/hackathon/submission',
+  // '/hackathon/evaluacion': '/hackathon/evaluation',
+  // '/hackathon/jurados': '/hackathon/judges',
 };
 
 function buildQueryString(qs) {

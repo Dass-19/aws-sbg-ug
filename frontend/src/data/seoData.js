@@ -23,7 +23,8 @@ const ORGANIZATION_SCHEMA = {
   logo: `${SITE_URL}/images/aws_ug_chip.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    'Comunidad estudiantil oficial de Amazon Web Services en la Universidad de Guayaquil dedicada a formación cloud, eventos técnicos, Student Rewards y hackathons.',
+    'Comunidad estudiantil oficial de Amazon Web Services en la Universidad de Guayaquil dedicada a formación cloud, eventos técnicos, Student Rewards y certificaciones AWS.',
+    // 'Comunidad estudiantil oficial de Amazon Web Services en la Universidad de Guayaquil dedicada a formación cloud, eventos técnicos, Student Rewards y hackathons.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Guayaquil',
@@ -45,6 +46,7 @@ const WEBSITE_SCHEMA = {
   inLanguage: 'es-EC',
 };
 
+/* [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
 const HACKATHON_EVENT_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -79,6 +81,7 @@ const HACKATHON_EVENT_SCHEMA = {
   },
   isAccessibleForFree: true,
 };
+*/
 
 function buildBreadcrumb(items) {
   return {
@@ -100,7 +103,8 @@ export const PUBLIC_SEO_ROUTES = {
   '/': {
     title: 'AWS Student Builder Group | Universidad de Guayaquil',
     description:
-      'Comunidad oficial AWS Student Builder Group en la Universidad de Guayaquil: eventos cloud, Hackathon de Data Science & IA en AWS, Student Rewards, cursos y certificaciones.',
+      'Comunidad oficial AWS Student Builder Group en la Universidad de Guayaquil: eventos cloud, Student Rewards, cursos, microcredenciales y certificaciones AWS.',
+      // 'Comunidad oficial AWS Student Builder Group en la Universidad de Guayaquil: eventos cloud, Hackathon de Data Science & IA en AWS, Student Rewards, cursos y certificaciones.',
     ogType: 'website',
     robots: 'index, follow',
     changefreq: 'weekly',
@@ -308,6 +312,7 @@ export const PUBLIC_SEO_ROUTES = {
       ]),
     ],
   },
+  /* [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
   '/hackathon': {
     title: 'Hackathon de Data Science & IA en AWS 2027 | AWS SBG UG',
     description:
@@ -340,12 +345,14 @@ export const PUBLIC_SEO_ROUTES = {
       ]),
     ],
   },
+  */
 };
 
 /**
  * Rutas privadas / autenticadas: no se indexan ni van al sitemap.
  */
 export const PRIVATE_SEO_ROUTES = {
+  /* [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
   '/hackathon/challenge': {
     title: 'Reto Oficial — Hackathon AWS 2027 | AWS SBG UG',
     description: 'Acceso restringido a competidores acreditados del Hackathon de Data Science & IA en AWS.',
@@ -376,6 +383,7 @@ export const PRIVATE_SEO_ROUTES = {
     description: 'Modo proyección de resultados y podio oficial del Hackathon de Data Science & IA en AWS.',
     robots: 'noindex, nofollow',
   },
+  */
 };
 
 export const NOT_FOUND_SEO = {
@@ -401,12 +409,13 @@ export const SEO_REDIRECTS = {
   '/eventos': '/aws/events',
   '/contacto': '/contact',
   '/comunidad': '/aws/about',
-  '/hackathon/dashboard': '/hackathon',
-  '/hackathon/registro': '/hackathon/register',
-  '/hackathon/reto': '/hackathon/challenge',
-  '/hackathon/entrega': '/hackathon/submission',
-  '/hackathon/evaluacion': '/hackathon/evaluation',
-  '/hackathon/jurados': '/hackathon/judges',
+  // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+  // '/hackathon/dashboard': '/hackathon',
+  // '/hackathon/registro': '/hackathon/register',
+  // '/hackathon/reto': '/hackathon/challenge',
+  // '/hackathon/entrega': '/hackathon/submission',
+  // '/hackathon/evaluacion': '/hackathon/evaluation',
+  // '/hackathon/jurados': '/hackathon/judges',
 };
 
 export function normalizePathname(pathname = '/') {

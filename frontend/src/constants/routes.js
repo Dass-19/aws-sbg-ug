@@ -51,9 +51,10 @@ export const SPANISH_REDIRECTS = Object.freeze([
   { from: '/eventos', to: ROUTES.EVENTS },
   { from: '/contacto', to: ROUTES.CONTACT },
   { from: '/comunidad', to: ROUTES.ABOUT },
-  { from: '/hackathon/registro', to: ROUTES.HACKATHON.REGISTER },
-  { from: '/hackathon/reto', to: ROUTES.HACKATHON.CHALLENGE },
-  { from: '/hackathon/entrega', to: ROUTES.HACKATHON.SUBMISSION },
-  { from: '/hackathon/evaluacion', to: ROUTES.HACKATHON.EVALUATION },
-  { from: '/hackathon/jurados', to: ROUTES.HACKATHON.JUDGES },
+  // [DESACTIVADO TEMPORALMENTE — Hackathon fuera de deploy]
+  // { from: '/hackathon/registro', to: ROUTES.HACKATHON.REGISTER },
+  // { from: '/hackathon/reto', to: ROUTES.HACKATHON.CHALLENGE },
+  // { from: '/hackathon/entrega', to: ROUTES.HACKATHON.SUBMISSION },
+  // { from: '/hackathon/evaluacion', to: ROUTES.HACKATHON.EVALUATION },
+  // { from: '/hackathon/jurados', to: ROUTES.HACKATHON.JUDGES },
 ]);
