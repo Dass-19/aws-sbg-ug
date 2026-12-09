@@ -130,12 +130,12 @@ function renderHtml(template, seo) {
   html = replaceTag(
     html,
     /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:image:width" content="${DEFAULT_OG_IMAGE_WIDTH}" />`
+    `<meta property="og:image:width" content="${seo.ogImageWidth || DEFAULT_OG_IMAGE_WIDTH}" />`
   );
   html = replaceTag(
     html,
     /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:image:height" content="${DEFAULT_OG_IMAGE_HEIGHT}" />`
+    `<meta property="og:image:height" content="${seo.ogImageHeight || DEFAULT_OG_IMAGE_HEIGHT}" />`
   );
   html = replaceTag(
     html,
@@ -211,6 +211,7 @@ function writeRouteHtml(routePath, html) {
 function buildSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = Object.entries(PUBLIC_SEO_ROUTES)
+    .filter(([, meta]) => !String(meta.robots || '').includes('noindex'))
     .map(([routePath, meta]) => {
       const loc = `${SITE_URL}${routePath === '/' ? '/' : routePath}`;
       return [

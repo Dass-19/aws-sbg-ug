@@ -15,6 +15,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const TeamPage = lazy(() => import('@/pages/TeamPage'));
 const LegacyPage = lazy(() => import('@/pages/LegacyPage'));
 const EventsPage = lazy(() => import('@/pages/EventsPage'));
+const NextEventPage = lazy(() => import('@/pages/NextEventPage'));
 const BadgesPage = lazy(() => import('@/pages/BadgesPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 
@@ -148,6 +149,9 @@ export default function App() {
               }
             />
             */}
+
+            {/* Landing del próximo evento: sin sidebar, solo por enlace */}
+            <Route path={ROUTES.NEXT_EVENT} element={<NextEventPage />} />
 
             {/* Vista 404 independiente */}
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />

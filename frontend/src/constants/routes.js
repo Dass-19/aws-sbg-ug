@@ -7,6 +7,7 @@ export const ROUTES = Object.freeze({
   TEAM: '/aws/team',
   LEGACY: '/aws/legacy',
   EVENTS: '/aws/events',
+  NEXT_EVENT: '/aws/new', // oculta: no aparece en el sidebar, solo por enlace directo
   BADGES: '/aws/badges',
   CONTACT: '/contact',
 

@@ -8,7 +8,49 @@
 
 
 
+export const NEXT_EVENT = {
+  id: 'meetup-317757573',
+  isUpcoming: true,
+  title: 'Document Modeling con DocumentDB',
+  image: '/images/events/document_modeling_documentdb.webp',
+  date: '17 de Diciembre, 2026',
+  time: '10:00 - 12:00 (ECT)',
+  location: 'Facultad de Ciencias Matemáticas y Físicas',
+  address: 'Cdla. Universitaria Universidad de Guayaquil, 090514 Guayaquil, Ecuador',
+  locationUrl: 'https://maps.app.goo.gl/7XxpxZ1KpTFZwq337',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=-2.183281,-79.897210&z=17&output=embed',
+  modality: 'Presencial',
+  level: 'Intermedio (Nivel 200)',
+  duration: '90 minutos',
+  speaker: { name: 'Ian López', role: 'Director of Events · CDDEIA', avatar: '/images/team/ian_lopez.webp' },
+  badge: 'Parte 2 · Presencial',
+  badgeColor: 'border-amber-400/40 text-amber-600 bg-amber-400/10',
+  description: 'Segunda parte del workshop de bases de datos NoSQL con Ian López: construiremos desde cero un Directorio de Clubes Estudiantiles con Amazon DocumentDB (compatible con MongoDB) y veremos cuándo conviene modelar con documentos anidados en vez de tablas planas. Al finalizar, refrigerio para todos los asistentes.',
+  highlights: [
+    'Modelado NoSQL: enfoque plano (DynamoDB) frente a documentos anidados',
+    'Conexión a un clúster de Amazon DocumentDB en una VPC con AWS CloudShell y mongosh',
+    'Práctica real: colección clubs con arreglos de objetos y listas internas',
+  ],
+  refreshment: true,
+  previousPart: {
+    eventId: 'meetup-316207246',
+    title: 'Workshop: Serverless API con DynamoDB — Campus Event Tracker',
+    link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316207246/',
+    videoUrl: 'https://drive.google.com/file/d/1PRsaoPwPl9Z__-x7qv6i_6utWKZwNO-C/view?usp=sharing',
+    videoEmbedUrl: 'https://drive.google.com/file/d/1PRsaoPwPl9Z__-x7qv6i_6utWKZwNO-C/preview',
+  },
+  link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/317757573/',
+  actionLabel: 'Reservar en Meetup',
+  gallery: [
+    {
+      image: '/images/events/document_modeling_documentdb.webp',
+      title: 'Afiche Oficial · Document Modeling con DocumentDB',
+    },
+  ],
+};
+
 export const ORGANIZED_EVENTS = [
+  NEXT_EVENT,
 
   {
 

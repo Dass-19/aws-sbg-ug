@@ -171,6 +171,19 @@ export const PUBLIC_SEO_ROUTES = {
       ]),
     ],
   },
+  // Ruta oculta (solo por enlace): noindex y fuera del sitemap, pero con OG para compartir.
+  '/aws/new': {
+    title: 'Document Modeling con DocumentDB · 17 dic | AWS SBG UG',
+    description:
+      'Parte 2 del workshop NoSQL con Ian López: Amazon DocumentDB en la Facultad de Ciencias Matemáticas y Físicas, 17 de diciembre, 10:00. Refrigerio al finalizar.',
+    ogType: 'website',
+    ogImage: `${SITE_URL}/images/events/document_modeling_documentdb.webp`,
+    ogImageAlt: 'Afiche oficial · Document Modeling con DocumentDB',
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    robots: 'noindex, follow',
+    jsonLd: [],
+  },
   '/aws/badges': {
     title: 'Badges e Insignias AWS | AWS SBG UG',
     description:

@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = {
   '/aws/team': true,
   '/aws/legacy': true,
   '/aws/events': true,
+  '/aws/new': true, // oculta (noindex), solo por enlace directo
   '/aws/badges': true,
   '/contact': true,
   '/rewards': true,

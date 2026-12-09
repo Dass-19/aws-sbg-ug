@@ -330,7 +330,8 @@ class PlatformStack(cdk.Stack):
             "img-src 'self' data: blob: https:",
             "connect-src 'self'",
             # "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com",
-            "frame-src 'self'",
+            # Mapa (Google Maps embed) y video (Google Drive preview) de /aws/new.
+            "frame-src 'self' https://www.google.com https://maps.google.com https://drive.google.com",
             # f"frame-src 'self' {firebase_auth_domain} https://accounts.google.com",
             "worker-src 'self' blob:",
             "child-src 'self' blob:",
