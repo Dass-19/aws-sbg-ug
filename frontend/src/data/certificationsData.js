@@ -1,3 +1,4 @@
+import { BUILDER } from '@constants';
 /**
  * Datos estructurados para la página de Certificaciones AWS (/rewards/certifications).
  * Incluye guías visuales descargables, catálogo de certificaciones con flujos interactivos por rol,
@@ -46,10 +47,10 @@ export const FEATURED_STUDY_GUIDES = [
     summary:
       'Póster completo con los servicios esenciales de AWS organizados por categoría (Compute, Storage, Security, Billing, Analytics, ML) y pesos exactos del examen.',
     domains: [
-      { name: 'Cloud Technology & Services', pct: 34, color: '#0F47AD' },
-      { name: 'Security & Compliance', pct: 30, color: '#08265E' },
-      { name: 'Cloud Concepts', pct: 24, color: '#42b4ff' },
-      { name: 'Billing, Pricing & Support', pct: 12, color: '#ff9900' },
+      { name: 'Cloud Technology & Services', pct: 34, color: BUILDER.BLUE },
+      { name: 'Security & Compliance', pct: 30, color: BUILDER.PURPLE },
+      { name: 'Cloud Concepts', pct: 24, color: BUILDER.GREEN },
+      { name: 'Billing, Pricing & Support', pct: 12, color: BUILDER.ORANGE },
     ],
   },
   {
@@ -69,11 +70,11 @@ export const FEATURED_STUDY_GUIDES = [
     summary:
       'Guía visual de referencia rápida con todos los servicios de IA Generativa, Machine Learning, Bedrock, SageMaker, seguridad y gobernanza responsable evaluados en el examen.',
     domains: [
-      { name: 'Applications of Foundation Models', pct: 28, color: '#0F47AD' },
-      { name: 'Fundamentals of Generative AI', pct: 24, color: '#9333ea' },
-      { name: 'Fundamentals of AI & ML', pct: 20, color: '#42b4ff' },
-      { name: 'Guidelines for Responsible AI', pct: 14, color: '#16a34a' },
-      { name: 'Security, Compliance & Governance', pct: 14, color: '#ff9900' },
+      { name: 'Applications of Foundation Models', pct: 28, color: BUILDER.BLUE },
+      { name: 'Fundamentals of Generative AI', pct: 24, color: BUILDER.PURPLE },
+      { name: 'Fundamentals of AI & ML', pct: 20, color: BUILDER.PINK },
+      { name: 'Guidelines for Responsible AI', pct: 14, color: BUILDER.GREEN },
+      { name: 'Security, Compliance & Governance', pct: 14, color: BUILDER.ORANGE },
     ],
   },
   {
@@ -81,7 +82,7 @@ export const FEATURED_STUDY_GUIDES = [
     code: 'MLA-C01',
     title: 'AWS Certified Machine Learning Engineer - Associate',
     level: 'Associate',
-    levelColor: 'bg-blue-50 text-[#0F47AD] border-blue-200',
+    levelColor: 'bg-blue-50 text-sbg-blue border-blue-200',
     duration: '130 min',
     questions: '65 preguntas',
     cost: '$150 USD',
@@ -93,10 +94,10 @@ export const FEATURED_STUDY_GUIDES = [
     summary:
       'Mapa de servicios para ingeniería de ML en producción: preparación de datos (Glue, EMR, Feature Store), entrenamiento con SageMaker, MLOps, despliegue y monitoreo.',
     domains: [
-      { name: 'Data Preparation for ML', pct: 28, color: '#0F47AD' },
-      { name: 'ML Model Development', pct: 26, color: '#9333ea' },
-      { name: 'Monitoring, Maintenance & Security', pct: 24, color: '#08265E' },
-      { name: 'Deployment & Orchestration', pct: 22, color: '#ff9900' },
+      { name: 'Data Preparation for ML', pct: 28, color: BUILDER.BLUE },
+      { name: 'ML Model Development', pct: 26, color: BUILDER.PURPLE },
+      { name: 'Monitoring, Maintenance & Security', pct: 24, color: BUILDER.PINK },
+      { name: 'Deployment & Orchestration', pct: 22, color: BUILDER.ORANGE },
     ],
   },
 ];

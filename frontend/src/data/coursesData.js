@@ -1,4 +1,5 @@
-import { BookOpen, Terminal } from 'lucide-react';
+import { BookOpen, Terminal } from 'lucide-react';
+import { COLORS } from '@constants';
 
 export const COURSE_CATEGORIES = [
   { id: 'all', label: 'Todos' },
@@ -14,7 +15,7 @@ export const RECOMMENDED_COURSES = [
     subtitle: 'Edición en Español LATAM',
     url: 'https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials-espaol-latam/RX7XZB6CTM',
     icon: BookOpen,
-    accent: '#42b4ff',
+    accent: COLORS.sky,
     level: 'Principiante',
     duration: '6 Horas · Autodidacta',
     language: 'Español LATAM',
@@ -30,7 +31,7 @@ export const RECOMMENDED_COURSES = [
     subtitle: 'Learning Plan con Laboratorios Reales',
     url: 'https://skillbuilder.aws/learning-plan/JE1AJBF5ZP/builder-labs-introduction-to-aws-cloud/955TYR1UFV',
     icon: Terminal,
-    accent: '#ff9900',
+    accent: COLORS.awsOrange,
     level: 'Principiante a Intermedio',
     duration: 'Hands-on Sandbox',
     language: 'Inglés con subtítulos',

@@ -52,7 +52,7 @@ export default class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white bg-[#0F47AD] hover:bg-[#0c398a] text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white bg-sbg-blue hover:bg-sbg-blueHover text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-md"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Recargar página</span>

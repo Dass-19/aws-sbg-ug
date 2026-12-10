@@ -1,3 +1,4 @@
+import { COLORS } from '@constants';
 /**
  * Public hackathon copy, general event rules (non-secret), and Ecuador (GMT-5) date formatters.
  * PRD §2.1, §2.2, CA-3; TRD §7.1, §7.2.
@@ -315,14 +316,14 @@ export const HACKATHON_RUBRIC_CRITERIA = [
   {
     title: 'Arquitectura Cloud AWS',
     weight: '35%',
-    accent: '#ff9900',
+    accent: COLORS.awsOrange,
     description:
       'Uso efectivo de servicios Serverless, Data Science, IA o infraestructura AWS bien diseñada y desplegada.',
   },
   {
     title: 'Innovación y Originalidad',
     weight: '25%',
-    accent: '#0F47AD',
+    accent: COLORS.ugBlue,
     description:
       'Propuesta de valor única, creatividad técnica y enfoque diferencial frente al problema planteado.',
   },
@@ -336,7 +337,7 @@ export const HACKATHON_RUBRIC_CRITERIA = [
   {
     title: 'Pitch y Demostración',
     weight: '20%',
-    accent: '#08265E',
+    accent: COLORS.ugNavy,
     description:
       'Claridad al comunicar la solución, evidencia funcional en vivo y respuestas ante el jurado.',
   },
@@ -419,7 +420,7 @@ export const HACKATHON_JUDGES = [
     organization: 'Cloud Partner Ecuador',
     specialty: 'Arquitectura Serverless & IA Generativa',
     badge: 'JURADO INVITADO',
-    accent: '#0F47AD',
+    accent: COLORS.ugBlue,
   },
   {
     id: 'judge-2',
@@ -429,7 +430,7 @@ export const HACKATHON_JUDGES = [
     organization: 'FinTech Analytics Latam',
     specialty: 'Machine Learning & MLOps en AWS',
     badge: 'JURADO INVITADO',
-    accent: '#ff9900',
+    accent: COLORS.awsOrange,
   },
   {
     id: 'judge-3',
@@ -439,7 +440,7 @@ export const HACKATHON_JUDGES = [
     organization: 'Comunidad Cloud Guayaquil',
     specialty: 'DevOps, Seguridad & Infraestructura como Código',
     badge: 'JURADO INVITADO',
-    accent: '#08265E',
+    accent: COLORS.ugNavy,
   },
   {
     id: 'judge-4',
@@ -478,7 +479,7 @@ export const HACKATHON_PRIZES = [
     rank: '1.° Lugar',
     tier: 'ORO ABSOLUTO',
     highlight: true,
-    accent: '#ff9900',
+    accent: COLORS.awsOrange,
     headline: 'Vouchers de Certificación AWS + Kit Pro Builder',
     perks: [
       'Voucher oficial para examen de certificación AWS por integrante',
@@ -490,7 +491,7 @@ export const HACKATHON_PRIZES = [
     rank: '2.° Lugar',
     tier: 'PLATA',
     highlight: false,
-    accent: '#0F47AD',
+    accent: COLORS.ugBlue,
     headline: 'Créditos Cloud + Pack Builder Avanzado',
     perks: [
       'Beneficios de formación en AWS Skill Builder y mentoría técnica',
@@ -502,7 +503,7 @@ export const HACKATHON_PRIZES = [
     rank: '3.° Lugar',
     tier: 'BRONCE',
     highlight: false,
-    accent: '#08265E',
+    accent: COLORS.ugNavy,
     headline: 'Mentoría Técnica + Kit Comunidad SBG',
     perks: [
       'Sesión de revisión de arquitectura y portafolio con mentores',

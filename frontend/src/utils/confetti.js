@@ -1,3 +1,4 @@
+import { COLORS } from '@constants';
 /**
  * confetti.js - Helper centralizado de confeti con importación dinámica
  */
@@ -23,7 +24,7 @@ export async function fireConfetti(options = {}) {
       particleCount: 85,
       spread: 80,
       origin: { y: 0.6 },
-      colors: ['#0F47AD', '#ff9900', '#25d366', '#ad5cff', '#00f2fe'],
+      colors: [COLORS.ugBlue, COLORS.awsOrange, '#25d366', COLORS.violet, '#00f2fe'],
       disableForReducedMotion: true,
       ...options,
     });

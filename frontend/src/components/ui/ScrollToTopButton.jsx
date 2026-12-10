@@ -24,13 +24,13 @@ export default function ScrollToTopButton() {
       onClick={scrollToTop}
       aria-label="Volver arriba"
       title="Volver al principio"
-      className={`fixed z-40 flex items-center justify-center w-11 h-11 rounded-xl bg-[#08265E] hover:bg-[#0F47AD] text-white border border-[#0F47AD]/50 shadow-lg shadow-[#08265E]/30 transition-all duration-300 ease-out cursor-pointer active:scale-95 group bottom-6 right-6 sm:right-8 ${
+      className={`fixed z-40 flex items-center justify-center w-11 h-11 bg-builder-green hover:bg-white text-black border border-black/15 transition-all duration-300 ease-out cursor-pointer active:scale-95 group bottom-6 right-6 sm:right-8 ${
         isScrolled
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
-      <ArrowUp className="w-5 h-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5" />
+      <ArrowUp className="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
     </button>
   );
 }

@@ -1,3 +1,5 @@
+import { COLORS, BUILDER } from './src/constants/colors.js';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -15,12 +17,14 @@ export default {
           card: '#ffffff',
           border: '#e2e8f0',
           borderLight: '#cbd5e1',
-          blue: '#0F47AD', // UG Official Blue
-          blueHover: '#0c398a',
+          blue: COLORS.ugBlue, // UG Official Blue
+          blueHover: COLORS.ugBlueHover,
           blueDark: '#08255b',
-          blueDarker: '#08265E',
-          accent: '#0F47AD',
-          ugBlue: '#0F47AD',
+          blueDarker: COLORS.ugNavy,
+          sky: COLORS.sky, // acento celeste (glows, highlights)
+          violet: COLORS.violet, // acento violeta
+          accent: COLORS.ugBlue,
+          ugBlue: COLORS.ugBlue,
           green: '#16a34a',
           purple: '#9333ea',
           pink: '#db2777',
@@ -28,9 +32,22 @@ export default {
           onAccent: '#ffffff',
           textMuted: '#64748b',
           textLight: '#334155',
+        },
+        builder: {
+          green: BUILDER.GREEN,
+          blue: BUILDER.BLUE,
+          purple: BUILDER.PURPLE,
+          pink: BUILDER.PINK,
+          orange: BUILDER.ORANGE,
+          greenDark: BUILDER.GREEN_DARK,
+          blueDark: BUILDER.BLUE_DARK,
+          purpleDark: BUILDER.PURPLE_DARK,
+          pinkDark: BUILDER.PINK_DARK,
+          orangeDark: BUILDER.ORANGE_DARK,
+          paper: BUILDER.PAPER,
         },
         aws: {
-          orange: '#ff9900',
+          orange: COLORS.awsOrange,
           dark: '#232f3e',
           lightOrange: '#ffad33',
         },
@@ -47,9 +64,9 @@ export default {
           cardBlue: '#f8fafc',
           surface: '#ffffff',
           border: '#e2e8f0',
-          cyan: '#0F47AD',
-          blue: '#0F47AD',
-          accent: '#0F47AD',
+          cyan: COLORS.ugBlue,
+          blue: COLORS.ugBlue,
+          accent: COLORS.ugBlue,
         }
       },
       fontSize: {

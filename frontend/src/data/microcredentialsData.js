@@ -1,3 +1,4 @@
+import { BUILDER } from '@constants';
 /**
  * Datos estructurados de la Guía y Ranking de AWS Microcredentials en AWS Skill Builder.
  * Fuente: guía comunitaria AWS SBG UG.
@@ -284,7 +285,7 @@ export const MICROCREDENTIALS_TIPS = [
     description:
       'El mayor porcentaje de fallos en las arquitecturas proviene de permisos insuficientes en AWS IAM (recursos mal direccionados o acciones bloqueadas), variables de entorno incorrectas o errores visibles en Amazon CloudWatch Logs.',
     tag: 'TROUBLESHOOTING #1',
-    accent: '#0F47AD',
+    accent: BUILDER.BLUE,
   },
   {
     id: 'provisioning',
@@ -292,7 +293,7 @@ export const MICROCREDENTIALS_TIPS = [
     description:
       'Servicios como Amazon SageMaker o Amazon Aurora pueden tomar entre 8 y 15 minutos para desplegar recursos o ejecutar trabajos. Inicia estos procesos pesados al comienzo para avanzar con otros objetivos mientras aprovisionan.',
     tag: 'GESTIÓN DE TIEMPO',
-    accent: '#ff9900',
+    accent: BUILDER.ORANGE,
   },
   {
     id: 'quicksight',
@@ -300,7 +301,7 @@ export const MICROCREDENTIALS_TIPS = [
     description:
       'En la evaluación de Data Visualization, crea los campos calculados directamente dentro de los Datasets y no únicamente en la capa visual de los análisis, ya que la validación automática suele evaluar el modelo de datos subyacente.',
     tag: 'TIP CLAVE · DATA VIZ',
-    accent: '#9333ea',
+    accent: BUILDER.PURPLE,
   },
   {
     id: 'credly',
@@ -308,6 +309,6 @@ export const MICROCREDENTIALS_TIPS = [
     description:
       'Al aprobar cada evaluación obtienes una insignia digital verificable en Credly. A diferencia de las certificaciones teóricas, estas insignias respaldan tu capacidad real de resolver problemas en entornos productivos.',
     tag: 'IMPACTO PROFESIONAL',
-    accent: '#059669',
+    accent: BUILDER.GREEN,
   },
 ];

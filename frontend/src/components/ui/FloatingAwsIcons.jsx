@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
-import { AWS_ICONS } from '@/data/awsIconsData';
+import { AWS_ICONS } from '@/data/awsIconsData';
+import { COLORS } from '@constants';
 
 const ICONS_BY_ID = Object.fromEntries(AWS_ICONS.map((icon) => [icon.id, icon]));
 
 // Vibrant yet subtle AWS branding colors matching our theme
-const AWS_PALETTE = ['#ff9900', '#ad5cff', '#42b4ff', '#00e582', '#ef4444'];
+const AWS_PALETTE = [COLORS.awsOrange, COLORS.violet, COLORS.sky, '#00e582', '#ef4444'];
 
 // Predefined available service icon pool for variety (all 29 icons active)
 const SERVICE_POOL = [

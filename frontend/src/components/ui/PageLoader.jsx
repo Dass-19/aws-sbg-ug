@@ -13,7 +13,7 @@ export default function PageLoader() {
         </div>
       </div>
       <div className="mt-4 flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#0F47AD] animate-ping" />
+        <span className="w-1.5 h-1.5 rounded-full bg-sbg-blue animate-ping" />
         <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
           Cargando vista...
         </span>

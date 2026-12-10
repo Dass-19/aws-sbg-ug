@@ -14,33 +14,6 @@
   /* =========================================
      SBG THEME & PIXEL CHIP UTILITIES
      ========================================= */
-  /* Pixel corner indicators like the AWS chip */
-  .pixel-corners {
-    position: relative;
-  }
-  .pixel-corners::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    width: 6px;
-    height: 6px;
-    border-top: 2px solid theme('colors.sbg.blue');
-    border-left: 2px solid theme('colors.sbg.blue');
-    pointer-events: none;
-  }
-  .pixel-corners::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 6px;
-    height: 6px;
-    border-bottom: 2px solid theme('colors.sbg.blue');
-    border-right: 2px solid theme('colors.sbg.blue');
-    pointer-events: none;
-  }
-
   /* Microchip pixel badge */
   .sbg-chip-badge {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-50 border border-sbg-blue/30 text-sbg-blue text-xs font-mono font-medium shadow-xs tracking-wide;
@@ -139,6 +112,11 @@
 }
 
 /* Subtle circuit dot matrix */
+.bg-builder-dots {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 .bg-pixel-dots {
   background-image: radial-gradient(rgba(15, 71, 173, 0.10) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -157,28 +135,7 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F47AD;
-}
-
-@keyframes unlockGlow {
-  0% {
-    transform: scale(0.97);
-    box-shadow: 0 0 0 0 rgba(66, 180, 255, 0.8);
-    border-color: rgba(66, 180, 255, 1);
-  }
-  40% {
-    transform: scale(1.02);
-    box-shadow: 0 0 25px 6px rgba(66, 180, 255, 0.6);
-    border-color: rgba(66, 180, 255, 1);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(66, 180, 255, 0);
-  }
-}
-
-.animate-unlock {
-  animation: unlockGlow 1.2s ease-out forwards;
+  background: #64748b;
 }
 
 @keyframes lockShake {
@@ -531,7 +488,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aws-float,
+  .aws-float-diagonal,
+  .aws-float-vertical,
+  .aws-float-horizontal {
+    animation: none !important;
+    display: none !important;
+  }
+
   .animate-float-right,
   .animate-float-left,
   .animate-float-right-wide,

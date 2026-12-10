@@ -16,7 +16,7 @@ export default function PublicTeaserText({ text }) {
           {part}
           {idx < parts.length - 1 && (
             <Flame
-              className="inline-block w-4 h-4 text-[#ff9900] mx-1 -mt-0.5 align-text-bottom"
+              className="inline-block w-4 h-4 text-aws-orange mx-1 -mt-0.5 align-text-bottom"
               aria-hidden="true"
             />
           )}

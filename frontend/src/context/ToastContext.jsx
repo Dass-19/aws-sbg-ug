@@ -12,7 +12,7 @@ const TOAST_STYLES = {
     defaultTitle: 'Operación exitosa',
   },
   warning: {
-    bar: 'bg-[#ff9900]',
+    bar: 'bg-aws-orange',
     iconWrap: 'bg-amber-50 border-amber-200 text-amber-700',
     Icon: ShieldAlert,
     defaultTitle: 'Aviso',
@@ -24,8 +24,8 @@ const TOAST_STYLES = {
     defaultTitle: 'Error',
   },
   info: {
-    bar: 'bg-[#0F47AD]',
-    iconWrap: 'bg-blue-50 border-blue-200 text-[#0F47AD]',
+    bar: 'bg-sbg-blue',
+    iconWrap: 'bg-blue-50 border-blue-200 text-sbg-blue',
     Icon: Info,
     defaultTitle: 'Información',
   },

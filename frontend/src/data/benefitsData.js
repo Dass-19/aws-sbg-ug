@@ -1,11 +1,12 @@
 import { GraduationCap, CreditCard, Award } from 'lucide-react';
+import { BUILDER } from '@constants';
 
 export const BENEFITS_DATA = [
   {
     id: 'skillbuilder',
     title: '12 Meses de AWS Skill Builder Premium',
     icon: GraduationCap,
-    accent: '#22d3ee',
+    accent: BUILDER.BLUE,
     description: 'Te explicamos cómo: valida tu condición de estudiante con SheerID, sube tu foto y completa el "About" de tu perfil para recibir acceso inmediato por todo un año sin pagar nada.',
     features: [
       'Accedes a +900 cursos digitales actualizados bajo demanda.',
@@ -20,7 +21,7 @@ export const BENEFITS_DATA = [
     id: 'credits',
     title: 'Hasta $30 USD en Créditos de AWS',
     icon: CreditCard,
-    accent: '#fbbf24',
+    accent: BUILDER.GREEN,
     description: 'Queremos que experimentes en la nube real: gana badges publicando artículos, comentando y aportando en Builder Center para recibir saldo directo:',
     features: [
       'A los 7 Badges: Te acreditan tus primeros $10 USD en créditos.',
@@ -34,7 +35,7 @@ export const BENEFITS_DATA = [
     id: 'voucher',
     title: 'Voucher Certificación AWS Foundational',
     icon: Award,
-    accent: '#fb923c',
+    accent: BUILDER.ORANGE,
     description: 'Nuestra meta es que te certifiques: alcanza los 21 badges en la comunidad y AWS te otorga un cupón con 100% de descuento para rendir tu examen oficial sin costo.',
     features: [
       'Lo reclamas al llegar a 21 badges y tienes 6 meses para usarlo.',

@@ -1,3 +1,4 @@
+import { COLORS } from '@constants';
 /**
  * styleUtils.js - Utilidades centralizadas de estilo y color
  * 
@@ -10,8 +11,8 @@
  * @param {string} [accentHex='#0F47AD'] - Color hexadecimal de acento
  * @returns {Record<string, string>}
  */
-export function getAccentStyle(accentHex = '#0F47AD') {
-  const accent = accentHex || '#0F47AD';
+export function getAccentStyle(accentHex = COLORS.ugBlue) {
+  const accent = accentHex || COLORS.ugBlue;
   return {
     '--card-accent': accent,
     '--accent': accent,

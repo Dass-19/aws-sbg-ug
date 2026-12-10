@@ -72,7 +72,7 @@ export const ORGANIZED_EVENTS = [
 
     badge: 'AWS SBG UG · Presencial',
 
-    badgeColor: 'border-[#0F47AD]/30 text-[#0F47AD] bg-[#0F47AD]/10',
+    badgeColor: 'border-sbg-blue/30 text-sbg-blue bg-sbg-blue/10',
 
     description: 'Sesión técnica avanzada diseñada para profundizar en el diseño e implementación de sistemas escalables, seguros y de alta disponibilidad en AWS, sumergiéndonos directamente en código, patrones de arquitectura y mejores prácticas operativas.',
 
@@ -178,7 +178,7 @@ export const ORGANIZED_EVENTS = [
 
     badge: 'AWS SBG UG · Especial',
 
-    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    badgeColor: 'border-sbg-violet/30 text-sbg-violet bg-sbg-violet/10',
 
     description: 'Participación especial de Paúl Rizo (Software Engineer UG, AWS Certified Cloud Practitioner y Cloud Clubs Founder Ecuador), compartiendo la historia y retos de crear el primer Cloud Club y las claves para aprobar el examen CLF.',
 
@@ -688,7 +688,7 @@ export const ORGANIZED_EVENTS = [
 
     badge: 'Cloud Club · GenAI',
 
-    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    badgeColor: 'border-sbg-violet/30 text-sbg-violet bg-sbg-violet/10',
 
     description: 'Charla técnica de la comunidad Cloud Club para dar los primeros pasos creando soluciones con Inteligencia Artificial Generativa y agentes autónomos en la nube con Amazon Bedrock.',
 
@@ -740,7 +740,7 @@ export const ORGANIZED_EVENTS = [
 
     badge: 'Cloud Club Inaugural',
 
-    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    badgeColor: 'border-sbg-violet/30 text-sbg-violet bg-sbg-violet/10',
 
     description: 'Primera charla inaugural fundacional de AWS Cloud Club UG. Introducción al cloud computing, servicios esenciales como Amazon S3 y panorama de certificaciones de AWS.',
 
@@ -798,7 +798,7 @@ export const SUPPORTED_EVENTS = [
 
     badge: 'Student Community Day',
 
-    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    badgeColor: 'border-sbg-violet/30 text-sbg-violet bg-sbg-violet/10',
 
     description: 'El primer AWS Student Community Day enfocado en estudiantes en el Ecuador, organizado por el AWS Student Builder Group de la Universidad de Cuenca. Participamos como delegación de AWS SBG UG compartiendo charlas técnicas, demos y comunidad cloud.',
 
@@ -894,7 +894,7 @@ export const SUPPORTED_EVENTS = [
 
     badge: 'Community Day',
 
-    badgeColor: 'border-[#ad5cff]/30 text-[#ad5cff] bg-[#ad5cff]/10',
+    badgeColor: 'border-sbg-violet/30 text-sbg-violet bg-sbg-violet/10',
 
     description: ' El futuro de la nube vuelve a reunirse. AWS Community Day Ecuador 2026 llega a Cuenca para conectar a líderes, empresas, desarrolladores, estudiantes y comunidades tecnológicas en uno de los encuentros cloud más importantes del país.',
 

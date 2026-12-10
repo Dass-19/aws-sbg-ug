@@ -1,6 +1,24 @@
 import { Fingerprint, Flame, Calendar, UserCheck, Award } from 'lucide-react';
 import { GraduationCapIcon } from '@/components/icons';
-import { ROUTES } from '@constants';
+import { ROUTES, BUILDER } from '@constants';
+
+// Identidad fija por sección (ADR-011): color Builder + glifo. La usan el Home y el sidebar.
+// About y Badges comparten azul (5 colores para 6 secciones); el glifo las distingue.
+export const SECTION_IDENTITY = Object.freeze({
+  about: { color: BUILDER.BLUE, shape: 'ring' },
+  legacy: { color: BUILDER.ORANGE, shape: 'bone' },
+  events: { color: BUILDER.PINK, shape: 'half' },
+  team: { color: BUILDER.PURPLE, shape: 'trio' },
+  badges: { color: BUILDER.BLUE, shape: 'star' },
+  rewards: { color: BUILDER.GREEN, shape: 'arc' },
+  // Páginas de Student Rewards: cada una con su color en el sidebar y en su franja.
+  guide: { color: BUILDER.BLUE, shape: 'dot' },
+  checklist: { color: BUILDER.ORANGE, shape: 'twin' },
+  courses: { color: BUILDER.PURPLE, shape: 'ring' },
+  microcredentials: { color: BUILDER.PINK, shape: 'star' },
+  certifications: { color: BUILDER.BLUE, shape: 'half' },
+  faq: { color: BUILDER.ORANGE, shape: 'bone' },
+});
 
 export const ECOSYSTEM_MODULES = [
   {
