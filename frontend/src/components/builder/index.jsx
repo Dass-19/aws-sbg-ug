@@ -11,15 +11,6 @@ import SectionHeader from '@/components/ui/SectionHeader';
 
 export { BUILDER };
 
-// Tonos oscuros del pixel mark del kit (columna por color).
-const PIXEL_COLUMNS = [
-  [BUILDER.ORANGE_DARK, BUILDER.ORANGE],
-  [BUILDER.GREEN, BUILDER.GREEN_DARK],
-  [BUILDER.BLUE_DARK, BUILDER.BLUE],
-  [BUILDER.PURPLE, BUILDER.PURPLE_DARK],
-  [BUILDER.PINK_DARK, BUILDER.PINK],
-];
-
 const SHAPES = {
   dot: <circle cx="50" cy="50" r="26" />,
   half: <path d="M58 18a32 32 0 0 0 0 64z" />,
@@ -51,15 +42,19 @@ export function Tile({ color, shape, className = '' }) {
   );
 }
 
-/** Pixel mark 5×5 (el logo de la comunidad Builder). */
+/** Pixel mark 5×5 con emblema SBG · UG (logo de la comunidad). */
 export function PixelMark({ size = 28 }) {
   return (
-    <div className="grid grid-cols-5 shrink-0" style={{ width: size, height: size }} aria-hidden="true">
-      {Array.from({ length: 25 }, (_, i) => {
-        const [a, b] = PIXEL_COLUMNS[i % 5];
-        return <span key={i} style={{ backgroundColor: Math.floor(i / 5) % 2 ? b : a }} />;
-      })}
-    </div>
+    <img
+      src="/images/sbg-ug-mark.png"
+      alt=""
+      width={size}
+      height={size}
+      className="block shrink-0 select-none"
+      style={{ width: size, height: size }}
+      decoding="async"
+      aria-hidden="true"
+    />
   );
 }
 

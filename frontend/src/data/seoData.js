@@ -20,7 +20,7 @@ const ORGANIZATION_SCHEMA = {
   name: 'AWS Student Builder Group — Universidad de Guayaquil',
   alternateName: 'AWS SBG UG',
   url: SITE_URL,
-  logo: `${SITE_URL}/images/aws_ug_chip.png`,
+  logo: `${SITE_URL}/favicon.png`,
   image: DEFAULT_OG_IMAGE,
   description:
     'Comunidad estudiantil oficial de Amazon Web Services en la Universidad de Guayaquil dedicada a formación cloud, eventos técnicos, Student Rewards y certificaciones AWS.',
