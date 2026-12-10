@@ -8,13 +8,13 @@ export default function SidebarFlyout({
   if (!module) return null;
 
   return (
-    <div className="absolute left-[calc(100%+10px)] top-0 z-50 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_12px_40px_rgba(0,0,0,0.12)] p-2.5 space-y-1 animate-in fade-in zoom-in-95 duration-150">
+    <div className="absolute left-[calc(100%+10px)] top-0 z-50 w-64 bg-black border border-white/15 shadow-2xl p-2.5 space-y-1 animate-in fade-in zoom-in-95 duration-150">
       {/* Module Title Header */}
-      <div className="px-2.5 py-1.5 border-b border-slate-200 mb-1 flex items-center justify-between bg-blue-50/70 rounded-lg">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F47AD] font-bold">
+      <div className="px-2.5 py-1.5 border-b border-white/15 mb-1 flex items-center justify-between">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-white/60">
           {module.title}
         </span>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#0F47AD] animate-pulse" />
+        <span className="w-1.5 h-1.5 bg-builder-green animate-pulse" />
       </div>
 
       {/* Subitems */}
@@ -28,10 +28,10 @@ export default function SidebarFlyout({
             end={item.path === '/rewards' || item.path === '/hackathon'}
             onClick={onClose}
             className={({ isActive }) =>
-              `w-full group flex items-center justify-between px-3 py-2 rounded-xl text-[12.5px] font-medium transition-colors duration-150 cursor-pointer text-left ${
+              `w-full group flex items-center justify-between px-3 py-2 text-[12.5px] font-medium transition-colors duration-150 cursor-pointer text-left ${
                 isActive
-                  ? 'bg-[#08265E] hover:bg-[#051a42] text-white font-semibold shadow-xs'
-                  : 'text-slate-700 hover:text-[#08265E] hover:bg-slate-100'
+                  ? 'bg-white text-black font-semibold'
+                  : 'text-white/70 hover:text-white hover:bg-white/10'
               }`
             }
           >

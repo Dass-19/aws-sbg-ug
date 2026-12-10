@@ -4,6 +4,7 @@ import { Sidebar, MobileHeader } from './Sidebar';
 import SkipLink from './SkipLink';
 import ScrollToTop from './ScrollToTop';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import { DARK_ROUTES } from '@/components/builder';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 import { STANDALONE_NAV_ITEMS, NAV_MODULES, BOTTOM_NAV_ITEMS } from '@data/navigationData';
 import { usePageSeo } from '@hooks/usePageSeo';
@@ -35,14 +36,15 @@ export default function AppLayout({ children }) {
   });
 
   return (
-    <div className="isolate min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sbg-blue selection:text-white">
+    <div className="isolate min-h-screen bg-builder-paper text-slate-800 flex flex-col font-sans selection:bg-sbg-blue selection:text-white">
       {/* Scroll restoration helper */}
       <ScrollToTop />
 
       {/* Background cyber mesh patterns */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
-      <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
-      <FloatingAwsIcons />
+      {/* Zona clara de lectura (ADR-011): gris del kit con puntos */}
+      <div className="fixed inset-0 bg-builder-dots pointer-events-none -z-10" />
+      {/* Las páginas de zona negra pintan los suyos con DarkPage (ADR-011) */}
+      {!DARK_ROUTES.includes(location.pathname) && <FloatingAwsIcons />}
 
       {/* SkipLink for keyboard accessibility */}
       <SkipLink />
@@ -80,7 +82,7 @@ export default function AppLayout({ children }) {
             />
 
             {/* Drawer Content */}
-            <div className="relative z-50 w-[272px] max-w-[85vw] h-full max-h-[100dvh] bg-white shadow-2xl animate-in slide-in-from-left duration-200 overflow-hidden">
+            <div className="relative z-50 w-[272px] max-w-[85vw] h-full max-h-[100dvh] bg-black shadow-2xl animate-in slide-in-from-left duration-200 overflow-hidden">
               <Sidebar
                 standaloneItems={STANDALONE_NAV_ITEMS}
                 modules={NAV_MODULES}
@@ -94,7 +96,7 @@ export default function AppLayout({ children }) {
         )}
 
         {/* Content View Container - GPU accelerated, min-w-0 ensures no horizontal scroll lag */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+        <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
           <main id="main-content" tabIndex="-1" className="flex-grow focus:outline-none">
             {children}
           </main>

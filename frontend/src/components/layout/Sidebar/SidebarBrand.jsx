@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Pin, PinOff } from 'lucide-react';
-import AwsChipIcon from '@/components/icons/AwsChipIcon';
+import { PixelMark } from '@/components/builder';
 import { SidebarExpandIcon } from '@/components/icons/SidebarToggleIcons';
 
 export default function SidebarBrand({
@@ -13,7 +13,7 @@ export default function SidebarBrand({
 }) {
   return (
     <div
-      className={`h-[68px] flex items-center border-b border-[#0b3687] bg-[#0F47AD] text-white transition-all duration-200 shadow-sm ${
+      className={`h-[68px] flex items-center border-b border-white/15 bg-transparent text-white transition-all duration-200 ${
         isCollapsed ? 'px-3 justify-center' : 'px-4 gap-3'
       }`}
     >
@@ -25,15 +25,15 @@ export default function SidebarBrand({
             title="AWS Student Builder Group UG"
           >
             {/* AWS SBG Chip Container */}
-            <div className="w-[38px] h-[38px] rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200">
-              <AwsChipIcon className="w-9 h-9 shrink-0" />
+            <div className="w-[38px] h-[38px] flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200">
+              <PixelMark size={28} />
             </div>
 
             <div className="flex flex-col min-w-0">
-              <span className="font-extrabold text-[11px] text-white tracking-tight leading-tight">
+              <span className="font-mono text-[10px] tracking-tight text-white leading-tight whitespace-nowrap" title="AWS Student Builder Group">
                 AWS Student Builder Group
               </span>
-              <span className="text-[10px] font-sans text-blue-100 font-medium leading-tight whitespace-nowrap">
+              <span className="text-[10px] font-mono text-white/55 leading-tight whitespace-nowrap">
                 Universidad de Guayaquil
               </span>
             </div>
@@ -43,7 +43,7 @@ export default function SidebarBrand({
             <button
               type="button"
               onClick={onClose}
-              className="ml-auto w-8 h-8 flex items-center justify-center rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+              className="ml-auto w-8 h-8 flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="Cerrar menú"
               aria-label="Cerrar menú"
             >
@@ -56,17 +56,17 @@ export default function SidebarBrand({
             <button
               type="button"
               onClick={onToggleCollapse}
-              className={`ml-auto w-8 h-8 flex items-center justify-center rounded-lg transition-all duration-200 cursor-pointer ${
+              className={`ml-auto w-8 h-8 flex items-center justify-center border transition-all duration-200 cursor-pointer ${
                 isPinned
-                  ? 'bg-white/20 text-white shadow-inner'
-                  : 'text-white/60 hover:text-white hover:bg-white/15'
+                  ? 'bg-white/10 text-white border-white/30 hover:bg-white/15'
+                  : 'text-white/55 border-white/15 hover:text-white hover:bg-white/10 hover:border-white/30'
               }`}
               title={isPinned ? 'Desanclar barra (modo flotante con mouse)' : 'Fijar barra lateral fija'}
               aria-label={isPinned ? 'Desanclar barra lateral' : 'Fijar barra lateral'}
             >
               <Pin
                 className={`w-4 h-4 transition-transform duration-200 ${
-                  isPinned ? 'fill-white rotate-45' : '-rotate-45'
+                  isPinned ? 'fill-current rotate-45' : '-rotate-45'
                 }`}
               />
             </button>
@@ -81,7 +81,7 @@ export default function SidebarBrand({
           title="Desplegar barra lateral"
           aria-label="Desplegar barra lateral"
         >
-          <AwsChipIcon className="w-9 h-9 group-hover:scale-0 transition-all duration-200 shrink-0" />
+          <span className="group-hover:scale-0 transition-all duration-200 shrink-0"><PixelMark size={26} /></span>
           <SidebarExpandIcon className="w-5 h-5 text-white absolute scale-0 group-hover:scale-100 transition-all duration-200" />
         </button>
       )}

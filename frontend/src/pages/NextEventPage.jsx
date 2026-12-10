@@ -6,43 +6,9 @@ import { ROUTES } from '@constants';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import { usePageSeo } from '@hooks/usePageSeo';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
+import { BUILDER, Tile, CodeLine } from '@/components/builder';
 
-// Paleta del AWS Builder design tool (awsbuildercommunitydesign.manyone.com).
-// Ember Modern Mono es propietaria: JetBrains Mono (font-mono del proyecto) la sustituye.
-const GREEN = '#6EE750';
-const BLUE = '#0578FF';
-const PURPLE = '#B052FF';
-const PINK = '#FF4D8B';
-const ORANGE = '#FF6200';
-
-// Formas geométricas negras sobre tile de color, al estilo del kit (dibujadas aquí, no copiadas).
-const SHAPES = {
-  dot: <circle cx="50" cy="50" r="26" />,
-  half: <path d="M58 18a32 32 0 0 0 0 64z" />,
-  arc: <path d="M22 80V62a40 40 0 0 1 40-40h18v22H62a18 18 0 0 0-18 18v18z" />,
-  trio: (
-    <>
-      <circle cx="50" cy="30" r="16" />
-      <circle cx="31" cy="64" r="16" />
-      <circle cx="69" cy="64" r="16" />
-    </>
-  ),
-  bone: <path d="M30 18a14 14 0 0 1 14 14c0 6 6 12 12 12a14 14 0 1 1-12 12c0-6-6-12-12-12a14 14 0 1 1-2-26z" />,
-  twin: (
-    <>
-      <path d="M20 20h14a30 30 0 0 1 0 60H20z" />
-      <path d="M80 20H66a30 30 0 0 0 0 60h14z" />
-    </>
-  ),
-};
-
-function Tile({ color, shape, className = '' }) {
-  return (
-    <div className={`aspect-square ${className}`} style={{ backgroundColor: color }} aria-hidden="true">
-      <svg viewBox="0 0 100 100" className="w-full h-full fill-black">{SHAPES[shape]}</svg>
-    </div>
-  );
-}
+const { GREEN, BLUE, PURPLE, PINK, ORANGE } = BUILDER;
 
 const HERO_TILES = [
   [PURPLE, 'dot'], [GREEN, 'arc'], [PINK, 'half'],
@@ -58,16 +24,6 @@ const FACTS = [
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const eyebrow = 'font-mono text-xs sm:text-sm uppercase tracking-widest text-white/60';
-
-// Línea de código sobre cada título, como el `code` del SectionHeader del sitio, en versión oscura.
-function CodeLine({ lang, color, children }) {
-  return (
-    <p className="font-mono text-xs sm:text-sm tracking-tight">
-      <span className="text-white/40 mr-2">{lang}</span>
-      <span style={{ color }}>{children}</span>
-    </p>
-  );
-}
 const h2 = 'font-mono text-xl sm:text-2xl text-white tracking-tight';
 
 export default function NextEventPage() {
@@ -106,7 +62,7 @@ export default function NextEventPage() {
             <p className="text-white/75 leading-relaxed max-w-xl">{ev.description}</p>
 
             <div className="flex flex-wrap gap-3">
-              <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-[#6EE750] transition-colors">
+              <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors">
                 {ev.actionLabel} <ArrowRight className="w-4 h-4" />
               </a>
               <a href="#ubicacion" className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
@@ -191,7 +147,7 @@ export default function NextEventPage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-1 font-mono text-sm underline underline-offset-4 hover:text-[#6EE750]">
+            <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-1 font-mono text-sm underline underline-offset-4 hover:text-builder-green">
               Abrir en Google Maps <ArrowUpRight className="w-4 h-4" />
             </a>
           </section>
@@ -211,10 +167,10 @@ export default function NextEventPage() {
               </p>
             </div>
             <div className="flex gap-5 font-mono text-sm shrink-0">
-              <a {...ext} href={part1.videoUrl} className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[#6EE750]">
+              <a {...ext} href={part1.videoUrl} className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-builder-green">
                 Ver en Drive <ArrowUpRight className="w-4 h-4" />
               </a>
-              <a {...ext} href={part1.link} className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[#6EE750]">
+              <a {...ext} href={part1.link} className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-builder-green">
                 Parte 1 en Meetup <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
@@ -240,7 +196,7 @@ export default function NextEventPage() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Volver arriba"
-        className={`fixed z-40 bottom-6 right-6 sm:right-8 w-11 h-11 flex items-center justify-center bg-[#6EE750] hover:bg-white text-black transition-all duration-300 ${
+        className={`fixed z-40 bottom-6 right-6 sm:right-8 w-11 h-11 flex items-center justify-center bg-builder-green hover:bg-white text-black transition-all duration-300 ${
           showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >

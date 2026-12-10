@@ -182,7 +182,7 @@ function renderHtml(template, seo) {
   const headInjections = [];
   if (seo.preloadHero) {
     headInjections.push(
-      '    <link rel="preload" as="image" type="image/webp" href="/images/community_day_ug-1024.webp" imagesrcset="/images/community_day_ug-640.webp 640w, /images/community_day_ug-768.webp 768w, /images/community_day_ug-1024.webp 1024w, /images/community_day_ug-1400.webp 1400w" imagesizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 1216px" fetchpriority="high" />'
+      '    <link rel="preload" as="image" type="image/webp" href="/images/community_day_ug-1024.webp" imagesrcset="/images/community_day_ug-640.webp 640w, /images/community_day_ug-768.webp 768w, /images/community_day_ug-1024.webp 1024w, /images/community_day_ug-1400.webp 1400w" imagesizes="(max-width: 1023px) 100vw, 1152px" fetchpriority="high" />'
     );
   }
   if (Array.isArray(seo.jsonLd) && seo.jsonLd.length > 0) {

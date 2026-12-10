@@ -183,15 +183,19 @@ export default function Sidebar({
         ref={sidebarRef}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`bg-white flex flex-col select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
+        }}
+        className={`bg-black text-white flex flex-col select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isMobile
             ? 'w-full h-full max-h-[100dvh] overflow-hidden pb-[env(safe-area-inset-bottom)]'
             : isUnpinnedHover
-            ? 'absolute top-0 left-0 w-[272px] h-screen border-r border-slate-200 shadow-2xl shadow-slate-900/15 z-50 rounded-r-2xl'
-            : `h-screen border-r border-slate-200 ${
+            ? 'absolute top-0 left-0 w-[272px] h-screen border-r border-white/15 shadow-2xl z-50'
+            : `h-screen border-r border-white/15 ${
                 isEffectivelyExpanded
-                  ? 'w-[272px] shadow-xs'
-                  : 'w-[74px] shadow-xs'
+                  ? 'w-[272px]'
+                  : 'w-[74px]'
               }`
         }`}
       >
@@ -206,7 +210,7 @@ export default function Sidebar({
 
         {/* Navigation Area */}
         <nav
-          className={`flex-1 px-2.5 py-3 custom-scrollbar bg-white ${
+          className={`flex-1 px-2.5 py-3 custom-scrollbar bg-transparent [scrollbar-color:theme(colors.neutral.700)_transparent] ${
             !isEffectivelyExpanded ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
           }`}
         >
@@ -269,10 +273,10 @@ export default function Sidebar({
                     }}
                     title={item.label}
                     className={({ isActive }) =>
-                      `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                      `w-full flex items-center justify-center p-2.5 transition-colors duration-150 cursor-pointer ${
                         isActive
-                          ? 'text-[#08265E]'
-                          : 'text-slate-500 hover:text-[#08265E]'
+                          ? 'text-black bg-white'
+                          : 'text-white/55 hover:text-white hover:bg-white/10'
                       }`
                     }
                   >
@@ -292,15 +296,15 @@ export default function Sidebar({
                 );
 
                 return (
-                  <div key={mod.id} className="relative pt-1 border-t border-slate-200">
+                  <div key={mod.id} className="relative pt-1 border-t border-white/15">
                     <button
                       type="button"
                       onClick={() => toggleFlyout(mod.id)}
                       title={mod.title}
-                      className={`relative w-full flex items-center justify-center p-2.5 my-0.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                      className={`relative w-full flex items-center justify-center p-2.5 my-0.5 transition-colors duration-150 cursor-pointer ${
                         isFlyoutOpen || hasActiveChild
-                          ? 'text-[#08265E]'
-                          : 'text-slate-500 hover:text-[#08265E]'
+                          ? 'text-black bg-white'
+                          : 'text-white/55 hover:text-white hover:bg-white/10'
                       }`}
                     >
                       <ModIcon className="w-5 h-5 shrink-0" />
@@ -311,7 +315,7 @@ export default function Sidebar({
 
               {/* Bottom Standalone Items (e.g. Contacto) */}
               {bottomItems.length > 0 && (
-                <div className="pt-1 border-t border-slate-200 space-y-1">
+                <div className="pt-1 border-t border-white/15 space-y-1">
                   {bottomItems.map((item) => {
                     const Icon = item.icon;
 
@@ -325,10 +329,10 @@ export default function Sidebar({
                         }}
                         title={item.label}
                         className={({ isActive }) =>
-                          `w-full flex items-center justify-center p-2.5 rounded-xl transition-colors duration-150 cursor-pointer ${
+                          `w-full flex items-center justify-center p-2.5 transition-colors duration-150 cursor-pointer ${
                             isActive
-                              ? 'text-[#08265E]'
-                              : 'text-slate-500 hover:text-[#08265E]'
+                              ? 'text-black bg-white'
+                              : 'text-white/55 hover:text-white hover:bg-white/10'
                           }`
                         }
                       >
@@ -361,14 +365,14 @@ export default function Sidebar({
                   title="Abrir mi Gafete QR"
                   className="flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition-opacity cursor-pointer flex-1"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-[#42b4ff] font-bold text-xs flex items-center justify-center shrink-0 border border-[#232f3e]">
+                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-sbg-sky font-bold text-xs flex items-center justify-center shrink-0 border border-[#232f3e]">
                     {(userProfile?.full_name || user?.displayName || 'U').charAt(0).toUpperCase()}
                   </div>
                   <div className="truncate">
                     <p className="text-xs font-bold text-slate-800 truncate leading-tight">
                       {userProfile?.full_name || user?.displayName || 'Participante'}
                     </p>
-                    <span className="text-[10px] font-mono text-[#0F47AD] font-semibold uppercase">
+                    <span className="text-[10px] font-mono text-sbg-blue font-semibold uppercase">
                       {userProfile?.role === 'admin'
                         ? 'Admin'
                         : userProfile?.role === 'organizer'
@@ -385,9 +389,9 @@ export default function Sidebar({
                     type="button"
                     onClick={() => setShowQrModal(true)}
                     title="Mostrar mi Ticket QR para Check-in"
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-[#08265E] hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-sbg-blueDarker hover:bg-slate-100 transition-colors cursor-pointer"
                   >
-                    <QrCode className="w-4 h-4 text-[#0F47AD]" />
+                    <QrCode className="w-4 h-4 text-sbg-blue" />
                   </button>
 
                   <button
@@ -404,7 +408,7 @@ export default function Sidebar({
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#08265E] hover:bg-[#051a42] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-sbg-blueDarker hover:bg-[#051a42] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Iniciar Sesión</span>
@@ -419,7 +423,7 @@ export default function Sidebar({
                   title="Abrir mi Gafete QR"
                   className="w-full flex items-center justify-center p-1.5 rounded-xl hover:bg-slate-200/60 transition-colors cursor-pointer"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-[#42b4ff] font-bold text-xs flex items-center justify-center border border-[#232f3e]">
+                  <div className="w-8 h-8 rounded-full bg-[#161d26] text-sbg-sky font-bold text-xs flex items-center justify-center border border-[#232f3e]">
                     {(userProfile?.full_name || user?.displayName || 'U').charAt(0).toUpperCase()}
                   </div>
                 </button>
@@ -429,7 +433,7 @@ export default function Sidebar({
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
                 title="Iniciar Sesión"
-                className="w-full flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-[#08265E] hover:bg-slate-200/60 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-sbg-blueDarker hover:bg-slate-200/60 transition-colors cursor-pointer"
               >
                 <LogIn className="w-5 h-5" />
               </button>

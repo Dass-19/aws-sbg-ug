@@ -152,6 +152,7 @@ export default function App() {
 
             {/* Landing del próximo evento: sin sidebar, solo por enlace */}
             <Route path={ROUTES.NEXT_EVENT} element={<NextEventPage />} />
+            {/* LAB: prueba del rebranding Builder sobre el Home, solo por enlace */}
 
             {/* Vista 404 independiente */}
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />

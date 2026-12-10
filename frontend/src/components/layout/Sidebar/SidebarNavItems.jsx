@@ -1,6 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
+import { SECTION_IDENTITY } from '@/data/ecosystemData';
+import { BUILDER } from '@/components/builder';
 
 export default function SidebarNavItems({
   standaloneItems,
@@ -14,7 +16,7 @@ export default function SidebarNavItems({
   onItemClick,
 }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-1.5">
       {/* Top Standalone Item (e.g. Inicio Comunidad) */}
       <div
         className="space-y-1"
@@ -24,6 +26,7 @@ export default function SidebarNavItems({
       >
         {standaloneItems.map((item) => {
           const Icon = item.icon;
+          const accent = SECTION_IDENTITY[item.section]?.color || BUILDER.BLUE;
 
           return (
             <NavLink
@@ -31,11 +34,12 @@ export default function SidebarNavItems({
               to={item.path}
               end={item.path === '/'}
               onClick={onItemClick}
+              style={({ isActive }) => (isActive ? { borderLeftColor: accent } : undefined)}
               className={({ isActive }) =>
-                `w-full group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left border ${
+                `w-full group flex items-center justify-between px-3 py-2.5 font-mono text-[13px] transition-colors duration-150 cursor-pointer text-left border-l-[3px] ${
                   isActive
-                    ? 'bg-[#08265E] hover:bg-[#051a42] text-white font-bold border-[#08265E] shadow-md shadow-[#08265E]/20'
-                    : 'bg-white text-slate-700 hover:text-[#08265E] hover:bg-slate-100 hover:border-slate-300 border-slate-200 shadow-2xs'
+                    ? 'bg-white/10 text-white font-semibold'
+                    : 'border-l-transparent text-white/75 hover:text-white hover:bg-white/[0.06]'
                 }`
               }
             >
@@ -48,8 +52,8 @@ export default function SidebarNavItems({
         })}
       </div>
 
-      {/* Nav Modules with Accordion (Interleaved Blue Ribbons) */}
-      {modules.map((mod, modIdx) => {
+      {/* Nav Modules with Accordion */}
+      {modules.map((mod) => {
         const isExpanded = !!expandedModules[mod.id];
         const hasActiveChild = mod.items.some((item) =>
           item.path === '/'
@@ -57,6 +61,7 @@ export default function SidebarNavItems({
             : currentPath === item.path || currentPath.startsWith(item.path + '/')
         );
         const ModIcon = mod.icon;
+        const modAccent = SECTION_IDENTITY[mod.section]?.color || BUILDER.GREEN;
 
         return (
           <div
@@ -66,25 +71,26 @@ export default function SidebarNavItems({
               if (onModuleHover) onModuleHover(mod.id);
             }}
           >
-            {/* Accordion Trigger in UG Blue */}
+            {/* Accordion Trigger */}
             <button
               type="button"
               onClick={() => onToggleModule(mod.id)}
               aria-expanded={isExpanded}
               aria-controls={`module-menu-${mod.id}`}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-bold transition-colors duration-250 cursor-pointer group text-left border ${
+              style={hasActiveChild ? { borderLeftColor: modAccent } : undefined}
+              className={`w-full flex items-center justify-between px-3 py-2.5 font-mono text-[13px] transition-colors duration-250 cursor-pointer group text-left border-l-[3px] ${
                 hasActiveChild
-                  ? 'bg-sbg-blue text-white border-[#0b3687] shadow-md shadow-sbg-blue/20'
-                  : 'bg-sbg-blue/95 text-white hover:bg-sbg-blue border-[#0b3687] shadow-xs'
+                  ? 'bg-white/10 text-white font-semibold'
+                  : 'border-l-transparent text-white/80 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <ModIcon className="w-5 h-5 shrink-0 text-white transition-transform duration-250 group-hover:scale-105" />
-                <span className="truncate tracking-wide">{mod.title}</span>
+                <ModIcon className="w-5 h-5 shrink-0 text-white/90 transition-transform duration-250 group-hover:scale-105" />
+                <span className="truncate">{mod.title}</span>
               </div>
 
               <ChevronDown
-                className={`w-4 h-4 text-white/90 transition-transform duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] shrink-0 ${
+                className={`w-4 h-4 text-white/60 transition-transform duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] shrink-0 ${
                   isExpanded ? 'rotate-180 text-white' : ''
                 }`}
               />
@@ -101,9 +107,10 @@ export default function SidebarNavItems({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="my-1.5 p-1 rounded-xl bg-slate-50 border border-slate-200/90 space-y-0.5 shadow-2xs">
+                <div className="my-1 ml-4 border-l border-white/15 space-y-0.5">
                   {mod.items.map((item, itemIdx) => {
                     const Icon = item.icon;
+                    const itemAccent = SECTION_IDENTITY[item.section || mod.section]?.color || modAccent;
 
                     return (
                       <NavLink
@@ -112,14 +119,15 @@ export default function SidebarNavItems({
                         end={item.path === '/rewards' || item.path === '/hackathon'}
                         tabIndex={isExpanded ? 0 : -1}
                         onClick={onItemClick}
-                        style={{
+                        style={({ isActive }) => ({
                           transitionDelay: isExpanded ? `${itemIdx * 30}ms` : '0ms',
-                        }}
+                          ...(isActive ? { borderLeftColor: itemAccent } : {}),
+                        })}
                         className={({ isActive }) =>
-                          `w-full group flex items-center justify-between px-2.5 py-2 rounded-lg text-[12.5px] font-medium transition-all duration-350 ease-out cursor-pointer text-left ${
+                          `w-full group flex items-center justify-between px-2.5 py-2 text-[12.5px] font-medium transition-all duration-350 ease-out cursor-pointer text-left border-l-2 -ml-px ${
                             isActive
-                              ? 'bg-[#08265E] hover:bg-[#051a42] text-white font-bold shadow-xs'
-                              : 'text-slate-700 hover:text-[#08265E] hover:bg-slate-200/60'
+                              ? 'bg-white/10 text-white font-semibold'
+                              : 'border-l-transparent text-white/65 hover:text-white hover:bg-white/[0.06]'
                           } ${
                             isExpanded
                               ? 'translate-x-0 opacity-100'
@@ -131,6 +139,13 @@ export default function SidebarNavItems({
                           <Icon className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 text-inherit" />
                           <span className="truncate">{item.label}</span>
                         </div>
+                        {SECTION_IDENTITY[item.section || mod.section] && (
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 shrink-0"
+                            style={{ backgroundColor: SECTION_IDENTITY[item.section || mod.section].color }}
+                          />
+                        )}
                       </NavLink>
                     );
                   })}
@@ -151,6 +166,7 @@ export default function SidebarNavItems({
         >
           {bottomItems.map((item) => {
             const Icon = item.icon;
+            const accent = SECTION_IDENTITY[item.section]?.color || BUILDER.ORANGE;
 
             return (
               <NavLink
@@ -158,11 +174,12 @@ export default function SidebarNavItems({
                 to={item.path}
                 end={item.path === '/contact'}
                 onClick={onItemClick}
+                style={({ isActive }) => (isActive ? { borderLeftColor: accent } : undefined)}
                 className={({ isActive }) =>
-                  `w-full group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left border ${
+                  `w-full group flex items-center justify-between px-3 py-2.5 font-mono text-[13px] transition-colors duration-150 cursor-pointer text-left border-l-[3px] ${
                     isActive
-                      ? 'bg-[#08265E] hover:bg-[#051a42] text-white font-bold border-[#08265E] shadow-md shadow-[#08265E]/20'
-                    : 'bg-white text-slate-700 hover:text-[#08265E] hover:bg-slate-100 hover:border-slate-300 border-slate-200 shadow-2xs'
+                      ? 'bg-white/10 text-white font-semibold'
+                      : 'border-l-transparent text-white/75 hover:text-white hover:bg-white/[0.06]'
                   }`
                 }
               >

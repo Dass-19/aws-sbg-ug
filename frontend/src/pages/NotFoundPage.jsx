@@ -28,7 +28,7 @@ export default function NotFoundPage() {
   ];
 
   return (
-    <div className="isolate relative min-h-screen bg-white text-slate-800 flex items-center justify-center px-4 py-6 sm:py-8 text-center animate-in fade-in duration-200 selection:bg-[#0F47AD] selection:text-white">
+    <div className="isolate relative min-h-screen bg-white text-slate-800 flex items-center justify-center px-4 py-6 sm:py-8 text-center animate-in fade-in duration-200 selection:bg-sbg-blue selection:text-white">
       {/* Background cyber mesh patterns */}
       <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
       <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
@@ -39,7 +39,7 @@ export default function NotFoundPage() {
         <p className="font-mono text-xs sm:text-[13px] tracking-tight">
           <span className="text-slate-400 mr-2">python</span>
           <span className="text-[#9333ea] font-medium">raise</span>{' '}
-          <span className="text-[#0F47AD] font-bold">Http404</span>
+          <span className="text-sbg-blue font-bold">Http404</span>
           <span className="text-slate-500">(</span>
           <span className="text-[#059669]">"Ruta no encontrada"</span>
           <span className="text-slate-500">)</span>
@@ -55,7 +55,7 @@ export default function NotFoundPage() {
               Página Fuera de Órbita
             </h1>
             <p className="font-mono text-xs text-slate-500 mt-1 max-w-md truncate px-4">
-              Ruta solicitada: <span className="text-[#0F47AD] font-semibold">{location.pathname}</span>
+              Ruta solicitada: <span className="text-sbg-blue font-semibold">{location.pathname}</span>
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function NotFoundPage() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             to={ROUTES.HOME}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-bold text-sm transition-all duration-200 shadow-md shadow-[#0F47AD]/20 active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueHover text-white font-bold text-sm transition-all duration-200 shadow-md shadow-sbg-blue/20 active:scale-95"
           >
             <Home className="w-4 h-4" />
             <span>Volver al Inicio</span>
@@ -86,7 +86,7 @@ export default function NotFoundPage() {
         {/* Quick Suggestions Cards */}
         <div className="pt-4 text-left border-t border-slate-200">
           <p className="font-mono text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3 text-center sm:text-left flex items-center justify-center sm:justify-start gap-1.5">
-            <Search className="w-3.5 h-3.5 text-[#0F47AD]" />
+            <Search className="w-3.5 h-3.5 text-sbg-blue" />
             <span>¿Buscabas alguna de estas secciones?</span>
           </p>
 
@@ -97,10 +97,10 @@ export default function NotFoundPage() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="group p-3 rounded-xl bg-white border border-slate-200 hover:border-[#0F47AD]/40 hover:bg-slate-50/70 transition-all shadow-2xs hover:shadow-sm"
+                  className="group p-3 rounded-xl bg-white border border-slate-200 hover:border-sbg-blue/40 hover:bg-slate-50/70 transition-all shadow-2xs hover:shadow-sm"
                 >
-                  <div className="flex items-center gap-2.5 text-[13px] font-bold text-slate-800 group-hover:text-[#0F47AD]">
-                    <Icon className="w-4 h-4 text-[#0F47AD] shrink-0" />
+                  <div className="flex items-center gap-2.5 text-[13px] font-bold text-slate-800 group-hover:text-sbg-blue">
+                    <Icon className="w-4 h-4 text-sbg-blue shrink-0" />
                     <span className="truncate">{link.label}</span>
                   </div>
                   <p className="text-[11.5px] text-slate-500 mt-1 line-clamp-1">

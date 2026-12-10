@@ -1,4 +1,3 @@
-export { CommunityHero } from './CommunityHero';
 export { AboutSection } from './About';
 export { CloudClubsLegacy } from './CloudClubsLegacy';
 export { EventsSection } from './Events';
