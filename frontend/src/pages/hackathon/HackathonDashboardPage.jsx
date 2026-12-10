@@ -34,7 +34,7 @@ import {
   formatEventTimeRange,
   isHackathonRouteUnlocked,
 } from '@/data';
-import { ROUTES } from '@constants';
+import { ROUTES, COLORS } from '@constants';
 
 const HOOK_ICONS = {
   'data-aws': Cloud,
@@ -104,12 +104,12 @@ export default function HackathonDashboardPage() {
         {/* Inscripción (oculto para jurados) */}
         {!isJudge && (
           <div
-            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-[#0F47AD]/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
-            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: '#0F47AD' }}
+            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-sbg-blue/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: COLORS.ugBlue }}
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0F47AD] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-sbg-blue shrink-0 transition-transform duration-300 group-hover:scale-105">
                   <Users className="w-5 h-5" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -126,7 +126,7 @@ export default function HackathonDashboardPage() {
               {isHackathonRouteUnlocked(HACKATHON_REGISTRATION_OPENS_AT, userProfile?.role) ? (
                 <Link
                   to={ROUTES.HACKATHON.REGISTER}
-                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                  className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
                 >
                   <span>{team ? 'Ver Equipo' : 'Inscribirme'}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -143,12 +143,12 @@ export default function HackathonDashboardPage() {
         {/* Reto Oficial (oculto para jurados) */}
         {!isJudge && (
           <div
-            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-[#ff9900]/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
-            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: '#ff9900' }}
+            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-aws-orange/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: COLORS.awsOrange }}
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-aws-orange shrink-0 transition-transform duration-300 group-hover:scale-105">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -165,7 +165,7 @@ export default function HackathonDashboardPage() {
               {isAuthenticated ? (
                 <Link
                   to={ROUTES.HACKATHON.CHALLENGE}
-                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                  className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
                 >
                   <span>Ver Reto</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -174,7 +174,7 @@ export default function HackathonDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] cursor-pointer"
+                  className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker cursor-pointer"
                 >
                   Inicia sesión
                 </button>
@@ -216,7 +216,7 @@ export default function HackathonDashboardPage() {
               ) : isAuthenticated ? (
                 <Link
                   to={ROUTES.HACKATHON.SUBMISSION}
-                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                  className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
                 >
                   <span>{submission ? 'Ver Entrega' : 'Crear Entrega'}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -225,7 +225,7 @@ export default function HackathonDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] cursor-pointer"
+                  className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker cursor-pointer"
                 >
                   Inicia sesión
                 </button>
@@ -257,7 +257,7 @@ export default function HackathonDashboardPage() {
               <button
                 type="button"
                 onClick={() => setShowQrModal(true)}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>Abrir Ticket QR</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -266,7 +266,7 @@ export default function HackathonDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] cursor-pointer"
+                className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker cursor-pointer"
               >
                 Inicia sesión
               </button>
@@ -277,12 +277,12 @@ export default function HackathonDashboardPage() {
         {/* Evaluación (para jurados) */}
         {isJudge && (
           <div
-            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-[#0F47AD]/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
-            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: '#0F47AD' }}
+            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-sbg-blue/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: COLORS.ugBlue }}
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0F47AD] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-sbg-blue shrink-0">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -296,7 +296,7 @@ export default function HackathonDashboardPage() {
             <div className="pt-4 mt-4 border-t border-slate-100 flex justify-end">
               <Link
                 to={ROUTES.HACKATHON.EVALUATION}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
               >
                 <span>Ir a Evaluación</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -327,7 +327,7 @@ export default function HackathonDashboardPage() {
             <div className="pt-4 mt-4 border-t border-slate-100 flex justify-end">
               <Link
                 to={ROUTES.HACKATHON.STAGE}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
               >
                 <span>Stage Mode</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -339,12 +339,12 @@ export default function HackathonDashboardPage() {
         {/* Estado por Jurado (solo organizadores/admin) */}
         {isOrganizer && (
           <div
-            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-[#08265E]/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
-            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: '#08265E' }}
+            className="group relative bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-sbg-blueDarker/50 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+            style={{ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: COLORS.ugNavy }}
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#08265E] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-sbg-blueDarker shrink-0 transition-transform duration-300 group-hover:scale-105">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -358,7 +358,7 @@ export default function HackathonDashboardPage() {
             <div className="pt-4 mt-4 border-t border-slate-100 flex justify-end">
               <Link
                 to={ROUTES.HACKATHON.JUDGES}
-                className="text-xs font-bold text-[#0F47AD] hover:text-[#08265E] inline-flex items-center gap-1"
+                className="text-xs font-bold text-sbg-blue hover:text-sbg-blueDarker inline-flex items-center gap-1"
               >
                 <span>Ver Avance</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -372,8 +372,8 @@ export default function HackathonDashboardPage() {
 
   return (
     <div className="relative bg-transparent text-slate-800 overflow-hidden pb-16">
-      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#42b4ff]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-[#ff9900]/8 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-sbg-sky/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 -left-20 w-[450px] h-[350px] bg-aws-orange/8 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       {/* Hero Principal — Protagonismo total al Hackathon de Data Science & IA en AWS */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
@@ -389,20 +389,20 @@ export default function HackathonDashboardPage() {
           {/* Fechas, horario del sábado y ubicación escrita con link a Google Maps */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-mono text-slate-600">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#ff9900] shrink-0" />
+              <Calendar className="w-4 h-4 text-aws-orange shrink-0" />
               <span>Desarrollo virtual: Mar 19 – Jue 21 ene · Pitch: {dateLong || 'Sábado, 23 de enero de 2027'}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#0F47AD] shrink-0" />
+              <Clock className="w-4 h-4 text-sbg-blue shrink-0" />
               <span>Jornada sábado: 08:00 - 16:30 (GMT-5)</span>
             </span>
             <a
               href={HACKATHON_VENUE.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#0F47AD] hover:text-[#08265E] font-semibold underline decoration-[#0F47AD]/40 underline-offset-4 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sbg-blue hover:text-sbg-blueDarker font-semibold underline decoration-sbg-blue/40 underline-offset-4 transition-colors"
             >
-              <MapPin className="w-4 h-4 text-[#0F47AD] shrink-0" />
+              <MapPin className="w-4 h-4 text-sbg-blue shrink-0" />
               <span>{HACKATHON_VENUE.name}</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </a>
@@ -414,7 +414,7 @@ export default function HackathonDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-extrabold shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-extrabold shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.98]"
               >
                 <span>Iniciar Sesión para Participar</span>
                 <ArrowRight className="w-4 h-4" />
@@ -424,7 +424,7 @@ export default function HackathonDashboardPage() {
                 {!isJudge && (
                   <Link
                     to={ROUTES.HACKATHON.REGISTER}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-extrabold shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-extrabold shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
                   >
                     <Users className="w-4 h-4" />
                     <span>{team ? `Mi Equipo: ${team.name}` : 'Inscribir mi Equipo'}</span>
@@ -434,9 +434,9 @@ export default function HackathonDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setShowQrModal(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-[#08265E] text-sm font-bold shadow-2xs transition-all cursor-pointer active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-sbg-blueDarker text-sm font-bold shadow-2xs transition-all cursor-pointer active:scale-[0.98]"
                 >
-                  <QrCode className="w-4 h-4 text-[#0F47AD]" />
+                  <QrCode className="w-4 h-4 text-sbg-blue" />
                   <span>Mi Ticket QR</span>
                 </button>
               </>
@@ -452,10 +452,10 @@ export default function HackathonDashboardPage() {
                 onClick={() => setCountdownExpanded((prev) => !prev)}
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 hover:bg-slate-200/70 border border-slate-200 text-xs font-mono text-slate-600 transition-colors cursor-pointer"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff9900] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-aws-orange animate-pulse" />
                 <span>
                   Kickoff en{' '}
-                  <strong className="text-[#08265E]">
+                  <strong className="text-sbg-blueDarker">
                     {timeLeft.days}d {String(timeLeft.hours).padStart(2, '0')}h{' '}
                     {String(timeLeft.minutes).padStart(2, '0')}m
                   </strong>
@@ -478,7 +478,7 @@ export default function HackathonDashboardPage() {
                     <div key={u.label} className="text-center min-w-[44px]">
                       <span
                         className={`block text-lg sm:text-xl font-black leading-none ${
-                          u.accent ? 'text-[#ff9900]' : 'text-[#08265E]'
+                          u.accent ? 'text-aws-orange' : 'text-sbg-blueDarker'
                         }`}
                       >
                         {String(u.val).padStart(2, '0')}
@@ -497,7 +497,7 @@ export default function HackathonDashboardPage() {
               const Icon = HOOK_ICONS[hook.id] || Sparkles;
               return (
                 <div key={hook.id} className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50/90 border border-blue-200/80 text-[#0F47AD] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50/90 border border-blue-200/80 text-sbg-blue flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">

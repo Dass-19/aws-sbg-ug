@@ -321,14 +321,14 @@ export default function HackathonCheckinPage() {
 
             {/* Iconos flotantes AWS */}
             {LAMBDA_ICON && (
-              <div className="absolute top-6 left-4 opacity-20 pointer-events-none text-[#ff9900] animate-float-left">
+              <div className="absolute top-6 left-4 opacity-20 pointer-events-none text-aws-orange animate-float-left">
                 <svg className="w-8 h-8" viewBox={LAMBDA_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={LAMBDA_ICON.path} />
                 </svg>
               </div>
             )}
             {DYNAMO_ICON && (
-              <div className="absolute top-14 right-5 opacity-18 pointer-events-none text-[#42b4ff] animate-float-right">
+              <div className="absolute top-14 right-5 opacity-18 pointer-events-none text-sbg-sky animate-float-right">
                 <svg className="w-8 h-8" viewBox={DYNAMO_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={DYNAMO_ICON.path} />
                 </svg>
@@ -409,7 +409,7 @@ export default function HackathonCheckinPage() {
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-slate-500 font-mono text-[11px] uppercase">Equipo</span>
-                    <span className="font-semibold text-[#0F47AD] text-right truncate">
+                    <span className="font-semibold text-sbg-blue text-right truncate">
                       {floatingModal.result?.team_name || 'Sin equipo asignado'}
                     </span>
                   </div>
@@ -428,7 +428,7 @@ export default function HackathonCheckinPage() {
               <button
                 type="button"
                 onClick={() => setFloatingModal(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-sm transition-all cursor-pointer active:scale-[0.98]"
+                className="w-full py-2.5 px-4 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-bold shadow-sm transition-all cursor-pointer active:scale-[0.98]"
               >
                 Continuar
               </button>
@@ -460,8 +460,8 @@ export default function HackathonCheckinPage() {
         {/* Restricción de acceso para organizadores */}
         {!isOrganizer && (
           <div className="hackathon-fade-up max-w-2xl mx-auto p-8 rounded-3xl bg-white border border-slate-200 text-center space-y-4 shadow-sm relative overflow-hidden">
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
-            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#0F47AD] border border-blue-200 flex items-center justify-center mx-auto">
+            <div className="absolute inset-x-0 top-0 h-1 bg-sbg-blue" />
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-sbg-blue border border-blue-200 flex items-center justify-center mx-auto">
               <ShieldAlert className="w-7 h-7" />
             </div>
             <h2 className="text-xl font-bold text-slate-900">Acceso Exclusivo para el Staff</h2>
@@ -477,7 +477,7 @@ export default function HackathonCheckinPage() {
                 <button
                   type="button"
                   onClick={() => devLogin('organizer')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-semibold shadow-xs cursor-pointer active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs font-semibold shadow-xs cursor-pointer active:scale-[0.98]"
                 >
                   <UserCheck className="w-4 h-4" />
                   Simular Sesión como Organizador
@@ -497,7 +497,7 @@ export default function HackathonCheckinPage() {
                 onClick={() => setActiveTab('camera')}
                 className={`flex-1 min-w-[145px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                   activeTab === 'camera'
-                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    ? 'border-sbg-blue text-sbg-blue bg-white'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
                 }`}
               >
@@ -513,7 +513,7 @@ export default function HackathonCheckinPage() {
                 }}
                 className={`flex-1 min-w-[140px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                   activeTab === 'manual'
-                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    ? 'border-sbg-blue text-sbg-blue bg-white'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
                 }`}
               >
@@ -530,7 +530,7 @@ export default function HackathonCheckinPage() {
                 }}
                 className={`flex-1 min-w-[145px] py-3.5 px-4 text-center text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                   activeTab === 'registered'
-                    ? 'border-[#0F47AD] text-[#0F47AD] bg-white'
+                    ? 'border-sbg-blue text-sbg-blue bg-white'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/70'
                 }`}
               >
@@ -539,7 +539,7 @@ export default function HackathonCheckinPage() {
                 <span
                   className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
                     activeTab === 'registered'
-                      ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
+                      ? 'bg-blue-50 text-sbg-blue border border-blue-200'
                       : 'bg-slate-100 text-slate-600'
                   }`}
                 >
@@ -551,7 +551,7 @@ export default function HackathonCheckinPage() {
             {/* TAB 1: CAMERA SCANNER */}
             {activeTab === 'camera' && (
               <div className="relative bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-sbg-blue" />
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -565,7 +565,7 @@ export default function HackathonCheckinPage() {
                     <button
                       type="button"
                       onClick={startScanner}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
                     >
                       <Camera className="w-4 h-4" />
                       <span>Encender Cámara</span>
@@ -601,7 +601,7 @@ export default function HackathonCheckinPage() {
                   )}
 
                   {processing && (
-                    <div className="absolute inset-x-4 bottom-4 py-2 px-3 rounded-xl bg-[#08265E]/90 backdrop-blur-sm text-white text-xs font-mono font-bold text-center shadow-lg animate-pulse pointer-events-none">
+                    <div className="absolute inset-x-4 bottom-4 py-2 px-3 rounded-xl bg-sbg-blueDarker/90 backdrop-blur-sm text-white text-xs font-mono font-bold text-center shadow-lg animate-pulse pointer-events-none">
                       Procesando acreditación...
                     </div>
                   )}
@@ -612,7 +612,7 @@ export default function HackathonCheckinPage() {
             {/* TAB 2: MANUAL SEARCH */}
             {activeTab === 'manual' && (
               <div className="relative bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-sbg-blue" />
 
                 <div className="space-y-1">
                   <h2 className="text-lg font-bold text-slate-900">Búsqueda Manual de Participante</h2>
@@ -629,13 +629,13 @@ export default function HackathonCheckinPage() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Buscar por nombre, correo o universidad..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F47AD] focus:ring-2 focus:ring-[#0F47AD]/20 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sbg-blue focus:ring-2 focus:ring-sbg-blue/20 transition-all"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={searchLoading || searchQuery.trim().length < 2}
-                    className="px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
+                    className="px-5 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
                   >
                     {searchLoading ? 'Buscando...' : 'Buscar'}
                   </button>
@@ -653,7 +653,7 @@ export default function HackathonCheckinPage() {
                         className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs transition-all"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-200 text-[#0F47AD] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                          <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-200 text-sbg-blue font-mono font-bold text-xs flex items-center justify-center shrink-0">
                             {getInitials(usr.full_name)}
                           </div>
                           <div className="min-w-0">
@@ -694,7 +694,7 @@ export default function HackathonCheckinPage() {
             {/* TAB 3: REGISTRADOS (REAL DB LIST) */}
             {activeTab === 'registered' && (
               <div className="relative bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 shadow-sm overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-sbg-blue" />
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -710,7 +710,7 @@ export default function HackathonCheckinPage() {
                     disabled={registeredLoading}
                     className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold shadow-2xs transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98] shrink-0"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 text-[#0F47AD] ${registeredLoading ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 text-sbg-blue ${registeredLoading ? 'animate-spin' : ''}`} />
                     <span>{registeredLoading ? 'Actualizando…' : 'Actualizar'}</span>
                   </button>
                 </div>
@@ -731,12 +731,12 @@ export default function HackathonCheckinPage() {
                         value={registeredFilter}
                         onChange={(e) => setRegisteredFilter(e.target.value)}
                         placeholder="Filtrar por nombre, correo o universidad..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:border-[#0F47AD] focus:ring-2 focus:ring-[#0F47AD]/20 transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:border-sbg-blue focus:ring-2 focus:ring-sbg-blue/20 transition-all"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold cursor-pointer shrink-0"
+                      className="px-4 py-2 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs font-bold cursor-pointer shrink-0"
                     >
                       Filtrar
                     </button>
@@ -745,7 +745,7 @@ export default function HackathonCheckinPage() {
 
                 {registeredLoading && registeredList.length === 0 ? (
                   <div className="py-12 text-center">
-                    <div className="w-8 h-8 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                    <div className="w-8 h-8 border-4 border-sbg-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                     <p className="text-xs font-mono text-slate-500">Cargando participantes acreditados…</p>
                   </div>
                 ) : registeredList.length === 0 ? (
@@ -773,7 +773,7 @@ export default function HackathonCheckinPage() {
                           className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs transition-all"
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
-                            <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-200 text-[#0F47AD] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-200 text-sbg-blue font-mono font-bold text-xs flex items-center justify-center shrink-0">
                               {getInitials(item.user?.full_name)}
                             </div>
                             <div className="min-w-0">
@@ -781,7 +781,7 @@ export default function HackathonCheckinPage() {
                                 <span className="text-sm font-bold text-slate-900 truncate">
                                   {item.user?.full_name || 'Participante'}
                                 </span>
-                                <span className="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-[10.5px] font-mono font-semibold text-[#0F47AD]">
+                                <span className="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-[10.5px] font-mono font-semibold text-sbg-blue">
                                   {item.team_name || 'Sin equipo asignado'}
                                 </span>
                               </div>

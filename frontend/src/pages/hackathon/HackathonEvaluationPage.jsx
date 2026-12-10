@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
-import { ROUTES } from '@constants';
+import { ROUTES, COLORS } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import { useInView } from '@/hooks/useInView';
 import { parseStackSelection } from '@/data';
@@ -267,7 +267,7 @@ export default function HackathonEvaluationPage() {
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 pb-6">
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-slate-500">
-                <span className="text-[#0F47AD] font-semibold">python</span>
+                <span className="text-sbg-blue font-semibold">python</span>
                 <span>def evaluate_rubric(project: Submission) -&gt; Score:</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -284,14 +284,14 @@ export default function HackathonEvaluationPage() {
                   to={ROUTES.HACKATHON.JUDGES}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-[0.98]"
                 >
-                  <ClipboardCheck className="w-4 h-4 text-[#0F47AD]" />
+                  <ClipboardCheck className="w-4 h-4 text-sbg-blue" />
                   <span>Estado de Jurados</span>
                 </Link>
                 <Link
                   to={ROUTES.HACKATHON.STAGE}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#0F47AD]/25 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs sm:text-sm font-bold shadow-md shadow-sbg-blue/25 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  <Trophy className="w-4 h-4 text-[#ff9900]" />
+                  <Trophy className="w-4 h-4 text-aws-orange" />
                   <span>Abrir Modo Stage Podio</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -306,7 +306,7 @@ export default function HackathonEvaluationPage() {
               <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="text-[11px] font-mono font-bold uppercase">Equipos Totales</span>
-                  <Users className="w-4 h-4 text-[#0F47AD]" />
+                  <Users className="w-4 h-4 text-sbg-blue" />
                 </div>
                 <span className="text-2xl font-mono font-black text-slate-900 block">{totalTeams}</span>
                 <span className="text-[10px] text-slate-500 font-medium">Registrados en la plataforma</span>
@@ -406,11 +406,11 @@ export default function HackathonEvaluationPage() {
                 onClick={() => setActiveTab('submissions')}
                 className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'submissions'
-                    ? 'bg-[#0F47AD] text-white shadow-md shadow-[#0F47AD]/25 border border-[#0F47AD]'
+                    ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/25 border border-sbg-blue'
                     : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs'
                 }`}
               >
-                <Sliders className={`w-4 h-4 ${activeTab === 'submissions' ? 'text-white' : 'text-[#0F47AD]'}`} />
+                <Sliders className={`w-4 h-4 ${activeTab === 'submissions' ? 'text-white' : 'text-sbg-blue'}`} />
                 <span>Entregas de Proyectos</span>
                 <span
                   className={`text-xs font-mono font-bold px-2 py-0.5 rounded-lg ${
@@ -430,11 +430,11 @@ export default function HackathonEvaluationPage() {
                 onClick={() => setActiveTab('podium')}
                 className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'podium'
-                    ? 'bg-[#0F47AD] text-white shadow-md shadow-[#0F47AD]/25 border border-[#0F47AD]'
+                    ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/25 border border-sbg-blue'
                     : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs'
                 }`}
               >
-                <Trophy className={`w-4 h-4 ${activeTab === 'podium' ? 'text-white' : 'text-[#0F47AD]'}`} />
+                <Trophy className={`w-4 h-4 ${activeTab === 'podium' ? 'text-white' : 'text-sbg-blue'}`} />
                 <span>Podio &amp; Ranking en Vivo</span>
                 <span
                   className={`text-xs font-mono font-bold px-2 py-0.5 rounded-lg ${
@@ -451,7 +451,7 @@ export default function HackathonEvaluationPage() {
             {/* Loading */}
             {loading && (
               <div className="text-center py-16">
-                <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <div className="w-10 h-10 border-4 border-sbg-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 <p className="text-sm text-slate-500 font-mono">Cargando proyectos para evaluar...</p>
               </div>
             )}
@@ -462,7 +462,7 @@ export default function HackathonEvaluationPage() {
                 {loadErrors.criteria && (
                   <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <ShieldAlert className="w-4 h-4 text-[#ff9900] shrink-0" />
+                      <ShieldAlert className="w-4 h-4 text-aws-orange shrink-0" />
                       <span>{loadErrors.criteria}</span>
                     </div>
                     <button
@@ -499,11 +499,11 @@ export default function HackathonEvaluationPage() {
                         key={sub.id}
                         className="relative bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
                       >
-                        <div className="absolute inset-x-0 top-0 h-1 bg-[#0F47AD]" />
+                        <div className="absolute inset-x-0 top-0 h-1 bg-sbg-blue" />
                         <div className="space-y-3">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-mono font-bold text-[#0F47AD] uppercase tracking-wider truncate">
+                              <span className="text-xs font-mono font-bold text-sbg-blue uppercase tracking-wider truncate">
                                 {sub.team?.name || 'Equipo'}
                               </span>
                               {sub.auto_submitted && (
@@ -530,14 +530,14 @@ export default function HackathonEvaluationPage() {
                                   key={`aws-${sIdx}`}
                                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
                                 >
-                                  <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
+                                  <Cloud className="w-2.5 h-2.5 text-aws-orange" />
                                   {srv}
                                 </span>
                               ))}
                               {technologies.slice(0, 2).map((tech, tIdx) => (
                                 <span
                                   key={`tech-${tIdx}`}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-100 font-medium"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-sbg-blue border border-blue-100 font-medium"
                                 >
                                   <Cpu className="w-2.5 h-2.5" />
                                   {tech}
@@ -558,7 +558,7 @@ export default function HackathonEvaluationPage() {
                                 href={sub.repo_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F47AD] font-semibold transition-colors"
+                                className="inline-flex items-center gap-1.5 text-slate-700 hover:text-sbg-blue font-semibold transition-colors"
                               >
                                 <Github className="w-3.5 h-3.5" />
                                 <span>Repo</span>
@@ -569,7 +569,7 @@ export default function HackathonEvaluationPage() {
                                 href={sub.architecture_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 text-[#0F47AD] hover:underline font-semibold transition-colors"
+                                className="inline-flex items-center gap-1.5 text-sbg-blue hover:underline font-semibold transition-colors"
                               >
                                 <FileImage className="w-3.5 h-3.5" />
                                 <span>Arquitectura</span>
@@ -593,7 +593,7 @@ export default function HackathonEvaluationPage() {
                           <button
                             type="button"
                             onClick={() => openEvaluationModal(sub)}
-                            className="w-full py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98]"
+                            className="w-full py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98]"
                           >
                             <Sliders className="w-3.5 h-3.5" />
                             <span>Calificar con Rúbrica</span>
@@ -669,7 +669,7 @@ export default function HackathonEvaluationPage() {
                                   <Star className="w-4 h-4 text-amber-700 shrink-0" />
                                 )}
                                 {rankItem.tied_with_previous && (
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-50 text-[#0F47AD] border border-blue-200">
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-50 text-sbg-blue border border-blue-200">
                                     Empate
                                   </span>
                                 )}
@@ -687,7 +687,7 @@ export default function HackathonEvaluationPage() {
                           </div>
 
                           <div className="text-right shrink-0">
-                            <span className="block text-xl font-mono font-black text-[#08265E]">
+                            <span className="block text-xl font-mono font-black text-sbg-blueDarker">
                               {rankItem.final_score.toFixed(2)}
                               <span className="text-xs font-normal text-slate-400"> / 10</span>
                             </span>
@@ -723,7 +723,7 @@ export default function HackathonEvaluationPage() {
             style={{
               borderTopWidth: '4px',
               borderTopStyle: 'solid',
-              borderTopColor: '#0F47AD',
+              borderTopColor: COLORS.ugBlue,
             }}
           >
             {/* Fondo cuadriculado + puntos del portal */}
@@ -732,14 +732,14 @@ export default function HackathonEvaluationPage() {
 
             {/* Iconos flotantes AWS */}
             {LAMBDA_ICON && (
-              <div className="absolute top-16 right-8 opacity-15 pointer-events-none text-[#ff9900] animate-float-left">
+              <div className="absolute top-16 right-8 opacity-15 pointer-events-none text-aws-orange animate-float-left">
                 <svg className="w-10 h-10" viewBox={LAMBDA_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={LAMBDA_ICON.path} />
                 </svg>
               </div>
             )}
             {DYNAMO_ICON && (
-              <div className="absolute bottom-20 left-6 opacity-14 pointer-events-none text-[#42b4ff] animate-float-right">
+              <div className="absolute bottom-20 left-6 opacity-14 pointer-events-none text-sbg-sky animate-float-right">
                 <svg className="w-9 h-9" viewBox={DYNAMO_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={DYNAMO_ICON.path} />
                 </svg>
@@ -757,7 +757,7 @@ export default function HackathonEvaluationPage() {
             <div className="relative z-10 px-5 py-4 sm:px-6 border-b border-slate-200/80 flex items-center justify-between gap-4 bg-white/85 backdrop-blur-xs shrink-0">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#0F47AD] uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-sbg-blue uppercase tracking-wider">
                     <Users className="w-3.5 h-3.5" />
                     {selectedSubmission.team?.name || 'Equipo'}
                   </span>
@@ -782,7 +782,7 @@ export default function HackathonEvaluationPage() {
               <div className="flex items-center gap-3 shrink-0">
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/90 border border-blue-200 font-mono text-xs shadow-2xs">
                   <span className="text-slate-500 font-medium">Total:</span>
-                  <span className="font-black text-[#0F47AD] text-sm">{calculateWeightedTotal()}</span>
+                  <span className="font-black text-sbg-blue text-sm">{calculateWeightedTotal()}</span>
                   <span className="text-slate-400">/ 10.0</span>
                 </div>
 
@@ -815,7 +815,7 @@ export default function HackathonEvaluationPage() {
                         href={selectedSubmission.repo_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-slate-700 hover:text-[#0F47AD] font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-slate-700 hover:text-sbg-blue font-semibold transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" />
                         <span>Repo</span>
@@ -826,7 +826,7 @@ export default function HackathonEvaluationPage() {
                         href={selectedSubmission.architecture_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/70 hover:bg-blue-50 border border-blue-200 text-[#0F47AD] font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/70 hover:bg-blue-50 border border-blue-200 text-sbg-blue font-semibold transition-colors"
                       >
                         <FileImage className="w-3.5 h-3.5" />
                         <span>Arquitectura</span>
@@ -859,7 +859,7 @@ export default function HackathonEvaluationPage() {
                       >
                         <span>{m.user?.full_name || 'Participante'}</span>
                         {m.user?.github_login && (
-                          <span className="font-mono text-[10px] text-[#0F47AD]">@{m.user.github_login}</span>
+                          <span className="font-mono text-[10px] text-sbg-blue">@{m.user.github_login}</span>
                         )}
                       </span>
                     ))}
@@ -881,7 +881,7 @@ export default function HackathonEvaluationPage() {
                               key={`m-aws-${idx}`}
                               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-amber-50 text-amber-900 border border-amber-200 font-medium"
                             >
-                              <Cloud className="w-2.5 h-2.5 text-[#ff9900]" />
+                              <Cloud className="w-2.5 h-2.5 text-aws-orange" />
                               {srv}
                             </span>
                           ))}
@@ -895,7 +895,7 @@ export default function HackathonEvaluationPage() {
                           {technologies.map((tech, idx) => (
                             <span
                               key={`m-tech-${idx}`}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-blue-50 text-[#0F47AD] border border-blue-200/80 font-medium"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-blue-50 text-sbg-blue border border-blue-200/80 font-medium"
                             >
                               <Cpu className="w-2.5 h-2.5" />
                               {tech}
@@ -926,10 +926,10 @@ export default function HackathonEvaluationPage() {
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                    <Sliders className="w-3.5 h-3.5 text-[#0F47AD]" />
+                    <Sliders className="w-3.5 h-3.5 text-sbg-blue" />
                     <span>Rúbrica de Criterios Ponderados (1 a 10)</span>
                   </h4>
-                  <span className="sm:hidden text-xs font-mono font-bold text-[#0F47AD] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  <span className="sm:hidden text-xs font-mono font-bold text-sbg-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                     Total: {calculateWeightedTotal()} / 10.0
                   </span>
                 </div>
@@ -970,7 +970,7 @@ export default function HackathonEvaluationPage() {
                               <span
                                 className={`px-2 py-0.5 rounded-md font-mono font-bold text-xs ${
                                   isScored
-                                    ? 'bg-[#0F47AD] text-white'
+                                    ? 'bg-sbg-blue text-white'
                                     : 'bg-slate-100 text-slate-500 border border-slate-200'
                                 }`}
                               >
@@ -994,7 +994,7 @@ export default function HackathonEvaluationPage() {
                                 aria-pressed={selected}
                                 className={`h-7 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer border ${
                                   selected
-                                    ? 'bg-[#0F47AD] border-[#0F47AD] text-white shadow-2xs scale-[1.03]'
+                                    ? 'bg-sbg-blue border-sbg-blue text-white shadow-2xs scale-[1.03]'
                                     : 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700 hover:border-blue-300'
                                 }`}
                               >
@@ -1021,7 +1021,7 @@ export default function HackathonEvaluationPage() {
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
                   placeholder="Retroalimentación técnica sobre el modelo, arquitectura AWS y escalabilidad..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] transition-all resize-none"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-sbg-blue transition-all resize-none"
                 />
               </div>
 
@@ -1056,7 +1056,7 @@ export default function HackathonEvaluationPage() {
                     type="submit"
                     disabled={evalSaving || !allCriteriaScored}
                     title={!allCriteriaScored ? 'Califica todos los criterios (1-10) para guardar' : undefined}
-                    className="px-5 py-2 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-5 py-2 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {evalSaving ? (
                       <>

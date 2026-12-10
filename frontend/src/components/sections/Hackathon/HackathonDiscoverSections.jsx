@@ -26,16 +26,17 @@ import {
   HACKATHON_RUBRIC_CRITERIA,
   HACKATHON_SPONSORS,
 } from '@/data';
-import { AWS_ICONS } from '@/data/awsIconsData';
+import { AWS_ICONS } from '@/data/awsIconsData';
+import { COLORS } from '@constants';
 
 const LAMBDA_ICON = AWS_ICONS.find((i) => i.id === 'lambda');
 const DYNAMO_ICON = AWS_ICONS.find((i) => i.id === 'dynamodb');
 const S3_ICON = AWS_ICONS.find((i) => i.id === 's3');
 
 const AGENDA_DOT_COLORS = {
-  orange: '#ff9900',
-  blue: '#0F47AD',
-  navy: '#08265E',
+  orange: COLORS.awsOrange,
+  blue: COLORS.ugBlue,
+  navy: COLORS.ugNavy,
   emerald: '#16a34a',
 };
 
@@ -234,21 +235,21 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
             style={{
               borderTopWidth: '4px',
               borderTopStyle: 'solid',
-              borderTopColor: AGENDA_DOT_COLORS[selectedAgendaItem.accent] || '#0F47AD',
+              borderTopColor: AGENDA_DOT_COLORS[selectedAgendaItem.accent] || COLORS.ugBlue,
             }}
           >
             <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
             <div className="absolute inset-0 bg-pixel-dots opacity-20 pointer-events-none" />
 
             {LAMBDA_ICON && (
-              <div className="absolute top-6 right-12 opacity-15 pointer-events-none text-[#ff9900] animate-float-left">
+              <div className="absolute top-6 right-12 opacity-15 pointer-events-none text-aws-orange animate-float-left">
                 <svg className="w-8 h-8" viewBox={LAMBDA_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={LAMBDA_ICON.path} />
                 </svg>
               </div>
             )}
             {DYNAMO_ICON && (
-              <div className="absolute bottom-14 left-5 opacity-14 pointer-events-none text-[#42b4ff] animate-float-right">
+              <div className="absolute bottom-14 left-5 opacity-14 pointer-events-none text-sbg-sky animate-float-right">
                 <svg className="w-7 h-7" viewBox={DYNAMO_ICON.viewBox} fill="currentColor" aria-hidden="true">
                   <path d={DYNAMO_ICON.path} />
                 </svg>
@@ -273,15 +274,15 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
 
             <div className="relative z-10 p-6 sm:p-7 space-y-4">
               <div className="space-y-1.5 pr-8">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F47AD]">
-                  <Clock className="w-3.5 h-3.5 text-[#ff9900]" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sbg-blue">
+                  <Clock className="w-3.5 h-3.5 text-aws-orange" />
                   {selectedAgendaItem.time} (GMT-5)
                 </span>
                 <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
                   {selectedAgendaItem.title}
                 </h3>
                 <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F47AD] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-sbg-blue shrink-0" />
                   <span>{selectedAgendaItem.room}</span>
                 </p>
               </div>
@@ -293,7 +294,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               <button
                 type="button"
                 onClick={() => setSelectedAgendaItem(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
+                className="w-full py-2.5 px-4 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
               >
                 Entendido
               </button>
@@ -330,7 +331,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               {/* Línea vertical de circuito estilo CloudClubsLegacy */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#08265E]/40 via-[#0F47AD]/45 to-[#ff9900]/60 rounded-full"
+                className="hidden sm:block absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-sbg-blueDarker/40 via-sbg-blue/45 to-aws-orange/60 rounded-full"
               />
 
               <ol className="space-y-4">
@@ -341,16 +342,16 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                     data-visible={isVisible ? 'true' : 'false'}
                     className="hackathon-reveal group relative flex items-start gap-4 sm:gap-6"
                   >
-                    <div className="relative z-10 w-12 h-12 rounded-xl bg-[#08265E] group-hover:bg-[#0F47AD] text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm ring-4 ring-white transition-all duration-300 group-hover:scale-105 shrink-0">
+                    <div className="relative z-10 w-12 h-12 rounded-xl bg-sbg-blueDarker group-hover:bg-sbg-blue text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm ring-4 ring-white transition-all duration-300 group-hover:scale-105 shrink-0">
                       {step.number}
                     </div>
 
-                    <div className="flex-1 bg-white rounded-2xl border border-slate-200 group-hover:border-[#0F47AD]/40 p-4 sm:p-5 shadow-2xs group-hover:shadow-md transition-all duration-300">
+                    <div className="flex-1 bg-white rounded-2xl border border-slate-200 group-hover:border-sbg-blue/40 p-4 sm:p-5 shadow-2xs group-hover:shadow-md transition-all duration-300">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#08265E] transition-colors">
+                        <h3 className="text-base font-extrabold text-slate-900 group-hover:text-sbg-blueDarker transition-colors">
                           {step.title}
                         </h3>
-                        <span className="text-xs font-mono font-semibold text-[#ff9900]">
+                        <span className="text-xs font-mono font-semibold text-aws-orange">
                           {step.dateLabel}
                         </span>
                       </div>
@@ -389,7 +390,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                 <div
                   key={crit.title}
                   data-visible={isVisible ? 'true' : 'false'}
-                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/40 p-5 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-3"
+                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-sbg-blue/40 p-5 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-3"
                   style={{
                     '--stagger-delay': `${60 + idx * 70}ms`,
                     borderTopWidth: '3px',
@@ -399,14 +400,14 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#08265E]">
+                      <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-sbg-blueDarker">
                         {idx === 0 ? (
-                          <Cloud className="w-4 h-4 text-[#ff9900]" />
+                          <Cloud className="w-4 h-4 text-aws-orange" />
                         ) : (
-                          <Sliders className="w-4 h-4 text-[#0F47AD]" />
+                          <Sliders className="w-4 h-4 text-sbg-blue" />
                         )}
                       </div>
-                      <span className="font-mono text-lg font-black text-[#08265E]">
+                      <span className="font-mono text-lg font-black text-sbg-blueDarker">
                         {crit.weight}
                       </span>
                     </div>
@@ -446,7 +447,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
               {/* Línea vertical minimalista */}
               <div
                 aria-hidden="true"
-                className="absolute left-2 sm:left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#0F47AD]/40 via-slate-200 to-[#ff9900]/50 rounded-full"
+                className="absolute left-2 sm:left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-sbg-blue/40 via-slate-200 to-aws-orange/50 rounded-full"
               />
 
               <ol className="divide-y divide-slate-100 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
@@ -461,9 +462,9 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                       <span
                         aria-hidden="true"
                         className="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 sm:mt-0"
-                        style={{ backgroundColor: AGENDA_DOT_COLORS[item.accent] || '#0F47AD' }}
+                        style={{ backgroundColor: AGENDA_DOT_COLORS[item.accent] || COLORS.ugBlue }}
                       />
-                      <span className="font-mono text-xs font-bold text-[#08265E] whitespace-nowrap shrink-0 w-[104px]">
+                      <span className="font-mono text-xs font-bold text-sbg-blueDarker whitespace-nowrap shrink-0 w-[104px]">
                         {item.time}
                       </span>
                       <div className="min-w-0">
@@ -471,7 +472,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                           {item.title}
                         </h3>
                         <p className="text-[11.5px] font-mono text-slate-500 inline-flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3 h-3 text-[#0F47AD] shrink-0" />
+                          <MapPin className="w-3 h-3 text-sbg-blue shrink-0" />
                           <span className="truncate">{item.room}</span>
                         </p>
                       </div>
@@ -480,7 +481,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                     <button
                       type="button"
                       onClick={() => setSelectedAgendaItem(item)}
-                      className="self-start sm:self-center ml-6 sm:ml-0 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#0F47AD]/40 text-xs font-bold text-[#0F47AD] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                      className="self-start sm:self-center ml-6 sm:ml-0 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-sbg-blue/40 text-xs font-bold text-sbg-blue transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       Ver detalles
                     </button>
@@ -516,7 +517,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                   type="button"
                   onClick={() => handleStepPage(-1)}
                   aria-label="Ver grupo anterior de jurados"
-                  className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-[#0F47AD] hover:bg-blue-50/60 text-slate-700 hover:text-[#08265E] flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
+                  className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-sbg-blue hover:bg-blue-50/60 text-slate-700 hover:text-sbg-blueDarker flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sbg-blue"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -524,7 +525,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                   type="button"
                   onClick={() => handleStepPage(1)}
                   aria-label="Ver siguiente grupo de jurados"
-                  className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-[#0F47AD] hover:bg-blue-50/60 text-slate-700 hover:text-[#08265E] flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
+                  className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-sbg-blue hover:bg-blue-50/60 text-slate-700 hover:text-sbg-blueDarker flex items-center justify-center shadow-2xs transition-all active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sbg-blue"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -550,7 +551,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                     borderTopColor: judge.accent,
                   }}
                   data-visible={isVisible ? 'true' : 'false'}
-                  className="hackathon-reveal group snap-start shrink-0 w-[275px] sm:w-[305px] relative bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-6 shadow-2xs hover:shadow-lg transition-all duration-300 ease-out hover:-translate-y-1.5 flex flex-col items-center text-center justify-between overflow-hidden"
+                  className="hackathon-reveal group snap-start shrink-0 w-[275px] sm:w-[305px] relative bg-white rounded-2xl border border-slate-200 hover:border-sbg-blue/45 p-6 shadow-2xs hover:shadow-lg transition-all duration-300 ease-out hover:-translate-y-1.5 flex flex-col items-center text-center justify-between overflow-hidden"
                 >
                   <div className="space-y-3.5 flex flex-col items-center">
                     <div
@@ -561,10 +562,10 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                     </div>
 
                     <div className="space-y-0.5">
-                      <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#08265E] transition-colors">
+                      <h3 className="text-base font-extrabold text-slate-900 group-hover:text-sbg-blueDarker transition-colors">
                         {judge.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#0F47AD]">
+                      <p className="text-xs font-semibold text-sbg-blue">
                         {judge.role}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -575,7 +576,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
 
                   <div className="w-full pt-3.5 mt-4 border-t border-slate-100 flex justify-center">
                     <span className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-slate-600">
-                      <Sparkles className="w-3.5 h-3.5 text-[#ff9900] shrink-0" />
+                      <Sparkles className="w-3.5 h-3.5 text-aws-orange shrink-0" />
                       <span>{judge.specialty}</span>
                     </span>
                   </div>
@@ -597,12 +598,12 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                       aria-label={`Ir a la vista ${idx + 1} de ${pageCount} del panel de jurados`}
                       aria-current={isActive ? 'true' : undefined}
                       onClick={() => scrollToPage(idx)}
-                      className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer touch-manipulation rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer touch-manipulation rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sbg-blue"
                     >
                       <span
                         className={`block h-2 rounded-full transition-all duration-300 ${
                           isActive
-                            ? 'w-7 bg-[#08265E]'
+                            ? 'w-7 bg-sbg-blueDarker'
                             : 'w-2 bg-slate-300 hover:bg-slate-400'
                         }`}
                       />
@@ -651,7 +652,7 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                   className={`hackathon-reveal group relative bg-white rounded-2xl border p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 ${
                     prize.highlight
                       ? 'border-amber-200 shadow-md hover:shadow-xl md:-translate-y-2 md:hover:-translate-y-3'
-                      : 'border-slate-200 shadow-2xs hover:shadow-md hover:border-[#0F47AD]/40'
+                      : 'border-slate-200 shadow-2xs hover:shadow-md hover:border-sbg-blue/40'
                   }`}
                 >
                   <div className="space-y-4">
@@ -676,14 +677,14 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                       </div>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#08265E] transition-colors">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug group-hover:text-sbg-blueDarker transition-colors">
                       {prize.headline}
                     </h3>
 
                     <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 pt-1">
                       {prize.perks.map((perk) => (
                         <li key={perk} className="flex items-start gap-2">
-                          <Award className="w-4 h-4 text-[#ff9900] shrink-0 mt-0.5" />
+                          <Award className="w-4 h-4 text-aws-orange shrink-0 mt-0.5" />
                           <span>{perk}</span>
                         </li>
                       ))}
@@ -720,16 +721,16 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                   key={sponsor.name}
                   style={{ '--stagger-delay': `${60 + idx * 65}ms` }}
                   data-visible={isVisible ? 'true' : 'false'}
-                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-[#0F47AD]/45 p-5 shadow-2xs hover:shadow-md transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col items-center text-center space-y-3"
+                  className="hackathon-reveal group bg-white rounded-2xl border border-slate-200 hover:border-sbg-blue/45 p-5 shadow-2xs hover:shadow-md transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col items-center text-center space-y-3"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-[#08265E] border border-blue-200 group-hover:border-[#08265E] text-[#08265E] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-sbg-blueDarker border border-blue-200 group-hover:border-sbg-blueDarker text-sbg-blueDarker group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F47AD]">
+                    <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-sbg-blue">
                       {sponsor.tag}
                     </span>
-                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#08265E] transition-colors">
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-sbg-blueDarker transition-colors">
                       {sponsor.name}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -772,16 +773,16 @@ export default function HackathonDiscoverSections({ quickAccessSection = null })
                   open={idx === 0}
                   style={{ '--stagger-delay': `${60 + idx * 55}ms` }}
                   data-visible={isVisible ? 'true' : 'false'}
-                  className="hackathon-reveal hackathon-faq-item group bg-white rounded-2xl border border-slate-200 open:border-[#0F47AD]/40 open:shadow-sm shadow-2xs overflow-hidden transition-all duration-200"
+                  className="hackathon-reveal hackathon-faq-item group bg-white rounded-2xl border border-slate-200 open:border-sbg-blue/40 open:shadow-sm shadow-2xs overflow-hidden transition-all duration-200"
                 >
-                  <summary className="hackathon-faq-summary px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F47AD]">
-                    <span className="flex items-center gap-2.5 text-sm sm:text-base font-bold text-slate-900 group-open:text-[#08265E] transition-colors">
-                      <HelpCircle className="w-4 h-4 text-[#0F47AD] shrink-0" />
+                  <summary className="hackathon-faq-summary px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sbg-blue">
+                    <span className="flex items-center gap-2.5 text-sm sm:text-base font-bold text-slate-900 group-open:text-sbg-blueDarker transition-colors">
+                      <HelpCircle className="w-4 h-4 text-sbg-blue shrink-0" />
                       <span>{item.q}</span>
                     </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 group-open:rotate-180 group-open:text-[#08265E]"
+                      className="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 group-open:rotate-180 group-open:text-sbg-blueDarker"
                     />
                   </summary>
                   <div className="px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">

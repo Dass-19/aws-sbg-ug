@@ -6,7 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import { useModal } from '@/hooks/useModal';
 import { hackathonApi } from '@/services/hackathonApi';
 import { getFirebaseAuthErrorMessage } from '@/services/firebase';
-import { AWS_ICONS } from '@/data/awsIconsData';
+import { AWS_ICONS } from '@/data/awsIconsData';
+import { COLORS } from '@constants';
 
 const ICONS_BY_ID = Object.fromEntries(AWS_ICONS.map((i) => [i.id, i]));
 const lambdaIcon = ICONS_BY_ID.lambda;
@@ -70,7 +71,7 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
     >
       <div
         className="relative w-full max-w-sm my-auto max-h-[92vh] overflow-y-auto overscroll-contain bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-7 text-center space-y-4 cursor-default"
-        style={{ borderTopWidth: '4px', borderTopColor: '#0F47AD', borderTopStyle: 'solid' }}
+        style={{ borderTopWidth: '4px', borderTopColor: COLORS.ugBlue, borderTopStyle: 'solid' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Background cyber mesh patterns matching the portal */}
@@ -79,28 +80,28 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
 
         {/* Floating decorative AWS service icons in the background */}
         {lambdaIcon && (
-          <div className="absolute top-8 left-3 opacity-20 pointer-events-none text-[#ff9900] animate-float-left">
+          <div className="absolute top-8 left-3 opacity-20 pointer-events-none text-aws-orange animate-float-left">
             <svg className="w-8 h-8" viewBox={lambdaIcon.viewBox} fill="currentColor" aria-hidden="true">
               <path d={lambdaIcon.path} />
             </svg>
           </div>
         )}
         {dynamoIcon && (
-          <div className="absolute top-14 right-3 opacity-18 pointer-events-none text-[#42b4ff] animate-float-right">
+          <div className="absolute top-14 right-3 opacity-18 pointer-events-none text-sbg-sky animate-float-right">
             <svg className="w-8 h-8" viewBox={dynamoIcon.viewBox} fill="currentColor" aria-hidden="true">
               <path d={dynamoIcon.path} />
             </svg>
           </div>
         )}
         {s3Icon && (
-          <div className="absolute bottom-16 left-3 opacity-18 pointer-events-none text-[#0F47AD] animate-float-bottom">
+          <div className="absolute bottom-16 left-3 opacity-18 pointer-events-none text-sbg-blue animate-float-bottom">
             <svg className="w-8 h-8" viewBox={s3Icon.viewBox} fill="currentColor" aria-hidden="true">
               <path d={s3Icon.path} />
             </svg>
           </div>
         )}
         {cognitoIcon && (
-          <div className="absolute bottom-20 right-3 opacity-16 pointer-events-none text-[#ad5cff] animate-float-right-wide">
+          <div className="absolute bottom-20 right-3 opacity-16 pointer-events-none text-sbg-violet animate-float-right-wide">
             <svg className="w-7 h-7" viewBox={cognitoIcon.viewBox} fill="currentColor" aria-hidden="true">
               <path d={cognitoIcon.path} />
             </svg>
@@ -111,7 +112,7 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
         <div className="relative z-10 flex items-center justify-center border-b border-slate-100 pb-3">
           <p className="font-mono text-[11px] sm:text-xs tracking-tight text-slate-500 text-center">
             <span className="text-slate-400 mr-1.5">bash</span>
-            <span className="font-bold text-[#0F47AD]">$ </span>
+            <span className="font-bold text-sbg-blue">$ </span>
             <span>sbg-pass --verify</span>
           </p>
 
@@ -143,11 +144,11 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
           </div>
           <div className="pt-1.5 space-y-1 text-slate-700 leading-relaxed">
             <p>
-              <span className="text-[#0F47AD] font-bold">hacker</span>
+              <span className="text-sbg-blue font-bold">hacker</span>
               <span className="text-slate-400">:</span>
             </p>
             <p className="pl-3.5 flex items-baseline gap-1.5">
-              <span className="text-[#ff9900] font-semibold">name</span>
+              <span className="text-aws-orange font-semibold">name</span>
               <span className="text-slate-400">:</span>
               <span className="text-slate-900 font-bold truncate">
                 {userProfile.full_name || user?.displayName || 'Participante'}
@@ -164,7 +165,7 @@ export function UserQrModal({ isOpen, onClose, teamName: propTeamName }) {
               <p className="pl-3.5 flex items-baseline gap-1.5">
                 <span className="text-emerald-600 font-semibold">team</span>
                 <span className="text-slate-400">:</span>
-                <span className="text-[#0F47AD] font-bold">
+                <span className="text-sbg-blue font-bold">
                   {displayTeam}
                 </span>
               </p>

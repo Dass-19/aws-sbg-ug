@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import RedemptionStepCard from './RedemptionStepCard';
 import LightboxModal from './LightboxModal';
 
-// One solid accent per timeline (full class strings so Tailwind keeps them).
+// Un color Builder por línea de pasos (clases completas para que Tailwind las conserve).
+// fill = relleno (cuadro del ícono, marcadores); text = tono oscuro, legible sobre blanco.
 const ACCENTS = {
-  blue: { line: 'bg-sbg-blue/40', block: 'bg-sbg-blue', text: 'text-sbg-blue', tint: 'bg-sbg-blue/10', border: 'border-sbg-blue/30' },
-  purple: { line: 'bg-sbg-purple/40', block: 'bg-sbg-purple', text: 'text-sbg-purple', tint: 'bg-sbg-purple/10', border: 'border-sbg-purple/30' },
-  orange: { line: 'bg-sbg-orange/40', block: 'bg-sbg-orange', text: 'text-sbg-orange', tint: 'bg-sbg-orange/10', border: 'border-sbg-orange/30' },
+  blue: { fill: 'bg-builder-blue', text: 'text-builder-blueDark', edge: 'border-l-builder-blue' },
+  purple: { fill: 'bg-builder-purple', text: 'text-builder-purpleDark', edge: 'border-l-builder-purple' },
+  orange: { fill: 'bg-builder-orange', text: 'text-builder-orangeDark', edge: 'border-l-builder-orange' },
 };
 
 export default function StepTimeline({ steps, accent = 'blue' }) {
@@ -15,23 +16,20 @@ export default function StepTimeline({ steps, accent = 'blue' }) {
 
   return (
     <>
-      {/* Stepper with connecting line */}
-      <div className="relative">
-        {/* Vertical trace line with glowing gradient */}
-        <div className="hidden md:block absolute left-8 top-8 bottom-8 w-0.5 rounded-full bg-gradient-to-b from-[#0F47AD] via-purple-400 to-[#0F47AD] opacity-40 shadow-xs" />
-
-        <div className="space-y-14 md:space-y-20">
-          {steps.map((stepData, index) => (
+      {/* Cada paso separado con aire para dejar ver los servicios AWS del fondo.
+          grid-cols-1 (minmax(0,1fr)) impide que la galería horizontal ensanche la columna. */}
+      <ol className="grid grid-cols-1 gap-6 px-4 sm:px-6">
+        {steps.map((stepData, index) => (
+          <li key={stepData.step} className="bg-white/90 backdrop-blur-[1px] border border-black/15">
             <RedemptionStepCard
-              key={stepData.step}
               stepData={stepData}
               index={index}
               accent={colors}
               onOpenLightbox={setLightboxImage}
             />
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
 
       <LightboxModal image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </>

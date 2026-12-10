@@ -4,7 +4,10 @@ import { INITIAL_VERIFICATION_STEPS, POST_VERIFICATION_STEPS } from '@data/steps
 import { REDEMPTION_STEPS } from '@data/redemptionData';
 import { StepTimeline, RedemptionHelpCard } from '@/components/sections/RedemptionGuide';
 import { ShieldCheck, Gift, Trophy, ArrowDown } from 'lucide-react';
+import { DarkPage, PageHero, LightZone } from '@/components/builder';
+import { SECTION_IDENTITY } from '@/data/ecosystemData';
 
+// Una fase = un color Builder (mismo color que su StepTimeline). Clases completas para que Tailwind las conserve.
 const PHASES = [
   {
     id: 'fase-1',
@@ -13,9 +16,7 @@ const PHASES = [
     shortLabel: 'Verificación',
     desc: '3 pasos · Validación institucional',
     icon: ShieldCheck,
-    border: 'border-sbg-blue/40',
-    bg: 'bg-blue-50',
-    text: 'text-sbg-blue',
+    fill: 'bg-builder-blue',
   },
   {
     id: 'fase-2',
@@ -24,9 +25,7 @@ const PHASES = [
     shortLabel: 'Canje',
     desc: '7 pasos · Cupón del 100% ($449 USD)',
     icon: Gift,
-    border: 'border-sbg-purple/40',
-    bg: 'bg-purple-50',
-    text: 'text-sbg-purple',
+    fill: 'bg-builder-purple',
   },
   {
     id: 'fase-3',
@@ -35,9 +34,7 @@ const PHASES = [
     shortLabel: 'Recompensas',
     desc: 'Acumula $30 créditos + Voucher',
     icon: Trophy,
-    border: 'border-sbg-orange/40',
-    bg: 'bg-amber-50',
-    text: 'text-sbg-orange',
+    fill: 'bg-builder-orange',
   },
 ];
 
@@ -53,106 +50,95 @@ export default function GuidePage() {
   };
 
   return (
-    <div className="animate-in fade-in duration-200 pt-6 sm:pt-8 pb-12 sm:pb-16 space-y-12">
-      {/* Master Overview Header */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          as="h1"
-          code={{ lang: 'bash', line: "$ ./activar-beneficios.sh --fases 1,2,3" }}
-          title="Guía Paso a Paso de Verificación y Canje"
-          subtitle="Te guiamos desde la validación de tu estatus estudiantil con SheerID en AWS Builder Center hasta la activación de tu suscripción anual gratuita y el canje de tus primeros créditos de nube."
-          className="mb-8"
-        />
+    <DarkPage className="animate-in fade-in duration-200">
+      <PageHero
+        code={{ lang: 'bash', line: "$ ./activar-beneficios.sh --fases 1,2,3" }}
+        title="Guía Paso a Paso de Verificación y Canje"
+        subtitle="Te guiamos desde la validación de tu estatus estudiantil con SheerID en AWS Builder Center hasta la activación de tu suscripción anual gratuita y el canje de tus primeros créditos de nube."
+        identity={SECTION_IDENTITY.guide}
+      />
 
-        {/* Phase Quick Selector Stepper */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          {PHASES.map((p) => {
-            const Icon = p.icon;
-            const isSelected = activePhase === p.id;
+      <LightZone className="pb-14">
+        {/* Selector de fases: celdas separadas por líneas de 1px; la activa va en negro */}
+        <div className="pt-10 sm:pt-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-black/15 border-y border-black/15">
+            {PHASES.map((p) => {
+              const Icon = p.icon;
+              const isSelected = activePhase === p.id;
 
-            return (
-              <button
-                key={p.id}
-                onClick={() => scrollToPhase(p.id)}
-                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group shadow-sm ${
-                  isSelected
-                    ? `${p.border} ${p.bg} shadow-md scale-[1.02]`
-                    : 'bg-white border-slate-200 hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 grid place-items-center bg-sbg-blue text-white font-mono text-xs font-bold rounded-lg">
-                      <span className="sr-only">Fase </span>{p.number}
-                    </span>
-                    <div className={`w-8 h-8 rounded-xl ${p.bg} border ${p.border} flex items-center justify-center`}>
-                      <Icon className={`w-4 h-4 ${p.text}`} />
+              return (
+                <button
+                  key={p.id}
+                  onClick={() => scrollToPhase(p.id)}
+                  className={`px-6 py-4 text-left transition-colors duration-200 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-builder-blue ${
+                    isSelected ? 'bg-black text-white' : 'bg-white text-black hover:bg-builder-paper'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center">
+                      <span className={`w-8 h-8 grid place-items-center font-mono text-xs border ${isSelected ? 'border-white/40' : 'border-black'}`}>
+                        <span className="sr-only">Fase </span>{p.number}
+                      </span>
+                      <span className={`w-8 h-8 grid place-items-center text-black ${p.fill}`}>
+                        <Icon className="w-4 h-4" />
+                      </span>
                     </div>
+                    <ArrowDown className={`w-3.5 h-3.5 ${isSelected ? 'text-white/70' : 'text-black/50'} group-hover:translate-y-0.5 transition-transform motion-reduce:transition-none`} />
                   </div>
-                  <ArrowDown className={`w-3.5 h-3.5 ${p.text} opacity-60 group-hover:translate-y-0.5 transition-transform`} />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900 mb-1">
-                  {p.shortLabel}
-                </h3>
-                <p className="text-[12px] text-slate-500">
-                  {p.desc}
-                </p>
-              </button>
-            );
-          })}
+                  <h3 className="font-mono font-normal text-sm mb-1">
+                    {p.shortLabel}
+                  </h3>
+                  <p className={`text-[12px] ${isSelected ? 'text-white/65' : 'text-black/55'}`}>
+                    {p.desc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </section>
 
-      {/* Fase 1: Verificación de Estudiante */}
-      <section id="fase-1" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden border-y border-slate-200">
-        <div className="absolute top-1/3 -right-20 w-[500px] h-[350px] bg-sbg-blue/5 blur-[130px] rounded-full pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <SectionHeader
-            badge="Fase 1: Verificación SheerID"
+        {/* Fase 1: Verificación de Estudiante */}
+        <section id="fase-1" className="scroll-mt-20 pt-14">
+          <PhaseHeader
             code={{ lang: 'yaml', line: "fase: 1  # verificación" }}
             title="Paso a paso: Valida tu condición de estudiante"
             subtitle="Es un proceso 100% gratuito. Sigue estos 3 pasos para validar tu condición académica en AWS Builder Center y habilitar tu suscripción anual."
           />
           <StepTimeline steps={INITIAL_VERIFICATION_STEPS} accent="blue" />
-        </div>
-      </section>
+        </section>
 
-      {/* Fase 2: Canje de Código en Skill Builder */}
-      <section id="fase-2" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-        <div className="absolute -top-12 -right-20 w-[550px] h-[400px] bg-sbg-purple/5 blur-[140px] rounded-full pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <SectionHeader
-            badge="Fase 2: Canje del Código"
+        {/* Fase 2: Canje de Código en Skill Builder */}
+        <section id="fase-2" className="scroll-mt-20 pt-14">
+          <PhaseHeader
             code={{ lang: 'yaml', line: "fase: 2  # canje" }}
             title="Aplica tu suscripción anual de $449 USD a $0"
             subtitle="Una vez aprobada tu verificación, copia el código que recibes en Builder Center y canjéalo en Skill Builder siguiendo estos 7 pasos."
           />
           <StepTimeline steps={REDEMPTION_STEPS} accent="purple" />
-        </div>
-      </section>
+        </section>
 
-      {/* Fase 3: Comunidad, Badges y Premios */}
-      <section id="fase-3" className="scroll-mt-20 py-8 bg-transparent relative overflow-hidden border-t border-slate-200">
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-sbg-orange/5 blur-[130px] rounded-full pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <SectionHeader
-            badge="Fase 3: Comunidad, Badges y Premios"
+        {/* Fase 3: Comunidad, Badges y Premios */}
+        <section id="fase-3" className="scroll-mt-20 pt-14">
+          <PhaseHeader
             code={{ lang: 'yaml', line: "fase: 3  # badges" }}
             title="Continúa tu ruta: Suma Badges y Reclama Premios"
             subtitle="Con tu suscripción activa, sigue acumulando logros en AWS Builder Center junto a la comunidad UG para ganar hasta $30 USD en créditos y tu voucher de certificación."
           />
           <StepTimeline steps={POST_VERIFICATION_STEPS} accent="orange" />
 
-          {/* Quick Info & Direct Support Card */}
-          <div className="mt-14 max-w-4xl mx-auto">
-            <RedemptionHelpCard />
-          </div>
-        </div>
-      </section>
+          {/* Ayuda y soporte directo */}
+          <RedemptionHelpCard />
+        </section>
+      </LightZone>
+    </DarkPage>
+  );
+}
+
+/** Encabezado secundario (claro) de cada fase, alineado con el texto del PageHero. */
+function PhaseHeader(props) {
+  return (
+    <div className="px-6 sm:px-10">
+      <SectionHeader {...props} align="left" />
     </div>
   );
 }

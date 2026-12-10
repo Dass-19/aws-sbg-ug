@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { INITIAL_TASKS } from '@data/checklistData';
 import { useLocalStorage } from '@hooks/useLocalStorage';
 import { fireConfetti } from '@/utils/confetti';
-import ChecklistHeader from './ChecklistHeader';
 import ChecklistProgress from './ChecklistProgress';
 import ChecklistItem from './ChecklistItem';
 import ChecklistModal from './ChecklistModal';
+import { BUILDER } from '@constants';
+
+// Confeti con la paleta Builder.
+const { GREEN, BLUE, PURPLE, PINK, ORANGE } = BUILDER;
 
 export default function InteractiveChecklist() {
   const [tasks, setTasks] = useLocalStorage('aws_ug_verification_checklist', INITIAL_TASKS);
@@ -48,7 +51,7 @@ export default function InteractiveChecklist() {
       particleCount: 45,
       spread: 65,
       origin: { y: 0.75 },
-      colors: ['#42b4ff', '#008be3', '#ff9900', '#f59e0b', '#22c55e'],
+      colors: [GREEN, BLUE, ORANGE, PINK],
     });
 
     if (index + 1 < tasks.length) {
@@ -60,7 +63,7 @@ export default function InteractiveChecklist() {
           particleCount: 30,
           spread: 50,
           origin: { y: 0.7 },
-          colors: ['#42b4ff', '#34d399', '#fbbf24'],
+          colors: [GREEN, BLUE],
         });
       }, 250);
 
@@ -76,7 +79,7 @@ export default function InteractiveChecklist() {
           particleCount: 160,
           spread: 110,
           origin: { y: 0.6 },
-          colors: ['#42b4ff', '#008be3', '#ff9900', '#22c55e', '#ad5cff'],
+          colors: [GREEN, BLUE, PURPLE, PINK, ORANGE],
         });
       }, 350);
     }
@@ -93,10 +96,9 @@ export default function InteractiveChecklist() {
   const firstIncompleteIndex = tasks.findIndex((t) => !t.done);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 sm:pb-16">
-      <ChecklistHeader />
-
-      <div className="mt-8 space-y-6">
+    // Cuerpo de la zona clara: el título vive en el PageHero de ChecklistPage.
+    <div className="pt-10 sm:pt-14 pb-14">
+      <div className="space-y-8">
         <ChecklistProgress
           completedCount={completedCount}
           totalCount={tasks.length}
@@ -104,7 +106,8 @@ export default function InteractiveChecklist() {
           onReset={resetChecklist}
         />
 
-        <div className="space-y-3">
+        {/* Pasos como celdas separadas por líneas de 1px (zona clara, ADR-011) */}
+        <div className="grid grid-cols-1 gap-px bg-black/15 border-y border-black/15">
           {tasks.map((task, index) => {
             const isUnlocked = index === 0 || tasks[index - 1].done;
             const isCurrentActive = index === firstIncompleteIndex;

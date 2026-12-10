@@ -360,7 +360,7 @@ export default function HackathonSubmissionPage() {
   if (authLoading) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-        <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <div className="w-10 h-10 border-4 border-sbg-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
         <p className="text-sm text-slate-500 font-mono">Verificando acceso...</p>
       </div>
     );
@@ -387,8 +387,8 @@ export default function HackathonSubmissionPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <div className="relative bg-white rounded-3xl border border-amber-200 p-8 shadow-sm space-y-4 overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ff9900] mx-auto">
+          <div className="absolute inset-x-0 top-0 h-1 bg-aws-orange" />
+          <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-aws-orange mx-auto">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold text-slate-900">Inicia sesión para entregar tu proyecto</h1>
@@ -397,7 +397,7 @@ export default function HackathonSubmissionPage() {
           </p>
           <Link
             to={ROUTES.HACKATHON.REGISTER}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-semibold transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-semibold transition-all"
           >
             <span>Ir a Inscripción &amp; Equipos</span>
             <ArrowRight className="w-4 h-4" />
@@ -409,7 +409,7 @@ export default function HackathonSubmissionPage() {
 
   return (
     <div className="relative bg-transparent text-slate-800 overflow-hidden pb-16">
-      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#42b4ff]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-sbg-sky/15 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       {/* Header Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
@@ -433,7 +433,7 @@ export default function HackathonSubmissionPage() {
             {team && (
               <div className="shrink-0 w-full sm:w-auto min-w-[260px] bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0F47AD] border border-blue-100 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-sbg-blue border border-blue-100 flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -485,14 +485,14 @@ export default function HackathonSubmissionPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         {loading && (
           <div className="text-center py-16">
-            <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <div className="w-10 h-10 border-4 border-sbg-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
             <p className="text-sm text-slate-500 font-mono">Cargando estado de la entrega...</p>
           </div>
         )}
 
         {!loading && !team && (
           <div className="max-w-2xl mx-auto p-8 rounded-3xl bg-white border border-amber-200 text-center space-y-4 shadow-sm relative overflow-hidden">
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#ff9900]" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-aws-orange" />
             <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
               <Users className="w-6 h-6" />
             </div>
@@ -502,7 +502,7 @@ export default function HackathonSubmissionPage() {
             </p>
             <Link
               to={ROUTES.HACKATHON.REGISTER}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-semibold transition-all active:scale-[0.98] shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-semibold transition-all active:scale-[0.98] shadow-sm"
             >
               Crear o Unirme a un Equipo
               <ArrowRight className="w-4 h-4" />
@@ -604,7 +604,7 @@ export default function HackathonSubmissionPage() {
               <>
             {challengeNotConfigured && (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-2">
-                <Lock className="w-5 h-5 text-[#ff9900] shrink-0" />
+                <Lock className="w-5 h-5 text-aws-orange shrink-0" />
                 <span className="font-medium">
                   Reto aún no configurado. Las entregas se habilitarán cuando la organización publique el evento oficial.
                 </span>
@@ -629,7 +629,7 @@ export default function HackathonSubmissionPage() {
 
             {isPastDeadline && (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-2">
-                <Lock className="w-5 h-5 text-[#ff9900] shrink-0" />
+                <Lock className="w-5 h-5 text-aws-orange shrink-0" />
                 <span className="font-medium">
                   El plazo de entregas cerró el {formatEventDateTime(challenge?.deadline_at)}. El formulario está en solo lectura.
                 </span>
@@ -657,7 +657,7 @@ export default function HackathonSubmissionPage() {
                 </span>
                 <span
                   className={`text-xs sm:text-sm font-mono font-black shrink-0 ${
-                    requirementsMet === 6 ? 'text-emerald-600' : 'text-[#0F47AD]'
+                    requirementsMet === 6 ? 'text-emerald-600' : 'text-sbg-blue'
                   }`}
                 >
                   {requirementsMet}
@@ -672,7 +672,7 @@ export default function HackathonSubmissionPage() {
                 >
                   <div
                     className={`h-full transition-all duration-500 rounded-full ${
-                      requirementsMet === 6 ? 'bg-emerald-500' : 'bg-[#0F47AD]'
+                      requirementsMet === 6 ? 'bg-emerald-500' : 'bg-sbg-blue'
                     }`}
                     style={{ width: `${progressPercentage}%` }}
                   />
@@ -705,7 +705,7 @@ export default function HackathonSubmissionPage() {
                     className={`w-full px-4 py-3 rounded-xl border bg-white text-sm transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       submitAttempted && !isProjectNameValid
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
-                        : 'border-slate-300 focus:ring-[#0F47AD]'
+                        : 'border-slate-300 focus:ring-sbg-blue'
                     }`}
                     required
                   />
@@ -740,7 +740,7 @@ export default function HackathonSubmissionPage() {
                     className={`w-full flex-1 min-h-[140px] px-4 py-3 rounded-xl border bg-white text-sm leading-relaxed transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
                       submitAttempted && !isSummaryValid
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
-                        : 'border-slate-300 focus:ring-[#0F47AD]'
+                        : 'border-slate-300 focus:ring-sbg-blue'
                     }`}
                     required
                   />
@@ -767,7 +767,7 @@ export default function HackathonSubmissionPage() {
                         href={repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-mono text-[#0F47AD] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono text-sbg-blue hover:underline"
                       >
                         <ExternalLink className="w-3 h-3" />
                         Probar enlace
@@ -785,7 +785,7 @@ export default function HackathonSubmissionPage() {
                         ? 'border-red-300 focus:ring-red-400 bg-red-50/20'
                         : repoUrl && !isRepoValid
                         ? 'border-amber-300 focus:ring-amber-400'
-                        : 'border-slate-300 focus:ring-[#0F47AD]'
+                        : 'border-slate-300 focus:ring-sbg-blue'
                     }`}
                     required
                   />
@@ -806,7 +806,7 @@ export default function HackathonSubmissionPage() {
                 <div className="flex-1 flex flex-col">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <Video className="w-4 h-4 text-[#ff9900]" />
+                      <Video className="w-4 h-4 text-aws-orange" />
                       4. Video Pitch o Demo (YouTube / Loom) — Opcional
                       {demoUrl.trim() && isDemoValid && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                     </label>
@@ -815,7 +815,7 @@ export default function HackathonSubmissionPage() {
                         href={demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-mono text-[#0F47AD] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono text-sbg-blue hover:underline"
                       >
                         <ExternalLink className="w-3 h-3" />
                         Ver demo
@@ -829,7 +829,7 @@ export default function HackathonSubmissionPage() {
                     onChange={(e) => setDemoUrl(e.target.value)}
                     placeholder="https://youtu.be/... o https://www.loom.com/share/..."
                     className={`w-full px-4 py-3 rounded-xl border bg-white text-sm font-mono transition-all focus:outline-none focus:ring-2 shadow-2xs disabled:bg-slate-50 disabled:text-slate-600 ${
-                      demoWarning ? 'border-amber-300 focus:ring-amber-400' : 'border-slate-300 focus:ring-[#0F47AD]'
+                      demoWarning ? 'border-amber-300 focus:ring-amber-400' : 'border-slate-300 focus:ring-sbg-blue'
                     }`}
                   />
                   {demoWarning && (
@@ -847,7 +847,7 @@ export default function HackathonSubmissionPage() {
                 <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <Cloud className="w-4 h-4 text-[#ff9900] shrink-0" />
+                      <Cloud className="w-4 h-4 text-aws-orange shrink-0" />
                       <span>5. Servicios AWS *</span>
                       {isAwsValid && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                     </label>
@@ -877,7 +877,7 @@ export default function HackathonSubmissionPage() {
                           onClick={() => toggleItem(setSelectedAwsServices, srv)}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed ${
                             isSelected
-                              ? 'bg-[#08265E] text-white shadow-xs font-semibold ring-2 ring-[#08265E]/15'
+                              ? 'bg-sbg-blueDarker text-white shadow-xs font-semibold ring-2 ring-sbg-blueDarker/15'
                               : 'bg-slate-50/70 hover:bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >
@@ -892,7 +892,7 @@ export default function HackathonSubmissionPage() {
                       .map((customSrv) => (
                         <span
                           key={customSrv}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#08265E] text-white shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sbg-blueDarker text-white shadow-xs"
                         >
                           <Check className="w-3 h-3" />
                           {customSrv}
@@ -925,7 +925,7 @@ export default function HackathonSubmissionPage() {
                         disabled={submitting}
                         onChange={(e) => setCustomAwsService(e.target.value)}
                         placeholder="Otro servicio AWS (ej: Amazon Kinesis...)"
-                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sbg-blue shadow-2xs"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             e.preventDefault();
@@ -949,14 +949,14 @@ export default function HackathonSubmissionPage() {
                 <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <Cpu className="w-4 h-4 text-[#0F47AD] shrink-0" />
+                      <Cpu className="w-4 h-4 text-sbg-blue shrink-0" />
                       <span>6. Tecnologías *</span>
                       {isTechValid && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                     </label>
                     <span
                       className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 ${
                         selectedTechnologies.length > 0
-                          ? 'bg-blue-50 text-[#0F47AD] border border-blue-200'
+                          ? 'bg-blue-50 text-sbg-blue border border-blue-200'
                           : 'bg-slate-100 text-slate-500'
                       }`}
                     >
@@ -979,7 +979,7 @@ export default function HackathonSubmissionPage() {
                           onClick={() => toggleItem(setSelectedTechnologies, tech)}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed ${
                             isSelected
-                              ? 'bg-[#0F47AD] text-white shadow-xs font-semibold ring-2 ring-[#0F47AD]/15'
+                              ? 'bg-sbg-blue text-white shadow-xs font-semibold ring-2 ring-sbg-blue/15'
                               : 'bg-slate-50/70 hover:bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >
@@ -994,7 +994,7 @@ export default function HackathonSubmissionPage() {
                       .map((customTech) => (
                         <span
                           key={customTech}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0F47AD] text-white shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sbg-blue text-white shadow-xs"
                         >
                           <Check className="w-3 h-3" />
                           {customTech}
@@ -1027,7 +1027,7 @@ export default function HackathonSubmissionPage() {
                         disabled={submitting}
                         onChange={(e) => setCustomTechnology(e.target.value)}
                         placeholder="Otra tecnología (ej: XGBoost, Tailwind...)"
-                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#0F47AD] shadow-2xs"
+                        className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sbg-blue shadow-2xs"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             e.preventDefault();
@@ -1100,7 +1100,7 @@ export default function HackathonSubmissionPage() {
                           ? handleSave('submitted')
                           : handleOpenConfirmSubmit()
                       }
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer"
                     >
                       <Send className="w-4 h-4" />
                       {submissionStatus === 'submitted'
@@ -1137,7 +1137,7 @@ export default function HackathonSubmissionPage() {
         >
           <div className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-xl border border-slate-200 overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-1 bg-[#16a34a]" />
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0F47AD] border border-blue-200 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-sbg-blue border border-blue-200 flex items-center justify-center mx-auto">
               <Send className="w-6 h-6" />
             </div>
 
@@ -1160,7 +1160,7 @@ export default function HackathonSubmissionPage() {
                 type="button"
                 disabled={submitting}
                 onClick={() => handleSave('submitted')}
-                className="flex-1 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-sm font-bold shadow-sm active:scale-[0.98] cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-sm font-bold shadow-sm active:scale-[0.98] cursor-pointer"
               >
                 {submitting ? 'Enviando...' : 'Sí, Enviar'}
               </button>

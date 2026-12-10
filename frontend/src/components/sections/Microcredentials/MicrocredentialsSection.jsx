@@ -18,8 +18,10 @@ import {
   X,
 } from 'lucide-react';
 import { SectionHeader } from '@/components/ui';
+import { BUILDER, DarkPage, PageHero, LightZone } from '@/components/builder';
 import { useInView } from '@/hooks/useInView';
 import { ROUTES } from '@constants';
+import { SECTION_IDENTITY } from '@/data/ecosystemData';
 import {
   DIFFICULTY_FILTERS,
   MICROCREDENTIALS_RANKING,
@@ -30,43 +32,36 @@ import {
 
 const PAGE_SIZE = 5;
 
+// Identidad Rewards (ADR-011): verde Builder + figura arc.
+const { color: PAGE_COLOR } = SECTION_IDENTITY.microcredentials;
+
 const COMPACT_STATS = [
-  {
-    id: 'free',
-    icon: Sparkles,
-    iconClass: 'text-emerald-600 bg-emerald-50',
-    value: '100% Gratuitas',
-    sub: 'Sin suscripción paga',
-  },
-  {
-    id: 'console',
-    icon: Terminal,
-    iconClass: 'text-[#0F47AD] bg-blue-50',
-    value: 'Consola AWS Real',
-    sub: 'Cero opción múltiple',
-  },
-  {
-    id: 'objectives',
-    icon: CheckCircle2,
-    iconClass: 'text-purple-600 bg-purple-50',
-    value: '6–7 Objetivos',
-    sub: 'Validate en tiempo real',
-  },
-  {
-    id: 'cooldown',
-    icon: Timer,
-    iconClass: 'text-amber-600 bg-amber-50',
-    value: '25 días cooldown',
-    sub: 'Si no apruebas el intento',
-  },
+  { id: 'free', icon: Sparkles, color: BUILDER.GREEN, value: '100% Gratuitas', sub: 'Sin suscripción paga' },
+  { id: 'console', icon: Terminal, color: BUILDER.BLUE, value: 'Consola AWS Real', sub: 'Cero opción múltiple' },
+  { id: 'objectives', icon: CheckCircle2, color: BUILDER.PURPLE, value: '6–7 Objetivos', sub: 'Validate en tiempo real' },
+  { id: 'cooldown', icon: Timer, color: BUILDER.ORANGE, value: '25 días cooldown', sub: 'Si no apruebas el intento' },
 ];
 
-const DIFFICULTY_STYLES = {
-  'easy-medium': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  medium: 'bg-blue-50 text-[#0F47AD] border-blue-200',
-  'medium-high': 'bg-amber-50 text-amber-800 border-amber-200',
-  high: 'bg-rose-50 text-rose-700 border-rose-200',
+// Escala de dificultad con la paleta Builder: el color va en el marcador, el texto queda negro.
+const DIFFICULTY_COLORS = {
+  'easy-medium': BUILDER.GREEN,
+  medium: BUILDER.BLUE,
+  'medium-high': BUILDER.ORANGE,
+  high: BUILDER.PINK,
 };
+
+const reveal = (visible) =>
+  `transition-all duration-700 ease-out motion-reduce:transition-none ${
+    visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 motion-reduce:translate-y-0'
+  }`;
+
+const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1';
+const btnSecondary = `inline-flex items-center gap-1.5 px-3 py-1.5 border border-black bg-white font-mono text-xs hover:bg-black hover:text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-black transition-colors cursor-pointer ${focusRing}`;
+
+/** Número de regla en cuadro negro. */
+function RuleNum({ children }) {
+  return <span className="font-mono text-xs bg-black text-white px-2 py-1 shrink-0 mt-0.5">{children}</span>;
+}
 
 export default function MicrocredentialsSection() {
   const [activeDifficulty, setActiveDifficulty] = useState('all');
@@ -116,42 +111,32 @@ export default function MicrocredentialsSection() {
   };
 
   return (
-    <div className="relative bg-transparent overflow-x-clip pt-6 sm:pt-8 pb-12 sm:pb-16">
-      <div className="space-y-12">
-      {/* 1. Header compacto + Barra única de KPIs */}
-      <section className="relative bg-transparent max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          as="h1"
-          code={{
-            lang: 'ts',
-            line: 'const badge = await skillBuilder.demonstrate("AWS Microcredential");',
-          }}
-          title="AWS Microcredentials"
-          subtitle="Laboratorios prácticos en consola real de AWS bajo tiempo límite y con insignia verificable en Credly. Revisa la ruta, servicios obligatorios y reglas antes de lanzar tu intento."
-          className="mb-5"
-        />
+    <DarkPage>
+      <PageHero
+        code={{
+          lang: 'ts',
+          line: 'const badge = await skillBuilder.demonstrate("AWS Microcredential");',
+        }}
+        title="AWS Microcredentials"
+        subtitle="Laboratorios prácticos en consola real de AWS bajo tiempo límite y con insignia verificable en Credly. Revisa la ruta, servicios obligatorios y reglas antes de lanzar tu intento."
+        identity={SECTION_IDENTITY.microcredentials}
+      />
 
-        {/* Strip KPI compacto (una sola barra limpia, sin badges redundantes) */}
-        <dl className="grid grid-cols-2 lg:grid-cols-4 bg-white/95 rounded-2xl border border-slate-200 divide-y lg:divide-y-0 divide-x divide-slate-200/80 shadow-2xs overflow-hidden">
+      {/* Zona clara de lectura */}
+      <LightZone className="text-black pt-12">
+      {/* 1. Barra de KPIs */}
+      <section>
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-black/15 border-y border-black/15">
           {COMPACT_STATS.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div
-                key={stat.id}
-                className="flex items-center gap-3 px-4 py-3"
-              >
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${stat.iconClass}`}
-                >
-                  <Icon aria-hidden="true" className="w-4 h-4" />
-                </div>
+              <div key={stat.id} className="relative bg-white flex items-center gap-3 px-4 sm:px-6 py-4">
+                <span className="w-9 h-9 grid place-items-center shrink-0" style={{ backgroundColor: stat.color }}>
+                  <Icon aria-hidden="true" className="w-4 h-4 text-black" />
+                </span>
                 <div className="min-w-0">
-                  <dt className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight truncate">
-                    {stat.value}
-                  </dt>
-                  <dd className="text-[11px] text-slate-500 leading-snug truncate mt-0.5">
-                    {stat.sub}
-                  </dd>
+                  <dt className="font-mono text-xs sm:text-sm leading-tight">{stat.value}</dt>
+                  <dd className="text-[11px] text-black/55 leading-snug mt-0.5">{stat.sub}</dd>
                 </div>
               </div>
             );
@@ -159,57 +144,45 @@ export default function MicrocredentialsSection() {
         </dl>
       </section>
 
-      {/* 2. Ruta por Dificultad — Panel unificado con paginación de 5 */}
-      <section
-        ref={rankingSectionRef}
-        id="ruta-microcredenciales"
-        className="relative bg-transparent scroll-mt-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+      {/* 2. Ruta por dificultad: panel con filtros, filas y paginación de 5 */}
+      <section ref={rankingSectionRef} id="ruta-microcredenciales" className="scroll-mt-16 pt-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-6 sm:px-10 mb-5">
           <div>
-            <p className="font-mono text-[11px] sm:text-xs tracking-tight mb-1">
-              <span className="text-slate-500 mr-2">sql</span>
-              <span className="text-emerald-600">
+            <p className="font-mono text-[11px] sm:text-xs tracking-tight mb-2">
+              <span className="text-black/45 mr-2">sql</span>
+              <span className="text-builder-greenDark">
                 SELECT * FROM microcredentials ORDER BY dificultad ASC LIMIT 5;
               </span>
             </p>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-mono font-normal text-2xl sm:text-3xl tracking-tight">
               Ruta recomendada: de menor a mayor dificultad
             </h2>
           </div>
-          <p
-            aria-live="polite"
-            className="text-xs font-mono text-slate-500 shrink-0"
-          >
+          <p aria-live="polite" className="text-xs font-mono text-black/55 shrink-0">
             {filteredItems.length === 0
               ? '0 resultados'
               : `${rangeStart}–${rangeEnd} de ${filteredItems.length} · Pág. ${safePage}/${totalPages}`}
           </p>
         </div>
 
-        {/* Un solo contenedor estructurado (toolbar + filas divididas + paginador) */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          {/* Toolbar */}
-          <div className="px-4 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div
-              className="flex flex-wrap items-center gap-1.5 min-w-0"
-              role="group"
-              aria-label="Filtrar por dificultad"
-            >
+        <div className="bg-white border-y border-black/15">
+          {/* Barra de filtros */}
+          <div className="px-4 sm:px-6 py-3.5 border-b border-black/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0" role="group" aria-label="Filtrar por dificultad">
               {DIFFICULTY_FILTERS.map((filter) => {
                 const isActive = activeDifficulty === filter.id;
+                const color = DIFFICULTY_COLORS[filter.id];
                 return (
                   <button
                     key={filter.id}
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveDifficulty(filter.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD] ${
-                      isActive
-                        ? 'bg-[#08265E] text-white border-[#08265E]'
-                        : 'bg-white text-slate-600 border-slate-200 hover:text-[#08265E] hover:border-slate-300'
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 font-mono text-xs border transition-colors cursor-pointer ${focusRing} ${
+                      isActive ? 'bg-black text-white border-black' : 'bg-white border-black/20 hover:border-black'
                     }`}
                   >
+                    {color && <span className="w-2 h-2 shrink-0" style={{ backgroundColor: color }} aria-hidden="true" />}
                     {filter.label}
                   </button>
                 );
@@ -220,24 +193,21 @@ export default function MicrocredentialsSection() {
               <label htmlFor={searchInputId} className="sr-only">
                 Buscar microcredencial o servicio AWS
               </label>
-              <Search
-                aria-hidden="true"
-                className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              />
+              <Search aria-hidden="true" className="w-3.5 h-3.5 text-black/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id={searchInputId}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filtrar por servicio (Bedrock, IAM, Glue...)"
-                className="w-full pl-9 pr-8 py-1.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F47AD]/25 focus:border-[#0F47AD]"
+                className="w-full pl-9 pr-8 py-1.5 bg-white border border-black/20 font-mono text-xs sm:text-sm placeholder:text-black/40 focus:outline-none focus:border-black"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-black/45 hover:text-black p-1 cursor-pointer"
                 >
                   <X aria-hidden="true" className="w-3.5 h-3.5" />
                 </button>
@@ -245,59 +215,55 @@ export default function MicrocredentialsSection() {
             </div>
           </div>
 
-          {/* Filas divididas (sin tarjetas repetitivas) */}
+          {/* Filas divididas por línea de 1px */}
           {paginatedItems.length === 0 ? (
             <div className="px-6 py-10 text-center">
-              <p className="text-sm font-semibold text-slate-700">
-                No hay microcredenciales que coincidan con ese filtro.
-              </p>
+              <p className="font-mono text-sm">No hay microcredenciales que coincidan con ese filtro.</p>
               <button
                 type="button"
                 onClick={() => {
                   setActiveDifficulty('all');
                   setSearchQuery('');
                 }}
-                className="mt-3 text-xs font-bold text-[#0F47AD] hover:underline cursor-pointer"
+                className={`mt-4 ${btnSecondary}`}
               >
                 Restablecer filtros
               </button>
             </div>
           ) : (
-            <ol role="list" className="divide-y divide-slate-200/80">
+            <ol role="list" className="divide-y divide-black/10">
               {paginatedItems.map((item) => (
-                <li
-                  key={item.rank}
-                  className="group px-4 sm:px-6 py-4 sm:py-5 hover:bg-slate-50/70 transition-colors"
-                >
+                <li key={item.rank} className="group px-4 sm:px-6 py-4 sm:py-5 hover:bg-builder-paper/60 transition-colors">
                   <article className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5">
-                    <div className="w-10 h-10 rounded-xl bg-[#08265E] group-hover:bg-[#0F47AD] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                    <div className="relative w-10 h-10 bg-black text-white font-mono text-xs flex items-center justify-center shrink-0">
                       <span className="sr-only">Puesto </span>#{item.num}
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 bottom-0 h-1 w-full"
+                        style={{ backgroundColor: DIFFICULTY_COLORS[item.difficultyTier] }}
+                      />
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-2">
                       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                        <h3 className="font-mono font-normal text-sm sm:text-base leading-snug">
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 hover:text-[#0F47AD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD] rounded"
+                            className={`inline-flex items-center gap-1.5 hover:underline underline-offset-4 ${focusRing}`}
                           >
                             <span>{item.title}</span>
-                            <ExternalLink
-                              aria-hidden="true"
-                              className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0F47AD] shrink-0 transition-colors"
-                            />
+                            <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 text-black/45 shrink-0" />
                           </a>
                         </h3>
                         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                          <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${DIFFICULTY_STYLES[item.difficultyTier]}`}
-                          >
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-black/15 font-mono text-[11px] whitespace-nowrap">
+                            <span className="w-2 h-2" style={{ backgroundColor: DIFFICULTY_COLORS[item.difficultyTier] }} aria-hidden="true" />
                             {item.difficulty}
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">
-                            <Clock aria-hidden="true" className="w-3 h-3 text-[#0F47AD]" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-black/15 font-mono text-[11px] whitespace-nowrap">
+                            <Clock aria-hidden="true" className="w-3 h-3" />
                             {item.duration}
                           </span>
                           <a
@@ -305,7 +271,7 @@ export default function MicrocredentialsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Abrir ${item.title} en AWS Skill Builder`}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F47AD]/10 text-[#0F47AD] hover:bg-[#0F47AD] hover:text-white border border-[#0F47AD]/25 transition-colors whitespace-nowrap"
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 border border-black font-mono text-[11px] hover:bg-black hover:text-white transition-colors whitespace-nowrap ${focusRing}`}
                           >
                             <span>Skill Builder</span>
                             <ExternalLink aria-hidden="true" className="w-3 h-3" />
@@ -313,20 +279,15 @@ export default function MicrocredentialsSection() {
                         </div>
                       </header>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {item.objectives}
-                      </p>
+                      <p className="text-xs sm:text-sm text-black/65 leading-relaxed">{item.objectives}</p>
 
                       <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-slate-400 mr-0.5">
-                          <Wrench aria-hidden="true" className="w-3 h-3 text-[#0F47AD]" />
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-black/45 mr-0.5">
+                          <Wrench aria-hidden="true" className="w-3 h-3" />
                           Stack:
                         </span>
                         {item.services.map((service) => (
-                          <span
-                            key={service}
-                            className="px-2 py-0.5 rounded-md bg-slate-100/90 text-[11px] font-mono text-slate-700"
-                          >
+                          <span key={service} className="px-2 py-0.5 bg-builder-paper text-[11px] font-mono text-black/75">
                             {service}
                           </span>
                         ))}
@@ -338,18 +299,13 @@ export default function MicrocredentialsSection() {
             </ol>
           )}
 
-          {/* Paginador integrado en el pie del panel */}
+          {/* Paginador */}
           {totalPages > 1 && (
             <nav
               aria-label="Paginación de microcredenciales"
-              className="px-4 sm:px-6 py-3 bg-slate-50/70 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3"
+              className="px-4 sm:px-6 py-3 border-t border-black/15 flex flex-wrap items-center justify-between gap-3"
             >
-              <button
-                type="button"
-                onClick={() => handlePageChange(safePage - 1)}
-                disabled={safePage === 1}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:text-[#08265E] hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
-              >
+              <button type="button" onClick={() => handlePageChange(safePage - 1)} disabled={safePage === 1} className={btnSecondary}>
                 <ChevronLeft aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>Anterior</span>
               </button>
@@ -364,10 +320,8 @@ export default function MicrocredentialsSection() {
                         onClick={() => handlePageChange(pageNum)}
                         aria-label={`Ir a la página ${pageNum}`}
                         aria-current={isCurrent ? 'page' : undefined}
-                        className={`min-w-8 h-8 px-2.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD] ${
-                          isCurrent
-                            ? 'bg-[#08265E] text-white'
-                            : 'bg-white text-slate-600 border border-slate-200 hover:text-[#08265E] hover:border-slate-300'
+                        className={`min-w-8 h-8 px-2.5 font-mono text-xs border transition-colors cursor-pointer ${focusRing} ${
+                          isCurrent ? 'bg-black text-white border-black' : 'bg-white border-black/20 hover:border-black'
                         }`}
                       >
                         {pageNum}
@@ -377,12 +331,7 @@ export default function MicrocredentialsSection() {
                 })}
               </ul>
 
-              <button
-                type="button"
-                onClick={() => handlePageChange(safePage + 1)}
-                disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:text-[#08265E] hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F47AD]"
-              >
+              <button type="button" onClick={() => handlePageChange(safePage + 1)} disabled={safePage === totalPages} className={btnSecondary}>
                 <span>Siguiente</span>
                 <ChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
               </button>
@@ -391,14 +340,11 @@ export default function MicrocredentialsSection() {
         </div>
       </section>
 
-      {/* 3. Reglas del Juego — Layout editorial de 2 columnas equilibradas */}
-      <section
-        ref={rulesRef}
-        className="relative bg-transparent max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Columna izquierda: encabezado + callout Preview Experience + regla 05 alineada con 04 */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+      {/* 3. Reglas del juego: dos columnas en celdas blancas */}
+      <section ref={rulesRef} className="pt-12">
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-px bg-black/15 border-y border-black/15 ${reveal(rulesInView)}`}>
+          {/* Columna izquierda: encabezado + aviso Preview Experience + regla 05 */}
+          <div className="lg:col-span-5 bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <SectionHeader
                 as="h2"
@@ -412,19 +358,19 @@ export default function MicrocredentialsSection() {
                 className="mb-0"
               />
 
-              <div className="rounded-xl bg-blue-50/70 border border-blue-200/80 p-4 space-y-2">
-                <p className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#08265E]">
-                  <ShieldAlert aria-hidden="true" className="w-3.5 h-3.5 text-[#0F47AD]" />
+              <div className="border border-black/15 border-l-4 p-4 space-y-2" style={{ borderLeftColor: PAGE_COLOR }}>
+                <p className="inline-flex items-center gap-1.5 text-xs font-mono">
+                  <ShieldAlert aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>PRACTICA SIN GASTAR INTENTO</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-black/70 leading-relaxed">
                   Usa primero el <strong>Microcredential Preview Experience</strong> en Skill Builder para conocer la interfaz y el validador sin activar el cooldown de 25 días.
                 </p>
                 <a
                   href={SKILL_BUILDER_MICROCREDENTIALS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F47AD] hover:text-[#08265E] hover:underline pt-0.5"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-builder-greenDark underline underline-offset-4 hover:text-black pt-0.5"
                 >
                   <span>Ver catálogo oficial en AWS Skill Builder</span>
                   <ExternalLink aria-hidden="true" className="w-3 h-3" />
@@ -433,25 +379,12 @@ export default function MicrocredentialsSection() {
             </div>
 
             {MICROCREDENTIALS_RULES[4] && (
-              <div
-                className={`flex items-start gap-4 transition-all duration-700 ease-out ${
-                  rulesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-                }`}
-              >
-                <span className="font-mono text-xs font-bold text-[#0F47AD] bg-blue-50 border border-blue-200/70 rounded-lg px-2 py-1 shrink-0 mt-0.5">
-                  {MICROCREDENTIALS_RULES[4].num}
-                </span>
+              <div className="flex items-start gap-4">
+                <RuleNum>{MICROCREDENTIALS_RULES[4].num}</RuleNum>
                 <div className="min-w-0 space-y-1">
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    {MICROCREDENTIALS_RULES[4].title}
-                  </h3>
+                  <h3 className="font-mono font-normal text-sm sm:text-base">{MICROCREDENTIALS_RULES[4].title}</h3>
                   {MICROCREDENTIALS_RULES[4].bullets.map((bullet, bIdx) => (
-                    <p
-                      key={bIdx}
-                      className="text-xs sm:text-sm text-slate-600 leading-relaxed"
-                    >
-                      {bullet}
-                    </p>
+                    <p key={bIdx} className="text-xs sm:text-sm text-black/65 leading-relaxed">{bullet}</p>
                   ))}
                 </div>
               </div>
@@ -459,28 +392,14 @@ export default function MicrocredentialsSection() {
           </div>
 
           {/* Columna derecha: reglas 01 a 04 */}
-          <ol
-            role="list"
-            className={`lg:col-span-7 divide-y divide-slate-200/80 transition-all duration-700 ease-out ${
-              rulesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-          >
+          <ol role="list" className="lg:col-span-7 bg-white p-6 sm:p-8 divide-y divide-black/10">
             {MICROCREDENTIALS_RULES.slice(0, 4).map((rule) => (
               <li key={rule.num} className="py-4 first:pt-0 last:pb-0 flex items-start gap-4">
-                <span className="font-mono text-xs font-bold text-[#0F47AD] bg-blue-50 border border-blue-200/70 rounded-lg px-2 py-1 shrink-0 mt-0.5">
-                  {rule.num}
-                </span>
+                <RuleNum>{rule.num}</RuleNum>
                 <div className="min-w-0 space-y-1">
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    {rule.title}
-                  </h3>
+                  <h3 className="font-mono font-normal text-sm sm:text-base">{rule.title}</h3>
                   {rule.bullets.map((bullet, bIdx) => (
-                    <p
-                      key={bIdx}
-                      className="text-xs sm:text-sm text-slate-600 leading-relaxed"
-                    >
-                      {bullet}
-                    </p>
+                    <p key={bIdx} className="text-xs sm:text-sm text-black/65 leading-relaxed">{bullet}</p>
                   ))}
                 </div>
               </li>
@@ -489,80 +408,63 @@ export default function MicrocredentialsSection() {
         </div>
       </section>
 
-      {/* 4. Consejos Tácticos — Notas editoriales con barra lateral de acento */}
-      <section
-        ref={tipsRef}
-        className="relative bg-transparent max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div>
-          <SectionHeader
-            as="h2"
-            align="left"
-            code={{
-              lang: 'bash',
-              line: '$ claude -p "tácticas clave para aprobar en el primer intento"',
-            }}
-            title="Consejos tácticos para aprobar"
-            subtitle="Dónde se traba la mayoría en el laboratorio y cómo ahorrarte minutos críticos."
-            className="mb-6"
-          />
+      {/* 4. Consejos tácticos: celdas con marcador de color */}
+      <section ref={tipsRef} className="pt-12">
+        <SectionHeader
+          as="h2"
+          align="left"
+          code={{
+            lang: 'bash',
+            line: '$ claude -p "tácticas clave para aprobar en el primer intento"',
+          }}
+          title="Consejos tácticos para aprobar"
+          subtitle="Dónde se traba la mayoría en el laboratorio y cómo ahorrarte minutos críticos."
+          className="mb-6 px-6 sm:px-10"
+        />
 
-          <div
-            className={`grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 transition-all duration-700 ease-out ${
-              tipsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-          >
-            {MICROCREDENTIALS_TIPS.map((tip) => (
-              <article
-                key={tip.id}
-                className="pl-4 border-l-2 space-y-1"
-                style={{ borderLeftColor: tip.accent }}
-              >
-                <p
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wide"
-                  style={{ color: tip.accent }}
-                >
-                  <Lightbulb aria-hidden="true" className="w-3 h-3 shrink-0" />
-                  <span>{tip.tag}</span>
-                </p>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                  {tip.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {tip.description}
-                </p>
-              </article>
-            ))}
-          </div>
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-px bg-black/15 border-y border-black/15 ${reveal(tipsInView)}`}>
+          {MICROCREDENTIALS_TIPS.map((tip) => (
+            <article key={tip.id} className="relative bg-white p-6 space-y-2">
+              <span aria-hidden="true" className="absolute left-0 top-0 h-1 w-full" style={{ backgroundColor: tip.accent }} />
+              <p className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-black/60">
+                <span className="w-5 h-5 grid place-items-center shrink-0" style={{ backgroundColor: tip.accent }}>
+                  <Lightbulb aria-hidden="true" className="w-3 h-3 text-black" />
+                </span>
+                <span>{tip.tag}</span>
+              </p>
+              <h3 className="font-mono font-normal text-sm sm:text-base">{tip.title}</h3>
+              <p className="text-xs sm:text-sm text-black/65 leading-relaxed">{tip.description}</p>
+            </article>
+          ))}
+        </div>
 
-          {/* Barra final compacta de acción */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-slate-600 text-center sm:text-left">
-              ¿Quieres reforzar fundamentos antes de tu intento? Combina esta guía con los cursos curados de la comunidad.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-              <a
-                href={SKILL_BUILDER_MICROCREDENTIALS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-              >
-                <Award aria-hidden="true" className="w-4 h-4" />
-                <span>Catálogo Microcredentials</span>
-                <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
-              </a>
-              <Link
-                to={ROUTES.REWARDS.COURSES}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#0F47AD]/40 text-slate-700 hover:text-[#08265E] text-xs sm:text-sm font-semibold transition-colors"
-              >
-                <BookOpen aria-hidden="true" className="w-4 h-4 text-[#0F47AD]" />
-                <span>Cursos Recomendados</span>
-              </Link>
-            </div>
+        {/* Barra final de acción */}
+        <div className="px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-black/65 text-center sm:text-left">
+            ¿Quieres reforzar fundamentos antes de tu intento? Combina esta guía con los cursos curados de la comunidad.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+            <a
+              href={SKILL_BUILDER_MICROCREDENTIALS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-black hover:bg-neutral-800 text-white font-mono text-xs sm:text-sm transition-colors"
+            >
+              <Award aria-hidden="true" className="w-4 h-4" />
+              <span>Catálogo Microcredentials</span>
+              <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
+            </a>
+            <Link
+              to={ROUTES.REWARDS.COURSES}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-black hover:bg-black hover:text-white font-mono text-xs sm:text-sm transition-colors"
+            >
+              <BookOpen aria-hidden="true" className="w-4 h-4" />
+              <span>Cursos Recomendados</span>
+            </Link>
           </div>
         </div>
       </section>
-      </div>
-    </div>
+      </LightZone>
+    </DarkPage>
   );
 }

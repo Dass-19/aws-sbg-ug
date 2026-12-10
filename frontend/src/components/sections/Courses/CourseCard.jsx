@@ -1,62 +1,50 @@
 import React from 'react';
 import { ArrowUpRight, Clock, Globe, Quote, Signal } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
+import { BUILDER } from '@constants';
 
-// Each course paints the card with its own accent via the --accent CSS variable.
-const tint = (pct) => `color-mix(in srgb, var(--accent) ${pct}%, transparent)`;
-
+/**
+ * Celda blanca de curso (zona clara, ADR-011). El color del curso etiqueta su tipo
+ * (fundamentos = azul, laboratorios = naranja) y solo pinta rellenos y marcadores.
+ */
 export default function CourseCard({ course, index = 0 }) {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   const delayMs = (index % 4) * 100;
   const Icon = course.icon;
+  const accent = course.accent || BUILDER.BLUE;
 
   return (
     <article
       ref={ref}
-      style={{ 
-        '--accent': course.accent || '#0F47AD',
-        transitionDelay: `${delayMs}ms` 
-      }}
-      className={`relative bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-700 ease-out shadow-md hover:shadow-xl hover:shadow-[#0F47AD]/5 hover:-translate-y-1.5 group ${
-        isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.98]'
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`group bg-white flex flex-col transition-all duration-700 ease-out motion-reduce:transition-none ${
+        isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
-      {/* Accent strip + soft glow from the top */}
-      <div className="h-1 w-full" style={{ background: 'var(--accent)' }} />
-      <div
-        className="absolute inset-x-0 top-0 h-32 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at top left, ${tint(14)}, transparent 70%)` }}
-      />
-      {/* Accent border on hover */}
-      <div
-        className="absolute inset-0 rounded-2xl border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{ borderColor: tint(45) }}
-      />
+      {/* Cabecera: etiqueta del curso + cuadro de color con el ícono en la esquina */}
+      <div className="flex items-start justify-between border-b border-black/10">
+        <span className="px-5 sm:px-6 pt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-black/60">
+          <span className="w-2.5 h-2.5 shrink-0" style={{ backgroundColor: accent }} aria-hidden="true" />
+          {course.badgeText}
+        </span>
+        <div
+          className="w-14 aspect-square grid place-items-center text-black shrink-0 transition-all duration-300 group-hover:w-20 motion-reduce:transition-none"
+          style={{ backgroundColor: accent }}
+          aria-hidden="true"
+        >
+          <Icon className="w-6 h-6" />
+        </div>
+      </div>
 
-      <div className="relative p-5 sm:p-6 flex flex-col flex-1">
-        {/* Header: icon + title, badge below */}
-        <div className="flex items-start gap-4 mb-4">
-          <div
-            className="w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:rotate-3 transition-transform shadow-xs"
-            style={{ color: 'var(--accent)', background: tint(12), borderColor: tint(30) }}
-          >
-            <Icon className="w-6 h-6" />
-          </div>
-          <div className="min-w-0">
-            <span
-              className="inline-block text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border mb-1.5"
-              style={{ color: 'var(--accent)', background: tint(10), borderColor: tint(30) }}
-            >
-              {course.badgeText}
-            </span>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-              {course.title}
-            </h3>
-            <p className="text-xs text-slate-500 mt-0.5">{course.subtitle}</p>
-          </div>
+      <div className="p-5 sm:p-6 flex flex-col flex-1">
+        <div className="mb-4">
+          <h3 className="font-mono font-normal text-lg sm:text-xl text-black leading-snug">
+            {course.title}
+          </h3>
+          <p className="text-xs text-black/55 mt-1">{course.subtitle}</p>
         </div>
 
-        {/* Meta chips */}
+        {/* Metadatos */}
         <div className="flex flex-wrap gap-1.5 mb-4">
           {[
             [Signal, course.level],
@@ -65,54 +53,54 @@ export default function CourseCard({ course, index = 0 }) {
           ].map(([MetaIcon, text]) => (
             <span
               key={text}
-              className="inline-flex items-center gap-1.5 text-[11px] text-slate-700 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-black/75 px-2.5 py-1 border border-black/15"
             >
-              <MetaIcon className="w-3 h-3" style={{ color: 'var(--accent)' }} />
+              <MetaIcon className="w-3 h-3" />
               {text}
             </span>
           ))}
         </div>
 
-        {/* Description */}
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        {/* Descripción */}
+        <p className="text-xs sm:text-sm text-black/65 leading-relaxed mb-4">
           {course.description}
         </p>
 
-        {/* Community recommendation */}
+        {/* Recomendación de la comunidad */}
         <figure
-          className="relative pl-4 pr-3 py-3 mb-4 rounded-r-xl bg-slate-50 border-l-2"
-          style={{ borderColor: 'var(--accent)' }}
+          className="relative pl-4 pr-3 py-3 mb-4 bg-builder-paper border-l-4"
+          style={{ borderColor: accent }}
         >
-          <Quote className="absolute top-2.5 right-3 w-4 h-4 opacity-30" style={{ color: 'var(--accent)' }} />
-          <figcaption className="text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
+          <Quote className="absolute top-2.5 right-3 w-4 h-4 text-black/25" />
+          <figcaption className="font-mono text-[11px] uppercase tracking-wider text-black mb-1">
             Por qué te lo recomendamos
           </figcaption>
-          <blockquote className="text-xs text-slate-600 leading-relaxed italic pr-5">
+          <blockquote className="text-xs text-black/70 leading-relaxed italic pr-5">
             {course.myRecommendation}
           </blockquote>
         </figure>
 
-        {/* Tags (pushed down so buttons align across cards) */}
+        {/* Tags (empujadas abajo para alinear los botones entre tarjetas) */}
         <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
           {course.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded text-slate-600 bg-slate-50 border border-slate-200"
+              className="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 text-black/65 border border-black/15"
             >
               #{tag}
             </span>
           ))}
         </div>
 
-        {/* Action */}
+        {/* Acción */}
         <a
           href={course.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all active:scale-[0.98] text-slate-800 border-slate-200 bg-slate-50 hover:bg-[#0F47AD] hover:text-white hover:border-[#0F47AD] shadow-xs"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 font-mono text-xs sm:text-sm bg-black text-white hover:bg-neutral-800 transition-colors"
         >
           <span>Abrir en Skill Builder</span>
-          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform motion-reduce:transition-none" />
         </a>
       </div>
     </article>

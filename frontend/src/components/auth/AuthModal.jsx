@@ -16,7 +16,8 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useModal } from '@/hooks/useModal';
 import { AWS_ICONS } from '@/data/awsIconsData';
-import { preloadAuthPopup, getFirebaseAuthErrorMessage } from '@/services/firebase';
+import { preloadAuthPopup, getFirebaseAuthErrorMessage } from '@/services/firebase';
+import { COLORS } from '@constants';
 
 const LAMBDA_ICON = AWS_ICONS.find((i) => i.id === 'lambda');
 const S3_ICON = AWS_ICONS.find((i) => i.id === 's3');
@@ -231,7 +232,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
       {/* Esferas de luz ambiental difusa (Mesh Glow multicromático estilo Dribbble + AWS) */}
       <div className="fixed top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-[#9333ea]/25 blur-[160px] rounded-full pointer-events-none -z-10" />
       <div className="fixed top-1/3 right-1/4 translate-x-1/3 -translate-y-1/4 w-[480px] h-[480px] bg-[#f97316]/20 blur-[150px] rounded-full pointer-events-none -z-10" />
-      <div className="fixed bottom-1/4 right-1/3 w-[550px] h-[500px] bg-[#42b4ff]/25 blur-[160px] rounded-full pointer-events-none -z-10" />
+      <div className="fixed bottom-1/4 right-1/3 w-[550px] h-[500px] bg-sbg-sky/25 blur-[160px] rounded-full pointer-events-none -z-10" />
       <div className="fixed bottom-1/3 left-1/3 w-[450px] h-[450px] bg-[#ec4899]/15 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       {/* Malla técnica de fondo */}
@@ -268,27 +269,27 @@ export const AuthModal = ({ isOpen, onClose }) => {
           <div className="absolute left-0 -right-px top-0 h-[4px] z-20 overflow-hidden pointer-events-none">
             <div
               className="w-full h-full"
-              style={{ background: 'linear-gradient(to right, #ff9900 0%, #0F47AD 35%, #42b4ff 70%, #9333ea 100%)' }}
+              style={{ background: `linear-gradient(to right, ${COLORS.awsOrange} 0%, ${COLORS.ugBlue} 35%, ${COLORS.sky} 70%, #9333ea 100%)` }}
             />
             <div
               className="absolute inset-y-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white to-transparent blur-[0.5px]"
               style={{ animation: 'borderBeamRun 3s ease-in-out infinite' }}
             />
             <div
-              className="absolute inset-y-0 w-1/4 h-full bg-gradient-to-r from-transparent via-[#42b4ff] to-transparent blur-[3px]"
+              className="absolute inset-y-0 w-1/4 h-full bg-gradient-to-r from-transparent via-sbg-sky to-transparent blur-[3px]"
               style={{ animation: 'borderBeamRun 3s ease-in-out infinite' }}
             />
           </div>
           {/* Cuadrícula técnica idéntica a todas las páginas del portal */}
           <div className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none" />
           <div className="absolute inset-0 bg-pixel-dots opacity-30 pointer-events-none" />
-          <div className="absolute -top-16 -right-16 w-52 h-52 bg-[#42b4ff]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-[#ff9900]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-16 -right-16 w-52 h-52 bg-sbg-sky/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-aws-orange/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Iconos AWS animados flotantes nativos del sistema de diseño (.aos / index.css) */}
           {LAMBDA_ICON && (
             <svg
-              className="absolute top-12 right-8 w-14 h-14 text-[#ff9900]/30 pointer-events-none animate-float-right"
+              className="absolute top-12 right-8 w-14 h-14 text-aws-orange/30 pointer-events-none animate-float-right"
               viewBox={LAMBDA_ICON.viewBox}
             >
               <path fill="currentColor" d={LAMBDA_ICON.path} />
@@ -304,7 +305,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
           )}
           {EC2_ICON && (
             <svg
-              className="absolute top-[44%] right-6 w-12 h-12 text-[#42b4ff]/35 pointer-events-none animate-float-right-wide"
+              className="absolute top-[44%] right-6 w-12 h-12 text-sbg-sky/35 pointer-events-none animate-float-right-wide"
               viewBox={EC2_ICON.viewBox}
             >
               <path fill="currentColor" d={EC2_ICON.path} />
@@ -320,7 +321,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
           )}
           {AMPLIFY_ICON && (
             <svg
-              className="absolute top-32 left-6 w-10 h-10 text-[#0F47AD]/25 pointer-events-none animate-float-bottom"
+              className="absolute top-32 left-6 w-10 h-10 text-sbg-blue/25 pointer-events-none animate-float-bottom"
               viewBox={AMPLIFY_ICON.viewBox}
             >
               <path fill="currentColor" d={AMPLIFY_ICON.path} />
@@ -365,7 +366,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
               <span className="text-blue-600 font-medium truncate" title="aws-certified-practitioners/">
                 aws-certified-practitioners/
               </span>
-              <span className="text-[#0F47AD] font-medium truncate" title="solutions-architects/">
+              <span className="text-sbg-blue font-medium truncate" title="solutions-architects/">
                 solutions-architects/
               </span>
               <span className="text-emerald-600 font-medium truncate" title="hackathon-champions/">
@@ -386,9 +387,9 @@ export const AuthModal = ({ isOpen, onClose }) => {
             {/* Header con la paleta de colores de la comunidad */}
             <div className="flex items-center mb-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-5 h-2 rounded-full bg-[#ff9900] shadow-sm" title="AWS Orange" />
-                <span className="w-5 h-2 rounded-full bg-[#0F47AD] shadow-sm" title="Azul UG" />
-                <span className="w-2.5 h-2 rounded-full bg-[#42b4ff] shadow-sm" title="Cyan Cloud" />
+                <span className="w-5 h-2 rounded-full bg-aws-orange shadow-sm" title="AWS Orange" />
+                <span className="w-5 h-2 rounded-full bg-sbg-blue shadow-sm" title="Azul UG" />
+                <span className="w-2.5 h-2 rounded-full bg-sbg-sky shadow-sm" title="Cyan Cloud" />
                 <span className="w-2.5 h-2 rounded-full bg-[#9333ea] shadow-sm" title="Morado Builders" />
               </div>
             </div>
@@ -448,7 +449,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                 >
                   {googlePending ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#42b4ff]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-sbg-sky" />
                       <span>Esperando a Google… · Cancelar</span>
                     </>
                   ) : (
@@ -484,7 +485,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                 >
                   {githubPending ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#42b4ff]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-sbg-sky" />
                       <span>Esperando a GitHub… · Cancelar</span>
                     </>
                   ) : (
@@ -534,7 +535,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                           ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
                           : fullNameTrimmed.length >= 2
                             ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
-                            : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                            : 'border-white/15 focus:border-sbg-sky focus:ring-sbg-sky/20'
                       }`}
                     />
                   </div>
@@ -569,7 +570,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                         ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
                         : email.length > 0 && isEmailValid
                           ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
-                          : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                          : 'border-white/15 focus:border-sbg-sky focus:ring-sbg-sky/20'
                     }`}
                   />
                 </div>
@@ -595,7 +596,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                           setSuccess('');
                           setMode('forgot');
                         }}
-                        className="text-[11px] text-[#42b4ff] hover:underline font-medium cursor-pointer"
+                        className="text-[11px] text-sbg-sky hover:underline font-medium cursor-pointer"
                       >
                         ¿Olvidaste tu clave?
                       </button>
@@ -620,7 +621,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                           ? 'border-red-500/80 focus:border-red-400 focus:ring-red-500/20'
                           : password.length >= minPasswordLen
                             ? 'border-emerald-500/60 focus:border-emerald-400 focus:ring-emerald-500/20'
-                            : 'border-white/15 focus:border-[#42b4ff] focus:ring-[#42b4ff]/20'
+                            : 'border-white/15 focus:border-sbg-sky focus:ring-sbg-sky/20'
                       }`}
                     />
                     <button
@@ -654,7 +655,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
               <button
                 type="submit"
                 disabled={emailPending || !isFormValid}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0F47AD] hover:bg-[#0c398a] text-white font-extrabold text-sm transition-all shadow-md shadow-[#0F47AD]/30 hover:shadow-lg hover:shadow-[#0F47AD]/40 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-sbg-blue hover:bg-sbg-blueHover text-white font-extrabold text-sm transition-all shadow-md shadow-sbg-blue/30 hover:shadow-lg hover:shadow-sbg-blue/40 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 {emailPending ? (
                   <>
@@ -683,7 +684,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       setSuccess('');
                       setMode('register');
                     }}
-                    className="text-[#42b4ff] font-bold hover:underline cursor-pointer ml-1"
+                    className="text-sbg-sky font-bold hover:underline cursor-pointer ml-1"
                   >
                     Sign up
                   </button>
@@ -699,7 +700,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                       setSuccess('');
                       setMode('login');
                     }}
-                    className="text-[#42b4ff] font-bold hover:underline cursor-pointer ml-1"
+                    className="text-sbg-sky font-bold hover:underline cursor-pointer ml-1"
                   >
                     Sign in
                   </button>
@@ -713,7 +714,7 @@ export const AuthModal = ({ isOpen, onClose }) => {
                     setSuccess('');
                     setMode('login');
                   }}
-                  className="text-[#42b4ff] font-bold hover:underline cursor-pointer"
+                  className="text-sbg-sky font-bold hover:underline cursor-pointer"
                 >
                   Volver al inicio de sesión
                 </button>
@@ -725,28 +726,28 @@ export const AuthModal = ({ isOpen, onClose }) => {
           {import.meta.env.DEV && (
           <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
             <span className="flex items-center gap-1 text-[10.5px]">
-              <Terminal className="w-3 h-3 text-[#42b4ff]" />
+              <Terminal className="w-3 h-3 text-sbg-sky" />
               <span>Sandbox:</span>
             </span>
             <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() => handleDevRole('participant')}
-                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-[#42b4ff] hover:text-[#42b4ff] text-slate-300 rounded-md transition-all cursor-pointer"
+                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-sbg-sky hover:text-sbg-sky text-slate-300 rounded-md transition-all cursor-pointer"
               >
                 Hacker
               </button>
               <button
                 type="button"
                 onClick={() => handleDevRole('judge')}
-                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-[#42b4ff] hover:text-[#42b4ff] text-slate-300 rounded-md transition-all cursor-pointer"
+                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-sbg-sky hover:text-sbg-sky text-slate-300 rounded-md transition-all cursor-pointer"
               >
                 Jurado
               </button>
               <button
                 type="button"
                 onClick={() => handleDevRole('organizer')}
-                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-[#42b4ff] hover:text-[#42b4ff] text-slate-300 rounded-md transition-all cursor-pointer"
+                className="py-0.5 px-2 text-[10.5px] font-mono bg-white/5 border border-white/10 hover:border-sbg-sky hover:text-sbg-sky text-slate-300 rounded-md transition-all cursor-pointer"
               >
                 Staff
               </button>

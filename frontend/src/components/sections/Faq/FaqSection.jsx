@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { SectionHeader } from '@/components/ui';
 import { FAQS } from '@/data/faqData';
 import FaqItem from './FaqItem';
 
+// Cuerpo de la zona clara: el título vive en el PageHero de FaqPage.
 export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(null);
 
@@ -11,47 +11,32 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="pt-6 sm:pt-8 pb-12 sm:pb-16 bg-transparent relative overflow-hidden">
-      {/* Ambient glows */}
-      <div className="absolute top-1/4 -right-10 w-[500px] h-[350px] bg-blue-600/5 blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 -left-10 w-[450px] h-[350px] bg-cyan-500/5 blur-[130px] rounded-full pointer-events-none -z-10" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <SectionHeader
-          as="h1"
-          badge="Preguntas Frecuentes"
-          code={{ lang: 'python', line: "if tienes_dudas: preguntar()" }}
-          title="FAQ"
-          subtitle="Reunimos las respuestas a las dudas más comunes que nos hacen los compañeros al iniciar su verificación."
-        />
-
-        {/* Accordion list */}
-        <div className="space-y-3">
-          {FAQS.map((faq, idx) => (
-            <FaqItem
-              key={idx}
-              faq={faq}
-              index={idx}
-              isOpen={openIdx === idx}
-              onToggle={toggleFaq}
-            />
-          ))}
-        </div>
-
-        <p className="mt-6 text-center text-xs text-slate-500">
-          Basado en la{' '}
-          <a
-            href="https://builder.aws.com/faq#student-rewards"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0F47AD] hover:underline underline-offset-2 font-medium"
-          >
-            FAQ oficial de AWS Builder Center
-          </a>
-          .
-        </p>
+    <section id="faq" className="pt-10 sm:pt-14 pb-14">
+      {/* Acordeón separado para dejar ver los servicios AWS del fondo */}
+      <div className="grid grid-cols-1 gap-4 px-4 sm:px-6 [&>*]:border [&>*]:border-black/15 [&>*]:bg-white/90">
+        {FAQS.map((faq, idx) => (
+          <FaqItem
+            key={idx}
+            faq={faq}
+            index={idx}
+            isOpen={openIdx === idx}
+            onToggle={toggleFaq}
+          />
+        ))}
       </div>
+
+      <p className="mt-6 px-6 sm:px-10 font-mono text-xs text-black/55">
+        Basado en la{' '}
+        <a
+          href="https://builder.aws.com/faq#student-rewards"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-black underline underline-offset-4 hover:no-underline"
+        >
+          FAQ oficial de AWS Builder Center
+        </a>
+        .
+      </p>
     </section>
   );
 }

@@ -17,7 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { ROUTES } from '@constants';
+import { ROUTES, COLORS } from '@constants';
 import { hackathonApi } from '@/services/hackathonApi';
 import FloatingAwsIcons from '@/components/ui/FloatingAwsIcons';
 import { usePageSeo } from '@hooks/usePageSeo';
@@ -130,14 +130,14 @@ export default function HackathonStagePage() {
       spread: 80,
       angle: 70,
       origin: { y: 0.65, x: 0.22 },
-      colors: ['#94a3b8', '#cbd5e1', '#0F47AD', '#ffffff'],
+      colors: ['#94a3b8', '#cbd5e1', COLORS.ugBlue, '#ffffff'],
     });
   };
 
   const triggerGoldFireworks = () => {
     stopFireworks();
     const end = Date.now() + 4 * 1000;
-    const colors = ['#FFD700', '#FFA500', '#FF4500', '#42b4ff', '#ffffff'];
+    const colors = ['#FFD700', '#FFA500', '#FF4500', COLORS.sky, '#ffffff'];
 
     const frame = () => {
       confetti({
@@ -220,7 +220,7 @@ export default function HackathonStagePage() {
   const isReady = loadState === 'ready';
 
   return (
-    <div className="isolate h-screen max-h-screen overflow-hidden bg-white text-slate-800 flex flex-col justify-center items-center selection:bg-[#ff9900] selection:text-slate-900 relative font-sans p-4 sm:p-6">
+    <div className="isolate h-screen max-h-screen overflow-hidden bg-white text-slate-800 flex flex-col justify-center items-center selection:bg-aws-orange selection:text-slate-900 relative font-sans p-4 sm:p-6">
       {/* Patrones visuales de fondo */}
       <div className="fixed inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
       <div className="fixed inset-0 bg-pixel-dots opacity-20 pointer-events-none -z-10" />
@@ -263,11 +263,11 @@ export default function HackathonStagePage() {
       {countdown !== null && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="text-center space-y-3 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-2xl max-w-sm w-full mx-4">
-            <Trophy className="w-14 h-14 text-[#ff9900] mx-auto animate-bounce" />
-            <h2 className="text-xs font-mono font-black text-[#08265E] uppercase tracking-wider">
+            <Trophy className="w-14 h-14 text-aws-orange mx-auto animate-bounce" />
+            <h2 className="text-xs font-mono font-black text-sbg-blueDarker uppercase tracking-wider">
               Revelando al Ganador Absoluto...
             </h2>
-            <div className="text-7xl font-black font-mono text-[#0F47AD] drop-shadow-sm">
+            <div className="text-7xl font-black font-mono text-sbg-blue drop-shadow-sm">
               {countdown}
             </div>
           </div>
@@ -306,7 +306,7 @@ export default function HackathonStagePage() {
             }}
             className={`relative w-full max-w-sm sm:max-w-md rounded-3xl bg-white border-2 text-center p-6 sm:p-8 shadow-2xl overflow-hidden animate-fifa-modal-spin animate-fifa-aura ${
               activeModalCard.rank === 1
-                ? 'border-[#ff9900] ring-4 ring-amber-300/60'
+                ? 'border-aws-orange ring-4 ring-amber-300/60'
                 : activeModalCard.rank === 2
                 ? 'border-slate-300 ring-4 ring-slate-200/80'
                 : 'border-orange-400 ring-4 ring-orange-200/80'
@@ -315,7 +315,7 @@ export default function HackathonStagePage() {
             <div
               className={`absolute -inset-4 rounded-3xl border-2 pointer-events-none animate-fifa-shockwave ${
                 activeModalCard.rank === 1
-                  ? 'border-[#ff9900]'
+                  ? 'border-aws-orange'
                   : activeModalCard.rank === 2
                   ? 'border-slate-400'
                   : 'border-orange-500'
@@ -327,7 +327,7 @@ export default function HackathonStagePage() {
             <div
               className={`absolute inset-x-0 top-0 h-2 ${
                 activeModalCard.rank === 1
-                  ? 'bg-gradient-to-r from-amber-400 via-[#ff9900] to-yellow-300'
+                  ? 'bg-gradient-to-r from-amber-400 via-aws-orange to-yellow-300'
                   : activeModalCard.rank === 2
                   ? 'bg-gradient-to-r from-slate-300 via-slate-400 to-slate-200'
                   : 'bg-gradient-to-r from-orange-400 via-orange-600 to-amber-600'
@@ -353,7 +353,7 @@ export default function HackathonStagePage() {
                     : 'bg-orange-100 text-orange-950 border border-orange-300'
                 }`}
               >
-                {activeModalCard.rank === 1 && <Crown className="w-3.5 h-3.5 text-[#ff9900]" />}
+                {activeModalCard.rank === 1 && <Crown className="w-3.5 h-3.5 text-aws-orange" />}
                 {activeModalCard.rank === 2 && <Medal className="w-3.5 h-3.5 text-slate-600" />}
                 {activeModalCard.rank === 3 && <Award className="w-3.5 h-3.5 text-orange-600" />}
                 {activeModalCard.rank === 1 && '1° Lugar • Gran Campeón Oro'}
@@ -365,13 +365,13 @@ export default function HackathonStagePage() {
             <div
               className={`w-18 h-18 sm:w-20 sm:h-20 rounded-2xl mx-auto mb-3.5 flex items-center justify-center border shadow-inner ${
                 activeModalCard.rank === 1
-                  ? 'bg-amber-50 border-amber-300 text-[#ff9900]'
+                  ? 'bg-amber-50 border-amber-300 text-aws-orange'
                   : activeModalCard.rank === 2
                   ? 'bg-slate-50 border-slate-300 text-slate-600'
                   : 'bg-orange-50 border-orange-300 text-orange-600'
               }`}
             >
-              {activeModalCard.rank === 1 && <Trophy className="w-9 h-9 sm:w-10 sm:h-10 animate-pulse text-[#ff9900]" />}
+              {activeModalCard.rank === 1 && <Trophy className="w-9 h-9 sm:w-10 sm:h-10 animate-pulse text-aws-orange" />}
               {activeModalCard.rank === 2 && <Medal className="w-9 h-9 sm:w-10 sm:h-10 text-slate-600" />}
               {activeModalCard.rank === 3 && <Award className="w-9 h-9 sm:w-10 sm:h-10 text-orange-600" />}
             </div>
@@ -401,7 +401,7 @@ export default function HackathonStagePage() {
                 <span
                   className={`text-2xl sm:text-3xl font-mono font-black ${
                     activeModalCard.rank === 1
-                      ? 'text-[#ff9900]'
+                      ? 'text-aws-orange'
                       : activeModalCard.rank === 2
                       ? 'text-slate-800'
                       : 'text-orange-700'
@@ -418,9 +418,9 @@ export default function HackathonStagePage() {
               onClick={() => setActiveModalCard(null)}
               className={`w-full py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 ${
                 activeModalCard.rank === 1
-                  ? 'bg-[#ff9900] hover:bg-[#eb8c00] text-slate-950'
+                  ? 'bg-aws-orange hover:bg-builder-orangeDark hover:text-white text-slate-950'
                   : activeModalCard.rank === 2
-                  ? 'bg-[#08265E] hover:bg-[#05173b] text-white'
+                  ? 'bg-sbg-blueDarker hover:bg-[#05173b] text-white'
                   : 'bg-[#c2410c] hover:bg-[#9a3412] text-white'
               }`}
             >
@@ -440,7 +440,7 @@ export default function HackathonStagePage() {
         <div className="text-center space-y-1 mb-5 sm:mb-7">
           <p className="font-mono text-[11px] sm:text-xs text-slate-400">
             <span className="text-slate-400 mr-1.5">bash</span>
-            <span className="font-bold text-[#0F47AD]">$ </span>
+            <span className="font-bold text-sbg-blue">$ </span>
             <span>sbg-ceremony --reveal-podium</span>
           </p>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-950">
@@ -454,7 +454,7 @@ export default function HackathonStagePage() {
         {/* Loading State */}
         {loadState === 'loading' && (
           <div className="max-w-md w-full p-8 rounded-2xl bg-white border border-slate-200 shadow-sm text-center space-y-3">
-            <div className="w-10 h-10 border-4 border-[#0F47AD] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-10 h-10 border-4 border-sbg-blue border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-xs sm:text-sm font-mono text-slate-500">
               Cargando podio oficial desde el servidor…
             </p>
@@ -477,7 +477,7 @@ export default function HackathonStagePage() {
             <button
               type="button"
               onClick={loadPodium}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F47AD] hover:bg-[#08265E] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sbg-blue hover:bg-sbg-blueDarker text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition-all"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Reintentar</span>
@@ -576,7 +576,7 @@ export default function HackathonStagePage() {
               {/* 1ST PLACE (ORO - GRAN CAMPEÓN) */}
               <div className="flex flex-col items-center w-full relative">
                 {revealStep >= 3 && firstPlace && (
-                  <div className="absolute -inset-3 rounded-3xl border-3 border-[#ff9900] pointer-events-none animate-fifa-shockwave" />
+                  <div className="absolute -inset-3 rounded-3xl border-3 border-aws-orange pointer-events-none animate-fifa-shockwave" />
                 )}
 
                 <div
@@ -590,29 +590,29 @@ export default function HackathonStagePage() {
                   title={revealStep >= 3 && firstPlace ? 'Click para ampliar en modal' : undefined}
                   className={`w-full rounded-2xl p-4 sm:p-6 text-center transition-all duration-300 border bg-white relative overflow-hidden shadow-sm ${
                     revealStep >= 3 && firstPlace
-                      ? 'border-[#ff9900] ring-2 ring-amber-300/80 shadow-md scale-105 z-10 animate-fifa-reveal animate-fifa-aura cursor-pointer hover:scale-[1.07] hover:shadow-lg'
+                      ? 'border-aws-orange ring-2 ring-amber-300/80 shadow-md scale-105 z-10 animate-fifa-reveal animate-fifa-aura cursor-pointer hover:scale-[1.07] hover:shadow-lg'
                       : 'border-slate-200'
                   }`}
                 >
-                  <div className="absolute inset-x-0 top-0 h-1.5 bg-[#ff9900]" />
+                  <div className="absolute inset-x-0 top-0 h-1.5 bg-aws-orange" />
 
                   {revealStep >= 3 && firstPlace && (
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-200/90 to-transparent pointer-events-none animate-fifa-shine" />
                   )}
 
                   {revealStep >= 3 && firstPlace && (
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#ff9900] text-slate-950 font-black text-[9px] sm:text-[10px] uppercase tracking-wider shadow-2xs flex items-center gap-1">
+                    <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-aws-orange text-slate-950 font-black text-[9px] sm:text-[10px] uppercase tracking-wider shadow-2xs flex items-center gap-1">
                       <Crown className="w-3 h-3" />
                       CAMPEÓN
                     </div>
                   )}
 
                   <div
-                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-amber-50 text-[#ff9900] border border-amber-200 flex items-center justify-center mx-auto mb-2 shadow-2xs ${
+                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-amber-50 text-aws-orange border border-amber-200 flex items-center justify-center mx-auto mb-2 shadow-2xs ${
                       revealStep >= 3 && firstPlace ? 'mt-2.5' : ''
                     }`}
                   >
-                    <Trophy className="w-6 h-6 sm:w-7 sm:h-7 text-[#ff9900]" />
+                    <Trophy className="w-6 h-6 sm:w-7 sm:h-7 text-aws-orange" />
                   </div>
 
                   <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-black uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200 mb-2">
@@ -622,14 +622,14 @@ export default function HackathonStagePage() {
                   {revealStep >= 3 ? (
                     firstPlace ? (
                       <div className="space-y-1.5">
-                        <h3 className="text-sm sm:text-base md:text-lg font-black text-[#08265E] tracking-tight leading-tight">
+                        <h3 className="text-sm sm:text-base md:text-lg font-black text-sbg-blueDarker tracking-tight leading-tight">
                           {firstPlace.project_name}
                         </h3>
                         <p className="text-xs text-slate-600">
                           Equipo: <strong className="text-slate-900 font-bold">{firstPlace.team_name}</strong>
                         </p>
                         <div className="pt-2 border-t border-amber-100">
-                          <span className="text-lg sm:text-2xl font-mono font-black text-[#ff9900]">
+                          <span className="text-lg sm:text-2xl font-mono font-black text-aws-orange">
                             {firstPlace.final_score.toFixed(2)}
                             <span className="text-[10px] text-amber-700/80 font-normal"> / 10</span>
                           </span>
@@ -652,7 +652,7 @@ export default function HackathonStagePage() {
                     </div>
                   )}
                 </div>
-                <div className="w-28 sm:w-36 h-16 sm:h-20 bg-amber-50 border-t-2 border-x border-[#ff9900] rounded-t-xl mt-1 flex items-center justify-center text-sm sm:text-base font-mono font-black text-[#08265E] shadow-2xs">
+                <div className="w-28 sm:w-36 h-16 sm:h-20 bg-amber-50 border-t-2 border-x border-aws-orange rounded-t-xl mt-1 flex items-center justify-center text-sm sm:text-base font-mono font-black text-sbg-blueDarker shadow-2xs">
                   #1
                 </div>
               </div>
@@ -750,7 +750,7 @@ export default function HackathonStagePage() {
                   type="button"
                   onClick={handleRevealNext}
                   disabled={!isReady || countdown !== null}
-                  className="px-6 py-2.5 rounded-xl bg-[#08265E] hover:bg-[#05173b] text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-sbg-blueDarker hover:bg-[#05173b] text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   <Eye className="w-4 h-4" />
                   <span>Revelar 2° Lugar (Plata)</span>
@@ -762,7 +762,7 @@ export default function HackathonStagePage() {
                   type="button"
                   onClick={handleRevealNext}
                   disabled={!isReady || countdown !== null}
-                  className="px-7 py-3 rounded-xl bg-[#ff9900] hover:bg-[#eb8c00] text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 animate-pulse disabled:opacity-50"
+                  className="px-7 py-3 rounded-xl bg-aws-orange hover:bg-builder-orangeDark hover:text-white text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 animate-pulse disabled:opacity-50"
                 >
                   <Crown className="w-4 h-4" />
                   <span>¡Revelar Ganador Absoluto (1° Lugar Oro)!</span>
