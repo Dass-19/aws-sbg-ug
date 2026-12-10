@@ -10,16 +10,10 @@
   "lang": "es-EC",
   "icons": [
     {
-      "src": "/images/aws_ug_chip.png",
-      "sizes": "400x400",
+      "src": "/favicon.png",
+      "sizes": "1200x1200",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
