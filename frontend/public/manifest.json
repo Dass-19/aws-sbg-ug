@@ -5,7 +5,7 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#08265E",
+  "theme_color": "#000000",
   "orientation": "portrait-primary",
   "lang": "es-EC",
   "icons": [
@@ -16,7 +16,7 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/images/aws_ug_chip.svg",
+      "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
