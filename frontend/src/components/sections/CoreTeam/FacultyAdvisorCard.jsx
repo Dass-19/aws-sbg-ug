@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   ExternalLink, 
   X
@@ -8,6 +9,13 @@ import ResearchGateIcon from '@/components/icons/ResearchGateIcon';
 import GoogleScholarIcon from '@/components/icons/GoogleScholarIcon';
 import { FACULTY_ADVISOR } from '@/data/teamData';
 import { fireConfetti } from '@/utils/confetti';
+
+// Enlaces académicos del mentor (los íconos van en blanco, sin colores de marca).
+const ACADEMIC_LINKS = [
+  { key: 'scholar', label: 'Google Scholar', title: 'Ver publicaciones y citas en Google Scholar', Icon: GoogleScholarIcon },
+  { key: 'researchgate', label: 'ResearchGate', title: 'Ver perfil científico e investigaciones en ResearchGate', Icon: ResearchGateIcon },
+  { key: 'linkedin', label: 'LinkedIn', title: 'Conectar en LinkedIn', Icon: LinkedInIcon },
+];
 
 export default function FacultyAdvisorCard({ className = '' }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,23 +47,22 @@ export default function FacultyAdvisorCard({ className = '' }) {
 
   return (
     <>
-      {/* Sleek Trigger Button */}
+      {/* Botón de Mención de Honor (secundario, zona negra) */}
       <div className={className || "flex justify-center mb-4"}>
         <button
           type="button"
           onClick={handleOpen}
-          className="sbg-btn-honors group"
+          className="inline-flex items-center gap-2 px-4 py-3 border border-white/70 bg-black text-white font-mono text-xs whitespace-nowrap hover:bg-neutral-900 active:scale-95 transition-colors cursor-pointer"
         >
-          <span className="font-semibold sm:font-bold">
-            {advisor.roleBadge || 'Mención de Honor'}
-          </span>
+          <span className="w-2.5 h-2.5 bg-builder-purple" aria-hidden="true" />
+          <span>{advisor.roleBadge || 'Mención de Honor'}</span>
         </button>
       </div>
 
-      {/* Modal Dialog */}
-      {isOpen && (
-        <div 
-          className="sbg-modal-backdrop"
+      {/* Diálogo modal: en un portal para quedar sobre el sidebar (DarkPage aísla su contexto de apilamiento) */}
+      {isOpen && createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 transition-opacity duration-200"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -63,108 +70,79 @@ export default function FacultyAdvisorCard({ className = '' }) {
           aria-modal="true"
           aria-labelledby="faculty-advisor-title"
         >
-          <div className="sbg-modal-panel max-w-2xl">
-            
-            {/* Absolute Close button */}
+          <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden bg-black text-white border border-white/25 border-t-4 border-t-builder-purple">
+
+            {/* Botón de cierre */}
             <button
               type="button"
               onClick={handleClose}
-              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3 right-3 z-20 w-9 h-9 border border-white/25 text-white/70 hover:text-white hover:bg-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Cerrar modal"
             >
               <X className="w-4 h-4" />
             </button>
 
-            {/* Modal Scrollable Content */}
+            {/* Contenido con scroll */}
             <div className="p-6 sm:p-8 pt-7 sm:pt-8 overflow-y-auto">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
-                
-                {/* Avatar */}
-                <div className="shrink-0">
-                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-sbg-blue via-blue-700 to-aws-orange p-1 shadow-lg">
-                    <div className="w-full h-full rounded-[14px] bg-white overflow-hidden flex items-center justify-center">
-                      {advisor.avatar ? (
-                        <img
-                          src={advisor.avatar}
-                          alt={advisor.name}
-                          className="w-full h-full object-cover select-none"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-white flex items-center justify-center text-sbg-blue font-extrabold text-2xl">
-                          {advisor.initials}
-                        </div>
-                      )}
+
+                {/* Foto cuadrada enmarcada con línea de 1px */}
+                <div className="shrink-0 w-28 h-28 sm:w-32 sm:h-32 border border-white/25 bg-neutral-900">
+                  {advisor.avatar ? (
+                    <img
+                      src={advisor.avatar}
+                      alt={advisor.name}
+                      className="w-full h-full object-cover select-none"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-mono text-2xl">
+                      {advisor.initials}
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                {/* Main Titles */}
+                {/* Títulos */}
                 <div className="text-center sm:text-left flex-1 min-w-0 space-y-1.5 sm:space-y-2">
-                  <h3 id="faculty-advisor-title" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  <h3 id="faculty-advisor-title" className="font-mono font-normal text-2xl sm:text-3xl tracking-tight">
                     {advisor.name}
                   </h3>
-                  <p className="text-xs sm:text-[13.5px] font-bold text-sbg-blue flex items-center justify-center sm:justify-start gap-1.5 leading-snug">
+                  <p className="text-xs sm:text-[13.5px] text-builder-purple leading-snug">
                     {advisor.title}
                   </p>
-                  <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
+                  <p className="font-mono text-[11px] sm:text-xs text-white/55">
                     {advisor.faculty}
                   </p>
                 </div>
               </div>
 
-              {/* Bio & Appreciation Statement */}
-              <div className="relative p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700 text-xs sm:text-sm leading-relaxed mb-6">
-                <p className="font-normal text-slate-700">
-                  {advisor.bio}
-                </p>
+              {/* Bio y agradecimiento */}
+              <div className="p-4 sm:p-5 border border-white/15 text-white/75 text-xs sm:text-sm leading-relaxed mb-6">
+                <p>{advisor.bio}</p>
               </div>
 
-              {/* Scientific and Professional Links (Always Centered) */}
+              {/* Enlaces académicos y profesionales (siempre centrados) */}
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                {/* Google Scholar */}
-                <a
-                  href={advisor.socials.scholar}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sbg-academic-badge hover:bg-blue-50/50 hover:border-[#4285F4]/60 hover:text-[#4285F4] group/link"
-                  title="Ver publicaciones y citas en Google Scholar"
-                >
-                  <GoogleScholarIcon className="w-4 h-4 text-[#4285F4] group-hover/link:scale-110 transition-transform" />
-                  <span>Google Scholar</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover/link:text-[#4285F4] group-hover/link:translate-x-0.5 transition-all" />
-                </a>
-
-                {/* ResearchGate */}
-                <a
-                  href={advisor.socials.researchgate}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sbg-academic-badge hover:bg-emerald-50/50 hover:border-[#00CCBB]/60 hover:text-[#008f83] group/link"
-                  title="Ver perfil científico e investigaciones en ResearchGate"
-                >
-                  <ResearchGateIcon className="w-4 h-4 text-[#00CCBB] group-hover/link:scale-110 transition-transform" />
-                  <span>ResearchGate</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover/link:text-[#008f83] group-hover/link:translate-x-0.5 transition-all" />
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href={advisor.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sbg-academic-badge hover:bg-blue-50/50 hover:border-[#0A66C2]/60 hover:text-[#0A66C2] group/link"
-                  title="Conectar en LinkedIn"
-                >
-                  <LinkedInIcon className="w-4 h-4 text-[#0A66C2] group-hover/link:scale-110 transition-transform" />
-                  <span>LinkedIn</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover/link:text-[#0A66C2] group-hover/link:translate-x-0.5 transition-all" />
-                </a>
+                {ACADEMIC_LINKS.map(({ key, label, title, Icon }) => (
+                  <a
+                    key={key}
+                    href={advisor.socials[key]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/link inline-flex items-center gap-2 px-4 py-2.5 border border-white/70 font-mono text-xs hover:bg-neutral-900 transition-colors"
+                    title={title}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{label}</span>
+                    <ExternalLink className="w-3 h-3 text-white/50 group-hover/link:text-builder-green transition-colors" />
+                  </a>
+                ))}
               </div>
 
             </div>
 
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

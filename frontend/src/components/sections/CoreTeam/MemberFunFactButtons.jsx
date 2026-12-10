@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { X } from 'lucide-react';
 
+import { BUILDER } from '@constants';
+
 /**
  * 4 Zonas Perimetrales totalmente independientes y bien distanciadas
  * (1 por cada lado/cuadrante de la card) para garantizar máxima separación.
@@ -32,7 +34,7 @@ const ZONE_OPTIONS = [
   ],
 ];
 
-export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', memberId = '' }) {
+export default function MemberFunFactButtons({ facts = [], accent = BUILDER.PURPLE, memberId = '' }) {
   const [activeFactId, setActiveFactId] = useState(null);
   const [popoverStyle, setPopoverStyle] = useState(null);
   const containerRef = useRef(null);
@@ -170,23 +172,20 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
           >
             <button
               type="button"
-              style={{
-                borderColor: isActive ? (fact.color || accent) : undefined,
-                boxShadow: isActive ? `0 0 14px ${fact.color || accent}60` : undefined,
-              }}
+              style={isActive ? { backgroundColor: fact.color || accent, borderColor: fact.color || accent } : undefined}
               onClick={(e) => handleToggleFact(fact, e)}
               aria-label={`Dato curioso: ${fact.label}`}
               title={`Descubrir dato curioso: ${fact.label}`}
-              className={`w-7 h-7 rounded-full flex items-center justify-center border font-mono font-bold text-xs shadow-sm transition-all duration-300 cursor-pointer touch-manipulation group/btn ${
+              className={`w-7 h-7 flex items-center justify-center border font-mono text-xs transition-all duration-300 cursor-pointer touch-manipulation group/btn motion-reduce:transition-none ${
                 isActive
-                  ? 'bg-white scale-125 shadow-md ring-2 ring-offset-1'
-                  : 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:scale-125 hover:rotate-12 hover:shadow-md'
+                  ? 'scale-125'
+                  : 'bg-black border-white/40 hover:border-white hover:scale-125'
               }`}
             >
-              {/* "?" con el color específico de cada dato curioso */}
+              {/* "?" con el color de cada dato curioso; negro sobre el color cuando está activo */}
               <span
                 className="leading-none transition-transform group-hover/btn:scale-110"
-                style={{ color: fact.color || accent }}
+                style={{ color: isActive ? 'black' : fact.color || accent }}
               >
                 ?
               </span>
@@ -195,28 +194,25 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
         );
       })}
 
-      {/* Popover flotante anclado en la posición exacta del click / tap */}
+      {/* Popover anclado junto al botón pulsado: celda negra con línea superior del color del dato */}
       {activeFact && (
         <div
           style={{
             ...(popoverStyle || { top: '36%', right: '14px', width: 'calc(100% - 28px)', maxWidth: '280px' }),
             borderTopColor: activeFact.color || accent,
           }}
-          className="absolute z-40 p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.22)] animate-in fade-in zoom-in-95 duration-200 border-t-2"
+          className="absolute z-40 p-3.5 sm:p-4 bg-black border border-white/25 border-t-2 animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none"
         >
           <div className="flex items-center justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
               <span
-                className="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-mono font-bold shadow-xs"
-                style={{
-                  color: activeFact.color || accent,
-                  backgroundColor: `color-mix(in srgb, ${activeFact.color || accent} 15%, transparent)`,
-                }}
+                className="w-6 h-6 flex items-center justify-center text-xs font-mono text-black"
+                style={{ backgroundColor: activeFact.color || accent }}
               >
                 ?
               </span>
               <span
-                className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                className="text-[11px] font-mono uppercase tracking-wider"
                 style={{ color: activeFact.color || accent }}
               >
                 {activeFact.title}
@@ -226,7 +222,7 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
             <button
               type="button"
               onClick={() => setActiveFactId(null)}
-              className="w-5 h-5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-6 h-6 text-white/60 hover:text-white hover:bg-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
               title="Cerrar"
               aria-label="Cerrar dato curioso"
             >
@@ -234,7 +230,7 @@ export default function MemberFunFactButtons({ facts = [], accent = '#0F47AD', m
             </button>
           </div>
 
-          <p className="text-[12.5px] text-slate-700 leading-relaxed font-medium">
+          <p className="text-[12.5px] text-white/80 leading-relaxed">
             {activeFact.value}
           </p>
         </div>

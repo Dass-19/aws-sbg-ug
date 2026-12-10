@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import EventCard from './EventCard';
-import { SectionHeader } from '@components/ui';
+import { PageHero, LightZone } from '@/components/builder';
+import { SECTION_IDENTITY } from '@/data/ecosystemData';
 import { ORGANIZED_EVENTS, SUPPORTED_EVENTS } from '@/data/eventsData';
 import { Terminal, Globe } from 'lucide-react';
+
+// Identidad de la sección (ADR-011): rosa Builder + glifo "half".
+const IDENTITY = SECTION_IDENTITY.events;
 
 const EVENT_TABS = [
   {
@@ -30,27 +34,18 @@ export default function EventsSection() {
   const isSupported = activeTab === 'supported';
 
   return (
-    <section id="eventos" className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Single soft ambient glow */}
-      <div className="absolute top-1/4 -left-20 w-[500px] h-[350px] bg-[#42b4ff]/10 blur-[130px] rounded-full pointer-events-none -z-10" />
-
-      {/* Header + Tabs Navigation in 2 columns (same layout pattern as Core Team) */}
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 mb-8">
-        <SectionHeader
-          as="h1"
-          code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
-          title="Eventos de la Comunidad"
-          subtitle="Explora nuestros encuentros virtuales/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."
-          align="text-center md:text-left"
-          maxWidth="max-w-xl"
-          className="mb-0"
-        />
-
-        {/* Tabs Navigation on the right */}
+    <section id="eventos">
+      {/* Banda negra: encabezado + pestañas (control segmentado con líneas de 1px) */}
+      <PageHero
+        code={{ lang: 'sql', line: "SELECT * FROM eventos WHERE tipo = '" + activeTab + "' ORDER BY fecha DESC;" }}
+        title="Eventos de la Comunidad"
+        subtitle="Explora nuestros encuentros virtuales/presenciales y nuestra participación en los eventos más importantes del ecosistema Cloud nacional."
+        identity={IDENTITY}
+      >
         <div
           role="tablist"
           aria-label="Categorías de eventos"
-          className="shrink-0 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5"
+          className="w-full sm:w-fit grid grid-cols-1 sm:flex items-stretch gap-px bg-white/15 border border-white/15"
         >
           {EVENT_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -63,18 +58,14 @@ export default function EventsSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-sbg-blue text-white shadow-md shadow-sbg-blue/20'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-2xs'
+                className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 font-mono text-xs sm:text-sm transition-colors whitespace-nowrap cursor-pointer ${
+                  isActive ? 'bg-white text-black' : 'bg-black text-white/70 hover:text-white hover:bg-neutral-900'
                 }`}
               >
-                <TabIcon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-sbg-blue'}`} />
+                <TabIcon className="w-4 h-4" style={isActive ? undefined : { color: IDENTITY.color }} />
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded-md ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
+                  className={`text-[10.5px] px-1.5 ${isActive ? 'bg-black text-white' : 'border border-white/25 text-white/70'}`}
                 >
                   {tab.count}
                 </span>
@@ -82,14 +73,16 @@ export default function EventsSection() {
             );
           })}
         </div>
-      </div>
+      </PageHero>
 
-      {/* Grid of Events */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {currentEvents.map((event, idx) => (
-          <EventCard key={event.id} event={event} isSupported={isSupported} index={idx} />
-        ))}
-      </div>
+      {/* Zona clara: tarjetas separadas para dejar ver los servicios AWS del fondo */}
+      <LightZone className="pt-10 sm:pt-14 pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 px-4 sm:px-6">
+          {currentEvents.map((event, idx) => (
+            <EventCard key={event.id} event={event} isSupported={isSupported} index={idx} />
+          ))}
+        </div>
+      </LightZone>
     </section>
   );
 }

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import BadgeCard from './BadgeCard';
-import { SectionHeader } from '@components/ui';
 import { BADGE_CATEGORIES, INITIAL_BADGES } from '@/data/badgesData';
+import { SECTION_IDENTITY } from '@/data/ecosystemData';
+import { PageHero, LightZone } from '@/components/builder';
 
 export default function BadgesSection() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -11,20 +12,16 @@ export default function BadgesSection() {
     : INITIAL_BADGES.filter((b) => b.category === activeCategory);
 
   return (
-    <section id="badges" className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Single soft ambient glow */}
-      <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-[450px] h-[350px] bg-[#0F47AD]/5 blur-[140px] rounded-full pointer-events-none -z-10" />
-
-      <SectionHeader
-        as="h1"
+    <div id="badges">
+      {/* Banda negra con el glifo de la sección y las pestañas de categoría */}
+      <PageHero
         code={{ lang: 'python', line: "credly.get_badges(issuer='AWS Community', status='verified')" }}
         title="Badges obtenidas en la Comunidad"
         subtitle="Insignias oficiales de liderazgo comunitario otorgadas por Amazon Web Services a los líderes y capitanes de nuestra universidad."
-        className="mb-8"
-      />
-
-      {/* Category Filter Tabs */}
-      <div role="tablist" aria-label="Categorías de insignias" className="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 custom-scrollbar">
+        identity={SECTION_IDENTITY.badges}
+      >
+      {/* Pestañas de categoría */}
+      <div role="tablist" aria-label="Categorías de insignias" className="flex items-center gap-2 overflow-x-auto custom-scrollbar">
         {BADGE_CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
 
@@ -35,10 +32,10 @@ export default function BadgesSection() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-4 py-2 font-mono text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer border ${
                 isActive
-                  ? 'bg-sbg-blue text-white font-bold shadow-sm'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-sbg-blue/40 shadow-xs'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-black text-white/70 border-white/30 hover:text-white hover:bg-neutral-900'
               }`}
             >
               {cat.label}
@@ -46,13 +43,16 @@ export default function BadgesSection() {
           );
         })}
       </div>
+      </PageHero>
 
-      {/* Badges Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Zona clara: tarjetas de badges separadas para dejar ver los servicios AWS del fondo */}
+      <LightZone className="py-10 sm:py-14">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-6">
         {filteredBadges.map((badge, idx) => (
           <BadgeCard key={badge.id} badge={badge} index={idx} />
         ))}
       </div>
-    </section>
+      </LightZone>
+    </div>
   );
 }
