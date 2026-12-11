@@ -43,19 +43,25 @@ export function Tile({ color, shape, className = '' }) {
 }
 
 /** Pixel mark 5×5 con emblema SBG · UG (logo de la comunidad). */
-export function PixelMark({ size = 28 }) {
+export function PixelMark({ size = 28, className = '' }) {
+  const sized = size ? { width: size, height: size } : undefined;
   return (
     <img
-      src="/images/sbg-ug-mark.png"
+      src="/favicon.png"
       alt=""
-      width={size}
-      height={size}
-      className="block shrink-0 select-none"
-      style={{ width: size, height: size }}
+      width={size || undefined}
+      height={size || undefined}
+      className={`block shrink-0 select-none ${className}`}
+      style={sized}
       decoding="async"
       aria-hidden="true"
     />
   );
+}
+
+/** Variante tipo componente de ícono (tamaño vía className) para datos JS. */
+export function PixelMarkIcon({ className = 'w-8 h-8' }) {
+  return <PixelMark size={null} className={className} />;
 }
 
 /** Línea de código sobre un título: el `code` del SectionHeader, en versión oscura. */
@@ -169,7 +175,7 @@ export function PageHero({ code, title, subtitle, identity, aside, as = 'h1', li
             {identity ? (
               <Tile color={identity.color} shape={identity.shape} />
             ) : (
-              <div className="flex justify-center pt-10 sm:pt-14 pb-6">{aside}</div>
+              <div className="aspect-square flex items-center justify-center p-1.5 sm:p-2.5 lg:p-3.5">{aside}</div>
             )}
             <div className={`flex-1 min-h-6 border-t ${line} opacity-40`} style={hatch(accent)} aria-hidden="true" />
           </div>

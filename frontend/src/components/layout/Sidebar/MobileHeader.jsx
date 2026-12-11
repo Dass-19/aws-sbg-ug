@@ -16,7 +16,7 @@ export default function MobileHeader({ isOpen, onToggle }) {
         </div>
         <div className="flex flex-col">
           <span className="font-mono text-sm text-white leading-tight">
-            AWS SBG UG
+            Student Builder Group
           </span>
           <span className="text-[9px] font-mono text-white/55 tracking-wider uppercase">
             {isRewards ? 'Student Rewards' : 'Comunidad Cloud'}

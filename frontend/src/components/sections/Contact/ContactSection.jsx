@@ -55,7 +55,7 @@ export default function ContactSection() {
           code={{ lang: 'js', line: "fetch('/contacto', { method: 'POST' })" }}
           title="Canales de Comunicación"
           subtitle="Encuentra todas nuestras redes sociales, grupos de WhatsApp, enlaces oficiales de AWS y la información para conectarte directamente con nosotros."
-          aside={<PixelMark size={40} />}
+          aside={<PixelMark size={null} className="w-full h-full" />}
         />
 
         {/* Zona clara de lectura */}

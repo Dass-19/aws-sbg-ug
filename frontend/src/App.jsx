@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // [DESACTIVADO TEMPORALMENTE — Login y Hackathon fuera de deploy]
 // import { AuthProvider } from '@/context/AuthContext';
@@ -42,8 +42,22 @@ const FaqPage = lazy(() => import('@/pages/rewards/FaqPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 export default function App() {
+  const [splashState, setSplashState] = useState('visible');
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashState('fading'), 1700);
+    const doneTimer = setTimeout(() => setSplashState('done'), 2000);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
+  }, []);
+
   return (
     <BrowserRouter>
+      {splashState !== 'done' && (
+        <PageLoader fullscreen fadingOut={splashState === 'fading'} />
+      )}
       {/* [DESACTIVADO TEMPORALMENTE — AuthProvider] <AuthProvider> */}
         <ToastProvider>
         <Suspense fallback={<PageLoader />}>

@@ -148,6 +148,23 @@
   animation: lockShake 0.4s ease-in-out;
 }
 
+@keyframes loaderSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.animate-loader-slide {
+  animation: loaderSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loader-slide {
+    animation: none;
+    transform: translateX(0);
+    width: 100%;
+  }
+}
+
 /* =========================================
    3D CAROUSEL DESIGNER TRANSITIONS
    ========================================= */

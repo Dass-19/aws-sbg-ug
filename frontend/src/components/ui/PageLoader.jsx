@@ -1,23 +1,52 @@
-import React from 'react';
-import AwsChipIcon from '@/components/icons/AwsChipIcon';
+import React, { useState } from 'react';
+import { PixelMark } from '@/components/builder';
 
-export default function PageLoader() {
+const LOADING_MESSAGES = [
+  'Buildeando...',
+  'Desplegando...',
+  'Claudeando...',
+  'Gepeteando...',
+  'Antigraviteando...',
+  'Crafteando...',
+  'Commiteando...',
+  'Containerizando...',
+  'Provisionando...',
+  'Compilando...',
+];
+
+const pickRandomMessage = () =>
+  LOADING_MESSAGES[Math.floor(Math.random() * LOADING_MESSAGES.length)];
+
+export default function PageLoader({ fullscreen = false, fadingOut = false }) {
+  const [message] = useState(pickRandomMessage);
+
   return (
-    <div className="flex-1 min-h-[60vh] flex flex-col items-center justify-center p-6 animate-in fade-in duration-150">
-      <div className="relative flex items-center justify-center">
-        {/* Outer glowing spinner ring */}
-        <div className="w-14 h-14 rounded-2xl bg-blue-50 animate-spin border border-blue-300 shadow-[0_0_20px_rgba(15,71,173,0.15)]" />
-        {/* Inner chip icon */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <AwsChipIcon className="w-6 h-6 animate-pulse" />
-        </div>
+    <div
+      className={`${
+        fullscreen
+          ? `fixed inset-0 z-[100] transition-opacity duration-300 ${
+              fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`
+          : 'flex-1 min-h-screen w-full animate-in fade-in duration-150'
+      } bg-black text-white flex flex-col items-center justify-center px-6`}
+      role="status"
+      aria-live="polite"
+    >
+      <PixelMark size={72} />
+
+      <div className="mt-7 w-44 sm:w-52 h-[2px] bg-white/15 overflow-hidden">
+        <div
+          className="h-full w-1/3 animate-loader-slide"
+          style={{
+            background:
+              'linear-gradient(90deg, #FF6200 0%, #6EE750 25%, #0578FF 50%, #B052FF 75%, #FF4D8B 100%)',
+          }}
+        />
       </div>
-      <div className="mt-4 flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-sbg-blue animate-ping" />
-        <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold">
-          Cargando vista...
-        </span>
-      </div>
+
+      <span className="mt-4 text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-white/60">
+        {message}
+      </span>
     </div>
   );
 }

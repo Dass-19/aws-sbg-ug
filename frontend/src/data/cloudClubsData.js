@@ -1,5 +1,6 @@
 import { Flame, TrendingUp } from 'lucide-react';
-import { AwsCloudClubLogoIcon, AwsChipIcon } from '@/components/icons';
+import { AwsCloudClubLogoIcon } from '@/components/icons';
+import { PixelMarkIcon } from '@/components/builder';
 
 export const CLOUD_CLUBS_LEGACY = {
   sectionTitle: 'Origen & Legado',
@@ -65,7 +66,7 @@ export const CLOUD_CLUBS_LEGACY = {
       year: '2026',
       title: 'AWS Student Builder Group',
       description: 'La comunidad evoluciona para integrar el programa AWS Builder Center y Student Rewards, habilitando suscripciones anuales gratuitas de Skill Builder, créditos de nube y torneos Cloud Quest.',
-      icon: AwsChipIcon,
+      icon: PixelMarkIcon,
       accentColor: 'text-builder-greenDark',
       accentBg: 'bg-builder-green/10',
       accentBorder: 'border-builder-green/30',
