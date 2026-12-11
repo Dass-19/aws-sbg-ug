@@ -8,7 +8,7 @@
 
 export const SITE_URL = 'https://aws-sbg-ug.tech';
 export const SITE_NAME = 'AWS SBG UG';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/og-emblem.webp`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/og-emblem.webp?v=2`;
 export const DEFAULT_OG_IMAGE_ALT = 'AWS Student Builder Group at Universidad de Guayaquil';
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
