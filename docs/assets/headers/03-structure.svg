@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 38" width="920" height="38" role="img" aria-label="03 // Estructura">
+  <rect width="920" height="38" fill="#000000"/>
+  <rect x="0.5" y="0.5" width="919" height="37" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <g transform="translate(1, 1)">
+    <rect width="36" height="36" fill="#B052FF"/>
+    <g transform="scale(0.36)" fill="#000000"><path d="M50 14c2 20 16 34 36 36-20 2-34 16-36 36-2-20-16-34-36-36 20-2 34-16 36-36z"/></g>
+  </g>
+  <g font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="52" y="24" fill="#B052FF" font-size="12.5" font-weight="700">03 //</text>
+    <text x="98" y="24" fill="#ffffff" font-size="15.5" font-weight="700" letter-spacing="-0.2">Estructura</text>
+  </g>
+  <rect x="892" y="18" width="16" height="2" fill="#B052FF"/>
+</svg>
