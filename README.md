@@ -7,13 +7,14 @@
 [![React](https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-336791?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-22c55e?style=flat-square)](LICENSE)
 [![DASS-AOS](https://img.shields.io/badge/Desarrollado_con-DASS--AOS-537195?style=flat-square)](https://github.com/Dass-19/dass-aos)
 
 </div>
 
 Portal web oficial del **AWS Student Builder Group at Universidad de Guayaquil** (Facultad de Ciencias Matemáticas y Físicas), en producción en **[aws-sbg-ug.tech](https://aws-sbg-ug.tech)**.
 
-Centraliza los recursos de la comunidad (beneficios estudiantiles de AWS Educate y GitHub Student Pack, eventos y ruta de certificaciones) e integra la plataforma de gestión para el **Hackathon de Data Science & IA en AWS**: inscripción de equipos, publicación del reto, entrega de proyectos, acreditación presencial con QR, evaluación por jurados y vista de premiación (*Stage Mode*).
+Centraliza los recursos de nuestra comunidad —guías para obtener beneficios estudiantiles (AWS Educate, GitHub Student Developer Pack), catálogo de workshops y eventos, insignias, ruta de certificaciones y equipo organizador— e integra una plataforma completa para gestionar el **Hackathon de Data Science & IA en AWS** (inscripción de equipos, publicación del reto, entregas, acreditación presencial con QR, evaluación por jurados y vista de premiación *Stage Mode*).
 
 ---
 
@@ -21,11 +22,12 @@ Centraliza los recursos de la comunidad (beneficios estudiantiles de AWS Educate
 
 ```text
 clubUG/
-├── frontend/             # SPA en React 18 + Vite + Tailwind CSS
-├── backend/              # API REST en FastAPI + SQLAlchemy + Alembic + pytest
+├── frontend/             # SPA en React 18 + Vite + Tailwind CSS + generador SEO estático
+├── backend/              # API REST en FastAPI + SQLAlchemy + Alembic + pytest (módulo Hackathon)
 ├── infra/                # AWS CDK (Python) — stacks de OIDC y plataforma serverless
 ├── docker/               # Docker Compose y Dockerfile de desarrollo
-├── docs/                 # Diagrama de arquitectura AWS (draw.io)
+├── docs/                 # Diagrama de arquitectura AWS (draw.io) y assets
+├── .aos/                 # Especificaciones (PRD/TRD), ADRs, contratos y harness DASS-AOS
 └── .github/workflows/    # Despliegue manual a AWS vía OIDC
 ```
 
@@ -46,7 +48,15 @@ clubUG/
 
 ## 🚀 Inicio Rápido
 
-### Opción A: Docker Compose (todo en uno)
+### Opción A: Solo Frontend (portal comunitario)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Opción B: Full-Stack con Docker Compose (portal + hackathon)
 
 ```bash
 docker compose -f docker/docker-compose.yml up --build
@@ -54,7 +64,7 @@ docker compose -f docker/docker-compose.yml up --build
 
 Para detener los servicios: `docker compose -f docker/docker-compose.yml down`
 
-### Opción B: Desarrollo local híbrido
+### Opción C: Desarrollo local híbrido
 
 ```bash
 # 1. Base de datos en Docker
@@ -88,11 +98,13 @@ npm install && npm run dev
 
 ![Arquitectura AWS](docs/architecture.drawio.png)
 
-- **Frontend (`/*`)**: S3 privado (OAC) detrás de CloudFront con reescritura SPA.
+- **Frontend (`/*`)**: S3 privado (OAC) detrás de CloudFront con reescritura SPA y generación estática de metadatos SEO.
 - **API (`/api/*`, `/health`)**: CloudFront → HTTP API → Lambda FastAPI en VPC privada → Aurora PostgreSQL Serverless v2 (escala a 0 ACU fuera del evento).
-- **Dominio y CI/CD**: `https://aws-sbg-ug.tech` (Route 53 + ACM) con despliegue manual vía GitHub Actions OIDC.
+- **Dominio y CI/CD**: `https://aws-sbg-ug.tech` (Route 53 + ACM) con despliegue manual vía GitHub Actions OIDC y variables de entorno por environment (ver `frontend/.env.production.example`).
 
-Detalles operativos, migraciones en VPC y comandos de infraestructura en [`infra/README.md`](infra/README.md).
+> Si solo deseas desplegar el portal estático (`frontend/`) sin infraestructura de backend, recomendamos **AWS Amplify Gen 3** (ver detalles en [`CONTRIBUTING.md`](CONTRIBUTING.md)).
+
+Detalles operativos, parametrización CDK y comandos de infraestructura en [`infra/README.md`](infra/README.md).
 
 ---
 
@@ -101,19 +113,29 @@ Detalles operativos, migraciones en VPC y comandos de infraestructura en [`infra
 ```bash
 python -m dass_aos verify      # Suite completa (tests backend + build frontend)
 python -m pytest backend/tests # Solo tests de backend
-cd frontend && npm run build   # Solo build de producción frontend
+cd frontend && npm run build   # Solo build de producción frontend + SEO
 ```
 
 ---
 
 ## 👥 Comunidad
 
-- 💬 **WhatsApp**: [Comunidad Oficial AWS SBG UG](https://chat.whatsapp.com/GrMcGMJhDJcBSusbNg9PbF)
+- 🌐 **Portal Oficial**: [aws-sbg-ug.tech](https://aws-sbg-ug.tech)
 - 📅 **Meetup**: [AWS SBG at UG](https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/)
 - 💼 **LinkedIn**: [AWS SBG at Universidad de Guayaquil](https://www.linkedin.com/company/aws-sbg-at-universidad-de-guayaquil)
 - 📸 **Instagram**: [@aws_sbg_ug](https://www.instagram.com/aws_sbg_ug/)
 - 🎵 **TikTok**: [@aws_sbg_ug](https://www.tiktok.com/@aws_sbg_ug)
 - ▶️ **YouTube**: [Canal Oficial](https://www.youtube.com/channel/UCz-N7kMrHQcx3Wp7l5YMX2Q)
+
+---
+
+## 🤝 Contribuir y Licencia
+
+Este proyecto es de código abierto bajo licencia **[MIT](LICENSE)**. Si quieres reportar un error, proponer una mejora o adaptar el portal, consulta:
+
+- [Guía de Contribución](CONTRIBUTING.md)
+- [Código de Conducta](CODE_OF_CONDUCT.md)
+- [Política de Seguridad](SECURITY.md)
 
 ---
 
