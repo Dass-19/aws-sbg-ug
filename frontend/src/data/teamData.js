@@ -49,10 +49,7 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/magno-barco-2417201b2/',
       github: '',
-      instagram: '',
-      tiktok: '',
       credly: 'https://www.credly.com/users/magno-barco/badges/credly',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -73,9 +70,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/kristel-echeverria-montenegro',
       github: 'https://github.com/Krissie2005',
-      instagram: 'https://www.instagram.com/kriss.lizz',
-      tiktok: '',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -96,9 +90,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/daniel-suarez-gp',
       github: 'https://github.com/dass-19',
-      instagram: 'https://www.instagram.com/dass.gp',
-      tiktok: '',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -120,9 +111,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/kathia-dennisse-parrales-moreno/',
       github: 'https://github.com/kathiaparrales25-crypto?tab=repositories',
-      instagram: 'https://www.instagram.com/kathia_dpm',
-      tiktok: '',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -143,9 +131,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: '',
       github: '',
-      instagram: '',
-      tiktok: '',
-      email: '',
     },
   },
   {
@@ -166,9 +151,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/ian-l%C3%B3pez-518835208',
       github: 'https://github.com/ianlopez-datascience',
-      instagram: '',
-      tiktok: '',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -189,9 +171,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/allison-castro-6ab858424',
       github: 'https://github.com/allisoncastro150-spec',
-      instagram: 'https://www.instagram.com/allison_c_t',
-      tiktok: 'https://www.tiktok.com/@allison_c_31',
-      email: 'redacted@example.com'
     },
   },
   {
@@ -212,9 +191,6 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/alexandra-pincay-2176a2217/',
       github: 'https://github.com/daniela-Dani',
-      instagram: '',
-      tiktok: '',
-      email: 'redacted@example.com',
     },
   },
   {
@@ -235,10 +211,7 @@ export const CORE_TEAM_MEMBERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/paul-rizo',
       github: '',
-      instagram: 'https://www.instagram.com/paull_rl',
-      tiktok: '',
       credly: 'https://www.credly.com/users/paul-rizo.b2746b2b/badges/credly',
-      email: 'redacted@example.com',
     },
   },
 ];

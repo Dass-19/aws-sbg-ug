@@ -1,7 +1,8 @@
 ---
 id: 202611201900
 type: plan
-status: active
+status: completed
+closed: 2026-11-22
 priority: high
 tags: [plan/security, plan/feature, auth, firebase, hackathon]
 created: 2026-11-20

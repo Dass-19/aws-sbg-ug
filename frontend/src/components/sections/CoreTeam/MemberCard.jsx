@@ -2,15 +2,12 @@ import React from 'react';
 import {
   Linkedin,
   Github,
-  Mail,
   Award,
   Cloud,
   Quote,
   Film,
   Compass,
 } from 'lucide-react';
-import InstagramIcon from '@/components/icons/InstagramIcon';
-import TikTokIcon from '@/components/icons/TikTokIcon';
 import { BUILDER, Tile } from '@/components/builder';
 import { SECTION_IDENTITY } from '@/data/ecosystemData';
 
@@ -20,9 +17,6 @@ const SOCIAL_LINKS = [
   { key: 'credly', label: 'Credly', icon: Award },
   { key: 'linkedin', label: 'LinkedIn', icon: Linkedin },
   { key: 'github', label: 'GitHub', icon: Github },
-  { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
-  { key: 'tiktok', label: 'TikTok', icon: TikTokIcon },
-  { key: 'email', label: 'Correo', icon: Mail },
 ];
 
 // Figuras para la celda de color junto a la foto (varía por miembro).
@@ -169,8 +163,8 @@ export default function MemberCard({ member, compact = false }) {
           {socialLinks.map(({ key, label, icon: Icon }) => (
             <a
               key={key}
-              href={key === 'email' ? `mailto:${socials.email}` : socials[key]}
-              target={key === 'email' ? undefined : '_blank'}
+              href={socials[key]}
+              target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label} de ${name}`}
               title={label}

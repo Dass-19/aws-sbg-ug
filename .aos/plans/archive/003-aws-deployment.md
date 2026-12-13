@@ -1,7 +1,8 @@
 ---
 id: 202611061210
 type: plan
-status: active
+status: completed
+closed: 2026-11-22
 priority: high
 tags: [plan/feature, infra, aws]
 created: 2026-11-06

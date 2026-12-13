@@ -1,7 +1,8 @@
 ---
 id: 202611210850
 type: plan
-status: active
+status: completed
+closed: 2026-11-22
 priority: high
 tags: [plan/feature, seo, aws, cloudfront, frontend]
 created: 2026-11-21

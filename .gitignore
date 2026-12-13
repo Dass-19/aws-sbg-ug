@@ -14,9 +14,9 @@ dist-ssr
 *.local
 
 # Variables de entorno y secretos
-# (frontend/.env.production SÍ se versiona: solo contiene la config web pública de Firebase)
 .env
 .env.local
+.env.production
 .env.production.local
 .env.development.local
 backend/content/*.local.*
@@ -33,7 +33,7 @@ venv/
 # AWS CDK / despliegue
 cdk.out/
 cdk-outputs.json
-migrate-out.json
+*-out.json
 migrate-meta.json
 
 # Editor y sistema operativo
