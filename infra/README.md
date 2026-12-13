@@ -1,6 +1,6 @@
 # infra/ — AWS CDK (Python)
 
-![Arquitectura AWS](../docs/architecture.drawio.png)
+![Arquitectura AWS](../docs/aws-architecture.drawio.png)
 
 | Stack | Contenido | Quién lo despliega |
 |---|---|---|

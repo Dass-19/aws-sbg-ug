@@ -42,7 +42,7 @@ Creamos **[aws-sbg-ug.tech](https://aws-sbg-ug.tech)** para tener en un solo lug
 <br />
 
 <div align="center">
-  <img src="docs/architecture.drawio.png" alt="Arquitectura de despliegue en AWS" width="100%" />
+  <img src="docs/aws-architecture.drawio.png" alt="Arquitectura de despliegue en AWS" width="100%" />
 </div>
 
 <br />
@@ -58,7 +58,7 @@ Creamos **[aws-sbg-ug.tech](https://aws-sbg-ug.tech)** para tener en un solo lug
 <br />
 
 ```text
-clubUG/
+aws-sbg-ug/
 ├── frontend/             # React 18, Vite, Tailwind CSS y build-seo.mjs
 ├── backend/              # FastAPI, SQLAlchemy 2.0, Alembic y pytest (Hackathon)
 ├── infra/                # AWS CDK (Python) — stacks OIDC y plataforma
