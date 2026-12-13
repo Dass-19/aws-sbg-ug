@@ -1,6 +1,6 @@
 {
   "project_name": "clubUG",
-  "aos_version": "0.8.0",
+  "aos_version": "0.9.0",
   "lint_command": "npm --prefix frontend run build",
   "test_command": "npm --prefix frontend run build",
   "migration_command": null,

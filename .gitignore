@@ -52,6 +52,9 @@ migrate-meta.json
 .aos/native/
 
 # >>> DASS-AOS adapt-native: claude-code (generado, no editar) >>>
+.claude/agents/adversarial-verifier.md
+.claude/agents/reviewer.md
+.claude/agents/security-auditor.md
 .claude/settings.local.json
 .claude/skills/adversarial-review/SKILL.md
 .claude/skills/api-smoke-test/SKILL.md
@@ -63,6 +66,7 @@ migrate-meta.json
 .claude/skills/git-atomic-commit/SKILL.md
 .claude/skills/live-verify/SKILL.md
 .claude/skills/memory-refresh/SKILL.md
+.claude/skills/modern-web/SKILL.md
 .claude/skills/page-aws-design/SKILL.md
 .claude/skills/phased-delivery/SKILL.md
 .claude/skills/scrape-meetup-event/SKILL.md
@@ -84,6 +88,7 @@ migrate-meta.json
 .agents/skills/git-atomic-commit/SKILL.md
 .agents/skills/live-verify/SKILL.md
 .agents/skills/memory-refresh/SKILL.md
+.agents/skills/modern-web/SKILL.md
 .agents/skills/page-aws-design/SKILL.md
 .agents/skills/phased-delivery/SKILL.md
 .agents/skills/scrape-meetup-event/SKILL.md
