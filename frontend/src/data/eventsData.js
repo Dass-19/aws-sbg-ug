@@ -25,13 +25,13 @@ export const NEXT_EVENT = {
   speaker: { name: 'Ian López', role: 'Director of Events · CDDEIA', avatar: '/images/team/ian_lopez.webp' },
   badge: 'Parte 2 · Presencial',
   badgeColor: 'border-amber-400/40 text-amber-600 bg-amber-400/10',
-  description: 'Segunda parte del workshop de bases de datos NoSQL con Ian López: construiremos desde cero un Directorio de Clubes Estudiantiles con Amazon DocumentDB (compatible con MongoDB) y veremos cuándo conviene modelar con documentos anidados en vez de tablas planas. Al finalizar, refrigerio para todos los asistentes.',
+  description: 'Segunda parte del workshop de bases de datos NoSQL con Ian López: construiremos desde cero un Directorio de Clubes Estudiantiles con Amazon DocumentDB (compatible con MongoDB) y veremos cuándo conviene modelar con documentos anidados en vez de tablas planas.',
   highlights: [
     'Modelado NoSQL: enfoque plano (DynamoDB) frente a documentos anidados',
     'Conexión a un clúster de Amazon DocumentDB en una VPC con AWS CloudShell y mongosh',
     'Práctica real: colección clubs con arreglos de objetos y listas internas',
   ],
-  refreshment: true,
+  refreshment: false,
   previousPart: {
     eventId: 'meetup-316207246',
     title: 'Workshop: Serverless API con DynamoDB — Campus Event Tracker',

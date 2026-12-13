@@ -6,7 +6,11 @@
  * IMPORTANTE: Mantener sin imports con alias de Vite para compatibilidad directa con Node ESM.
  */
 
-export const SITE_URL = 'https://aws-sbg-ug.tech';
+const rawSiteUrl =
+  (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) ||
+  'https://aws-sbg-ug.tech';
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 export const SITE_NAME = 'AWS SBG UG';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/og-emblem.webp?v=2`;
 export const DEFAULT_OG_IMAGE_ALT = 'AWS Student Builder Group at Universidad de Guayaquil';
@@ -175,7 +179,7 @@ export const PUBLIC_SEO_ROUTES = {
   '/aws/new': {
     title: 'Document Modeling con DocumentDB · 17 dic | AWS SBG UG',
     description:
-      'Parte 2 del workshop NoSQL con Ian López: Amazon DocumentDB en la Facultad de Ciencias Matemáticas y Físicas, 17 de diciembre, 10:00. Refrigerio al finalizar.',
+      'Parte 2 del workshop NoSQL con Ian López: Amazon DocumentDB en la Facultad de Ciencias Matemáticas y Físicas, 17 de diciembre, 10:00.',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/events/document_modeling_documentdb.webp`,
     ogImageAlt: 'Afiche oficial · Document Modeling con DocumentDB',
