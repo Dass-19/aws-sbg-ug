@@ -23,9 +23,10 @@ env = cdk.Environment(
     region="us-east-1",
 )
 
-GithubOidcStack(app, "SbgUgGithubOidc", cfg=cfg, env=env)
-PlatformStack(app, "SbgUgPlatform", cfg=cfg, env=env)
+if cfg.github_repo:
+    GithubOidcStack(app, cfg.oidc_stack_name, cfg=cfg, env=env)
+PlatformStack(app, cfg.platform_stack_name, cfg=cfg, env=env)
 
-cdk.Tags.of(app).add("project", "sbg-ug-hackathon")
+cdk.Tags.of(app).add("project", f"{cfg.resource_prefix}-portal")
 cdk.Tags.of(app).add("managed-by", "cdk")
 app.synth()

@@ -9,7 +9,7 @@ import aws_cdk as cdk
 from aws_cdk import aws_iam as iam
 from constructs import Construct
 
-from .config import MIGRATE_FUNCTION_NAME, PREFIX, SbgConfig
+from .config import SbgConfig
 
 GITHUB_OIDC_HOST = "token.actions.githubusercontent.com"
 
@@ -58,10 +58,10 @@ class GithubOidcStack(cdk.Stack):
         role = iam.Role(
             self,
             "GithubDeployRole",
-            role_name=f"{PREFIX}-github-deploy",
+            role_name=f"{cfg.resource_prefix}-github-deploy",
             assumed_by=principal,
             max_session_duration=cdk.Duration.hours(1),
-            description="Rol asumido por GitHub Actions (OIDC) para desplegar SBG UG",
+            description="Rol asumido por GitHub Actions (OIDC) para desplegar el portal AWS SBG",
         )
 
         acct, region = self.account, self.region
@@ -77,11 +77,11 @@ class GithubOidcStack(cdk.Stack):
         role.add_to_policy(
             iam.PolicyStatement(
                 actions=["lambda:InvokeFunction"],
-                resources=[f"arn:aws:lambda:{region}:{acct}:function:{MIGRATE_FUNCTION_NAME}"],
+                resources=[f"arn:aws:lambda:{region}:{acct}:function:{cfg.migrate_function_name}"],
             )
         )
         # Publicacion del frontend en S3 + invalidacion de CloudFront.
-        site_bucket = f"{PREFIX}-site-{acct}"
+        site_bucket = f"{cfg.resource_prefix}-site-{acct}"
         role.add_to_policy(
             iam.PolicyStatement(
                 actions=["s3:ListBucket"],
@@ -104,7 +104,7 @@ class GithubOidcStack(cdk.Stack):
         role.add_to_policy(
             iam.PolicyStatement(
                 actions=["cloudformation:DescribeStacks"],
-                resources=[f"arn:aws:cloudformation:{region}:{acct}:stack/SbgUgPlatform/*"],
+                resources=[f"arn:aws:cloudformation:{region}:{acct}:stack/{cfg.platform_stack_name}/*"],
             )
         )
 

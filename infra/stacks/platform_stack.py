@@ -301,7 +301,7 @@ class PlatformStack(cdk.Stack):
         site_bucket = s3.Bucket(
             self,
             "SiteBucket",
-            bucket_name=f"{PREFIX}-site-{self.account}",
+            bucket_name=f"{cfg.resource_prefix}-site-{self.account}",
             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
             encryption=s3.BucketEncryption.S3_MANAGED,
             enforce_ssl=True,
@@ -342,7 +342,7 @@ class PlatformStack(cdk.Stack):
         headers_policy = cloudfront.ResponseHeadersPolicy(
             self,
             "SecurityHeaders",
-            response_headers_policy_name=f"{PREFIX}-security-headers",
+            response_headers_policy_name=f"{cfg.resource_prefix}-security-headers",
             security_headers_behavior=cloudfront.ResponseSecurityHeadersBehavior(
                 content_security_policy=cloudfront.ResponseHeadersContentSecurityPolicy(
                     content_security_policy=csp, override=True),
@@ -368,7 +368,7 @@ class PlatformStack(cdk.Stack):
         spa_rewrite = cloudfront.Function(
             self,
             "SpaRewrite",
-            function_name=f"{PREFIX}-spa-rewrite",
+            function_name=f"{cfg.resource_prefix}-spa-rewrite",
             runtime=cloudfront.FunctionRuntime.JS_2_0,
             code=cloudfront.FunctionCode.from_file(file_path=str(SPA_FUNCTION_FILE)),
         )
@@ -523,7 +523,7 @@ class PlatformStack(cdk.Stack):
                 self,
                 "MonthlyBudget",
                 budget=budgets.CfnBudget.BudgetDataProperty(
-                    budget_name=f"{PREFIX}-monthly",
+                    budget_name=f"{cfg.resource_prefix}-monthly",
                     budget_type="COST",
                     time_unit="MONTHLY",
                     budget_limit=budgets.CfnBudget.SpendProperty(

@@ -15,6 +15,9 @@ def _bool(value) -> bool:
 
 @dataclass(frozen=True)
 class SbgConfig:
+    resource_prefix: str
+    oidc_stack_name: str
+    platform_stack_name: str
     github_repo: str
     github_environment: str
     firebase_project_id: str
@@ -29,13 +32,24 @@ class SbgConfig:
     reserved_concurrency: int
     provisioned_concurrency: int
 
+    @property
+    def api_function_name(self) -> str:
+        return f"{self.resource_prefix}-api"
+
+    @property
+    def migrate_function_name(self) -> str:
+        return f"{self.resource_prefix}-migrate"
+
     @staticmethod
     def from_context(app: cdk.App) -> "SbgConfig":
         def ctx(key, default=""):
             value = app.node.try_get_context(f"sbg:{key}")
-            return default if value is None else value
+            return default if value is None or value == "" else value
 
         return SbgConfig(
+            resource_prefix=str(ctx("resourcePrefix", PREFIX)),
+            oidc_stack_name=str(ctx("oidcStackName", "SbgUgGithubOidc")),
+            platform_stack_name=str(ctx("platformStackName", "SbgUgPlatform")),
             github_repo=str(ctx("githubRepo")),
             github_environment=str(ctx("githubEnvironment", "aws-prod")),
             firebase_project_id=str(ctx("firebaseProjectId")),

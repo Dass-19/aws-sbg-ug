@@ -3,11 +3,16 @@
 # Autenticacion por OIDC (sin llaves de larga duracion): el rol lo crea el stack SbgUgGithubOidc.
 #
 # Configurar en GitHub > Settings > Environments > "aws-prod" (con aprobadores requeridos):
-#   vars.AWS_DEPLOY_ROLE_ARN      salida DeployRoleArn de SbgUgGithubOidc
-#   vars.FIREBASE_PROJECT_ID      (opcional; por defecto "clubug")
-#   La config web publica de Firebase (VITE_FIREBASE_*) vive en frontend/.env.production.
+#   vars.AWS_DEPLOY_ROLE_ARN      salida DeployRoleArn del stack OIDC
+#   vars.AWS_REGION               (opcional; por defecto "us-east-1")
+#   vars.STACK_NAME               (opcional; por defecto "SbgUgPlatform")
+#   vars.RESOURCE_PREFIX          (opcional; por defecto "sbg-ug")
+#   vars.FIREBASE_PROJECT_ID      (opcional, si se activa el backend de hackathon)
+#   vars.VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID,
+#   vars.VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_MESSAGING_SENDER_ID, VITE_FIREBASE_APP_ID
+#   vars.VITE_SITE_URL            (opcional; URL canónica del portal para SEO/sitemap)
 #   vars.DOMAIN_NAME, CERTIFICATE_ARN, HOSTED_ZONE_ID, HOSTED_ZONE_NAME  (opcionales)
-#   vars.EXTRA_CORS_ORIGINS (opcional, p. ej. dominio de Vercel durante la transicion)
+#   vars.EXTRA_CORS_ORIGINS       (opcional)
 #   vars.ALARM_EMAIL, MONTHLY_BUDGET_USD, RESERVED_CONCURRENCY (opcionales)
 name: Deploy AWS (manual)
 
@@ -43,8 +48,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  AWS_REGION: us-east-1
-  STACK_NAME: SbgUgPlatform
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  STACK_NAME: ${{ vars.STACK_NAME || 'SbgUgPlatform' }}
+  RESOURCE_PREFIX: ${{ vars.RESOURCE_PREFIX || 'sbg-ug' }}
 
 jobs:
   # [DESACTIVADO TEMPORALMENTE — Backend fuera de deploy]
@@ -121,7 +127,7 @@ jobs:
           PROVISIONED: "0"
           # EVENT_MODE: ${{ inputs.event_mode }}
           # PROVISIONED: ${{ inputs.provisioned_concurrency }}
-          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID || 'clubug' }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
           CERTIFICATE_ARN: ${{ vars.CERTIFICATE_ARN }}
           HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
@@ -130,8 +136,18 @@ jobs:
           ALARM_EMAIL: ${{ vars.ALARM_EMAIL }}
           MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD || '25' }}
           RESERVED_CONCURRENCY: ${{ vars.RESERVED_CONCURRENCY || '0' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
         run: |
           cdk deploy "$STACK_NAME" --require-approval never \
+            -c "sbg:resourcePrefix=$RESOURCE_PREFIX" \
+            -c "sbg:platformStackName=$STACK_NAME" \
+            -c "sbg:githubRepo=${{ github.repository }}" \
             -c "sbg:eventMode=$EVENT_MODE" \
             -c "sbg:provisionedConcurrency=$PROVISIONED" \
             -c "sbg:firebaseProjectId=$FIREBASE_PROJECT_ID" \
@@ -212,7 +228,15 @@ jobs:
       - name: Build
         working-directory: frontend
         # Sin VITE_API_BASE_URL: el build de produccion usa rutas relativas (/api/* en CloudFront).
-        # La config web de Firebase sale de frontend/.env.production (igual que el build del stack).
+        # Las variables VITE_FIREBASE_* y VITE_SITE_URL se inyectan desde el environment de GitHub.
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
         run: |
           npm ci
           npm run build

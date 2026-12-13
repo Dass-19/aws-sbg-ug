@@ -18,10 +18,10 @@ pip install -r requirements.txt
 
 ## Comandos
 ```bash
-npx aws-cdk@2 bootstrap               # una sola vez por cuenta/región
-npx aws-cdk@2 deploy SbgUgGithubOidc  # una sola vez: crea proveedor OIDC + rol sbg-ug-github-deploy
-npx aws-cdk@2 diff  SbgUgPlatform     # qué cambiaría (solo lectura; compila la SPA)
-npx aws-cdk@2 deploy SbgUgPlatform    # aplica: imagen Lambda → ECR, SPA → S3, invalida CloudFront
+npx aws-cdk@2 bootstrap                                         # una sola vez por cuenta/región
+npx aws-cdk@2 deploy SbgUgGithubOidc -c sbg:githubRepo=org/repo # una sola vez: crea proveedor OIDC + rol de despliegue
+npx aws-cdk@2 diff  SbgUgPlatform                               # qué cambiaría (solo lectura; compila la SPA)
+npx aws-cdk@2 deploy SbgUgPlatform                              # aplica: imagen Lambda → ECR, SPA → S3, invalida CloudFront
 
 # Migraciones Alembic (la base está en subred aislada: se ejecutan dentro de la VPC)
 aws lambda invoke --function-name sbg-ug-migrate \
@@ -45,9 +45,10 @@ aws lambda invoke --function-name sbg-ug-migrate \
 ```
 
 ## Configuración
-- **Contexto CDK** (`-c sbg:<clave>=<valor>`, valores por defecto en `cdk.json`): `githubRepo`, `githubEnvironment`, `firebaseProjectId`, `domainName`, `certificateArn` (ACM en us-east-1), `hostedZoneId`, `hostedZoneName`, `extraCorsOrigins`, `alarmEmail`, `monthlyBudgetUsd`, `eventMode`, `reservedConcurrency`, `provisionedConcurrency`, `existingOidcProviderArn`.
-- **Dominio propio (`aws-sbg-ug.tech`)**: usar **Route 53** (Public Hosted Zone con registros `A`/`AAAA` Alias apuntando a CloudFront) y delegar los 4 NS en el registrador (Namify). En GitHub → *Settings → Environments → `aws-prod`*, definir `DOMAIN_NAME`, `CERTIFICATE_ARN`, `HOSTED_ZONE_ID` y `HOSTED_ZONE_NAME` (`delete_existing=True` adopta registros existentes sin conflicto).
-- **Frontend & Firebase**: la config web pública de Firebase vive en `frontend/.env.production` (no es secreta). `VITE_API_BASE_URL` no se define: la SPA usa rutas relativas. Agregar `aws-sbg-ug.tech` (y el dominio CloudFront si se prueba directo) en **Firebase Console → Authentication → Settings → Authorized domains**.
+- **Contexto CDK** (`-c sbg:<clave>=<valor>`, valores por defecto en `cdk.json`): `resourcePrefix`, `oidcStackName`, `platformStackName`, `githubRepo`, `githubEnvironment`, `firebaseProjectId`, `domainName`, `certificateArn` (ACM en us-east-1), `hostedZoneId`, `hostedZoneName`, `extraCorsOrigins`, `alarmEmail`, `monthlyBudgetUsd`, `eventMode`, `reservedConcurrency`, `provisionedConcurrency`, `existingOidcProviderArn`.
+- **Dominio propio**: usar **Route 53** (Public Hosted Zone con registros `A`/`AAAA` Alias apuntando a CloudFront) y delegar los 4 NS en el registrador. En GitHub → *Settings → Environments → `aws-prod`*, definir `DOMAIN_NAME`, `CERTIFICATE_ARN`, `HOSTED_ZONE_ID`, `HOSTED_ZONE_NAME` y `VITE_SITE_URL` (`delete_existing=True` adopta registros existentes sin conflicto).
+- **Frontend & Firebase**: la config web pública de Firebase (`VITE_FIREBASE_*`) y `VITE_SITE_URL` se definen como variables del environment en GitHub Actions (ver plantilla en `frontend/.env.production.example`; `frontend/.env.production` está ignorado en git). `VITE_API_BASE_URL` no se define: la SPA usa rutas relativas. Agregar el dominio de producción en **Firebase Console → Authentication → Settings → Authorized domains**.
+- **Solo portal estático (alternativa ligera)**: si únicamente deseas alojar `frontend/` sin el backend de hackathon, recomendamos **AWS Amplify Gen 3** conectado al directorio `frontend/`.
 
 ## Notas
 - **GitHub OIDC `sub` inmutable**: GitHub emite `repo:<owner>@<owner_id>/<repo>@<repo_id>:environment:<env>`. `SbgUgGithubOidc` acepta ambos formatos (`repo:owner/repo:environment:env` y `repo:owner@*/repo@*:environment:env`) manteniendo `aud == sts.amazonaws.com`.
