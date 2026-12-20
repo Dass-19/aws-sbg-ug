@@ -179,7 +179,7 @@ export const PUBLIC_SEO_ROUTES = {
   '/aws/new': {
     title: 'Document Modeling con DocumentDB · 17 dic | AWS SBG UG',
     description:
-      'Parte 2 del workshop NoSQL con Ian López: Amazon DocumentDB en la Facultad de Ciencias Matemáticas y Físicas, 17 de diciembre, 10:00.',
+      'Parte 2 del workshop NoSQL con Ian López: Amazon DocumentDB en modalidad virtual por Google Meet, 17 de diciembre, 10:00.',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/events/document_modeling_documentdb.webp`,
     ogImageAlt: 'Afiche oficial · Document Modeling con DocumentDB',

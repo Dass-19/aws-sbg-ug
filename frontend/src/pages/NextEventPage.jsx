@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, MapPin, Gauge, Timer, Coffee, PlayCircle, Check, ArrowUpRight, ArrowRight, ArrowLeft, ArrowUp } from 'lucide-react';
+import { Calendar, Clock, Video, Gauge, Timer, Coffee, PlayCircle, Check, ArrowUpRight, ArrowRight, ArrowLeft, ArrowUp } from 'lucide-react';
 import { NEXT_EVENT as ev } from '@/data/eventsData';
 import { ROUTES } from '@constants';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
@@ -65,8 +65,8 @@ export default function NextEventPage() {
               <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors">
                 {ev.actionLabel} <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="#ubicacion" className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
-                <MapPin className="w-4 h-4" /> Cómo llegar
+              <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
+                <Video className="w-4 h-4" /> Unirse por Google Meet <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -135,21 +135,33 @@ export default function NextEventPage() {
             <p className="text-sm text-white/50">Ideal tener nociones básicas de JSON y conceptos generales de AWS.</p>
           </section>
 
-          <section id="ubicacion" className="space-y-4 scroll-mt-6">
-            <CodeLine lang="json" color={PINK}>{'{'} &quot;lugar&quot;: &quot;FCMF&quot;, &quot;ciudad&quot;: &quot;Guayaquil&quot; {'}'}</CodeLine>
+          <section id="acceso" className="space-y-4 scroll-mt-6">
+            <CodeLine lang="json" color={PINK}>{'{'} &quot;modalidad&quot;: &quot;Virtual&quot;, &quot;plataforma&quot;: &quot;Google Meet&quot; {'}'}</CodeLine>
             <h2 className={h2}>{ev.location}</h2>
-            <p className="text-sm text-white/60">{ev.address}</p>
-            <iframe
-              title={`Mapa · ${ev.location}`}
-              src={ev.mapEmbedUrl}
-              className="w-full h-72 border-2"
-              style={{ borderColor: BLUE }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-1 font-mono text-sm underline underline-offset-4 hover:text-builder-green">
-              Abrir en Google Maps <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <div className="border-2 p-6 space-y-5 bg-neutral-950" style={{ borderColor: BLUE }}>
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 shrink-0 flex items-center justify-center" style={{ backgroundColor: BLUE }}>
+                  <Video className="w-5 h-5 text-white" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-mono text-xs uppercase tracking-widest text-white/60">Enlace de la sesión</span>
+                  <a
+                    {...ext}
+                    href={ev.locationUrl}
+                    className="block font-mono text-sm sm:text-base text-white underline underline-offset-4 hover:text-builder-green break-all"
+                  >
+                    {ev.locationUrl}
+                  </a>
+                </div>
+              </div>
+              <a
+                {...ext}
+                href={ev.locationUrl}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors"
+              >
+                <Video className="w-4 h-4" /> Unirse a Google Meet <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </section>
         </div>
 
@@ -163,7 +175,7 @@ export default function NextEventPage() {
               </h2>
               <p className="text-white/70 max-w-2xl">
                 Esta sesión continúa <strong className="text-white">{part1.title}</strong>, dictado también por{' '}
-                {ev.speaker.name}. Mira la grabación antes de venir para llegar con las bases de DynamoDB frescas.
+                {ev.speaker.name}. Mira la grabación antes de la sesión para llegar con las bases de DynamoDB frescas.
               </p>
             </div>
             <div className="flex gap-5 font-mono text-sm shrink-0">
