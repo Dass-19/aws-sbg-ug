@@ -62,12 +62,24 @@ export default function NextEventPage() {
             <p className="text-white/75 leading-relaxed max-w-xl">{ev.description}</p>
 
             <div className="flex flex-wrap gap-3">
-              <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors">
-                {ev.actionLabel} <ArrowRight className="w-4 h-4" />
-              </a>
-              <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
-                <Video className="w-4 h-4" /> Unirse por Google Meet <ArrowUpRight className="w-4 h-4" />
-              </a>
+              {ev.videoEmbedUrl ? (
+                <a href="#grabacion" className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors">
+                  <PlayCircle className="w-4 h-4" aria-hidden="true" /> Ver grabación
+                </a>
+              ) : (
+                <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors">
+                  {ev.actionLabel} <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
+              {ev.videoEmbedUrl ? (
+                <a {...ext} href={ev.link} className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
+                  {ev.actionLabel} <ArrowUpRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <a {...ext} href={ev.locationUrl} className="inline-flex items-center gap-2 px-5 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors">
+                  <Video className="w-4 h-4" /> Unirse por Google Meet <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -136,34 +148,105 @@ export default function NextEventPage() {
           </section>
 
           <section id="acceso" className="space-y-4 scroll-mt-6">
-            <CodeLine lang="json" color={PINK}>{'{'} &quot;modalidad&quot;: &quot;Virtual&quot;, &quot;plataforma&quot;: &quot;Google Meet&quot; {'}'}</CodeLine>
-            <h2 className={h2}>{ev.location}</h2>
-            <div className="border-2 p-6 space-y-5 bg-neutral-950" style={{ borderColor: BLUE }}>
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 shrink-0 flex items-center justify-center" style={{ backgroundColor: BLUE }}>
-                  <Video className="w-5 h-5 text-white" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <span className="block font-mono text-xs uppercase tracking-widest text-white/60">Enlace de la sesión</span>
+            {ev.videoEmbedUrl ? (
+              <>
+                <CodeLine lang="json" color={PINK}>{'{'} &quot;estado&quot;: &quot;Finalizado&quot;, &quot;modalidad&quot;: &quot;Virtual&quot; {'}'}</CodeLine>
+                <h2 className={h2}>Sesión finalizada · Grabación disponible</h2>
+                <div className="border-2 p-6 space-y-5 bg-neutral-950" style={{ borderColor: BLUE }}>
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 shrink-0 flex items-center justify-center" style={{ backgroundColor: BLUE }}>
+                      <PlayCircle className="w-5 h-5 text-white" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block font-mono text-xs uppercase tracking-widest text-white/60">Modalidad</span>
+                      <span className="block font-mono text-sm sm:text-base text-white">
+                        {ev.location} — ya se llevó a cabo
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href="#grabacion"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors"
+                    >
+                      <PlayCircle className="w-4 h-4" aria-hidden="true" /> Ir a la grabación
+                    </a>
+                    {ev.videoUrl && (
+                      <a
+                        {...ext}
+                        href={ev.videoUrl}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-white/70 bg-black font-mono text-sm hover:bg-neutral-900 transition-colors"
+                      >
+                        Abrir en Drive <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <CodeLine lang="json" color={PINK}>{'{'} &quot;modalidad&quot;: &quot;Virtual&quot;, &quot;plataforma&quot;: &quot;Google Meet&quot; {'}'}</CodeLine>
+                <h2 className={h2}>{ev.location}</h2>
+                <div className="border-2 p-6 space-y-5 bg-neutral-950" style={{ borderColor: BLUE }}>
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 shrink-0 flex items-center justify-center" style={{ backgroundColor: BLUE }}>
+                      <Video className="w-5 h-5 text-white" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block font-mono text-xs uppercase tracking-widest text-white/60">Enlace de la sesión</span>
+                      <a
+                        {...ext}
+                        href={ev.locationUrl}
+                        className="block font-mono text-sm sm:text-base text-white underline underline-offset-4 hover:text-builder-green break-all"
+                      >
+                        {ev.locationUrl}
+                      </a>
+                    </div>
+                  </div>
                   <a
                     {...ext}
                     href={ev.locationUrl}
-                    className="block font-mono text-sm sm:text-base text-white underline underline-offset-4 hover:text-builder-green break-all"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors"
                   >
-                    {ev.locationUrl}
+                    <Video className="w-4 h-4" /> Unirse a Google Meet <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
-              </div>
-              <a
-                {...ext}
-                href={ev.locationUrl}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-white text-black font-mono text-sm hover:bg-builder-green transition-colors"
-              >
-                <Video className="w-4 h-4" /> Unirse a Google Meet <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
+              </>
+            )}
           </section>
         </div>
+
+        {/* Grabación de esta sesión (cuando ya finalizó) */}
+        {ev.videoEmbedUrl && (
+          <section id="grabacion" className="space-y-5 scroll-mt-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-3">
+                <CodeLine lang="mongosh" color={GREEN}>db.grabaciones.findOne({'{'} evento: &quot;DocumentDB&quot; {'}'})</CodeLine>
+                <h2 className={`${h2} flex items-center gap-2`}>
+                  <PlayCircle className="w-6 h-6" style={{ color: GREEN }} aria-hidden="true" /> Grabación de la sesión
+                </h2>
+                <p className="text-white/70 max-w-2xl">
+                  Esta sesión se realizó de forma virtual. Aquí puedes ver la grabación completa de <strong className="text-white">{ev.title}</strong>.
+                </p>
+              </div>
+              {ev.videoUrl && (
+                <a {...ext} href={ev.videoUrl} className="inline-flex items-center gap-1 font-mono text-sm underline underline-offset-4 hover:text-builder-green shrink-0">
+                  Ver en Drive <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+            </div>
+            <div className="aspect-video w-full border-2" style={{ borderColor: GREEN }}>
+              <iframe
+                title={`Grabación · ${ev.title}`}
+                src={ev.videoEmbedUrl}
+                className="w-full h-full"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </section>
+        )}
 
         {/* Parte 1 */}
         <section className="space-y-5">

@@ -120,7 +120,9 @@ export default function HomePage() {
             <div className="w-16 sm:w-20 shrink-0"><Tile color={SECTION_IDENTITY.events.color} shape={SECTION_IDENTITY.events.shape} /></div>
             <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 sm:px-8 py-4">
               <div>
-                <p className="font-mono text-xs text-white/50">Próximo evento · {NEXT_EVENT.date}</p>
+                <p className="font-mono text-xs text-white/50">
+                  {NEXT_EVENT.isUpcoming ? 'Próximo evento' : 'Último evento · Grabación disponible'} · {NEXT_EVENT.date}
+                </p>
                 <p className="font-mono text-lg sm:text-xl">{NEXT_EVENT.title}</p>
               </div>
               <span className="inline-flex items-center gap-2 font-mono text-sm group-hover:text-builder-green">Ver detalles <ArrowRight className="w-4 h-4" /></span>

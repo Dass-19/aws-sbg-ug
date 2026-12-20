@@ -8,10 +8,12 @@ import {
   Maximize2, 
   Users,
   ArrowUpRight,
-  Ticket
+  Ticket,
+  PlayCircle
 } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import EventGalleryModal from './EventGalleryModal';
+import EventVideoModal from './EventVideoModal';
 import { BUILDER } from '@/components/builder';
 import { SECTION_IDENTITY } from '@/data/ecosystemData';
 
@@ -23,9 +25,11 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   const delayMs = (index % 4) * 100;
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   const gallery = event.gallery || [];
   const hasGallery = gallery.length > 0;
+  const hasVideo = Boolean(event.videoEmbedUrl);
   const isUpcoming = Boolean(event.isUpcoming);
   const isMeetupLink = Boolean(event.link && /meetup\.com/i.test(event.link));
   const isTicketInLink = Boolean(event.link && /ticketin\.ec/i.test(event.link));
@@ -166,8 +170,8 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
               </div>
             )}
 
-            {/* Botón de registro del evento próximo */}
-            {isUpcoming && event.link && (
+            {/* Botón de registro del evento próximo o grabación disponible */}
+            {isUpcoming && event.link ? (
               <div className="mt-auto pt-3">
                 <a
                   href={event.link}
@@ -179,7 +183,31 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
-            )}
+            ) : hasVideo ? (
+              <div className="mt-auto pt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-black text-white hover:bg-neutral-800 font-mono text-xs sm:text-sm transition-colors cursor-pointer"
+                >
+                  <PlayCircle className="w-4 h-4" style={{ color: accent }} aria-hidden="true" />
+                  <span>Ver grabación</span>
+                </button>
+                {event.videoUrl && (
+                  <a
+                    href={event.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 border border-black/20 hover:border-black text-black font-mono text-xs transition-colors"
+                    title="Abrir grabación en Google Drive"
+                    aria-label="Abrir grabación en Google Drive"
+                  >
+                    <span>Drive</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
@@ -191,6 +219,16 @@ export default function EventCard({ event, isSupported = false, index = 0 }) {
         onClose={() => setGalleryOpen(false)}
         accent={accent}
       />
+
+      {/* Modal de grabación */}
+      {hasVideo && (
+        <EventVideoModal
+          event={event}
+          isOpen={videoOpen}
+          onClose={() => setVideoOpen(false)}
+          accent={accent}
+        />
+      )}
     </>
   );
 }

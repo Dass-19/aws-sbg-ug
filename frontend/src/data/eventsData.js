@@ -10,7 +10,7 @@
 
 export const NEXT_EVENT = {
   id: 'meetup-317757573',
-  isUpcoming: true,
+  isUpcoming: false,
   title: 'Document Modeling con DocumentDB',
   image: '/images/events/document_modeling_documentdb.webp',
   date: '17 de Diciembre, 2026',
@@ -21,7 +21,7 @@ export const NEXT_EVENT = {
   level: 'Intermedio (Nivel 200)',
   duration: '90 minutos',
   speaker: { name: 'Ian López', role: 'Director of Events · CDDEIA', avatar: '/images/team/ian_lopez.webp' },
-  badge: 'Parte 2 · Virtual',
+  badge: 'Parte 2 · Grabación',
   badgeColor: 'border-amber-400/40 text-amber-600 bg-amber-400/10',
   description: 'Segunda parte del workshop de bases de datos NoSQL con Ian López: construiremos desde cero un Directorio de Clubes Estudiantiles con Amazon DocumentDB (compatible con MongoDB) y veremos cuándo conviene modelar con documentos anidados en vez de tablas planas.',
   highlights: [
@@ -30,6 +30,8 @@ export const NEXT_EVENT = {
     'Práctica real: colección clubs con arreglos de objetos y listas internas',
   ],
   refreshment: false,
+  videoUrl: 'https://drive.google.com/file/d/12hmeFtHQVvWcxgSS3kYCoJP_smCqGHwF/view?usp=sharing',
+  videoEmbedUrl: 'https://drive.google.com/file/d/12hmeFtHQVvWcxgSS3kYCoJP_smCqGHwF/preview',
   previousPart: {
     eventId: 'meetup-316207246',
     title: 'Workshop: Serverless API con DynamoDB — Campus Event Tracker',
@@ -38,7 +40,7 @@ export const NEXT_EVENT = {
     videoEmbedUrl: 'https://drive.google.com/file/d/1PRsaoPwPl9Z__-x7qv6i_6utWKZwNO-C/preview',
   },
   link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/317757573/',
-  actionLabel: 'Reservar en Meetup',
+  actionLabel: 'Ver en Meetup',
   gallery: [
     {
       image: '/images/events/document_modeling_documentdb.webp',
@@ -196,6 +198,10 @@ export const ORGANIZED_EVENTS = [
 
     actionLabel: 'Ver en Meetup',
 
+    videoUrl: 'https://drive.google.com/file/d/1fdURC8Dbxu-NE7uV1XTUtbL-fOvnEd55/view?usp=sharing',
+
+    videoEmbedUrl: 'https://drive.google.com/file/d/1fdURC8Dbxu-NE7uV1XTUtbL-fOvnEd55/preview',
+
             gallery: [
 
       {
@@ -307,6 +313,10 @@ export const ORGANIZED_EVENTS = [
     link: 'https://www.meetup.com/es-ES/aws-sbg-at-university-of-guayaquil/events/316207246/',
 
     actionLabel: 'Ver en Meetup',
+
+    videoUrl: 'https://drive.google.com/file/d/1PRsaoPwPl9Z__-x7qv6i_6utWKZwNO-C/view?usp=sharing',
+
+    videoEmbedUrl: 'https://drive.google.com/file/d/1PRsaoPwPl9Z__-x7qv6i_6utWKZwNO-C/preview',
 
             gallery: [
 
@@ -775,6 +785,154 @@ export const ORGANIZED_EVENTS = [
 
 
 export const SUPPORTED_EVENTS = [
+
+  {
+
+    id: 'spookython-2026',
+
+    title: 'SpookyThon 2026',
+
+    image: '/images/events/spookython.webp',
+
+    role: 'Delegación AWS SBG UG, Participación & Networking',
+
+    date: '30 de Octubre, 2026',
+
+    location: 'FACCI · ULEAM, Manta',
+
+    modality: 'Híbrido',
+
+    badge: 'Hackathon AWS · Híbrido',
+
+    badgeColor: 'border-amber-500/30 text-amber-600 bg-amber-500/10',
+
+    description: 'Hackathon híbrido y gratuito organizado por AWS Student Builder Group ULEAM para estudiantes de todo Ecuador. Los equipos desarrollaron soluciones cloud-native desde cero en remoto (26–28 de octubre) y defendieron sus proyectos en el pitch presencial final el 30 de octubre en Manta.',
+
+    highlights: [
+
+      'Organizado por AWS Student Builder Group ULEAM en FACCI, Manta (equipos de 1 a 3 integrantes)',
+
+      'Tres pilares de evaluación: arquitectura cloud-native en AWS, impacto comprobable y demo funcional',
+
+      'Pitch presencial de 5 minutos por equipo e intercambio entre comunidades AWS estudiantiles de Ecuador',
+
+    ],
+
+    link: 'https://spookython-three.vercel.app/',
+
+    actionLabel: 'Ver sitio oficial',
+
+    gallery: [
+
+      {
+
+        image: '/images/events/gallery/spookython/photo_02.webp',
+
+        title: 'Delegación AWS SBG UG en SpookyThon 2026 · ULEAM',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/spookython/photo_01.webp',
+
+        title: 'AWS SBG UG en SpookyThon 2026',
+
+      },
+
+    ],
+
+  },
+
+  {
+
+    id: 'mobility-ai-hackathon-ieee-2026',
+
+    title: 'Mobility AI Hackathon (ETCM - IHTC 2026) · IEEE',
+
+    image: '/images/events/mobility_ai_hackathon_ieee_2026.webp',
+
+    role: 'Primer Lugar · Delegación AWS SBG UG',
+
+    date: '20 de Octubre, 2026',
+
+    time: '09:00 - 15:00 (ECT)',
+
+    location: 'Hotel Oro Verde · Guayaquil',
+
+    modality: 'Presencial',
+
+    badge: '1.er Lugar · IEEE',
+
+    badgeColor: 'border-emerald-500/30 text-emerald-600 bg-emerald-500/10',
+
+    description: 'Obtuvimos el primer lugar en el Mobility AI Challenge & Hackathon organizado por IEEE Sección Ecuador (ETCM - IHTC 2026): un espacio de innovación colaborativa para desarrollar soluciones tecnológicas con IA que ayuden a Guayaquil a enfrentar los desafíos de movilidad ante lluvias intensas y el Fenómeno de El Niño.',
+
+    highlights: [
+
+      'Primer lugar en el tribunal de evaluación tras el pitch de 3 minutos',
+
+      'Soluciones de IA orientadas a movilidad, rutas de evacuación, inundaciones y resiliencia urbana en Guayaquil',
+
+      'Jornada con conversatorio de expertos, desarrollo intensivo de prototipos y networking IEEE',
+
+    ],
+
+    gallery: [
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_01.webp',
+
+        title: 'Mobility AI Challenge & Hackathon · ETCM - IHTC 2026 (IEEE)',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_02.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_03.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_04.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_05.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_06.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_07.webp',
+
+      },
+
+      {
+
+        image: '/images/events/gallery/mobility_ai_hackathon_ieee_2026/photo_08.webp',
+
+      },
+
+    ],
+
+  },
 
   {
 
