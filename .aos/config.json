@@ -25,5 +25,12 @@
   "tools": [
     "claude-code",
     "antigravity"
-  ]
+  ],
+  "harness_profile": "minimal",
+  "protected_paths": [
+    ".aos/contracts/",
+    ".aos/hooks/",
+    "tests/acceptance/"
+  ],
+  "protected_paths_mode": "warn"
 }

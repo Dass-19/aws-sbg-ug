@@ -60,6 +60,7 @@ migrate-meta.json
 .claude/skills/api-smoke-test/SKILL.md
 .claude/skills/bootstrap-project/SKILL.md
 .claude/skills/checkov-scan/SKILL.md
+.claude/skills/clubug-conventions/SKILL.md
 .claude/skills/codebase-audit-pipeline/SKILL.md
 .claude/skills/db-migration-check/SKILL.md
 .claude/skills/generate-client/SKILL.md
@@ -83,6 +84,7 @@ migrate-meta.json
 .agents/skills/api-smoke-test/SKILL.md
 .agents/skills/bootstrap-project/SKILL.md
 .agents/skills/checkov-scan/SKILL.md
+.agents/skills/clubug-conventions/SKILL.md
 .agents/skills/db-migration-check/SKILL.md
 .agents/skills/generate-client/SKILL.md
 .agents/skills/git-atomic-commit/SKILL.md
